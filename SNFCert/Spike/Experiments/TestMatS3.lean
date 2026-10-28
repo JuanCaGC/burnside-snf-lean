@@ -1,4 +1,4 @@
-import SNFCert.Spike.Data
+import SNFCert.Data.Snf
 open Matrix
 def toMat (m n : ℕ) (L : List (List ℤ)) : Matrix (Fin m) (Fin n) ℤ :=
   Matrix.of fun i j => (L.getD i []).getD j 0

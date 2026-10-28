@@ -69,7 +69,9 @@ def Vinv : List (List Int) :=
   [0, 0, 0, 0, 0, 1, 0],
   [0, 0, 0, 0, 0, 0, 1]]
 
+/-- Rows of A (from the header `A (10 x 7)`). -/
 def mA : Nat := 10
+/-- Columns of A. -/
 def nA : Nat := 7
 end SNFCert.Data.S3
 
@@ -367,6 +369,8 @@ def Vinv : List (List Int) :=
   [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
   [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
 
+/-- Rows of A (from the header `A (54 x 32)`). -/
 def mA : Nat := 54
+/-- Columns of A. -/
 def nA : Nat := 32
 end SNFCert.Data.S4

@@ -18,7 +18,10 @@ from fractions import Fraction
 
 
 def parse(path):
-    """-> list of (title, {name: matrix}) ; matrix = list of rows of ints."""
+    """-> list of (title, {name: matrix}) ; matrix = list of rows of ints.
+
+    Verifies every header "X (r x c)" against the rows that follow it, and that the four
+    matrices of a block have compatible sizes: A m x n, U m x m, V n x n, D m x n."""
     blocks, title, cur = [], None, None
     lines = open(path).read().splitlines()
     i = 0
@@ -26,16 +29,26 @@ def parse(path):
         ln = lines[i]
         m = re.fullmatch(r"([AUVD]) \((\d+) x (\d+)\)", ln)
         if m:
+            assert cur is not None, "matrix before any title line"
             name, r, c = m.group(1), int(m.group(2)), int(m.group(3))
-            rows = [[int(x) for x in lines[i + 1 + k].split()] for k in range(r)]
-            assert all(len(row) == c for row in rows), (name, r, c)
+            assert name not in cur, f"duplicate {name} in {title}"
+            chunk = lines[i + 1:i + 1 + r]
+            assert len(chunk) == r, f"{title}: {name} has fewer than {r} rows"
+            rows = [[int(x) for x in ln2.split()] for ln2 in chunk]
+            assert all(len(row) == c for row in rows), f"{title}: {name} row length != {c}"
             cur[name] = rows
             i += 1 + r
         else:
+            assert re.match(r"S_\d+ ", ln), f"unexpected line {i + 1}: {ln[:60]!r}"
             title = ln.strip()
             cur = {}
             blocks.append((title, cur))
             i += 1
+    for title, mats in blocks:
+        assert sorted(mats) == ["A", "D", "U", "V"], f"{title}: blocks {sorted(mats)}"
+        shape = {k: (len(M), len(M[0])) for k, M in mats.items()}
+        mm, nn = shape["A"]
+        assert shape == {"A": (mm, nn), "U": (mm, mm), "V": (nn, nn), "D": (mm, nn)}, (title, shape)
     return blocks
 
 
@@ -69,10 +82,18 @@ def main(src, dst):
         out += [f"namespace SNFCert.Data.{ns}", f"/-- {title} -/"]
         mats["Uinv"] = inverse(mats["U"])
         mats["Vinv"] = inverse(mats["V"])
+        # untrusted sanity checks (Lean re-checks everything): U A V = D, U Uinv = I
+        mul = lambda X, Y: [[sum(a * b for a, b in zip(r, c)) for c in zip(*Y)] for r in X]
+        assert mul(mul(mats["U"], mats["A"]), mats["V"]) == mats["D"], "U A V != D"
+        for X, Xi in (("U", "Uinv"), ("V", "Vinv")):
+            k = len(mats[X])
+            assert mul(mats[X], mats[Xi]) == [[int(i == j) for j in range(k)] for i in range(k)]
         for name in ["A", "U", "V", "D", "Uinv", "Vinv"]:
             M = mats[name]
             out += [f"def {name} : List (List Int) :=", "  " + lean_matrix(M), ""]
-        out += [f"def mA : Nat := {len(mats['A'])}", f"def nA : Nat := {len(mats['A'][0])}",
+        out += [f"/-- Rows of A (from the header `A ({len(mats['A'])} x {len(mats['A'][0])})`). -/",
+                f"def mA : Nat := {len(mats['A'])}",
+                f"/-- Columns of A. -/", f"def nA : Nat := {len(mats['A'][0])}",
                 f"end SNFCert.Data.{ns}", ""]
     open(dst, "w").write("\n".join(out))
 

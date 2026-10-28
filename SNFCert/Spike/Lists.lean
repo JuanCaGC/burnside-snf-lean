@@ -1,4 +1,4 @@
-import SNFCert.Spike.Data
+import SNFCert.Data.Snf
 
 /-! Spike: list-based executable checker (no Mathlib matrices). -/
 namespace SNFCert.Spike
