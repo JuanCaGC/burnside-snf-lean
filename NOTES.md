@@ -3,7 +3,8 @@
 Course: NYU Courant MATH-GA 2650. Deadlines: progress check Nov 25, final Dec 9, 2026.
 All Lean work lives in this folder. `~/Groups` is read-only (nothing there was modified).
 
-## Status: Phase 0 (feasibility spike) done; Phase 1 NOT started (waiting for confirmation)
+## Status: Phase 0 done. Phase 1: statements DRAFTED for review (`SNFCert/Statement.lean`, 6 `sorry` stubs,
+## not imported by the root, so `lake build` is unaffected). Proofs NOT started until the statements are approved.
 
 ## Setup
 - elan 4.2.4; Lean `v4.35.0`, Lake 5.0.0, Mathlib pinned to tag `v4.35.0` (`lakefile.toml`).
@@ -55,3 +56,16 @@ All Lean work lives in this folder. `~/Groups` is read-only (nothing there was m
 - Phase 0 (all of the above: setup, Mathlib search, Toy.lean, exporter, spike files) was written
   by Claude (Sonnet 5.5) under the author's specification; to be reviewed/understood by the author
   before it is cited as their work.
+
+## Phase 1 draft statements (`SNFCert/Statement.lean`) — all STUBS (`sorry`)
+- `coker_equiv_pi_zmod`: `U*A*V = D`, `IsUnit U.det`, `IsUnit V.det`, `D` diagonal
+  ⟹ `Coker A ≃+ Π j : Fin n, ZMod |d_j|` (`d_j` = diagonal padded with 0; `ZMod 0 = ℤ`).
+  The divisibility chain is NOT needed here.
+- `coker_equiv_free_prod_torsion`: same hypotheses ⟹ `Coker A ≃+ (Fin freeRank → ℤ) × Π (|dᵢ|>1), ZMod |dᵢ|`.
+- `freeRank_eq_sub_rank` (optional): `freeRank = n - A.rank`.
+- `Certificate` (A,U,V,D,Uinv,Vinv), `Certificate.check : Bool`, `Certificate.sound`.
+- `S3_group`, `S4_group`: concrete results, conditional on `A` being the paper's matrix.
+- Sanity (scratch, `decide +kernel`, ~2 min total): `S3cert.check = true`, `S4cert.check = true`,
+  free rank 0 and torsion `[2]` resp. `[2,2,2]` — so the hypotheses are satisfiable on real data.
+- Technical: `IsDiagRect` is stated as `i = j ∨ D i j = 0` on plain functions because instance search
+  fails on the `Matrix` wrapper; a second instance bridges `Matrix`.
