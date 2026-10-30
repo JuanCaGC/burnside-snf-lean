@@ -22,11 +22,11 @@ namespace SNFCert
 
 theorem S3_wf :
     WF 10 7 Data.S3.A && WF 10 10 Data.S3.U && WF 7 7 Data.S3.V && WF 10 7 Data.S3.D &&
-      WF 10 10 Data.S3.Uinv && WF 7 7 Data.S3.Vinv = true := by decide
+      WF 10 10 Data.S3.Uinv && WF 7 7 Data.S3.Vinv = true := by decide +kernel
 
 theorem S4_wf :
     WF 54 32 Data.S4.A && WF 54 54 Data.S4.U && WF 32 32 Data.S4.V && WF 54 32 Data.S4.D &&
-      WF 54 54 Data.S4.Uinv && WF 32 32 Data.S4.Vinv = true := by decide
+      WF 54 54 Data.S4.Uinv && WF 32 32 Data.S4.Vinv = true := by decide +kernel
 
 -- Entries below were read off `snf_certificates.txt` directly (rows/columns are 0-based).
 example : toMat 10 7 Data.S3.A 0 0 = -1 := by rfl
@@ -114,12 +114,36 @@ def S4cert : Certificate 54 32 where
   Vinv := toMat 32 32 Data.S4.Vinv
 
 /-- Kernel evaluation (`decide +kernel`): no `native_decide`, no extra axioms. -/
-theorem S3_check : S3cert.check = true := by decide +kernel
-theorem S4_check : S4cert.check = true := by decide +kernel
+theorem S3_UAV : S3cert.U * S3cert.A * S3cert.V = S3cert.D := by decide +kernel
+theorem S3_UUinv : S3cert.U * S3cert.Uinv = 1 := by decide +kernel
+theorem S3_VVinv : S3cert.V * S3cert.Vinv = 1 := by decide +kernel
+theorem S3_diag : IsDiagRect S3cert.D := by decide +kernel
+
+/-- Kernel evaluation (`decide +kernel`) of each conjunct of `check`, then assembled.  (One `decide` for
+`check = true` was measured much slower on C2xS3: 318 s versus 57 s for the whole file.) -/
+theorem S3_check : S3cert.check = true := by
+  simp only [Certificate.check, Bool.and_eq_true, decide_eq_true_eq]
+  exact ⟨⟨⟨S3_UAV, S3_UUinv⟩, S3_VVinv⟩, S3_diag⟩
+theorem S4_UAV : S4cert.U * S4cert.A * S4cert.V = S4cert.D := by decide +kernel
+theorem S4_UUinv : S4cert.U * S4cert.Uinv = 1 := by decide +kernel
+theorem S4_VVinv : S4cert.V * S4cert.Vinv = 1 := by decide +kernel
+theorem S4_diag : IsDiagRect S4cert.D := by decide +kernel
+
+/-- Kernel evaluation (`decide +kernel`) of each conjunct of `check`, then assembled.  (One `decide` for
+`check = true` was measured much slower on C2xS3: 318 s versus 57 s for the whole file.) -/
+theorem S4_check : S4cert.check = true := by
+  simp only [Certificate.check, Bool.and_eq_true, decide_eq_true_eq]
+  exact ⟨⟨⟨S4_UAV, S4_UUinv⟩, S4_VVinv⟩, S4_diag⟩
 
 /-- Sanity: both diagonals also satisfy the divisibility chain. -/
-theorem S3_checkSmith : S3cert.checkSmith = true := by decide +kernel
-theorem S4_checkSmith : S4cert.checkSmith = true := by decide +kernel
+theorem S3_checkSmith : S3cert.checkSmith = true := by
+  unfold Certificate.checkSmith
+  rw [S3_check, Bool.true_and]
+  decide +kernel
+theorem S4_checkSmith : S4cert.checkSmith = true := by
+  unfold Certificate.checkSmith
+  rw [S4_check, Bool.true_and]
+  decide +kernel
 
 theorem S3_invariants :
     freeRank (diagEntry (toMat 10 7 Data.S3.D)) = 0 ∧

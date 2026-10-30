@@ -1,0 +1,6 @@
+C2xS3 n=2: 12 [H,Y] blocks; A size = (59, 42)
+U*A*V == D: true; det(U) = -1; det(V) = 1; Smith chain: true
+abs(nonzero diagonal entries) = ZZRingElem[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 4]
+certificate group = (Z/2)^5 × Z/4; paper = (Z/2)^5 × Z/4; match: true
+bc(st, 2).total = (Z/2)^5 × Z/4; match: true
+wrote certs/c2s3_certificate.txt
