@@ -1,0 +1,2 @@
+libc++abi: terminating due to uncaught exception of type lean::exception: Could not find native implementation of external declaration 'HexArith.Int.exactDiv' (symbols 'lp_hexprobe_HexArith_Int_exactDiv___boxed' or 'lp_hexprobe_HexArith_Int_exactDiv').
+For declarations from `Init`, `Std`, or `Lean`, you need to set `supportInterpreter := true` in the relevant `lean_exe` statement in your `lakefile.lean`.
