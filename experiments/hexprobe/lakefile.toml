@@ -1,0 +1,57 @@
+name = "hexprobe"
+version = "0.1.0"
+defaultTargets = ["HexSmithTheory"]
+
+[leanOptions]
+# NOTE: upstream sets doc.verso := true; we leave it off (needs the `verso` package).
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+# --- vendored subset of kim-em/hex-dev@84fc884 (see vendor/hex-dev) -----------------------------
+[[lean_lib]]
+name = "HexBasic"
+srcDir = "vendor/hex-dev"
+
+[[lean_lib]]
+name = "HexArith"
+srcDir = "vendor/hex-dev"
+
+[[lean_lib]]
+name = "HexMatrix"
+srcDir = "vendor/hex-dev"
+
+[[lean_lib]]
+name = "HexRowReduce"
+srcDir = "vendor/hex-dev"
+
+[[lean_lib]]
+name = "HexDeterminant"
+srcDir = "vendor/hex-dev"
+
+[[lean_lib]]
+name = "HexHermite"
+srcDir = "vendor/hex-dev"
+
+[[lean_lib]]
+name = "HexSmith"
+srcDir = "vendor/hex-dev"
+
+[[lean_lib]]
+name = "HexMatrixTheory"
+srcDir = "vendor/hex-dev"
+
+[[lean_lib]]
+name = "HexRowReduceTheory"
+srcDir = "vendor/hex-dev"
+
+[[lean_lib]]
+name = "HexHermiteTheory"
+srcDir = "vendor/hex-dev"
+
+[[lean_lib]]
+name = "HexSmithTheory"
+srcDir = "vendor/hex-dev"

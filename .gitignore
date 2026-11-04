@@ -5,3 +5,4 @@
 /vendor/
 /paper/*.aux
 /paper/*.log
+/experiments/*/vendor/
