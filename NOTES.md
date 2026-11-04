@@ -128,3 +128,16 @@ right-inverse lemma; then Theorem 2 applies.
 - Performance: one `decide +kernel` for `check = true` took 318 s on C2xS3; proving the four conjuncts
   separately and assembling takes 57 s for the whole file (also applied to S_3, S_4). Full `lake build`
   ≈ 2 min.
+
+## 2026-11-04: professor's feedback, hex review, cloud-task kit
+- Feedback (paraphrased by the student): put the group↔matrix connection in Lean ("given a group and matrices,
+  verify"), statements are the student's, proofs can be automated, then make it fast, and check existing libraries.
+- `leanprover/hex` reviewed (details and sources: `docs/related_work.md`): an unreleased Smith-normal-form
+  library with the same certificate design exists in `kim-em/hex-dev`; nothing about `BC_n(G)`. Treat as an
+  independent cross-check, not as a foundation.
+- New certificates (Julia, via `scripts/gen_cert.jl`, with `Uinv`/`Vinv` blocks): A₅, D₅, D₇, S₅ (142×68),
+  S₆ (591×259) and a regenerated C₂×S₃; oracle lists of the symbols of the *direct* definition of `BC_n(G)`
+  from Julia's `bc_direct` for S₃ (n=2,3), S₄, C₃, C₂×S₃ in `certs/oracle/`. Incident: the first C₂×S₃ run used the
+  wrong generators and actually computed `BC_2(S_6)`; the Julia-side assertion against the paper's value caught it.
+- Plan and cloud tasks C1–C6: `docs/PLAN.md`, `tasks/`, `CLAUDE.md`, `docs/spec/bc_definition.md` (draft; the
+  student must review the statements). AI assistance: all of this preparation was written by Claude (Sonnet 5.5).
