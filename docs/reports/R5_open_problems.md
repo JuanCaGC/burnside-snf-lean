@@ -143,7 +143,7 @@ Then `Q ≅ ℤ^{(p−5)(p−7)/24} × (ℤ/2)^{(p−3)/2} × ℤ/c`.
 
 **Remark (CONDITIONAL).** If one grants the paper's relation (4.3) (zero-sum sub-multiset ⇒ symbol vanishes; READ, attributed to [8, Prop. 4.7], not verified here), the same argument gives `B_n(H) = 0` for `n ≥ D(H)` (Davenport constant), hence `BC_n(G) = 0` for `n ≥ max_{H≤G abelian} D(H)`. This is **exact** for `C₃` and `S₃` (`D = 3`, `cd = 2`) and for `(ℤ/2)^r`, and an improvement of `ℓ+a−1` in general (`A₅`: 5 instead of 9; `S₄`: 4 instead of 7), but for cyclic groups of prime order it is far from the truth (below).
 
-**What the data say for cyclic groups (COMPUTED, §5 table):** `β(ℤ/p) = 3` for every prime `7 ≤ p ≤ 31` (`B₄(ℤ/p) = 0`), `β(ℤ/3) = β(ℤ/5) = 2`. So any correct general bound must be of order `log|H|` or better for these, not `|H|`. CONJECTURE B: `β(ℤ/p) = 3` for all primes `p ≥ 7`. I have no proof; even `B₄(ℤ/p)=0` is open to me.
+**What the data say for cyclic groups (COMPUTED, §5 table and `b4_*.out`):** `β(ℤ/3) = β(ℤ/5) = 2`; `β(ℤ/p) = 3` for the primes `p = 7, 11, 13, 17, 19, 23, 31` (`B₄(ℤ/p) = 0`). **But `B₄(ℤ/p)` is nonzero for several larger primes** (exact, `b4_check.py`): `B₄(ℤ/29) = ℤ/2`, `B₄(ℤ/37) = ℤ/2`, `B₄(ℤ/41) = (ℤ/2)³`, `B₄(ℤ/43) = ℤ` (a free summand!), while `B₄(ℤ/31) = B₄(ℤ/47) = 0` (full list in §5.2b). My first guess "β(ℤ/p) = 3 for all p ≥ 7" is therefore **false**: it is refuted by `p = 29` (I had not computed `p = 29` when I formulated it). The rational inequality is not contradicted: `⌊log₃ 43⌋+1 = 4`, so a rank in `n = 4` is allowed from `p = 27` on, and the first prime where it is *attained* among those computed is `p = 43`. The behaviour in `p` is not monotone (`p = 31` and `p = 47` give 0), so any correct general bound must allow this irregularity; I have no formula for `B₄(ℤ/p)`.
 
 ---------------------------------------------------------------------------------------------------------------------------------
 
@@ -191,6 +191,14 @@ By §4, for abelian `G`: `cd(G) = max_{H ≤ G} β(H)`, `cd_ℚ(G) = max_{H≤G}
 | 3×3×3 | 27 | 1..4 | ≥4 | **≥4** | yes | yes (equality) | B_4 = ℤ²⁷ |
 
 (The complete 40-row table with the exact groups `B_n` for every `n` is `experiments/R5/beta_table.md`; raw lines in `beta_*.out`.)
+
+**5.2b. `B₄(ℤ/p)` for larger primes** (`b4_check.py`, exact Smith forms; `B₄(ℤ/p)=0` for `p = 7,…,23` is in the table above):
+
+| p | 29 | 31 | 37 | 41 | 43 | 47 | 53 | 59 | 61 |
+|---|---|---|---|---|---|---|---|---|---|
+| `B₄(ℤ/p)` | ℤ/2 | 0 | ℤ/2 | (ℤ/2)³ | **ℤ** | 0 | (pending) | (pending) | (pending) |
+
+(`n ≥ 5` was not computed for these primes: for `p = 43` the number of generators of `B₅` is `C(47,5) ≈ 1.5·10⁶`.)
 
 Non-abelian and small abelian groups by the **direct definition** (`cd_small_groups.out`, third implementation): `BC_n(G)` for n = 1..4:
 `S₃`: ℤ², ℤ/2, 0, 0. `D₅`: ℤ³, (ℤ/2)², 0, 0. `D₄`: ℤ¹⁰, (ℤ/2)³, 0, 0. `Q₈`: ℤ⁸, (ℤ/2)³, 0, 0. `A₄`: ℤ⁴, ℤ, 0, 0. `S₄`: ℤ⁹, (ℤ/2)³, 0, 0. `C₂×S₃`: ℤ¹¹, (ℤ/2)⁵×ℤ/4, 0, 0. `C₂×C₄`: ℤ¹⁹, ℤ⁶×(ℤ/2)⁷, (ℤ/2)³, 0. `(ℤ/2)³`: ℤ³⁵, (ℤ/2)²⁸, (ℤ/2)⁸, 0. `C₃²`: ℤ¹⁶, ℤ¹⁵, ℤ³, 0. With `H` the abelian subgroup of largest order: `cd(G) = ⌈log₂|H|⌉` or less in all of them, with equality `cd = log₂|H|` for `D₄, Q₈, A₄, S₄, C₂×C₄, (ℤ/2)³`.
@@ -293,7 +301,7 @@ Let `P = 𝔽_p² ∖ {0}`, and define
 ## 8. What I did not do / could not verify
 
 * **The paper itself** (arXiv 403). All "paper" statements are second-hand (the notes). In particular Theorem 5.2 is used as stated there; the direct-definition cross-checks (`audit_bc_py.py`) support it for the groups in §3.1/§5 but are not a proof.
-* **No proof of the dihedral formula**, of Conjecture A (dimensions of `B₂(ℤ/p)^χ`), of `x_a = x₁`, of the order `(p²−1)/12`, of the closed rank/torsion formulas of §6.4, of Conjectures B–G, or of any bound `β(H) ≤ …` beyond `Theorem 2`.
+* **No proof of the dihedral formula**, of Conjecture A (dimensions of `B₂(ℤ/p)^χ`), of `x_a = x₁`, of the order `(p²−1)/12`, of the closed rank/torsion formulas of §6.4, of Conjectures A, C-1, C-2, D, E, F, G, or of any bound `β(H) ≤ …` beyond `Theorem 2`.
 * The odd-part computation (§3.3) is exact only because the lower bound is proved and the upper bound is a computation mod ℓ for one `ℓ ≡ 1 (mod p−1)` per prime; for the *even* characters the mod-ℓ dimensions are only upper bounds (exact equality with `g(X₁(p))` is certified by exact Smith forms for `p ≤ 37`: `rank B₂(ℤ/37) = 58 = (37²+23)/24`, `b3_check.out`).
 * The Borel reduction (Thm 6.3) is derived by hand and agrees with the Peter–Weyl computation for all pairs at `p = 5, 7, 11, 13`, with the exact `p = 11` character computation (`glident_p11.out`: even 1, odd 2) and with the Julia table; I did not test it for larger `p` (the pure-Python script is slow there).
 * Facts I only RECALLED (not re-verified): the closed formulas for `g(X₁(p)), g(X₀(p))`, cusp counts; Peter–Weyl/Frobenius; the structure of irreps of `GL₂(𝔽_p)`; the Steinberg character as alternating sum of parabolic permutation characters (used in `glident.py`; the check `⟨St,St⟩ = 1` passed). The identification of the dimensions in §3.3 with `S₂(Γ₁(p))` by character is a **recollection**, not a verified statement.
@@ -310,7 +318,7 @@ Questions 1–11 of `06` stand. Changes and additions, in order of importance:
 
 **4′ (replaces 4).** The formula for `BC₂(D_p)`: we confirm it by exact computation for `p = 5,…,31` (also `p = 29`, not listed before) and found the structure `ℤ/((p²−1)/12) = ⟨(0,1)⟩`, `(ℤ/2)^{(p−3)/2}` generated by the classes of `(u,−2u)`, and `(0,a) = (0,1)` in `B₂(ℤ/p)/(−1)`. Is there a proof, e.g. through the identification of `B₂(ℤ/p)⊗ℚ` with modular symbols of `Γ₁(p)` that [7, §11] suggests? We find: odd characters contribute exactly one dimension each, even characters contribute `dim S₂(Γ₁(p),χ)` (checked for all primes ≤ 139 against the known total `(p−5)(p−7)/24`). Is there an integral statement that explains the order `(p²−1)/12`?
 
-**12 (new).** `rank B₃(ℤ/p) = g(X₁(p))` for `5 ≤ p ≤ 37`. Known? (Is `B_n(ℤ/p)⊗ℚ`, `n ≥ 3`, the cuspidal part?) And is `β(ℤ/p) = 3` for all primes `p ≥ 7`?
+**12 (new).** `rank B₃(ℤ/p) = g(X₁(p))` for `5 ≤ p ≤ 37`. Known? (Is `B_n(ℤ/p)⊗ℚ`, `n ≥ 3`, the cuspidal part?) What is `B₄(ℤ/p)`? We find `B₄(ℤ/p)=0` for `p = 7,11,13,17,19,23,31,47`, but `B₄(ℤ/29)=ℤ/2`, `B₄(ℤ/37)=ℤ/2`, `B₄(ℤ/41)=(ℤ/2)³`, `B₄(ℤ/43)=ℤ`.
 
 **13 (new, Problem 6.1).** For `r = n = 2` we show that the multiplicity of every principal series representation of `GL₂(𝔽_p)` in `B₂(𝔽_p²)⊗ℂ` is the dimension of a χ-eigenspace of the cyclic problem; the multiplicity of `St⊗χ` is `g(X₀(p)) + [χ odd]` (computed for all primes ≤ 61). Is the Steinberg/principal-series part of this module known from the Γ(p)-modular-symbol side, and what are the cuspidal multiplicities? We also find `rank B₂(𝔽_p²) = (p−1)(p³+6p²−p+6)/24` and torsion `(ℤ/(p(p²−1)/24))^{(p−1)/2}` (computed for `p ≤ 37`).
 
