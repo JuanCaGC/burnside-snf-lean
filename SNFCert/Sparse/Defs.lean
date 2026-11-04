@@ -78,20 +78,60 @@ def addRow (r s : SRow) : SRow := addRowF (r.length + s.length) r s
 /-- Scalar multiple of a sparse row. -/
 def smulRow (x : ℤ) (r : SRow) : SRow := r.map fun p => (p.1, x * p.2)
 
+/-! ### Fast random access to the rows of `Y`
+
+Walking a list to its `l`-th element costs `l` kernel steps, and a kernel step is expensive
+(measured: ≈ 10 s for 591 lookups in a 591-row list), so the rows of `Y` are first put into a
+*Braun tree* (the element at index `i` is the root if `i = 0`; index `i` is stored at index `i / 2` of the
+left subtree if `i` is odd, and at index `i / 2 - 1` of the right subtree if `i ≥ 2` is even), where a
+lookup costs `log₂` steps.  `RowTree.get_ofList` proves that this is the same as `Y.getD l []`. -/
+
+/-- A binary tree of rows (used as an array of rows with `O(log)` access). -/
+inductive RowTree
+  | leaf : RowTree
+  | node : SRow → RowTree → RowTree → RowTree
+
+/-- Split a list into the elements at even and at odd positions. -/
+def altSplit {α : Type} : List α → List α × List α
+  | [] => ([], [])
+  | x :: r => ((x :: (altSplit r).2), (altSplit r).1)
+
+/-- Braun tree of a list (structural on the fuel; the fuel `l.length` is always enough). -/
+def RowTree.ofListF : ℕ → SparseMat → RowTree
+  | 0, _ => .leaf
+  | _ + 1, [] => .leaf
+  | f + 1, x :: xs => .node x (RowTree.ofListF f (altSplit xs).1) (RowTree.ofListF f (altSplit xs).2)
+
+/-- Braun tree of the rows of `Y`. -/
+def RowTree.ofList (Y : SparseMat) : RowTree := RowTree.ofListF Y.length Y
+
+/-- Row `l` (`[]` if out of range). -/
+def RowTree.get : RowTree → ℕ → SRow
+  | .leaf, _ => []
+  | .node v lt rt, i =>
+      if i = 0 then v else if i % 2 = 1 then lt.get (i / 2) else rt.get (i / 2 - 1)
+
 /-- `r · Y`: the combination `∑ x • (row l of Y)` over the pairs `(l, x)` of `r`. -/
-def vecMulS (Y : SparseMat) : SRow → SRow
+def vecMulS (Y : RowTree) : SRow → SRow
   | [] => []
-  | (l, x) :: r => addRow (smulRow x (Y.getD l [])) (vecMulS Y r)
+  | (l, x) :: r => addRow (smulRow x (Y.get l)) (vecMulS Y r)
 
 /-- Sparse matrix product (row by row). -/
-def mulS (X Y : SparseMat) : SparseMat := X.map (vecMulS Y)
+def mulS (X Y : SparseMat) : SparseMat := X.map (vecMulS (RowTree.ofList Y))
 
 /-- The `m × m` identity as a sparse matrix. -/
 def idS (m : ℕ) : SparseMat := (List.range m).map fun i => [(i, 1)]
 
-/-- The `m × n` diagonal matrix with diagonal `d` (entries beyond `d` are `0`), as a sparse matrix. -/
-def diagS (m : ℕ) (d : List ℤ) : SparseMat :=
-  (List.range m).map fun i => if d.getD i 0 = 0 then [] else [(i, d.getD i 0)]
+/-- Rows `i, i+1, …, i+m-1` of the diagonal matrix with diagonal `d` (the list is consumed as we go, so
+there is no random access, which is expensive in the kernel). -/
+def diagFrom : ℕ → ℕ → List ℤ → SparseMat
+  | 0, _, _ => []
+  | m + 1, i, [] => [] :: diagFrom m (i + 1) []
+  | m + 1, i, v :: d => (if v = 0 then [] else [(i, v)]) :: diagFrom m (i + 1) d
+
+/-- The `m × n` diagonal matrix with diagonal `d` (entries beyond `d` are `0`), as a sparse matrix:
+row `i` is `[(i, dᵢ)]`, or `[]` if `dᵢ = 0` or `i` is beyond `d`. -/
+def diagS (m : ℕ) (d : List ℤ) : SparseMat := diagFrom m 0 d
 
 end Sparse
 end SNFCert

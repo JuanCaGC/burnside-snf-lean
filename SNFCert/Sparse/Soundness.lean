@@ -64,14 +64,69 @@ theorem SRow.val_addRow (r s : SRow) (j : ℕ) :
     SRow.val (addRow r s) j = SRow.val r j + SRow.val s j :=
   SRow.val_addRowF _ r s j
 
+theorem altSplit_getD {α : Type} (d : α) (xs : List α) (j : ℕ) :
+    (altSplit xs).1.getD j d = xs.getD (2 * j) d ∧ (altSplit xs).2.getD j d = xs.getD (2 * j + 1) d := by
+  induction xs generalizing j with
+  | nil => simp [altSplit]
+  | cons x r ih =>
+    simp only [altSplit]
+    constructor
+    · cases j with
+      | zero => simp
+      | succ k =>
+        rw [List.getD_cons_succ, (ih k).2]
+        have : 2 * (k + 1) = (2 * k + 1) + 1 := by omega
+        rw [this, List.getD_cons_succ]
+    · rw [(ih j).1]
+      have : 2 * j + 1 = 2 * j + 1 := rfl
+      rw [List.getD_cons_succ]
+
+theorem altSplit_length {α : Type} (xs : List α) :
+    (altSplit xs).1.length + (altSplit xs).2.length = xs.length := by
+  induction xs with
+  | nil => simp [altSplit]
+  | cons x r ih => simp only [altSplit, List.length_cons]; omega
+
+theorem RowTree.get_ofListF (f : ℕ) : ∀ (Y : SparseMat), Y.length ≤ f → ∀ i,
+    (RowTree.ofListF f Y).get i = Y.getD i [] := by
+  induction f with
+  | zero =>
+    intro Y hY i
+    have : Y = [] := List.eq_nil_of_length_eq_zero (by omega)
+    subst this; simp [RowTree.ofListF, RowTree.get]
+  | succ f ih =>
+    intro Y hY i
+    cases Y with
+    | nil => simp [RowTree.ofListF, RowTree.get]
+    | cons x xs =>
+      have hl := altSplit_length xs
+      simp only [List.length_cons] at hY
+      simp only [RowTree.ofListF, RowTree.get]
+      split_ifs with h0 h1
+      · subst h0; simp
+      · rw [ih _ (by omega), (altSplit_getD [] xs _).1]
+        obtain ⟨k, rfl⟩ : ∃ k, i = 2 * k + 1 := ⟨i / 2, by omega⟩
+        have : 2 * (( 2 * k + 1) / 2) = 2 * k := by omega
+        rw [this]
+        have h2 : 2 * k + 1 = 2 * k + 1 := rfl
+        rw [List.getD_cons_succ]
+      · rw [ih _ (by omega), (altSplit_getD [] xs _).2]
+        obtain ⟨k, rfl⟩ : ∃ k, i = 2 * k + 2 := ⟨i / 2 - 1, by omega⟩
+        have : 2 * ((2 * k + 2) / 2 - 1) + 1 = 2 * k + 1 := by omega
+        rw [this]
+        rw [List.getD_cons_succ]
+
+theorem RowTree.get_ofList (Y : SparseMat) (l : ℕ) : (RowTree.ofList Y).get l = Y.getD l [] :=
+  RowTree.get_ofListF _ Y le_rfl l
+
 /-- Meaning of `vecMulS`: `∑ x * (row l of Y)` over the pairs `(l, x)`. -/
 theorem SRow.val_vecMulS (Y : SparseMat) (r : SRow) (j : ℕ) :
-    SRow.val (vecMulS Y r) j = (r.map fun p => p.2 * SRow.val (Y.getD p.1 []) j).sum := by
+    SRow.val (vecMulS (RowTree.ofList Y) r) j = (r.map fun p => p.2 * SRow.val (Y.getD p.1 []) j).sum := by
   induction r with
   | nil => simp [vecMulS, SRow.val_nil]
   | cons p r ih =>
     obtain ⟨l, x⟩ := p
-    simp [vecMulS, SRow.val_addRow, SRow.val_smulRow, ih]
+    simp [vecMulS, SRow.val_addRow, SRow.val_smulRow, ih, RowTree.get_ofList]
 
 /-- Regrouping a sum over the pairs of a row into a sum over the columns `< k`. -/
 theorem sum_regroup (g : ℕ → ℤ) (k : ℕ) (r : SRow) (h : ∀ p ∈ r, p.1 < k) :
@@ -204,16 +259,38 @@ theorem toMat_idS (m : ℕ) : SparseMat.toMat m m (idS m) = 1 := by
   · have : i.val ≠ j.val := fun e => h (Fin.ext e)
     simp [this, Matrix.one_apply_ne h]
 
+theorem diagFrom_getD (m : ℕ) : ∀ (i : ℕ) (d : List ℤ) (j : ℕ), j < m →
+    (diagFrom m i d).getD j [] = if d.getD j 0 = 0 then [] else [(i + j, d.getD j 0)] := by
+  induction m with
+  | zero => intro i d j hj; omega
+  | succ m ih =>
+    intro i d j hj
+    cases d with
+    | nil =>
+      cases j with
+      | zero => simp [diagFrom]
+      | succ k =>
+        have := ih (i + 1) [] k (by omega)
+        simp only [diagFrom, List.getD_cons_succ, this]
+        simp
+    | cons v d =>
+      cases j with
+      | zero => simp [diagFrom]
+      | succ k =>
+        have := ih (i + 1) d k (by omega)
+        simp only [diagFrom, List.getD_cons_succ, this]
+        have e : i + 1 + k = i + (k + 1) := by omega
+        rw [e]
+
 theorem isDiagRect_toMat_diagS (m n : ℕ) (d : List ℤ) :
     IsDiagRect (SparseMat.toMat m n (diagS m d)) := by
   intro i j
   by_cases h : i.val = j.val
   · exact Or.inl h
   · right
-    have hrow : (diagS m d).getD i.val [] =
-        if d.getD i.val 0 = 0 then [] else [(i.val, d.getD i.val 0)] := by
-      simp [diagS, List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range i.isLt]
+    have hrow := diagFrom_getD m 0 d i.val i.isLt
     apply SparseMat.toMat_apply_of_not_mem
+    simp only [diagS, zero_add] at hrow ⊢
     rw [hrow]
     intro p hp
     split_ifs at hp with h0
