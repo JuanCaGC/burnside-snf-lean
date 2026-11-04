@@ -112,10 +112,14 @@ subgroup). -/
 def closure (T : GTab) (gens : List ℕ) : List ℕ :=
   go T.size [T.one]
 where
+  /-- One round keeps the elements of `T.elems` that are in `S` or are `x * g` for some `x ∈ S`,
+  `g ∈ gens`.  (Written as a filter of `T.elems`, so that lists are always sorted and
+  duplicate-free and consist of shallow terms: this matters for kernel evaluation.) -/
   go : ℕ → List ℕ → List ℕ
     | 0, S => S
     | f + 1, S =>
-      let S' := dedupAdj (sortNat (S ++ S.flatMap fun x => gens.map fun g => T.mul x g))
+      let S' := T.elems.filter fun y =>
+        S.contains y || S.any fun x => gens.any fun g => T.mul x g == y
       if S'.length == S.length then S else go f S'
 
 /-- A subgroup together with generators that produced it (used only while enumerating). -/

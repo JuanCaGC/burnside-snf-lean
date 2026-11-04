@@ -10,7 +10,7 @@ student). Spec: `docs/spec/bc_definition.md`. Julia reference: `bc_direct`, comm
 | B. model (`SNFCert/BC/{Group,Char,Model}.lean`) | **done** for any finite group given by a `GroupEnum`; evaluated by the kernel for `|G| ≤ 12` (see timings: S₄ is *not* kernel-feasible yet) |
 | C. differential tests | **done**: symbol sets **equal** the oracle for S₃ n=2, S₃ n=3, C₃ n=2, S₄ n=2, C₂×S₃ n=2; all symbol counts of the spec table; cokernels of the Lean-built relation matrices equal the values of the spec table for all 8 rows |
 | D. `BC₂(S₃) ≅ ℤ/2` from the definition | **done**: `SNFCert.BC.BC2_S3 : Nonempty (BCModel 2 s3E ≃+ ZMod 2)`; axioms `propext, Classical.choice, Quot.sound`; no `sorry`, no `native_decide` |
-| E. S₄, C₂×S₃ certificates | see "Step E" at the end |
+| E. S₄, C₂×S₃ certificates | **not done — blocked** (kernel evaluation of the model for S₄, see "Step E") |
 | Tier 3 (declarative relations + proof the executable list is exactly them) | **not done** |
 
 **No mismatch with the Julia implementation was found**, so no decision "who mis-implements the paper" was needed.
@@ -117,3 +117,20 @@ on characters: `b^g(h') = b(g⁻¹ h' g)`, tested only through agreement with Ju
 ## Log
 - Step 0 `bash scripts/cloud_bootstrap.sh` OK (≈3 min). Step A–D as above, each pushed separately. Master (C5 audit) merged into the branch
   (only conflict: the import list of `SNFCert.lean`).
+
+## Step E (S₄, C₂×S₃): what I tried and the blocker
+* The C1 branch exists: `origin/claude/focused-edison-0hrzfk` (sparse checker `SNFCert/Sparse/`, `SparseInstances.lean`, S₆ kernel time 13 s).
+  **I did not merge it** (not needed until the model is kernel-evaluable; it would also bring `__pycache__` files).
+* The blocker is *not* the checker but kernel evaluation of the **model**:
+  1. The multiplication table of `Perm (Fin 4)` itself is cheap (`s4E.tab.tab = literal` by `decide +kernel`, ≈5 s).
+  2. The subgroup enumeration of S₄ ran the kernel out of memory (exit 137 at ≈16 GB) because lists of unevaluated product terms
+     (`x*g*g'…`) accumulated across rounds. Rewriting `GTab.closure` as a filter of `T.elems` (same result, lists consist of shallow
+     cells) removed the OOM: `s4T.subgroups.length = 30` now takes ≈160 s in the kernel. (A "compute all products first" variant
+     went back to OOM — reverted.) This change is in the branch and does not alter any output (all oracle comparisons re-run).
+  3. Symbols, characters and the 542 relation rows for S₄ are not attempted in the kernel; characters (`charSpan`, `chars`) use the same
+     accumulate-and-dedup pattern and will probably need the same treatment. C₂×S₃ (12 elements) does evaluate: `relationRows`
+     in 90 s (`.length = 163`), but I did not produce its certificate (needs `U` of size 163×163 with the *dense* checker, or C1's).
+* Suggested route for the student/next task: (a) rewrite `chars`/`charSpan`/`joinStep` in the same shallow style; (b) move subgroup
+  data to literals proved equal to the computation (`theorem : s4E.tab.subgroups = lit := by decide +kernel`) so later stages
+  start from literals; (c) merge the C1 branch and use its sparse `Certificate` for the 542×107 matrix. Estimated: more than a day of
+  kernel-memory tuning, so I stopped at the time box.
