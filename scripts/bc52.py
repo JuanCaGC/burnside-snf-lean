@@ -469,11 +469,11 @@ class ClassData:
         self.Hgens = Hgens
 
 
-def classes_HY(G, ctx=None, verbose=False):
+def classes_HY(G, ctx=None, verbose=False, ab=None):
     """Enumerate the conjugacy classes [H,Y] (Theorem 5.2).  Returns a list of ClassData."""
     ctx = ctx or Ctx(G)
     m = G.mul
-    ab = ctx.abelian_subgroups()
+    ab = ab if ab is not None else ctx.abelian_subgroups()
     gensG = G.generating_set()
     # G-conjugacy classes of abelian subgroups (union-find over conjugation by generators of G)
     parent = {mk: mk for mk in ab}
@@ -785,8 +785,22 @@ class BC52:
         self.G = G
         t0 = time.time()
         self.ctx = Ctx(G)
-        self.classes = classes_HY(G, self.ctx, verbose)
+        self.ab = self.ctx.abelian_subgroups()  # all non-trivial abelian subgroups (dict mask -> Sub)
+        self.classes = classes_HY(G, self.ctx, verbose, self.ab)
         self.t_classes = time.time() - t0
+
+    def invariants(self):
+        """(exponent l, max order a of an abelian subgroup, sorted orders of the maximal abelian subgroups)"""
+        G = self.G
+        l = G.exponent()
+        subs = sorted(self.ab.values(), key=lambda S: -len(S.elems))
+        if not subs:
+            return l, 1, [1]
+        maxl = []
+        for i, H in enumerate(subs):
+            if not any(K.mask != H.mask and K.mask & H.mask == H.mask for K in subs[:i]):
+                maxl.append(len(H.elems))
+        return l, len(subs[0].elems), sorted(maxl)
 
     def bc(self, n, budget=30000, limit=0):
         """BC_n(G); None if some B_n(H) is over `budget` generating multisets or over `limit` seconds each"""
