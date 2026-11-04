@@ -158,3 +158,8 @@ Sparse list-based checker (`SNFCert/Sparse/`, `SNFCert/SparseInstances.lean`, `s
 `BC_n(G)` is now defined inside Lean (`SNFCert/BC/`), symbol sets equal the Julia oracle for S3, C3, S4, C2xS3, and
 `SNFCert.BC.BC2_S3 : Nonempty (BCModel 2 s3E ≃+ ZMod 2)` is proved from the definition (AI-assisted; to be reviewed — list of `REVIEW:`
 definitions in the report).
+
+## Task C7 (branch `claude/youthful-cerf-w46wwh`, report `docs/reports/C7_bc_step_e.md`)
+`SNFCert.BC.BC2_C2S3` and `SNFCert.BC.BC2_S4` are proved from the definition: the model's symbols/relation rows are computed in the
+kernel in *stages* (`SNFCert/BC/Stage*.lean`, generated literals + `computation = literal` theorems) and fed to the sparse checker.
+AI-assisted; no `REVIEW:` definition was changed. Build the heavy modules one at a time (default parallel `lake build` can be OOM-killed).

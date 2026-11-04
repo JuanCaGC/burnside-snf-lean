@@ -2,6 +2,8 @@ import SNFCert.Instances
 import SNFCert.InstancesC2S3
 import SNFCert.BC.BC2S3
 import SNFCert.SparseInstances
+import SNFCert.BC.BC2C2S3
+import SNFCert.BC.BC2S4
 
 /-! Axiom audit: expected `propext, Classical.choice, Quot.sound` only. -/
 #print axioms SNFCert.coker_equiv_pi_zmod
@@ -26,3 +28,11 @@ import SNFCert.SparseInstances
 #print axioms SNFCert.Sparse.S4cert_corrupt_check
 #print axioms SNFCert.Sparse.S6cert_corrupt_check
 #print axioms SNFCert.BC.BC2_S3
+
+/-! Staged kernel proofs from the definition (Task C7). -/
+#print axioms SNFCert.BC.BC2_C2S3
+#print axioms SNFCert.BC.Stage.C2xS3.rows_eq
+#print axioms SNFCert.BC.Stage.C2xS3.symbols_eq
+#print axioms SNFCert.BC.BC2_S4
+#print axioms SNFCert.BC.Stage.S4.rows_eq
+#print axioms SNFCert.BC.Stage.S4.symbols_eq

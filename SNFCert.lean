@@ -14,4 +14,10 @@ import SNFCert.BC.Export
 import SNFCert.BC.Tests
 import SNFCert.BC.BC2S3
 import SNFCert.BC.GroupsS4C2S3
+import SNFCert.BC.Stage
+import SNFCert.BC.RowAgree
+import SNFCert.BC.Stage.C2xS3
+import SNFCert.BC.BC2C2S3
+import SNFCert.BC.Stage.S4
+import SNFCert.BC.BC2S4
 import SNFCert.NegativeTests
