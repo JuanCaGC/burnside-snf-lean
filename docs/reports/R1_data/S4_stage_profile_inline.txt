@@ -1,0 +1,191 @@
+type checking took 5.7s
+type checking took 502ms
+type checking took 1.24s
+type checking took 1.05s
+type checking took 2.2s
+type checking took 1.1s
+type checking took 1.07s
+type checking took 817ms
+type checking took 1.65s
+type checking took 2.01s
+type checking took 1.33s
+type checking took 1.46s
+type checking took 1.3s
+type checking took 1.41s
+type checking took 1.82s
+type checking took 846ms
+type checking took 1.05s
+type checking took 829ms
+type checking took 2.62s
+type checking took 939ms
+type checking took 1.14s
+type checking took 1.41s
+type checking took 934ms
+type checking took 1.23s
+type checking took 1.04s
+type checking took 1.24s
+type checking took 908ms
+type checking took 1.59s
+type checking took 1.45s
+type checking took 928ms
+type checking took 1.04s
+type checking took 1.25s
+type checking took 906ms
+type checking took 1.63s
+type checking took 1.09s
+type checking took 887ms
+type checking took 781ms
+type checking took 2.22s
+type checking took 1.36s
+type checking took 1.34s
+type checking took 1.49s
+type checking took 1.4s
+type checking took 1.05s
+type checking took 1.55s
+type checking took 937ms
+type checking took 1.01s
+type checking took 890ms
+type checking took 8.44s
+type checking took 689ms
+type checking took 471ms
+type checking took 434ms
+type checking took 497ms
+type checking took 495ms
+type checking took 502ms
+type checking took 527ms
+type checking took 404ms
+type checking took 500ms
+type checking took 447ms
+type checking took 495ms
+type checking took 497ms
+type checking took 517ms
+type checking took 501ms
+type checking took 490ms
+type checking took 500ms
+type checking took 545ms
+type checking took 594ms
+type checking took 552ms
+type checking took 481ms
+type checking took 500ms
+type checking took 526ms
+type checking took 525ms
+type checking took 531ms
+type checking took 496ms
+type checking took 473ms
+type checking took 543ms
+type checking took 408ms
+type checking took 606ms
+type checking took 821ms
+type checking took 557ms
+type checking took 619ms
+type checking took 634ms
+type checking took 714ms
+type checking took 918ms
+type checking took 585ms
+type checking took 669ms
+type checking took 961ms
+type checking took 622ms
+type checking took 653ms
+type checking took 615ms
+type checking took 620ms
+type checking took 708ms
+type checking took 789ms
+type checking took 733ms
+type checking took 695ms
+type checking took 762ms
+type checking took 653ms
+type checking took 539ms
+type checking took 533ms
+type checking took 589ms
+type checking took 600ms
+type checking took 963ms
+type checking took 642ms
+type checking took 645ms
+type checking took 720ms
+type checking took 744ms
+type checking took 759ms
+type checking took 710ms
+type checking took 647ms
+type checking took 639ms
+type checking took 611ms
+type checking took 639ms
+type checking took 747ms
+type checking took 777ms
+type checking took 841ms
+type checking took 667ms
+type checking took 543ms
+type checking took 524ms
+type checking took 569ms
+type checking took 626ms
+type checking took 599ms
+type checking took 487ms
+type checking took 419ms
+type checking took 507ms
+type checking took 473ms
+type checking took 521ms
+type checking took 542ms
+type checking took 573ms
+type checking took 659ms
+type checking took 565ms
+type checking took 755ms
+type checking took 585ms
+type checking took 568ms
+type checking took 651ms
+type checking took 554ms
+type checking took 951ms
+type checking took 653ms
+type checking took 686ms
+type checking took 701ms
+type checking took 586ms
+type checking took 508ms
+type checking took 435ms
+type checking took 535ms
+type checking took 443ms
+type checking took 1.09s
+type checking took 654ms
+type checking took 608ms
+type checking took 613ms
+type checking took 579ms
+type checking took 937ms
+type checking took 722ms
+type checking took 685ms
+type checking took 697ms
+type checking took 585ms
+type checking took 1.32s
+type checking took 2.22s
+type checking took 1.3s
+type checking took 1.71s
+elaboration took 474ms
+type checking took 4.15s
+elaboration took 592ms
+type checking took 4.92s
+elaboration took 655ms
+type checking took 5.83s
+elaboration took 790ms
+type checking took 8.26s
+elaboration took 928ms
+type checking took 3.43s
+elaboration took 968ms
+type checking took 6.98s
+elaboration took 963ms
+type checking took 3.08s
+cumulative profiling times:
+	attribute application 6.18ms
+	compilation (IR) 70.2ms
+	compilation (LCNF base) 752ms
+	compilation (LCNF impure) 335ms
+	compilation (LCNF mono) 852ms
+	declTypeLinter 197ms
+	elaboration 13.3s
+	fix level params 7.42ms
+	instantiate metavars 58.3ms
+	let-to-have transformation 28.6ms
+	linting 4.12s
+	parsing 904ms
+	process pre-definitions 611ms
+	share common exprs 67.6ms
+	tactic execution 102ms
+	tacticAnalysis 159ms
+	type checking 186s
+	typeclass inference 1.59s
+[memprof] rc=0 wall=216.0s cpu=215s peakRSS=8.59GB peakAnon=1.78GB peakFile=6.81GB maxHWM=7.81GB
