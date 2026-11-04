@@ -155,7 +155,7 @@ theorem S4_invariants :
 
 /-! ## The groups -/
 
-/-- `ℤ³² / rowspan(A)` for the exported `A` of `BC₂(S₃)` (10×7) is `ℤ/2`. -/
+/-- `ℤ⁷ / rowspan(A)` for the exported `A` of `BC₂(S₃)` (10×7) is `ℤ/2`. -/
 theorem S3_group : Nonempty (Coker (toMat 10 7 Data.S3.A) ≃+ ZMod 2) := by
   obtain ⟨e⟩ := S3cert.sound S3_check
   have key : ∀ (f : ℕ) (T : List ℕ), f = 0 → T = [2] →

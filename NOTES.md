@@ -141,3 +141,10 @@ right-inverse lemma; then Theorem 2 applies.
   wrong generators and actually computed `BC_2(S_6)`; the Julia-side assertion against the paper's value caught it.
 - Plan and cloud tasks C1–C6: `docs/PLAN.md`, `tasks/`, `CLAUDE.md`, `docs/spec/bc_definition.md` (draft; the
   student must review the statements). AI assistance: all of this preparation was written by Claude (Sonnet 5.5).
+
+## C5 audit (branch `claude/fervent-lamport-g604j9`)
+- Independent red-team audit: `docs/reports/C5_audit.md` (findings, trust base, what is not proved).
+- New: `SNFCert/NegativeTests.lean` (corrupted S₃ certificates are rejected; edge cases; imported by the root),
+  `scripts/audit_reparse.py` (independent re-parse of `Data/*.lean` vs `certs/*.txt`).
+- Open items from the audit: S₃/S₄ source `snf_certificates.txt` is not in the repo (cannot re-compare `Data/Snf.lean`);
+  no Lean link between `A` and `BC_n(G)`; several stale sentences listed in §7 of the report.
