@@ -1,0 +1,191 @@
+### python3 -I scripts/audit_bc_py.py groupfacts
+C3         |G|=  3 D(exponent)=  3 #subgroups=  2 (by <=k generators: 2) #abelian=  2 orders={1: 1, 3: 1} #H^vee=|H| & brute-force-agree for 2/2: True
+C4         |G|=  4 D(exponent)=  4 #subgroups=  3 (by <=k generators: 3) #abelian=  3 orders={1: 1, 2: 1, 4: 1} #H^vee=|H| & brute-force-agree for 3/3: True
+S3         |G|=  6 D(exponent)=  6 #subgroups=  6 (by <=k generators: 6) #abelian=  5 orders={1: 1, 2: 3, 3: 1, 6: 1} #H^vee=|H| & brute-force-agree for 5/5: True
+D5         |G|= 10 D(exponent)= 10 #subgroups=  8 (by <=k generators: 8) #abelian=  7 orders={1: 1, 2: 5, 5: 1, 10: 1} #H^vee=|H| & brute-force-agree for 7/7: True
+S4         |G|= 24 D(exponent)= 12 #subgroups= 30 (by <=k generators: 30) #abelian= 21 orders={1: 1, 2: 9, 3: 4, 4: 7, 6: 4, 8: 3, 12: 1, 24: 1} #H^vee=|H| & brute-force-agree for 21/21: True
+C2xS3      |G|= 12 D(exponent)=  6 #subgroups= 16 (by <=k generators: 16) #abelian= 13 orders={1: 1, 2: 7, 3: 1, 4: 3, 6: 3, 12: 1} #H^vee=|H| & brute-force-agree for 13/13: True
+C2xS3deg5  |G|= 12 D(exponent)=  6 #subgroups= 16 (by <=k generators: 16) #abelian= 13 orders={1: 1, 2: 7, 3: 1, 4: 3, 6: 3, 12: 1} #H^vee=|H| & brute-force-agree for 13/13: True
+### python3 -I scripts/audit_bc_py.py table
+group   n  #sym  coker                       spec#  spec-coker           oracle-symbols
+C3      2     5  Z                               5  Z                    EQUAL   [OK] rows=4
+C3      3     9  0                               9  0                    -   [OK] rows=18
+C4      2    11  Z                              11  Z                    -   [OK] rows=10
+S3      2    11  Z/2                            11  Z/2                  EQUAL   [OK] rows=46
+S3      3    18  0                              18  0                    EQUAL   [OK] rows=96
+D5      2    24  (Z/2)^2                        24  (Z/2)^2              -   [OK] rows=162
+S4      2   107  (Z/2)^3                       107  (Z/2)^3              EQUAL   [OK] rows=2092
+C2xS3   2    68  (Z/2)^5 x Z/4                  68  (Z/2)^5 x Z/4        EQUAL   [OK] rows=497
+### python3 -I scripts/audit_bc_py.py sensitivity
+| group | n | #sym | full definition | no (C) | (C) only for generators of G | no (V) | (V) only if b_i != b_j  [positions vs values] | no (4.1)  [b_i = b_j] | (B2) b_i != b_j case dropped | (B2) without Theta_2  [= BC'] | no (B2) at all |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| C3 | 2 | 5 | Z | = (Z) | = (Z) | Z^2 | = (Z) | Z^3 | Z^2 | = (Z) | Z^4 |
+| C3 | 3 | 9 | 0 | = (0) | = (0) | = (0) | = (0) | Z^3 | Z^2 | = (0) | Z^6 |
+| C4 | 2 | 11 | Z | = (Z) | = (Z) | Z^4 | Z^3 | Z^5 | Z^4 | = (Z) | Z^8 |
+| C4 | 3 | 22 | 0 | = (0) | = (0) | Z | Z | Z^5 | Z^2 | = (0) | Z^12 |
+| S3 | 2 | 11 | Z/2 | Z | = (Z/2) | Z^2 | Z x Z/2 | Z^2 x Z/2 | Z | = (Z/2) | Z^3 |
+| S3 | 3 | 18 | 0 | = (0) | = (0) | Z | Z | Z^2 x Z/2 | Z | = (0) | Z^4 |
+| D5 | 2 | 24 | (Z/2)^2 | Z^2 | = ((Z/2)^2) | Z^3 | Z x (Z/2)^2 | Z^3 x (Z/2)^2 | Z^4 | = ((Z/2)^2) | Z^7 |
+| D5 | 3 | 49 | 0 | = (0) | = (0) | Z | Z | Z^3 x (Z/2)^2 | Z^4 | = (0) | Z^13 |
+| S4 | 2 | 107 | (Z/2)^3 | Z^7 x (Z/2)^8 | = ((Z/2)^3) | Z^9 | Z^7 x Z/2 | Z^9 x (Z/2)^3 | Z^6 | = ((Z/2)^3) | Z^15 |
+| C2xS3 | 2 | 68 | (Z/2)^5 x Z/4 | Z^4 x (Z/2)^7 | = ((Z/2)^5 x Z/4) | Z^11 | Z^8 x (Z/2)^2 x Z/4 | Z^11 x (Z/2)^5 x Z/4 | Z^10 | = ((Z/2)^5 x Z/4) | Z^21 |
+
+- `no (C)`: changes the group in 4 of 10 cases
+- `(C) only for generators of G`: changes the group in 0 of 10 cases
+- `no (V)`: changes the group in 9 of 10 cases
+- `(V) only if b_i != b_j  [positions vs values]`: changes the group in 8 of 10 cases
+- `no (4.1)  [b_i = b_j]`: changes the group in 10 of 10 cases
+- `(B2) b_i != b_j case dropped`: changes the group in 10 of 10 cases
+- `(B2) without Theta_2  [= BC']`: changes the group in 0 of 10 cases
+- `no (B2) at all`: changes the group in 10 of 10 cases
+### python3 -I scripts/audit_bc_py.py sensitivity-extra
+| group | n | #sym | full definition | no (C) | (C) only for generators of G | no (V) | (V) only if b_i != b_j  [positions vs values] | no (4.1)  [b_i = b_j] | (B2) b_i != b_j case dropped | (B2) without Theta_2  [= BC'] | no (B2) at all |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| C2xC2 | 2 | 15 | (Z/2)^2 | = ((Z/2)^2) | = ((Z/2)^2) | Z^6 | Z^6 | Z^6 x (Z/2)^2 | Z^3 | = ((Z/2)^2) | Z^9 |
+| C2xC2 | 3 | 28 | 0 | = (0) | = (0) | Z^3 | Z^3 | Z^6 x (Z/2)^2 | Z | = (0) | Z^10 |
+| C3xC3 | 2 | 64 | Z^15 | = (Z^15) | = (Z^15) | Z^23 | = (Z^15) | Z^31 | Z^40 | = (Z^15) | Z^56 |
+| C3xC3 | 3 | 200 | Z^3 | = (Z^3) | = (Z^3) | = (Z^3) | = (Z^3) | Z^34 | Z^72 | = (Z^3) | Z^152 |
+| C2xC4 | 2 | 68 | Z^6 x (Z/2)^7 | = (Z^6 x (Z/2)^7) | = (Z^6 x (Z/2)^7) | Z^21 x (Z/2)^2 | Z^17 x (Z/2)^3 | Z^25 x (Z/2)^7 | Z^34 | = (Z^6 x (Z/2)^7) | Z^53 |
+| C2xC4 | 3 | 185 | (Z/2)^3 | = ((Z/2)^3) | = ((Z/2)^3) | Z^3 x (Z/2)^3 | Z^3 x (Z/2)^3 | Z^25 x (Z/2)^10 | Z^38 | = ((Z/2)^3) | Z^111 |
+| D4 | 2 | 39 | (Z/2)^3 | Z x (Z/2)^4 | = ((Z/2)^3) | Z^10 | Z^9 | Z^10 x (Z/2)^3 | Z^6 | = ((Z/2)^3) | Z^16 |
+| D4 | 3 | 75 | 0 | = (0) | = (0) | Z^4 | Z^4 | Z^10 x (Z/2)^3 | Z^3 | = (0) | Z^20 |
+| Q8 | 2 | 31 | (Z/2)^3 | Z^3 | = ((Z/2)^3) | Z^8 | Z^5 | Z^8 x (Z/2)^3 | Z^6 | = ((Z/2)^3) | Z^14 |
+| Q8 | 3 | 63 | 0 | = (0) | = (0) | Z^2 | Z^2 | Z^8 x (Z/2)^3 | Z^3 | = (0) | Z^20 |
+| A4 | 2 | 35 | Z | Z^4 x (Z/2)^2 | = (Z) | Z^4 | Z^3 | Z^5 | Z^3 | = (Z) | Z^7 |
+| A4 | 3 | 64 | 0 | = (0) | = (0) | Z | Z | Z^5 | Z^3 | = (0) | Z^10 |
+| C2xC2xC2 | 2 | 112 | (Z/2)^28 | = ((Z/2)^28) | = ((Z/2)^28) | Z^35 x (Z/2)^8 | Z^35 x (Z/2)^8 | Z^35 x (Z/2)^28 | Z^42 | = ((Z/2)^28) | Z^77 |
+| C2xC2xC2 | 3 | 273 | (Z/2)^8 | = ((Z/2)^8) | = ((Z/2)^8) | Z^7 x (Z/2)^8 | Z^7 x (Z/2)^8 | Z^35 x (Z/2)^36 | Z^42 | = ((Z/2)^8) | Z^119 |
+
+- `no (C)`: changes the group in 3 of 14 cases
+- `(C) only for generators of G`: changes the group in 0 of 14 cases
+- `no (V)`: changes the group in 13 of 14 cases
+- `(V) only if b_i != b_j  [positions vs values]`: changes the group in 12 of 14 cases
+- `no (4.1)  [b_i = b_j]`: changes the group in 14 of 14 cases
+- `(B2) b_i != b_j case dropped`: changes the group in 14 of 14 cases
+- `(B2) without Theta_2  [= BC']`: changes the group in 0 of 14 cases
+- `no (B2) at all`: changes the group in 14 of 14 cases
+### python3 -I scripts/audit_bc_py.py theta
+group  n  #sym  lattice(full)==lattice(no Theta_2)?  coker equal?  #Theta rows
+S3       2    11  lattice equal: True    coker equal: True    (Z/2 vs Z/2)  rows 46 vs 46
+S3       3    18  lattice equal: True    coker equal: True    (0 vs 0)  rows 96 vs 96
+D5       2    24  lattice equal: True    coker equal: True    ((Z/2)^2 vs (Z/2)^2)  rows 162 vs 162
+S4       2   107  lattice equal: True    coker equal: True    ((Z/2)^3 vs (Z/2)^3)  rows 2092 vs 2092
+S4       3   205  lattice equal: True    coker equal: True    (0 vs 0)  rows 4332 vs 4332
+C2xS3    2    68  lattice equal: False   coker equal: True    ((Z/2)^5 x Z/4 vs (Z/2)^5 x Z/4)  rows 497 vs 497
+C2xC2    2    15  lattice equal: True    coker equal: True    ((Z/2)^2 vs (Z/2)^2)  rows 15 vs 15
+C2xC2    3    28  lattice equal: True    coker equal: True    (0 vs 0)  rows 66 vs 66
+C3xC3    2    64  lattice equal: False   coker equal: True    (Z^15 vs Z^15)  rows 56 vs 56
+C2xC4    2    68  lattice equal: False   coker equal: True    (Z^6 x (Z/2)^7 vs Z^6 x (Z/2)^7)  rows 64 vs 64
+D4       2    39  lattice equal: True    coker equal: True    ((Z/2)^3 vs (Z/2)^3)  rows 142 vs 142
+Q8       2    31  lattice equal: True    coker equal: True    ((Z/2)^3 vs (Z/2)^3)  rows 100 vs 100
+A4       2    35  lattice equal: True    coker equal: True    (Z vs Z)  rows 331 vs 331
+C2xC2xC2 2   112  lattice equal: True    coker equal: True    ((Z/2)^28 vs (Z/2)^28)  rows 112 vs 112
+### python3 -I scripts/audit_bc_py.py thetacond
+S3        n=2: rows identical (as lists): True   #symbols=11 #rows=46
+S3        n=3: rows identical (as lists): True   #symbols=18 #rows=96
+C3        n=3: rows identical (as lists): True   #symbols=9 #rows=18
+C4        n=3: rows identical (as lists): True   #symbols=22 #rows=50
+D5        n=2: rows identical (as lists): True   #symbols=24 #rows=162
+D5        n=3: rows identical (as lists): True   #symbols=49 #rows=390
+S4        n=2: rows identical (as lists): True   #symbols=107 #rows=2092
+S4        n=3: rows identical (as lists): True   #symbols=205 #rows=4332
+C2xS3     n=2: rows identical (as lists): True   #symbols=68 #rows=497
+C2xS3     n=3: rows identical (as lists): True   #symbols=145 #rows=1284
+C2xC2     n=3: rows identical (as lists): True   #symbols=28 #rows=66
+C3xC3     n=3: rows identical (as lists): True   #symbols=200 #rows=504
+C2xC4     n=3: rows identical (as lists): True   #symbols=185 #rows=474
+D4        n=3: rows identical (as lists): True   #symbols=75 #rows=392
+Q8        n=3: rows identical (as lists): True   #symbols=63 #rows=312
+A4        n=3: rows identical (as lists): True   #symbols=64 #rows=678
+C2xC2xC2  n=3: rows identical (as lists): True   #symbols=273 #rows=714
+TOTAL disagreements: 0
+### python3 -I scripts/audit_bc_py.py mutants
+mutant | C3 n=2 | S3 n=2 | S3 n=3 | D5 n=2 | S4 n=2 | C2xS3 n=2 | C2xC2 n=2 | C3xC3 n=2 | C2xC4 n=2 | D4 n=2 | A4 n=2
+theta_plus | NOT DETECTED | NOT DETECTED | NOT DETECTED | NOT DETECTED | NOT DETECTED | NOT DETECTED | NOT DETECTED | coker same, lattice differs | coker same, lattice differs | NOT DETECTED | NOT DETECTED
+theta_kerbi | NOT DETECTED | NOT DETECTED | NOT DETECTED | NOT DETECTED | NOT DETECTED | coker same, lattice differs | NOT DETECTED | coker same, lattice differs | coker same, lattice differs | NOT DETECTED | NOT DETECTED
+beta1_plus | not a symbol | not a symbol | not a symbol | not a symbol | not a symbol | not a symbol | NOT DETECTED | not a symbol | not a symbol | not a symbol | not a symbol
+beta2_plus | not a symbol | not a symbol | not a symbol | not a symbol | not a symbol | not a symbol | NOT DETECTED | not a symbol | not a symbol | not a symbol | not a symbol
+### lake build SNFCert.BC.AuditC8 SNFCert.BC.Export SNFCert.BC.GroupsS4C2S3
+Build completed successfully (9058 jobs).
+### Lean facts (|G|, D, #subgroups, #abelian, #chars)
+S3: |G|=6 D=6 #subgroups=6 #abelian=5 charsCountOK=true isGroupTable=true #chars(abelian, by subgroup order)=[(1, 1), (2, 2), (2, 2), (3, 3), (2, 2)]
+S3a: |G|=6 D=6 #subgroups=6 #abelian=5 charsCountOK=true isGroupTable=true #chars(abelian, by subgroup order)=[(2, 2), (3, 3), (2, 2), (2, 2), (1, 1)]
+S3b: |G|=6 D=6 #subgroups=6 #abelian=5 charsCountOK=true isGroupTable=true #chars(abelian, by subgroup order)=[(3, 3), (1, 1), (2, 2), (2, 2), (2, 2)]
+C3: |G|=3 D=3 #subgroups=2 #abelian=2 charsCountOK=true isGroupTable=true #chars(abelian, by subgroup order)=[(1, 1), (3, 3)]
+C4: |G|=4 D=4 #subgroups=3 #abelian=3 charsCountOK=true isGroupTable=true #chars(abelian, by subgroup order)=[(1, 1), (4, 4), (2, 2)]
+C4a: |G|=4 D=4 #subgroups=3 #abelian=3 charsCountOK=true isGroupTable=true #chars(abelian, by subgroup order)=[(2, 2), (4, 4), (1, 1)]
+D5: |G|=10 D=10 #subgroups=8 #abelian=7 charsCountOK=true isGroupTable=true #chars(abelian, by subgroup order)=[(1, 1), (5, 5), (2, 2), (2, 2), (2, 2), (2, 2), (2, 2)]
+D5a: |G|=10 D=10 #subgroups=8 #abelian=7 charsCountOK=true isGroupTable=true #chars(abelian, by subgroup order)=[(5, 5), (2, 2), (1, 1), (2, 2), (2, 2), (2, 2), (2, 2)]
+C2xS3: |G|=12 D=6 #subgroups=16 #abelian=13 charsCountOK=true isGroupTable=true #chars(abelian, by subgroup order)=[(1, 1), (2, 2), (4, 4), (2, 2), (4, 4), (6, 6), (2, 2), (4, 4), (3, 3), (2, 2), (2, 2), (2, 2), (2, 2)]
+C2xS3a: |G|=12 D=6 #subgroups=16 #abelian=13 charsCountOK=true isGroupTable=true #chars(abelian, by subgroup order)=[(4, 4), (2, 2), (6, 6), (3, 3), (4, 4), (2, 2), (4, 4), (2, 2), (2, 2), (2, 2), (2, 2), (2, 2), (1, 1)]
+C2xS3b: |G|=12 D=6 #subgroups=16 #abelian=13 charsCountOK=true isGroupTable=true #chars(abelian, by subgroup order)=[(4, 4), (4, 4), (2, 2), (6, 6), (4, 4), (2, 2), (2, 2), (1, 1), (3, 3), (2, 2), (2, 2), (2, 2), (2, 2)]
+S4: |G|=24 D=12 #subgroups=30 #abelian=21 charsCountOK=true isGroupTable=true #chars(abelian, by subgroup order)=[(1, 1), (2, 2), (4, 4), (2, 2), (4, 4), (3, 3), (2, 2), (4, 4), (2, 2), (2, 2), (4, 4), (4, 4), (3, 3), (4, 4), (4, 4), (3, 3), (2, 2), (3, 3), (2, 2), (2, 2), (2, 2)]
+S4a: |G|=24 D=12 #subgroups=30 #abelian=21 charsCountOK=true isGroupTable=true #chars(abelian, by subgroup order)=[(4, 4), (4, 4), (4, 4), (2, 2), (4, 4), (2, 2), (3, 3), (3, 3), (4, 4), (4, 4), (2, 2), (2, 2), (3, 3), (4, 4), (2, 2), (2, 2), (2, 2), (3, 3), (2, 2), (2, 2), (1, 1)]
+S4b: |G|=24 D=12 #subgroups=30 #abelian=21 charsCountOK=true isGroupTable=true #chars(abelian, by subgroup order)=[(3, 3), (3, 3), (4, 4), (4, 4), (2, 2), (4, 4), (4, 4), (2, 2), (4, 4), (3, 3), (1, 1), (2, 2), (3, 3), (2, 2), (4, 4), (2, 2), (2, 2), (2, 2), (2, 2), (2, 2), (4, 4)]
+C3xC3: |G|=9 D=3 #subgroups=6 #abelian=6 charsCountOK=true isGroupTable=true #chars(abelian, by subgroup order)=[(1, 1), (3, 3), (9, 9), (3, 3), (3, 3), (3, 3)]
+C2xC4: |G|=8 D=4 #subgroups=8 #abelian=8 charsCountOK=true isGroupTable=true #chars(abelian, by subgroup order)=[(1, 1), (4, 4), (8, 8), (2, 2), (4, 4), (4, 4), (2, 2), (2, 2)]
+### Lean range checks (attack b, c): rowsInRangeOK, distinct symbols, thetaEquivOK
+S3 n=2: #symbols=11 distinct=true rowsInRangeOK=true thetaEquivOK=true
+S3 n=3: #symbols=18 distinct=true rowsInRangeOK=true thetaEquivOK=true
+C3 n=2: #symbols=5 distinct=true rowsInRangeOK=true thetaEquivOK=true
+C3 n=3: #symbols=9 distinct=true rowsInRangeOK=true thetaEquivOK=true
+C4 n=2: #symbols=11 distinct=true rowsInRangeOK=true thetaEquivOK=true
+C4 n=3: #symbols=22 distinct=true rowsInRangeOK=true thetaEquivOK=true
+D5 n=2: #symbols=24 distinct=true rowsInRangeOK=true thetaEquivOK=true
+D5 n=3: #symbols=49 distinct=true rowsInRangeOK=true thetaEquivOK=true
+C2xS3 n=2: #symbols=68 distinct=true rowsInRangeOK=true thetaEquivOK=true
+C2xS3 n=3: #symbols=145 distinct=true rowsInRangeOK=true thetaEquivOK=true
+S4 n=2: #symbols=107 distinct=true rowsInRangeOK=true thetaEquivOK=true
+S4 n=3: #symbols=205 distinct=true rowsInRangeOK=true thetaEquivOK=true
+C3xC3 n=2: #symbols=64 distinct=true rowsInRangeOK=true thetaEquivOK=true
+C2xC4 n=2: #symbols=68 distinct=true rowsInRangeOK=true thetaEquivOK=true
+### multiplication tables vs labels vs python groups (attack g)
+OK   table of S3: size 6, labels = elements of python group S3 (order 6); table == composition of labels: True
+OK   table of S3a: size 6, labels = elements of python group S3 (order 6); table == composition of labels: True
+OK   table of S3b: size 6, labels = elements of python group S3 (order 6); table == composition of labels: True
+OK   table of C3: size 3, labels = elements of python group C3 (order 3); table == composition of labels: True
+OK   table of S4: size 24, labels = elements of python group S4 (order 24); table == composition of labels: True
+OK   table of S4a: size 24, labels = elements of python group S4 (order 24); table == composition of labels: True
+OK   table of S4b: size 24, labels = elements of python group S4 (order 24); table == composition of labels: True
+OK   table of C2xS3: size 12, labels = elements of python group C2xS3 (order 12); table == composition of labels: True
+OK   table of C2xS3a: size 12, labels = elements of python group C2xS3 (order 12); table == composition of labels: True
+OK   table of C2xS3b: size 12, labels = elements of python group C2xS3 (order 12); table == composition of labels: True
+OK   table of C3xC3: size 9, labels = elements of python group C3xC3 (order 9); table == composition of labels: True
+OK   table of C2xC4: size 8, labels = elements of python group C2xC4 (order 8); table == composition of labels: True
+OK   table of C4: group table of size 4; element orders [1, 2, 4, 4] (python [1, 2, 4, 4]); abelian True (python True)  [no labels: invariants only]
+OK   table of C4a: group table of size 4; element orders [1, 2, 4, 4] (python [1, 2, 4, 4]); abelian True (python True)  [no labels: invariants only]
+OK   table of D5: group table of size 10; element orders [1, 2, 2, 2, 2, 2, 5, 5, 5, 5] (python [1, 2, 2, 2, 2, 2, 5, 5, 5, 5]); abelian False (python False)  [no labels: invariants only]
+OK   table of D5a: group table of size 10; element orders [1, 2, 2, 2, 2, 2, 5, 5, 5, 5] (python [1, 2, 2, 2, 2, 2, 5, 5, 5, 5]); abelian False (python False)  [no labels: invariants only]
+### symbols + row lattices (HNF) Lean vs python (step 2) and re-orderings (attack a)
+OK   S3 n=2: symbols 11 vs 11 (as sets equal: True; identical text lines in same order: 4); Lean rows=26, python rows=46; HNF equal: True (11 pivots); coker Lean=Z/2 python=Z/2
+OK   S3 n=3: symbols 18 vs 18 (as sets equal: True; identical text lines in same order: 6); Lean rows=50, python rows=96; HNF equal: True (18 pivots); coker Lean=0 python=0
+OK   C3 n=2: symbols 5 vs 5 (as sets equal: True; identical text lines in same order: 5); Lean rows=4, python rows=4; HNF equal: True (4 pivots); coker Lean=Z python=Z
+OK   S4 n=2: symbols 107 vs 107 (as sets equal: True; identical text lines in same order: 4); Lean rows=542, python rows=2092; HNF equal: True (107 pivots); coker Lean=(Z/2)^3 python=(Z/2)^3
+OK   C2xS3 n=2: symbols 68 vs 68 (as sets equal: True; identical text lines in same order: 4); Lean rows=163, python rows=497; HNF equal: True (68 pivots); coker Lean=(Z/2)^5 x Z/4 python=(Z/2)^5 x Z/4
+OK   S3a n=2: symbols 11 vs 11 (as sets equal: True; identical text lines in same order: 0); Lean rows=26, python rows=46; HNF equal: True (11 pivots); coker Lean=Z/2 python=Z/2
+OK   S3b n=2: symbols 11 vs 11 (as sets equal: True; identical text lines in same order: 0); Lean rows=26, python rows=46; HNF equal: True (11 pivots); coker Lean=Z/2 python=Z/2
+OK   S3a n=3: symbols 18 vs 18 (as sets equal: True; identical text lines in same order: 0); Lean rows=50, python rows=96; HNF equal: True (18 pivots); coker Lean=0 python=0
+OK   S3b n=3: symbols 18 vs 18 (as sets equal: True; identical text lines in same order: 0); Lean rows=50, python rows=96; HNF equal: True (18 pivots); coker Lean=0 python=0
+OK   C2xS3a n=2: symbols 68 vs 68 (as sets equal: True; identical text lines in same order: 0); Lean rows=163, python rows=497; HNF equal: True (68 pivots); coker Lean=(Z/2)^5 x Z/4 python=(Z/2)^5 x Z/4
+OK   C2xS3b n=2: symbols 68 vs 68 (as sets equal: True; identical text lines in same order: 0); Lean rows=163, python rows=497; HNF equal: True (68 pivots); coker Lean=(Z/2)^5 x Z/4 python=(Z/2)^5 x Z/4
+OK   S4a n=2: symbols 107 vs 107 (as sets equal: True; identical text lines in same order: 0); Lean rows=542, python rows=2092; HNF equal: True (107 pivots); coker Lean=(Z/2)^3 python=(Z/2)^3
+OK   S4b n=2: symbols 107 vs 107 (as sets equal: True; identical text lines in same order: 0); Lean rows=542, python rows=2092; HNF equal: True (107 pivots); coker Lean=(Z/2)^3 python=(Z/2)^3
+OK   C4a n=2 (no labels: only #symbols and coker): symbols 11 vs 11; coker Lean=Z python=Z
+OK   D5a n=2 (no labels: only #symbols and coker): symbols 24 vs 24; coker Lean=(Z/2)^2 python=(Z/2)^2
+OK   C3xC3 n=2: symbols 64 vs 64 (as sets equal: True; identical text lines in same order: 10); Lean rows=56, python rows=56; HNF equal: True (49 pivots); coker Lean=Z^15 python=Z^15
+OK   C2xC4 n=2: symbols 68 vs 68 (as sets equal: True; identical text lines in same order: 0); Lean rows=64, python rows=64; HNF equal: True (62 pivots); coker Lean=Z^6 x (Z/2)^7 python=Z^6 x (Z/2)^7
+OK   C2xS3 n=3: symbols 145 vs 145 (as sets equal: True; identical text lines in same order: 6); Lean rows=466, python rows=1284; HNF equal: True (145 pivots); coker Lean=0 python=0
+OK   S4 n=3: symbols 205 vs 205 (as sets equal: True; identical text lines in same order: 6); Lean rows=1232, python rows=4332; HNF equal: True (205 pivots); coker Lean=0 python=0
+OK   C3xC3 n=3: symbols 200 vs 200 (as sets equal: True; identical text lines in same order: 18); Lean rows=408, python rows=504; HNF equal: True (197 pivots); coker Lean=Z^3 python=Z^3
+OK   C2xC4 n=3: symbols 185 vs 185 (as sets equal: True; identical text lines in same order: 0); Lean rows=376, python rows=474; HNF equal: True (185 pivots); coker Lean=(Z/2)^3 python=(Z/2)^3
+### Lean vs oracle files (C2's script, for completeness)
+OK   Lean=11 oracle=11  (/tmp/tmp.9L838Qm0wF/S3_n2.txt vs certs/oracle/direct_symbols_S3_n2.txt)
+   (S3:2:S3_n2:11 took 8 s)
+OK   Lean=18 oracle=18  (/tmp/tmp.9L838Qm0wF/S3_n3.txt vs certs/oracle/direct_symbols_S3_n3.txt)
+   (S3:3:S3_n3:18 took 7 s)
+OK   Lean=5 oracle=5  (/tmp/tmp.9L838Qm0wF/C3_n2.txt vs certs/oracle/direct_symbols_C3_n2.txt)
+   (C3:2:C3_n2:5 took 8 s)
+OK   Lean=107 oracle=107  (/tmp/tmp.9L838Qm0wF/S4_n2.txt vs certs/oracle/direct_symbols_S4_n2.txt)
+   (S4:2:S4_n2:107 took 25 s)
+OK   Lean=68 oracle=68  (/tmp/tmp.9L838Qm0wF/C2xS3_n2.txt vs certs/oracle/direct_symbols_C2xS3_n2.txt)
+   (C2xS3:2:C2xS3_n2:68 took 8 s)

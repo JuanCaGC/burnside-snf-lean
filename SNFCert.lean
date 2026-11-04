@@ -20,4 +20,5 @@ import SNFCert.BC.Stage.C2xS3
 import SNFCert.BC.BC2C2S3
 import SNFCert.BC.Stage.S4
 import SNFCert.BC.BC2S4
+import SNFCert.BC.AuditC8
 import SNFCert.NegativeTests
