@@ -68,7 +68,7 @@ positive, nonzero entries come first, chain holds, and **all have full column ra
 | S₄ | 54×32 | 42.7 s | 38.1 s | accepted |
 | D₇ | 50×29 | 41.4 s | 36.6 s | accepted |
 | C₂×S₃ | 59×42 | 64.5 s | 60.4 s | accepted |
-| S₅ | 142×68 | see §2.1 | | |
+| S₅ | 142×68 | **OOM-killed (exit 137) after 128 s**, see §2.1 | – | not checked |
 | S₆ | 591×259 | **not attempted** (2.2 MB data, dense checker) | | |
 
 `#print axioms N_hexCheck` = `[propext]`; `#print axioms N_isSNF` (hex's `IsSNF` of the decoded witness, via `smith_of_check`) =
@@ -95,7 +95,12 @@ products instead of a triple) and checks products on row-lists with `Nat`-indexe
 (`Lists.product` recomputes `column j b` for every `(i,j)`), so it is also cubic: sparse checking (task C1) is still the way to reach S₅/S₆.
 
 ### 2.1 S₅
-SEE_S5
+* Building the data module `HexProbe/Data/S5.lean` (142×142 list literals) first failed with `error: HexProbe/Data/S5.lean:156:4: maximum recursion depth has been reached`
+  (`logs/build_data_S5_attempt1_maxrecdepth.log`); with `set_option maxRecDepth 100000` it elaborates in 424 s (`logs/build_data_S5.txt`).
+* `lake env lean HexProbe/Check/S5.lean` (dense `checkSmithList` via `decide +kernel`, `timeout 900`) was **killed by the container's memory limit after 128 s** (`S5 rc=137 wall=128s`,
+  `logs/check_wall.txt`; the C₂×S₃ check already needs ≈ 8.4 GB). So hex's dense list checker **cannot check S₅ here** either; no timing, no axioms for S₅. S₆ (591×259) not attempted for the same reason.
+* Consequence: for S₅/S₆ a sparse checker (task C1) is required whichever library is used; hex's kernel check is a constant-factor (≈ 3.3×) improvement only.
+  Note also that only the S₅ data file was regenerated with `maxRecDepth`; the generator now emits it for all, so re-running `gen_hexdata.py` rewrites (and rebuilds) the other data files.
 
 ## 3. Axioms and hygiene
 `#print axioms` (`HexProbe/Axioms.lean`, output saved in `logs/axioms.txt`):
