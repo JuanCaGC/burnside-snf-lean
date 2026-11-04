@@ -12,7 +12,7 @@ machine-checked), **CONJECTURE**.
    defined from the direct definition are isomorphic *as abstract groups* (both are the same explicit group). This is **not** "Ψ maps one
    presentation to the other" (§1).
 2. **PROVED** — `SNFCert/Roadmap/PsiS3.lean` (+ `PresentedIso.lean`): for `S₃, n = 2` an **explicit** isomorphism
-   `Coker (10×7 Theorem 5.2 matrix) ≃+ BCModel 2 s3E` whose map on generators is the paper's `Ψ` followed by "send a symbol to its conjugacy-class
+   `Coker (10×7 Theorem 5.2 matrix) ≃+ BCModel 2 s3E` whose map on generators is `Ψ` (the identity on the 11 symbols for `S₃`) followed by "send a symbol to its conjugacy-class
    representative". It is certified by six integer matrices (entries in {−1,0,1}) and four equations checked by `decide +kernel` (§4).
 3. **PROVED** — `SNFCert/Roadmap/Mobius.lean`: Mathlib already has the Möbius function of a locally finite order and inversion *with a top or a bottom*
    (`IncidenceAlgebra.mu`, `moebius_inversion_top/bot`). It lacks (a) the paper's `Ψ/Φ` inversion on an arbitrary finite poset (𝓗 has no top for `S₃`),
@@ -20,10 +20,10 @@ machine-checked), **CONJECTURE**.
 4. **COMPUTED** — `scripts/r4_psi_check.py`: on the model's *own* presentation (relations (C),(V),(B2) with `Θ₂`), for 17 pairs `(G,n)` (S₃, S₄, C₂×S₃, C₃×C₃, C₂×C₄, D₄, Q₈, A₄, C₂³, … up to `n=3`)
    `Ψ∘Φ = Φ∘Ψ = Id`, `Ψ(R_BC) ⊆ R_BC′`, `Φ(R_BC′) ⊆ R_BC` (as lattices, not just cokernels). This is the *content* of Theorem 5.2, independent of Julia's matrices; negative controls (wrong `Θ₂`) fail as they should (§5).
 5. **COMPUTED** — Lemma 2.1 and Corollary 2.2 hold on 11 small abelian groups; the paper's (4.3) ("partial sums vanish") adds nothing to the relation lattice of the model in 25 cases (so the model, which does not impose it, is not weaker than the paper's `BC` in those cases).
-6. **Critical reading (§6).** I read the paper itself this time (arXiv v1, pp. 3–17; the proxy let `arxiv.org` through). The proofs of §2–§5 are *correct but terse*; I list 16 gaps/errata. Genuine ambiguities: (B) of §3 as printed, the list of identities in the proof of Lemma 5.1 (needs `b ≠ 0`), the reading of (V) (positions — forced by the paper's own §6.5), (4.3) imported from another paper. **None changes `SNFCert/BC/Model.lean`**; two affect how Lemma 5.1 must be formalised. Line by line, `Model.lean` agrees with the printed definition, including the sign of `Θ₂` (§6.3).
+6. **Critical reading (§6).** I read the paper itself this time (arXiv v1, all 19 pages; the proxy let `arxiv.org` through). The proofs of §2–§5 are *correct but terse*; I list 16 gaps/errata. Genuine ambiguities: (B) of §3 as printed, the list of identities in the proof of Lemma 5.1 (needs `b ≠ 0`), the reading of (V) (positions — forced by the paper's own §6.5), (4.3) imported from another paper. **None changes `SNFCert/BC/Model.lean`**; two affect how Lemma 5.1 must be formalised. Line by line, `Model.lean` agrees with the printed definition, including the sign of `Θ₂` (§6.3).
 7. **Roadmap (§7).** 13 Lean-sized lemmas L0–L12 with exact statements (type-checked skeleton in `experiments/R4/RoadmapSkeleton.lean`, not in the build), Mathlib names, sizes, difficulty, dependency graph. Done: L0, L1, L1′, L2-generic. Remaining ≈ 1 500–2 000 lines; hard core = L3 (dependent-type bookkeeping of symbols), L7/L8 (the `Θ₂` computations).
-8. **Key structural insight (§7.3).** Once L8 (`BC_n(G) ≃ BC′_n(G)` via `Ψ`) is formalised, Julia's Theorem 5.2 matrices are no longer needed to *trust* any group computed from the direct definition; they only matter as a performance device (54×32 vs 542×107 for `S₄`).
-9. **Not done / not verified (§9):** no formal proof of Theorem 5.2 or Lemma 5.1; explicit `Ψ`-certificates for `S₄`, `C₂×S₃` need GAP-derived column labels that are not in the repository; I did not read refs [7], [8], [12] and pp. 1–2, 18–19 of the paper.
+8. **What the roadmap buys (§7.3).** L0–L9 formalise the paper's key theorem `BC_n(G) ≃ BC′_n(G)`; L10–L12 would additionally show that Julia's block matrices *present* `BC_n(G)`. Only then does a Theorem-5.2 certificate become a *proof* for groups where the direct model is out of kernel reach (S₅, S₆, D₇, A₅: sparse certificates already exist in `SparseInstances`); for S₃, S₄, C₂×S₃ the direct model already proves the group, and §1/§4 are a consistency check between the two routes.
+9. **Not done / not verified (§9):** no formal proof of Theorem 5.2 or Lemma 5.1; explicit `Ψ`-certificates for `S₄`, `C₂×S₃` need GAP-derived column labels that are not in the repository; I did not read refs [5], [7], [8], [11], [12].
 10. Commands to reproduce everything: §10. A mistake of mine worth knowing: a plain `lake build` runs `SNFCert.Instances` and `SNFCert.InstancesC2S3` **in parallel** (≈ 7 GB each) — I stopped it at 12 GB used and rebuilt sequentially.
 
 ## 1. Step 1 — the cheap cross-corollary (`SNFCert/Roadmap/Thm52Cross.lean`)
@@ -37,7 +37,7 @@ theorem thm52_C2S3_iso_BCModel : Nonempty (Coker (SparseMat.toMat 59 42 Data.Spa
 The proofs are three-line compositions: `S3_sparse_group`/`S4_sparse_group`/`C2xS3_sparse_group` (Julia matrix ≃ explicit group, from `SparseInstances`) with the *inverse* of
 `BC2_S3`/`BC2_S4`/`BC2_C2S3` (model ≃ the same explicit group, from `BC/BC2*.lean`), adjusting the torsion-invariant list shapes
 (`s3GroupEquiv` here, `S4cert.groupEquiv`, `C2S3cert.groupEquiv` from the existing modules). I used the sparse certificates for the Julia side
-(S₃, S₄, C₂×S₃, ~2.5 min together) and did not import the dense `SNFCert.Instances*`. The import closure still contains the heavy model modules
+(the module `SparseInstances` covers eight groups and builds in 146 s) and did not import the dense `SNFCert.Instances*`. The import closure still contains the heavy model modules
 `SNFCert.BC.Stage.S4` / `Stage.C2xS3` (they are what proves `BC2_S4`, `BC2_C2S3`); those were built once, one at a time (see §10 for the times).
 
 **What it says, in plain words.** Two finitely presented abelian groups — one from the 10×7 / 54×32 / 59×42 matrix that Julia produced from Theorem 5.2, one from the 26×11 / 542×107 / 163×68 matrix that
@@ -49,8 +49,8 @@ gap what it gives is a consistency check that no Theorem-5.2 computation has bee
 ## 2. Sources, and what I could not read
 
 * **Paper**: `curl` of `https://arxiv.org/abs/2112.12801` returned HTTP 200 and so did `https://arxiv.org/pdf/2112.12801` (207 641 bytes, 19 pages; only version v1, 23 Dec 2021; earlier sessions got 403, this time no workaround was needed).
-  Each file was downloaded once into its own scratch directory and never executed. I read **pp. 3–17** (§2 to §6.5) myself; I did **not** read pp. 1–2 (introduction, which the student's notes summarise), pp. 18–19 (references), nor references [7] (Kontsevich–Pestun–Tschinkel), [8], [12] (Kresch–Tschinkel), on which the paper leans.
-* **Student's notes** `docs/paper_notes/02_el_paper.md` (Spanish): used as a cross-check of my reading; I compared its statements with the PDF for §2–§6.5 and found them faithful, with the exceptions listed in §6 (E7).
+  Each file was downloaded once into its own scratch directory and never executed. I read **all 19 pages** (as page images). I did **not** read references [7] (Kontsevich–Pestun–Tschinkel), [8], [12] (Kresch–Tschinkel), [5], [11], on which the paper leans (E1, E6, E16 depend on them).
+* **Student's notes** `docs/paper_notes/02_el_paper.md` (Spanish): used as a cross-check of my reading; I compared its statements of §2–§6.5 with the PDF (including the numerical data of §6.2–§6.4, which match the PDF's tables and formulas) and found them faithful, with the exception listed in §6 (E7); I did not audit its own computations (`03`, `04`).
 * **Julia repository**, public, cloned into `vendor/groups` (gitignored) at the pinned commit `055d1b5` (HEAD there): read `bc/BurnsideC.jl` (`bn_quotient`, `bc`, `bc_structure`), `bc/bc_structure.g`, `bc/verify_certificates.jl`. Nothing was modified or pushed there.
 * Lean files read: `SNFCert/BC/Model.lean`, `BC2S3/S4/C2S3.lean`, `Presentation.lean`, `Sparse/*`, `SparseInstances.lean`, `Core.lean`, `Checker.lean`; reports `C2`, `C8`; spec `docs/spec/bc_definition.md`.
 
@@ -133,7 +133,7 @@ This is evidence for the **statement** of Theorem 5.2 on these cases, not a proo
 
 ### 6.1 The proofs, in my own words (and where each step is formalised)
 
-**(D1) Möbius inversion, §2.** Order 𝓗 (abelian subgroups, `⊆`) by a linear extension (e.g. by `|H|`). The matrix `Z[H′,H] = [H′ ⊆ H]` is unitriangular, so `Ψ = Z` is invertible over ℤ; `μ` are the entries of the inverse. The paper's recursion `μ(H″,H) = −Σ_{H″⊆H′⊊H} μ(H″,H′)` (varying the *second* argument) is the statement `M·Z = 1` read on one side, whereas `Ψ∘Φ = Id` needs `Σ_{H″⊆H′⊆H} μ(H′,H) = δ` (varying the *first* argument): they define the same function because a one-sided inverse of a square matrix is two-sided (Mathlib: `mu_eq_mu'`). *Lean:* `phi_psi`, `psi_phi` (both directions, `Mobius.lean`), **PROVED**, for any finite poset.
+**(D1) Möbius inversion, §2.** Order 𝓗 (abelian subgroups, `⊆`) by a linear extension (e.g. by `|H|`). The matrix `Z[H′,H] = [H′ ⊆ H]` is unitriangular, so `Ψ = Z` is invertible over ℤ; `μ` are the entries of the inverse. The paper's recursion `μ(H″,H) = −Σ_{H″⊆H′⊊H} μ(H″,H′)` (varying the *second* argument) is the statement `M·Z = 1` read on one side, whereas `Ψ∘Φ = Id` needs `Σ_{H″⊆H′⊆H} μ(H′,H) = δ` (varying the *first* argument): they define the same function because a one-sided inverse of a square matrix is two-sided (Mathlib: the private lemma `mu_eq_mu'`, used for `zeta_mul_mu`, `sum_Icc_mu_left`). *Lean:* `phi_psi`, `psi_phi` (both directions, `Mobius.lean`), **PROVED**, for any finite poset.
 
 **(Lemma 2.1) = dual Weisner.** For `H″ ⊆ H′ ⊊ G`: `Σ_{H∩H′=H″} μ(H,G) = 0`. *Proof (mine, written in the Lean docstring of `weisner_inf`):* `[x⊓a = c] = Σ_{y∈[c,x⊓a]} μ(c,y) = Σ_{y∈[c,a], y≤x} μ(c,y)`; summing `μ(x,⊤)` over `x` and swapping, the inner sum is `Σ_{x≥y} μ(x,⊤) = [y = ⊤]`, which is `0` because `y ≤ a < ⊤`. Only `⊓`, a top, and `Σ_{[a,b]} μ = δ` are used. *Lean:* `weisner_inf` (any finite lattice with top; no hypothesis `c ≤ a` is needed since for `c ≰ a` the sum is empty), `lemma_2_1` (subgroup lattice of a finite group; the paper's abelian hypothesis is not used). **PROVED.**
 
@@ -175,7 +175,7 @@ Severity: **A** = could change a mathematical statement/formal definition, **B**
 | E13 | Cor. 2.2, p.4 | Case `H′ ⊄ H` and the case `H″ ⊄ H̃` are not mentioned (both give empty/vanishing inner sums). | C | No |
 | E14 | (6.1), (1.1), (5.2) | The sums must exclude `H=1` (no symbols with `H=1`: `r ≥ 1` nonzero characters; (V) mentions `H=1` vacuously). With the operational `B_n`, `B_n(1)=ℤ·(0,…,0)≠0`, so (6.1)'s summand `H″=1` must be omitted — Julia/GAP does: `bc_structure.g` keeps `Size(H) > 1`. | B | No (`Model.symbols` filters `H ≠ [1]`) |
 | E15 | §6.4, p.16 | `A₅=⟨(1,2,3)(3,4,5)⟩` has a lost comma (a single 5-cycle would not give `A₅`) — **READ** p.16, confirms the student's note. | C | No |
-| E16 | §6.5, p.17 | Notation `(C₃,C₂×C₃,(1,2))` (p.17 formula, in the student's note) is ambiguous (`1+2=0` in `ℤ/3` would kill it by (V)); I did not re-derive it. | C | No |
+| E16 | §6.5, p.18 | The `Ψ`-image printed for the class of `[X↷G]−[ℙ²↷G]`, `(C₃,C₃,(1,1)) − (C₃,C₂×C₃,(1,2))`: the second term is formally the `H′=C₃` contribution of `Ψ((C₂×C₃,C₂×C₃,((0,1),(1,2))))` (`Y` is kept), but `1+2=0` in `ℤ/3`, so by (V) it is `0` in `BC′`; `Ψ` of that last term also contains `(C₂×C₃,C₂×C₃,((0,1),(1,2)))′` itself, and the images of the other terms are not displayed. So the printed formula is consistent with the definition of `Ψ` but not a reduced form. I did not re-derive the class (needs `Burn₂(G)→BC₂(G)`, not in the model). The student's note (ii) is this observation. (**DERIVED**, not checked by computation.) | C | No |
 
 ### 6.3 The printed definition (paper p. 5–6) against `SNFCert/BC/Model.lean` — what C8 could not check
 
@@ -244,9 +244,10 @@ Total remaining ≈ 1 500–2 000 lines (my estimate, not measured), dominated b
 
 ### 7.3 What the roadmap buys
 
-* **L0–L9 alone** give, for every finite `G` and `n`: `BC_n(G) ≃ BC′_n(G)`. Together with a computational model of `BC′` (the model with `Θ₂` removed — a 3-line change of `relB2` — certified by SNF exactly like `BC2_S3/S4/C2S3`), this *replaces* Julia's Theorem-5.2 matrices as a way to compute `BC_n(G)`: nothing about Julia would remain in the trusted base. (Sizes: `BC′` has the same 542×107 shape for `S₄`; Julia's block-diagonal matrix 54×32 is smaller because `L10, L11` have been applied by hand/GAP.)
-* **L10+L11+L12** are what is needed to *certify Julia's matrices themselves* (the gap named in `CLAUDE.md`): `Coker A_Julia ≃ BC_n(G)` for each certified `G`. Until then the status is: `S₃`, `n=2`: explicit isomorphism proved (§4); `S₄`, `C₂×S₃`: abstract isomorphism proved (§1).
-* Cheapest next steps in order of value/effort: **L6** (Lemma B; it also strengthens the model's `Tests.lean` equivalence from "checked on S₃" to "true"), **L3/L2′**, then L4.
+* **L0–L9** give, for every finite `G` and `n`, `BC_n(G) ≃ BC′_n(G)` (the paper's key theorem, formal). On its own this does not shorten any computation: certifying `BC′` for a concrete `G` is a 3-line variant of the model (`relB2` without `Θ₂`) and has the same size (542×107 for `S₄`).
+* **L10–L12** are what is needed to *certify Julia's matrices themselves* (the gap named in `CLAUDE.md`): `Coker A_Julia ≃ BC_n(G)`. Julia's block matrices are much smaller (54×32 for `S₄`, 142×68 for `S₅`, 591×259 for `S₆`), and for `S₅`, `S₆`, `D₇`, `A₅` the direct model is probably out of kernel reach (C7 needed staged literals already for `S₄`; **my expectation, not tested**) while `SparseInstances` already certifies the matrices. So the value of the full roadmap is that these *already certified* Theorem-5.2 groups would become proofs about `BC_2(G)` for groups beyond the model.
+* **Today's status:** `S₃`, `n=2`: explicit isomorphism proved (§4); `S₄`, `C₂×S₃`: abstract isomorphism proved (§1); all other certified groups: the Theorem 5.2 group is certified, the link to `BC_n(G)` is the paper plus Julia (§5.1 gives computational evidence for the statement of the theorem, not for Julia's code).
+* Cheapest next steps in order of value/effort: **L6** (Lemma B; it also upgrades the model's `Tests.lean` equivalence from "checked on S₃" to "true"), **L3/L2′**, then L4; **L1b** is optional (Prop. 6.2 only).
 
 ## 8. Step 4 — the new Lean module `SNFCert/Roadmap/Mobius.lean` (details)
 
@@ -260,7 +261,7 @@ Total remaining ≈ 1 500–2 000 lines (my estimate, not measured), dominated b
 * No formal proof of Theorem 5.2, of Lemma 5.1, of Lemma B, of Corollary 2.2, of `μ_𝓗 = μ_{Sub(H)}`; only the pieces marked PROVED above.
 * `Ψ`-explicit certificates only for `S₃`; the identification model symbol ↔ Julia column is mine (§4 limits). For `S₄`/`C₂×S₃` the GAP-derived column labels are unavailable offline.
 * §5.1 verifies Theorem 5.2's statement on 17 `(G,n)`, with `n ≤ 3`; it uses C8's `audit_bc_py.py` (an *independent* implementation of the same definition, but written by an AI session as well) — agreement with the paper's `BC` still rests on the definition being read correctly (E3, E5, E6).
-* I did not read the paper's pp. 1–2, 18–19, nor [7], [8], [12]; I cannot say how KPT's `B_n(G)` is stated (E1) or confirm [8, Prop. 4.7] (E6) beyond the computations.
+* I did not read the references [5], [7], [8], [11], [12]; I cannot say how KPT's `B_n(G)` is stated (E1) or confirm [8, Prop. 4.7] (E6) beyond the computations.
 * The estimates of sizes/difficulties in §7 are judgement, not measurements.
 * The whole-project `lake build` was run once at the end (not on the very last report edit, which touches no Lean file): green, 9092 jobs, 0 errors (§10).
 
