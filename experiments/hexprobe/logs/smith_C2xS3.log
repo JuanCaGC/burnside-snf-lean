@@ -1,2 +1,27 @@
-libc++abi: terminating due to uncaught exception of type lean::exception: Could not find native implementation of external declaration 'HexArith.Int.exactDiv' (symbols 'lp_hexprobe_HexArith_Int_exactDiv___boxed' or 'lp_hexprobe_HexArith_Int_exactDiv').
-For declarations from `Init`, `Std`, or `Lean`, you need to set `supportInterpreter := true` in the relevant `lean_exe` statement in your `lakefile.lean`.
+⚠ [9498/9499] Replayed HexProbe.Matrix.C2xS3
+warning: HexProbe/Matrix/C2xS3.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [9499/9499] Built HexProbe.Smith.C2xS3 (70s)
+info: HexProbe/Smith/C2xS3.lean:14:0: type checking took 61.5s
+tactic execution of HexSmithTheory.Tactic.smithTac took 202ms
+info: HexProbe/Smith/C2xS3.lean:17:0: 'C2xS3_smith' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HexProbe/Smith/C2xS3.lean:17:0: elaboration took 62.1s
+info: stderr:
+cumulative profiling times:
+	.olean serialization 73.4ms
+	attribute application 0.016ms
+	declTypeLinter 23.5ms
+	elaboration 62.1s
+	fix level params 0.0305ms
+	instantiate metavars 0.0518ms
+	let-to-have transformation 0.0406ms
+	linting 131ms
+	module linting 0.785ms
+	norm_num 278ms
+	parsing 0.887ms
+	process pre-definitions 0.236ms
+	share common exprs 0.267ms
+	tactic execution 202ms
+	tacticAnalysis 19.9ms
+	type checking 61.5s
+	typeclass inference 10ms
+Build completed successfully (9499 jobs).

@@ -1,0 +1,81 @@
+⚠ [9500/9513] Replayed SNFCert.Core
+warning: ../../SNFCert/Core.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../../SNFCert/Core.lean:129:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: ../../SNFCert/Core.lean:131:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: ../../SNFCert/Core.lean:133:10: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [9503/9513] Replayed HexProbe.Matrix.S4
+warning: HexProbe/Matrix/S4.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [9504/9513] Replayed HexProbe.Smith.S4
+info: HexProbe/Smith/S4.lean:14:0: type checking took 38.8s
+info: HexProbe/Smith/S4.lean:17:0: 'S4_smith' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HexProbe/Smith/S4.lean:17:0: elaboration took 39s
+info: stderr:
+cumulative profiling times:
+	.olean serialization 62.8ms
+	attribute application 0.0166ms
+	declTypeLinter 1.41ms
+	elaboration 39.1s
+	fix level params 0.0194ms
+	instantiate metavars 0.0372ms
+	let-to-have transformation 0.0368ms
+	linting 16.3ms
+	module linting 0.119ms
+	norm_num 127ms
+	parsing 0.43ms
+	process pre-definitions 0.19ms
+	share common exprs 0.165ms
+	tactic execution 69.9ms
+	tacticAnalysis 1.28ms
+	type checking 38.8s
+	typeclass inference 5.36ms
+⚠ [9506/9513] Replayed SNFCert.Data.Snf
+warning: ../../SNFCert/Data/Snf.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9508/9513] Replayed HexProbe.Matrix.C2xS3
+warning: HexProbe/Matrix/C2xS3.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [9509/9513] Replayed HexProbe.Smith.C2xS3
+info: HexProbe/Smith/C2xS3.lean:14:0: type checking took 61.5s
+tactic execution of HexSmithTheory.Tactic.smithTac took 202ms
+info: HexProbe/Smith/C2xS3.lean:17:0: 'C2xS3_smith' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HexProbe/Smith/C2xS3.lean:17:0: elaboration took 62.1s
+info: stderr:
+cumulative profiling times:
+	.olean serialization 73.4ms
+	attribute application 0.016ms
+	declTypeLinter 23.5ms
+	elaboration 62.1s
+	fix level params 0.0305ms
+	instantiate metavars 0.0518ms
+	let-to-have transformation 0.0406ms
+	linting 131ms
+	module linting 0.785ms
+	norm_num 278ms
+	parsing 0.887ms
+	process pre-definitions 0.236ms
+	share common exprs 0.267ms
+	tactic execution 202ms
+	tacticAnalysis 19.9ms
+	type checking 61.5s
+	typeclass inference 10ms
+ℹ [9510/9513] Built HexProbe.Bridge.S4 (21s)
+info: HexProbe/Bridge/S4.lean:48:0: 'HexProbe.S4_group_via_hex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HexProbe/Bridge/S4.lean:49:0: 'SNFCert.S4_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9511/9513] Built SNFCert.Data.C2S3 (59s)
+warning: ../../SNFCert/Data/C2S3.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9512/9513] Built SNFCert.InstancesC2S3 (197s)
+ℹ [9513/9513] Built HexProbe.Bridge.C2xS3 (38s)
+info: HexProbe/Bridge/C2xS3.lean:52:0: 'HexProbe.C2xS3_group_via_hex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HexProbe/Bridge/C2xS3.lean:53:0: 'SNFCert.C2S3_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9513 jobs).
+
+real	5m0.906s
+user	3m59.950s
+sys	1m20.205s

@@ -14,7 +14,7 @@ objects to ours:
 * `C2xS3_diag_eq`     : hex's factor vector `d` is the diagonal of our Julia `D` (`diagEntry`).
 -/
 
-open Matrix SNFCert HexSmithTheory
+open Matrix SNFCert
 
 namespace HexProbe
 

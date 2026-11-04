@@ -1,0 +1,26 @@
+⚠ [9498/9499] Replayed HexProbe.Matrix.S3
+warning: HexProbe/Matrix/S3.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [9499/9499] Built HexProbe.Smith.S3 (7.4s)
+info: HexProbe/Smith/S3.lean:14:0: type checking took 399ms
+info: HexProbe/Smith/S3.lean:17:0: 'S3_smith' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HexProbe/Smith/S3.lean:17:0: elaboration took 423ms
+info: stderr:
+cumulative profiling times:
+	.olean serialization 5.59ms
+	attribute application 0.0161ms
+	declTypeLinter 1.52ms
+	elaboration 447ms
+	fix level params 0.0124ms
+	instantiate metavars 0.0233ms
+	let-to-have transformation 0.0206ms
+	linting 17.7ms
+	module linting 0.123ms
+	norm_num 12ms
+	parsing 0.358ms
+	process pre-definitions 0.17ms
+	share common exprs 0.0677ms
+	tactic execution 7.12ms
+	tacticAnalysis 1.82ms
+	type checking 400ms
+	typeclass inference 1.73ms
+Build completed successfully (9499 jobs).

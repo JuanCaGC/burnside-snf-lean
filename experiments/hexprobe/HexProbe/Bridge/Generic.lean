@@ -12,7 +12,7 @@ Everything below is proved, no `sorry`.  Only the case `r = n` (rank = number of
 covers all the certificates of this project (they all have `free = 0`, i.e. finite groups).
 -/
 
-open Matrix SNFCert HexSmithTheory
+open Matrix SNFCert
 open scoped DirectSum
 
 namespace HexProbe
@@ -23,7 +23,7 @@ variable {m n : ℕ}
 theorem rowSpan_eq_span (A : Matrix (Fin m) (Fin n) ℤ) :
     rowSpan A = Submodule.span ℤ (Set.range A) := by
   unfold rowSpan
-  rw [Matrix.range_vecMulLinear]
+  rw [range_vecMulLinear]
   rfl
 
 /-- Direct sum of cyclic ℤ-modules as a product of `ZMod`s. -/
@@ -34,7 +34,7 @@ noncomputable def dsumCyclicEquivPi {r : ℕ} (d : Fin r → ℤ) :
 
 /-- hex ⟹ ours, step 1 (`rank = n`): `Coker A ≃+ Π_j ℤ/|d_j|` (our Theorem 1 target). -/
 noncomputable def hexToPi (A : Matrix (Fin m) (Fin n) ℤ) (d : Fin n → ℤ)
-    (e : SmithQuotient A n d) : Coker A ≃+ Π j, ZMod (d j).natAbs :=
+    (e : HexSmithTheory.SmithQuotient A n d) : Coker A ≃+ Π j, ZMod (d j).natAbs :=
   haveI : IsEmpty (Fin (n - n)) := ⟨fun i => by have := i.2; omega⟩
   ((Submodule.quotEquivOfEq _ _ (rowSpan_eq_span A)).toAddEquiv.trans e.toAddEquiv).trans
     (AddEquiv.uniqueProd.trans (dsumCyclicEquivPi d))
@@ -42,14 +42,14 @@ noncomputable def hexToPi (A : Matrix (Fin m) (Fin n) ℤ) (d : Fin n → ℤ)
 /-- hex ⟹ ours, step 2: exactly the target type of our Theorem 2 (`cokerEquivFreeTorsion`),
 with `diagEntry D` replaced by hex's factor vector `d`. -/
 noncomputable def hexToFreeTorsion (A : Matrix (Fin m) (Fin n) ℤ) (d : Fin n → ℤ)
-    (e : SmithQuotient A n d) :
+    (e : HexSmithTheory.SmithQuotient A n d) :
     Coker A ≃+ (Fin (freeRank d) → ℤ) ×
       Π i : Fin (torsionInvariants d).length, ZMod ((torsionInvariants d).get i) :=
   (hexToPi A d e).trans (piZModEquivFreeTorsion d)
 
 /-- The same as a statement mirroring `coker_equiv_free_prod_torsion`. -/
 theorem hex_equiv_free_prod_torsion (A : Matrix (Fin m) (Fin n) ℤ) (d : Fin n → ℤ)
-    (e : Nonempty (SmithQuotient A n d)) :
+    (e : Nonempty (HexSmithTheory.SmithQuotient A n d)) :
     Nonempty (Coker A ≃+ (Fin (freeRank d) → ℤ) ×
       Π i : Fin (torsionInvariants d).length, ZMod ((torsionInvariants d).get i)) :=
   e.elim fun e => ⟨hexToFreeTorsion A d e⟩
