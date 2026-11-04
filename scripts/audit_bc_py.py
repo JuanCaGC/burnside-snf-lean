@@ -268,7 +268,7 @@ class Model:
         beta2 = tuple(sorted(tuple(b[pos[compose(compose(gi, h2), g)]] for h2 in H2) for b in beta))
         return (H2, Y2, beta2)
 
-    def rows(self, C="all", V=True, B41=True, B2neq=True, theta=True, gens=None, theta_cond="restrict", mutant=None):
+    def rows(self, C="all", V=True, B41=True, B2neq=True, theta=True, gens=None, theta_cond="restrict", mutant=None, Vdistinct=False):
         G, D = self.G, self.G.D
         rows = []
         idx = self.index
@@ -285,7 +285,7 @@ class Model:
             r = len(beta)
             # (V)
             if V:
-                if any(vadd(beta[i], beta[j], D) == tuple([0] * len(H))
+                if any(vadd(beta[i], beta[j], D) == tuple([0] * len(H)) and not (Vdistinct and beta[i] == beta[j])
                        for i in range(r) for j in range(i + 1, r)):
                     rows.append({idx[s]: 1})
             # (B2)
@@ -528,6 +528,7 @@ VARIANTS = [
     ("no (C)", dict(C="none")),
     ("(C) only for generators of G", dict(C="gens")),
     ("no (V)", dict(V=False)),
+    ("(V) only if b_i != b_j  [positions vs values]", dict(Vdistinct=True)),
     ("no (4.1)  [b_i = b_j]", dict(B41=False)),
     ("(B2) b_i != b_j case dropped", dict(B2neq=False)),
     ("(B2) without Theta_2  [= BC']", dict(theta=False)),
@@ -613,6 +614,15 @@ def cmd_mutants():
         print(f"{m} | " + " | ".join(out[m]))
 
 
+def cmd_cyclic():
+    """BC_n(C_p), p prime (informational: torsion for p >= 7?)"""
+    for p in (3, 5, 7, 11, 13):
+        G = Group(f"C{p}", closure([tuple((x + 1) % p for x in range(p))], p), p)
+        for n in (2, 3):
+            M = Model(G, n)
+            print(f"BC_{n}(C{p}): {len(M.symbols)} symbols, coker = {fmt_coker(*coker_invariants(M.rows(), len(M.symbols)))}")
+
+
 def cmd_groupfacts():
     for g in ["C3", "C4", "S3", "D5", "S4", "C2xS3", "C2xS3deg5"]:
         G = make_group(g)
@@ -647,6 +657,8 @@ def main():
     elif a[0] == "sensitivity-extra":  # extra groups with non-cyclic abelian subgroups, where Theta_2 can matter
         cases = [(g, n) for g in ["C2xC2", "C3xC3", "C2xC4", "D4", "Q8", "A4", "C2xC2xC2"] for n in (2, 3)]
         cmd_sensitivity(cases)
+    elif a[0] == "cyclic":
+        cmd_cyclic()
     elif a[0] == "mutants":
         cmd_mutants()
     elif a[0] == "thetacond":

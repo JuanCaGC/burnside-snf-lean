@@ -14,4 +14,5 @@ import SNFCert.BC.Export
 import SNFCert.BC.Tests
 import SNFCert.BC.BC2S3
 import SNFCert.BC.GroupsS4C2S3
+import SNFCert.BC.AuditC8
 import SNFCert.NegativeTests

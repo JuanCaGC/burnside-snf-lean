@@ -65,8 +65,26 @@ def check_tab(spec):
         ok &= sorted(labels) == G.elems                       # the labels ARE the elements of the Python group
         idx = {l: i for i, l in enumerate(labels)}
         ok &= all(tab[i][j] == idx[A.compose(labels[i], labels[j])] for i in range(N) for j in range(N))
-    print(f"{'OK  ' if ok else 'FAIL'} table of {lg}: size {N}, python group {pg} of order {G.order}; "
-          f"table == composition of labels: {bool(labels) and ok}")
+    if not labels:   # no labels: compare isomorphism invariants (element-order multiset, commutativity) instead
+        def orders(mul, e):
+            res = []
+            for a in range(N):
+                k, x = 1, a
+                while x != e:
+                    x, k = mul(x, a), k + 1
+                res.append(k)
+            return sorted(res)
+        e = next(i for i in range(N) if all(tab[i][j] == j for j in range(N)))
+        lo = orders(lambda x, y: tab[x][y], e)
+        po = sorted(G.order_of(g) for g in G.elems)
+        lab = all(tab[i][j] == tab[j][i] for i in range(N) for j in range(N))
+        pab = A.is_abelian(G, G.elems)
+        ok &= lo == po and lab == pab
+        print(f"{'OK  ' if ok else 'FAIL'} table of {lg}: group table of size {N}; element orders {lo} (python {po}); "
+              f"abelian {lab} (python {pab})  [no labels: invariants only]")
+        return ok
+    print(f"{'OK  ' if ok else 'FAIL'} table of {lg}: size {N}, labels = elements of python group {pg} (order {G.order}); "
+          f"table == composition of labels: {ok}")
     return ok
 
 
