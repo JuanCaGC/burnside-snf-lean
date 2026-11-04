@@ -124,7 +124,7 @@ Estimated effort for a full proof: more than a day (mostly item 1).
 * Each new file: `lake env lean` clean (no errors; a few lint warnings about deprecated `if_pos`/`if_neg` and unused simp arguments remain), `#print axioms` of
   `rowLattice_dropTrivialRows`, `BCModel.equivRaw`, `GTab.lattice_decl`, `BCModel.equivDecl`, `mem_charSpan_iff`, `side_condition_iff`, `subgroups_spec`, `BCModel.equivDeclP`
   = `[propext, Classical.choice, Quot.sound]`; `grep` finds no `sorry`/`native_decide`/`axiom` in the new files.
-* Full `lake build`, heavy modules one at a time (see log below).
+* Full `lake build` on the final tree (`7de7086` plus report-only commits): `SNFCert.Instances`, `SNFCert.InstancesC2S3`, `SNFCert.BC.Stage.S4` built one at a time, then `lake build` of everything: all four **Build completed successfully, exit 0** (about 2.5 + 4 + 4.5 + 2 min on this container, container clock 23:05–23:18).
 
 ## Log (container clock; wall-clock for the whole session was not measured separately)
 * Step 0 bootstrap OK. `5cdbf91` T1 (22:39), `86e438c` T2 (22:48), `194c399` T3 part 1 (22:58), `7de7086` T3 complete (23:05). The commit stamps are only
