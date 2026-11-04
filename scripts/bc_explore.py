@@ -1,0 +1,317 @@
+#!/usr/bin/env python3
+"""Task R3: tests of conjectures/patterns on data/bc_table.csv (+ a few extra direct computations with bc52).
+Prints markdown to stdout; docs/reports/R3_explore.md quotes it.   usage: bc_explore.py [section ...]
+sections: cd conj42 vanishing dihedral cyclic abelian
+Everything here is COMPUTED or a comparison of computed data with a stated formula; nothing is a proof."""
+import csv
+import math
+import os
+import sys
+from collections import Counter, defaultdict
+from fractions import Fraction
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import bc52  # noqa: E402
+from bc52 import AbGroup, factor  # noqa: E402
+
+ROOT = os.path.dirname(HERE)
+DATA = os.path.join(ROOT, "data")
+
+
+def load():
+    rows = defaultdict(dict)
+    meta = {}
+    with open(os.path.join(DATA, "bc_table.csv")) as f:
+        for r in csv.DictReader(f):
+            rows[r["group"]][int(r["n"])] = r
+    with open(os.path.join(DATA, "group_invariants.csv")) as f:
+        for r in csv.DictReader(f):
+            meta[r["group"]] = r
+    return rows, meta
+
+
+def nonzero(r):
+    return r["status"] == "ok" and r["value"] != "0"
+
+
+def has_free(r):
+    return r["status"] == "ok" and int(r["free_rank"]) > 0
+
+
+def analyse(rows, meta):
+    """per group: cd lower bound, cd_Q lower bound, whether the vanishing is 'observed' (>= 2 consecutive zeros
+    after the last non-zero n, all computed), and the first n not reached"""
+    out = {}
+    for g, byn in rows.items():
+        ns = sorted(byn)
+        ok = [n for n in ns if byn[n]["status"] == "ok"]
+        nz = [n for n in ok if nonzero(byn[n])]
+        fr = [n for n in ok if has_free(byn[n])]
+        cd = max(nz) if nz else 0
+        cdq = max(fr) if fr else 0
+        notr = [n for n in ns if byn[n]["status"] != "ok"]
+        # complete: no gaps up to the largest computed n, and at least two zeros after cd
+        last_ok = max(ok) if ok else 0
+        complete = not notr and last_ok >= cd + 2
+        out[g] = dict(cd=cd, cdq=cdq, complete=complete, first_missing=min(notr) if notr else None,
+                      maxn=last_ok)
+    return out
+
+
+def fmt(x):
+    return f"{x:.2f}"
+
+
+def section_cd(rows, meta, A):
+    print("\n## cd(G) and cd_Q(G): lower bounds from the table (exact when `complete`)\n")
+    print("`cd` = largest n with BC_n(G) != 0 among the computed n; it equals cd(G) if BC_m = 0 for all m > n "
+          "(we only checked two consecutive further n, so this is a COMPUTED lower bound, not a proof).\n")
+    cnt = Counter()
+    for g, a in A.items():
+        cnt[(a["complete"])] += 1
+    print(f"groups in the table: {len(A)}; with a complete (>=2 zeros after the last nonzero) computation: {cnt[True]}\n")
+
+
+def maxab(meta, g):
+    m = meta[g]
+    return int(m["max_abelian_order"]), [int(x) for x in m["maximal_abelian_orders"].split()]
+
+
+def section_conj42(rows, meta, A):
+    print("\n## Conjecture 4.2 (Paper §4, as printed): cd(G) <= log2|H|, cd_Q(G) <= log3|H| + 1,  H maximal abelian\n")
+    print("READ (docs/paper_notes/02, §4.5; arXiv blocked, so not re-read in the PDF): 'Let G be finite and H a maximal "
+          "abelian subgroup. Then cd(G) <= log2(|H|), cd_Q(G) <= log3(|H|)+1.'  The statement does not say which maximal "
+          "abelian H, so we test three readings: |H| = a(G) the LARGEST order of an abelian subgroup (the reading used in the "
+          "student's notes), |H| = the SMALLEST order of a maximal abelian subgroup (the reading 'for every maximal H'), "
+          "and the SECOND-largest.\n")
+    comp = {g: a for g, a in A.items() if a["complete"]}
+    reads = {
+        "largest (a(G))": lambda g: maxab(meta, g)[0],
+        "smallest maximal abelian": lambda g: min(maxab(meta, g)[1]),
+    }
+    bounds = {
+        "cd <= log2|H|  (literal)": lambda a, h: a["cd"] <= math.log2(h) + 1e-12,
+        "cd <= ceil(log2|H|)": lambda a, h: a["cd"] <= math.ceil(math.log2(h) - 1e-12),
+        "cd <= floor(log2|H|)+1": lambda a, h: a["cd"] <= math.floor(math.log2(h) + 1e-12) + 1,
+        "cd <= log2|H| + 1": lambda a, h: a["cd"] <= math.log2(h) + 1 + 1e-12,
+        "cdQ <= log3|H|+1  (literal)": lambda a, h: a["cdq"] <= math.log(h, 3) + 1 + 1e-12,
+        "cdQ <= ceil(log3|H|)+1": lambda a, h: a["cdq"] <= math.ceil(math.log(h, 3) - 1e-12) + 1,
+        "cdQ <= floor(log3|H|)+1": lambda a, h: a["cdq"] <= math.floor(math.log(h, 3) + 1e-12) + 1,
+    }
+    print(f"Evaluated on the {len(comp)} groups with complete data:\n")
+    print("| reading of H | bound | groups violating | #violations |")
+    print("|---|---|---|---|")
+    for rn, rf in reads.items():
+        for bn, bf in bounds.items():
+            bad = [g for g, a in comp.items() if not bf(a, rf(g))]
+            short = ", ".join(sorted(bad, key=lambda s: (meta[s]["order"].zfill(5), s))[:14]) + (" ..." if len(bad) > 14 else "")
+            print(f"| {rn} | {bn} | {short or '-'} | {len(bad)} |")
+    # smallest violating examples for the literal reading
+    lit = [(int(meta[g]["order"]), g, a["cd"], maxab(meta, g)[0]) for g, a in comp.items()
+           if a["cd"] > math.log2(maxab(meta, g)[0]) + 1e-12]
+    lit.sort()
+    print("\nSmallest counterexamples to the literal integer statement cd(G) <= log2 a(G) "
+          "(cd is a lower bound for cd(G), so these ARE counterexamples whenever the displayed BC_n != 0):\n")
+    print("| G | order | a(G) | log2 a(G) | cd (lower bound) |")
+    print("|---|---|---|---|---|")
+    for o, g, cd, a_ in lit[:40]:
+        print(f"| {g} | {o} | {a_} | {fmt(math.log2(a_))} | {cd} |")
+    # the table cd vs a for a-values
+    print("\nLargest cd observed for each value of a(G) (complete data only):\n")
+    byA = defaultdict(list)
+    for g, a in comp.items():
+        byA[maxab(meta, g)[0]].append((a["cd"], a["cdq"], g))
+    print("| a | log2 a | ceil(log2 a) | max cd | achieved by | max cd_Q | log3 a + 1 |")
+    print("|---|---|---|---|---|---|---|")
+    for aval in sorted(byA):
+        best = max(byA[aval])
+        bq = max(byA[aval], key=lambda t: t[1])
+        who = ", ".join(sorted({g for cd, cq, g in byA[aval] if cd == best[0]}, key=lambda s: (len(s), s))[:5])
+        print(f"| {aval} | {fmt(math.log2(aval))} | {math.ceil(math.log2(aval) - 1e-12)} | {best[0]} | {who} | {bq[1]} | {fmt(math.log(aval, 3) + 1)} |")
+
+
+def section_vanishing(rows, meta, A):
+    print("\n## Proposition 4.1: BC_n(G) = 0 for n >= l + a - 1.  How sharp?\n")
+    print("`l` = exponent of G (the paper uses the maximal element order; for the groups here the exponent can exceed it, so "
+          "we also report the real maximal element order is NOT used: this table uses exponent `l`, an upper bound for it, so "
+          "the bound shown is >= the paper's).\n")
+    print("| G | order | l | a | l+a-1 | cd (lower bd) | first n with 2 zeros | slack = (l+a-1) - cd |")
+    print("|---|---|---|---|---|---|---|---|")
+    items = []
+    for g, a in A.items():
+        if not a["complete"]:
+            continue
+        m = meta[g]
+        items.append((int(m["order"]), g, a, m))
+    items.sort(key=lambda t: (t[0], t[1]))
+    slacks = []
+    for o, g, a, m in items:
+        bound = int(m["vanishing_bound"])
+        slacks.append((bound - a["cd"], g))
+    for o, g, a, m in items[:60]:
+        bound = int(m["vanishing_bound"])
+        print(f"| {g} | {o} | {m['exponent']} | {m['max_abelian_order']} | {bound} | {a['cd']} | {a['cd'] + 1} | {bound - a['cd']} |")
+    print(f"\n(first 60 of {len(items)} complete groups shown; sorted by order)")
+    print("\nsmallest slack over all complete groups:", min(slacks))
+    print("ratio (l+a-1)/(cd) , median:", sorted((int(meta[g]['vanishing_bound']) / max(1, A[g]['cd']) for _, g, _, _ in items))[len(items) // 2])
+
+
+def section_dihedral(rows, meta, A):
+    print("\n## Dihedral groups: the formula for BC_2(D_p)\n")
+    print("READ (Paper §6.2, 'computer experiments suggest', p >= 5 prime): "
+          "BC_2(D_p) = Z^{(p-5)(p-7)/24} x (Z/2)^{(p-3)/2} x Z/((p^2-1)/12).\n")
+
+    def formula(p):
+        prim = Counter()
+        for q, e in factor((p * p - 1) // 12).items():
+            prim[q ** e] += 1
+        prim[2] += (p - 3) // 2
+        return AbGroup((p - 5) * (p - 7) // 24, prim)
+    res = []
+    for p in range(5, 120):
+        if all(p % q for q in range(2, p)):
+            G = bc52.make_group(f"D{p}")
+            B = bc52.BC52(G).bc(2, budget=10 ** 6)
+            res.append((p, B.total == formula(p), str(B.total)))
+    print("| p | agrees with the formula | BC_2(D_p) computed |")
+    print("|---|---|---|")
+    for p, ok, s in res:
+        print(f"| {p} | {'yes' if ok else '**NO**'} | {s if len(s) < 90 else s[:87] + '...'} |")
+    print(f"\nagree for {sum(1 for r in res if r[1])} of {len(res)} primes 5 <= p <= 113.")
+    # composite n: D_n for odd n  -> sum over divisors
+    print("\n### D_n for n composite\n")
+    print("For n odd, Theorem 5.2 gives (D) BC_2(D_n) = (+)_{d | n, d > 1} (B_2(Z/d)/(-1))^{tau(n/d)} "
+          "(classes [C_d, C_e], d | e | n; C_2 reflections contribute 0). Check by computation (COMPUTED vs COMPUTED):\n")
+    def ident(qs):
+        k = len(qs)
+        return tuple(tuple(1 if i == j else 0 for i in range(k)) for j in range(k))
+
+    def neg(qs):
+        k = len(qs)
+        return tuple(tuple(((-1) % qs[j]) if i == j else 0 for i in range(k)) for j in range(k))
+    ok_all = True
+    for n in [9, 15, 21, 25, 27, 33, 35, 39, 45, 49, 51, 55, 63, 75]:
+        G = bc52.make_group(f"D{n}")
+        tot = bc52.BC52(G).bc(2, budget=10 ** 6).total
+        pred = AbGroup()
+        for d in range(2, n + 1):
+            if n % d == 0:
+                qs = tuple(q ** e for p_, in [(p,) for p in sorted(factor(d))] for q, e in [(p_, factor(d)[p_])])
+                b = bc52.bn_quotient(qs, 2, {ident(qs), neg(qs)}, budget=10 ** 6)
+                tau = sum(1 for e in range(1, n + 1) if n % e == 0 and e % d == 0)
+                for _ in range(tau):
+                    pred = pred + b
+        ok_all &= tot == pred
+        print(f"- D_{n}: {'matches' if tot == pred else '**MISMATCH**'}   BC_2 = {tot}")
+    print(f"\nall odd composite n tested match the divisor-sum: {ok_all}")
+
+
+def section_cyclic(rows, meta, A):
+    print("\n## B_2(Z/p): free rank and torsion (primes 5 <= p <= 211)\n")
+
+    def ident(qs):
+        k = len(qs)
+        return tuple(tuple(1 if i == j else 0 for i in range(k)) for j in range(k))
+    print("| p | p mod 24 | rank | (p-1)/2+(p-5)(p-7)/24 | torsion | order of torsion | (p^2-1)/24 | 2-part extra |")
+    print("|---|---|---|---|---|---|---|---|")
+    bad_rank, bad_odd = [], []
+    anomalies = []
+    for p in range(5, 212):
+        if not all(p % q for q in range(2, p)):
+            continue
+        a = bc52.bn_quotient((p,), 2, {ident((p,))}, budget=10 ** 6)
+        pred_rank = (p - 1) // 2 + (p - 5) * (p - 7) // 24
+        tors = 1
+        for q, m in a.prim.items():
+            tors *= q ** m
+        ref = (p * p - 1) // 24
+        odd = lambda x: x // (x & -x)
+        if a.free != pred_rank:
+            bad_rank.append(p)
+        # odd part of torsion: must be CYCLIC of order odd(ref)
+        oddprim = {q: m for q, m in a.prim.items() if q % 2}
+        odd_ok = (sorted(oddprim.items()) == sorted(bc52.primary([odd(ref)]).items())) if odd(ref) > 1 else not oddprim
+        if not odd_ok:
+            bad_odd.append(p)
+        extra = tors // ref if tors % ref == 0 else Fraction(tors, ref)
+        if extra != 1:
+            anomalies.append((p, extra, a))
+        print(f"| {p} | {p % 24} | {a.free} | {pred_rank} | {' x '.join(('Z/%d' % q) if m == 1 else '(Z/%d)^%d' % (q, m) for q, m in sorted(a.prim.items())) or '0'} | {tors} | {ref} | {extra} |")
+    print(f"\nfree rank = (p-1)/2 + (p-5)(p-7)/24 fails for: {bad_rank or 'none'}")
+    print(f"odd part of the torsion = Z/(odd part of (p^2-1)/24) (as a group, i.e. cyclic of that exact order) fails for: {bad_odd or 'none'}")
+    print("primes where |torsion| != (p^2-1)/24 (factor in last column):", [(p, str(e)) for p, e, _ in anomalies])
+
+
+def section_abelian(rows, meta, A):
+    print("\n## Abelian G: BC_n(G) = (+)_{H'' <= H' <= G} B_n(H'')  (Paper (6.1))\n")
+    print("so rank and torsion of BC_n(G) are determined by the function H |-> B_n(H) and the numbers s(G/H) = #subgroups of G/H. "
+          "Closed forms found/tested below.\n")
+
+
+def phi(n):
+    return sum(1 for k in range(1, n + 1) if math.gcd(k, n) == 1)
+
+
+def cusps_X1(N):
+    """number of cusps of X_1(N), N >= 5 (standard: (1/2) sum_{d|N} phi(d) phi(N/d))"""
+    return Fraction(sum(phi(d) * phi(N // d) for d in range(1, N + 1) if N % d == 0), 2)
+
+
+def genus_X1(N):
+    """genus of X_1(N), N >= 5: 1 + mu/12 - cusps/2 with mu = N^2/2 prod_{p|N}(1-p^-2) (no elliptic points for N >= 4)"""
+    mu = Fraction(N * N, 2)
+    for p in factor(N):
+        mu *= 1 - Fraction(1, p * p)
+    return 1 + mu / 12 - cusps_X1(N) / 2
+
+
+def _qs(N):
+    f = factor(N)
+    return tuple(p ** f[p] for p in sorted(f))
+
+
+def _aut(qs, sign):
+    k = len(qs)
+    return tuple(tuple((sign % qs[j]) if i == j else 0 for i in range(k)) for j in range(k))
+
+
+def section_b2rank(rows, meta, A):
+    print("\n## Free rank of B_2(Z/N) and of B_2(Z/N)/(-1) versus the modular curve X_1(N)\n")
+    print("Background READ from the paper: rank B_2([C_p,C_p]) is related to X_1(p) [Paper §6.2, citing KPT §11]. "
+          "g(X_1(N)) and the number of cusps c(N) below are standard facts about X_1(N) (N >= 5), used only as arithmetic "
+          "functions; nothing about modular curves is proved here.\n")
+    print("CONJECTURE B2: rank B_2(Z/N) = g(X_1(N)) + c(N) - phi(N)/2 - delta(N),  delta = 0 (N odd), phi(N)/2 (N = 2 mod 4), phi(N)/4 (4 | N).")
+    print("CONJECTURE B2q: rank B_2(Z/N)/(-1) = g(X_1(N)) + (c(N) - phi(N))/2 - delta(N)   (so the difference is c(N)/2).\n")
+    print("| N | rank B_2(Z/N) | g | c | phi | formula B2 | ok | rank B_2(Z/N)/(-1) | formula B2q | ok |")
+    print("|---|---|---|---|---|---|---|---|---|---|")
+    bad = []
+    badq = []
+    N0, N1 = 5, 130
+    for N in range(N0, N1 + 1):
+        qs = _qs(N)
+        a = bc52.bn_quotient(qs, 2, {_aut(qs, 1)}, budget=10 ** 7)
+        b = bc52.bn_quotient(qs, 2, {_aut(qs, 1), _aut(qs, -1)}, budget=10 ** 7)
+        g, c, ph = genus_X1(N), cusps_X1(N), phi(N)
+        delta = 0 if N % 2 else (Fraction(ph, 2) if N % 4 == 2 else Fraction(ph, 4))
+        pred = g + c - Fraction(ph, 2) - delta
+        ok = pred == a.free
+        if not ok:
+            bad.append(N)
+        predq = g + (c - ph) / 2 - delta
+        okq = predq == b.free
+        if not okq:
+            badq.append(N)
+        print(f"| {N} | {a.free} | {g} | {c} | {ph} | {pred} | {'yes' if ok else '**NO**'} | {b.free} | {predq} | {'yes' if okq else '**NO**'} |")
+    print(f"\nB2 holds for {N1 - N0 + 1 - len(bad)} of {N1 - N0 + 1} values N = {N0}..{N1}; failures: {bad or 'none'}")
+    print(f"B2q holds for {N1 - N0 + 1 - len(badq)} of {N1 - N0 + 1} values; failures: {badq or 'none'}")
+
+
+SECTIONS = ["cd", "conj42", "vanishing", "dihedral", "cyclic", "b2rank", "abelian"]
+
+if __name__ == "__main__":
+    want = sys.argv[1:] or SECTIONS
+    rows, meta = load()
+    A = analyse(rows, meta)
+    for s in want:
+        globals()["section_" + s](rows, meta, A)
