@@ -65,7 +65,14 @@ def symbolsOfH (T : GTab) (D n : ℕ) (H : List ℕ) : List Sym :=
     ((msets nz (r + 1)).filter (generates D H allC)).flatMap fun β =>
       ys.map fun Y => { H := H, Y := Y, β := β }
 
-/-- **REVIEW:** all symbols of `SC_n(G)`: `H ranges over the abelian subgroups `≠ 1`. -/
+/-- **REVIEW:** all symbols of `SC_n(G)` = the generators (one column each).
+Spec §1 "Symbols", line by line:
+* `T.subgroups.filter (H != [1] && isAbelian)` : `H ≤ G` abelian, `H ≠ 1`;
+* `ysOf H`                         : `Y` with `H ≤ Y ≤ Z_G(H)`;
+* `msets nz (r+1)`, `r+1 ∈ 1..n`   : multisets `β = (b₁,…,b_r)`, `1 ≤ r ≤ n`, as sorted lists
+                                     (relation (O) is built in: a multiset has no order);
+* `nz` = characters `≠ trivial`    : every `b_i ∈ H^∨ \ {0}`;
+* `generates`                      : the `b_i` generate `H^∨`. -/
 def symbols (T : GTab) (n : ℕ) : List Sym :=
   let D := T.exponent
   (T.subgroups.filter fun H => H != [T.one] && T.isAbelian H).flatMap (T.symbolsOfH D n)
@@ -75,25 +82,34 @@ def colOf (syms : List Sym) (s : Sym) : ℕ := syms.idxOf s
 
 /-! ### Relations -/
 
-/-- **REVIEW (C):** for each `g ∈ G` and each symbol: `(H,Y,β) − (gHg⁻¹, gYg⁻¹, β^g) = 0`. -/
+/-- **REVIEW (C):** spec §1 (C): for **every** `g ∈ G` (`T.elems`, decision D2) the row
+`(H,Y,β) − (gHg⁻¹, gYg⁻¹, β^g)`, where `conjSub g` = `{g h g⁻¹}` (sorted) and
+`conjChr g H b` = the character of `gHg⁻¹` with `b^g(h') = b(g⁻¹ h' g)`; the multiset `β^g` is
+re-sorted. -/
 def relC (T : GTab) (syms : List Sym) (s : Sym) : List SparseRow :=
   T.elems.map fun g =>
     let s' : Sym := { H := T.conjSub g s.H, Y := T.conjSub g s.Y,
                       β := sortBy lexLt (s.β.map (T.conjChr g s.H)) }
     [(colOf syms s, 1), (colOf syms s', -1)]
 
-/-- **REVIEW (V):** `(H,Y,β) = 0` if `b_i + b_j = 0` for two different positions `i < j`. -/
+/-- **REVIEW (V):** spec §1 (V): the row `(H,Y,β)` (i.e. `(H,Y,β) = 0`) exactly when
+`b_i + b_j = 0` (pointwise sum of value lists = trivial character) for two positions `i < j`. -/
 def relV (D : ℕ) (syms : List Sym) (s : Sym) : List SparseRow :=
   let r := s.β.length
   let vanishes := (List.range r).any fun i => (List.range r).any fun j =>
     decide (i < j) && (cadd D (s.β.getD i []) (s.β.getD j []) == czero s.H)
   if vanishes then [[(colOf syms s, 1)]] else []
 
-/-- **REVIEW (B2):** for every pair of positions `i < j` of the sorted `β`:
-* `b_i = b_j`: `(H,Y,β) − (H,Y,β∖{b_j}) = 0`  (paper (4.1));
-* `b_i ≠ b_j`, `δ = b_i − b_j`, `β₁ = β[b_i := b_i − b_j]`, `β₂ = β[b_j := b_j − b_i]`,
-  `H̄ = ker δ`: `(H,Y,β) − (H,Y,β₁) − (H,Y,β₂)` if some `b_k ∈ ⟨δ⟩`, and otherwise
-  `(H,Y,β) − (H,Y,β₁) − (H,Y,β₂) − (H̄,Y,β|_{H̄})` (the `Θ₂` term, paper (4.2)). -/
+/-- **REVIEW (B2):** spec §1 (B2), line by line, for every pair of positions `i < j` of the
+(sorted) `β`, `bi = β[i]`, `bj = β[j]`:
+* `bi == bj` : row `(H,Y,β) − (H,Y,β∖{b_j})` (`eraseAt s.β j`; paper (4.1));
+* otherwise `δ := bi − bj` (`csub`), `β₁ := β[i ↦ δ]` (`setAt s.β i δ`), `β₂ := β[j ↦ bj − bi]`;
+  both re-sorted;
+  * `base = (H,Y,β) − (H,Y,β₁) − (H,Y,β₂)`;
+  * `span := ⟨δ⟩` (`charSpan D H [δ]`); if some `b_k ∈ ⟨δ⟩` (`s.β.any span.contains`) the row is `base`;
+  * otherwise `H̄ := ker δ = {x ∈ H | δ(x) = 0}` and the row is `base − (H̄, Y, β|_{H̄})`, where `β|_{H̄}`
+    restricts each character to the elements of `H̄` (the `Θ₂` term, paper (4.2)).
+`Tests.lean` checks that "some `b_k ∈ ⟨δ⟩`" agrees with "`β|_{H̄}` has a zero entry". -/
 def relB2 (D : ℕ) (syms : List Sym) (s : Sym) : List SparseRow :=
   let r := s.β.length
   let col := colOf syms s

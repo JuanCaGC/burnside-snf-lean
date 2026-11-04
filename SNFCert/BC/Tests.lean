@@ -59,4 +59,11 @@ theorem c3_symbols2 : (c3E.tab.symbols 2).length = 5 := by decide +kernel
 theorem c3_symbols3 : (c3E.tab.symbols 3).length = 9 := by decide +kernel
 theorem c3_inRange2 : rowsInRangeOK c3E.tab 2 = true := by decide +kernel
 
+/-! ### C₄ and D₅ (counts from the spec table; no oracle file) -/
+theorem c4_group : isGroupTable c4E.tab = true := by decide +kernel
+theorem c4_symbols2 : (c4E.tab.symbols 2).length = 11 := by decide +kernel
+theorem d5_group : isGroupTable d5E.tab = true := by decide +kernel
+theorem d5_chars : charsCountOK d5E.tab = true := by decide +kernel
+theorem d5_symbols2 : (d5E.tab.symbols 2).length = 24 := by decide +kernel
+
 end SNFCert.BC

@@ -150,3 +150,8 @@ right-inverse lemma; then Theorem 2 applies.
   `scripts/audit_reparse.py` (independent re-parse of `Data/*.lean` vs `certs/*.txt`).
 - Open items from the audit: S₃/S₄ source `snf_certificates.txt` is not in the repo (cannot re-compare `Data/Snf.lean`);
   no Lean link between `A` and `BC_n(G)`; several stale sentences listed in §7 of the report.
+
+## Task C2 (branch `claude/zealous-davinci-aelvcs`, report `docs/reports/C2_bc_model.md`)
+`BC_n(G)` is now defined inside Lean (`SNFCert/BC/`), symbol sets equal the Julia oracle for S3, C3, S4, C2xS3, and
+`SNFCert.BC.BC2_S3 : Nonempty (BCModel 2 s3E ≃+ ZMod 2)` is proved from the definition (AI-assisted; to be reviewed — list of `REVIEW:`
+definitions in the report).

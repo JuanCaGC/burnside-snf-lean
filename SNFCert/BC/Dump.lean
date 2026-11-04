@@ -24,6 +24,7 @@ def main (args : List String) : IO UInt32 := do
     if labels.isEmpty then throw (IO.userError s!"no labels for {name}: symbols mode unavailable")
     IO.println s!"# Lean model: BC_{n}({name}) symbols={(T.symbols n).length} D={T.exponent}"
     for l in symbolLines T n labels do IO.println l
+  | "count" => IO.println s!"{name} n={n}: symbols={(T.symbols n).length} rows={(T.relationRows n).length}"
   | "matrix" => IO.println (relationText T n)
-  | _ => throw (IO.userError "mode must be symbols|matrix")
+  | _ => throw (IO.userError "mode must be symbols|matrix|count")
   return 0
