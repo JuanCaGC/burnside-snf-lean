@@ -24,6 +24,7 @@ GROUP in C3 C4 S3 D5 S4 C2xS3 (C2xS3 = D6 acting on the hexagon, the embedding u
 import itertools
 import math
 import os
+import re
 import sys
 from collections import Counter
 from itertools import combinations_with_replacement, product
@@ -90,6 +91,30 @@ def make_group(name):
         m = int(name[1:])
         els = {tuple((s * x + k) % m for x in range(m)) for s in (1, -1) for k in range(m)}
         return Group(name, els, m)
+    if name == "A4":
+        inv = lambda p: sum(1 for i in range(4) for j in range(i + 1, 4) if p[i] > p[j])
+        return Group(name, {p for p in itertools.permutations(range(4)) if inv(p) % 2 == 0}, 4)
+    if name == "Q8":  # quaternion group, regular representation (degree 8)
+        tab = {("1", u): (1, u) for u in "1ijk"}
+        tab.update({(u, "1"): (1, u) for u in "ijk"})
+        for u in "ijk":
+            tab[(u, u)] = (-1, "1")
+        tab.update({("i", "j"): (1, "k"), ("j", "k"): (1, "i"), ("k", "i"): (1, "j"),
+                    ("j", "i"): (-1, "k"), ("k", "j"): (-1, "i"), ("i", "k"): (-1, "j")})
+        els = [(s, u) for s in (1, -1) for u in "1ijk"]
+        pos = {e: i for i, e in enumerate(els)}
+
+        def mul(a, b):
+            sg, u = tab[(a[1], b[1])]
+            return (a[0] * b[0] * sg, u)
+        return Group(name, {tuple(pos[mul(a, b)] for b in els) for a in els}, 8)
+    if re.fullmatch(r"C\d+(xC\d+)+", name):  # direct product of cyclic groups on disjoint blocks
+        ms = [int(x) for x in re.findall(r"C(\d+)", name)]
+        deg, gens, off = sum(ms), [], 0
+        for m in ms:
+            gens.append(tuple(list(range(off)) + [off + (x + 1) % m for x in range(m)] + list(range(off + m, deg))))
+            off += m
+        return Group(name, closure(gens, deg), deg)
     if name == "C2xS3":  # D6 on the hexagon: x -> +-x + k mod 6  (order 12 = C2 x S3)
         els = {tuple((s * x + k) % 6 for x in range(6)) for s in (1, -1) for k in range(6)}
         return Group(name, els, 6)
@@ -524,6 +549,21 @@ def cmd_sensitivity(cases):
             print(f"- `{name}`: changes the group in {sum(ch)} of {len(ch)} cases")
 
 
+def cmd_theta():
+    """does Theta_2 change the ROW LATTICE (not only the cokernel)?  compare canonical HNFs"""
+    print("group  n  #sym  lattice(full)==lattice(no Theta_2)?  coker equal?  #Theta rows")
+    for g, n in [("S3", 2), ("S3", 3), ("D5", 2), ("S4", 2), ("S4", 3), ("C2xS3", 2), ("C2xC2", 2), ("C2xC2", 3),
+                 ("C3xC3", 2), ("C2xC4", 2), ("D4", 2), ("Q8", 2), ("A4", 2), ("C2xC2xC2", 2)]:
+        G = make_group(g)
+        M = Model(G, n)
+        r1, r2 = M.rows(), M.rows(theta=False)
+        h1, h2 = hnf(r1, len(M.symbols)), hnf(r2, len(M.symbols))
+        c1, c2 = coker_invariants(r1, len(M.symbols)), coker_invariants(r2, len(M.symbols))
+        ntheta = sum(1 for x, y in zip(r1, r2) if x != y) if len(r1) == len(r2) else "?"
+        print(f"{g:8} {n} {len(M.symbols):5}  lattice equal: {h1 == h2!s:5}   coker equal: {c1 == c2!s:5}   "
+              f"({fmt_coker(*c1)} vs {fmt_coker(*c2)})  rows {len(r1)} vs {len(r2)}")
+
+
 def cmd_groupfacts():
     for g in ["C3", "C4", "S3", "D5", "S4", "C2xS3", "C2xS3deg5"]:
         G = make_group(g)
@@ -555,6 +595,11 @@ def main():
         cases = [("C3", 2), ("C3", 3), ("C4", 2), ("C4", 3), ("S3", 2), ("S3", 3), ("D5", 2), ("D5", 3),
                  ("S4", 2), ("C2xS3", 2)]
         cmd_sensitivity(cases)
+    elif a[0] == "sensitivity-extra":  # extra groups with non-cyclic abelian subgroups, where Theta_2 can matter
+        cases = [(g, n) for g in ["C2xC2", "C3xC3", "C2xC4", "D4", "Q8", "A4", "C2xC2xC2"] for n in (2, 3)]
+        cmd_sensitivity(cases)
+    elif a[0] == "theta":
+        cmd_theta()
     elif a[0] == "groupfacts":
         cmd_groupfacts()
     elif a[0] in ("symbols", "coker", "hnf"):
