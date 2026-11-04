@@ -256,6 +256,11 @@ Julia's table for p ≤ 23 is reproduced (`(ℤ/14)³ = (ℤ/2)³×(ℤ/7)³`, e
  `rank B₂(𝔽_p²) = p(p−1)²(p+1)/24 + (p−1)(p²+1)/4 = (p−1)(p³+6p²−p+6)/24`, torsion `= (ℤ/(p(p²−1)/24))^{(p−1)/2}` (p ≥ 5).
 The first term is `|GL₂(𝔽_p)|/24`; `p(p²−1)/24` is `p` times the `(p²−1)/24` that also occurs in §3.4 (`T/⟨z⟩` for `D_p`). CONJECTURE E: both formulas hold for all primes `p ≥ 5` (rank also for `p = 3`). Consistency check beyond the exact range: with `dim V` from the rank formula, the "cuspidal total" `(dim V − p·#St − (p+1)·#PS)/(p−1)` computed by `glmult.py` is an integer for every prime up to 61 (e.g. 15 for p = 11, 117 for p = 19, 4031 for p = 59, 4500 for p = 61) — a divisibility test of the formula at `p = 41,43,47,53,59,61` where no exact computation exists.
 
+**Aggregate formulas (COMPUTED test of Conjecture F).** If `mult I(χ₁,χ₂) = b(χ₁/χ₂) + c(χ₁/χ₂)[χ₂ odd]` and `mult St⊗χ = g₀ + [χ odd]` (`g₀ = g(X₀(p))`), summing over all characters gives, with `R = (p²+23)/24 = Σ_χ b(χ)` and `Σ_{χ≠1} c(χ) = p−3`:
+ `N_St = (p−1)(2g₀+1)/2`,   `N_PS = ((p−1)/4)·(2R − 2g₀ + p − 3)`,
+and, if moreover `rank B₂(𝔽_p²) = (p−1)(p³+6p²−p+6)/24` and `N_c` denotes the total multiplicity of cuspidal constituents (each of dimension `p−1`), `N_c = (p−1)·((p²−25)/48 − g₀/2)`.
+I compared the first two with the multiplicities computed independently by the Peter–Weyl route (`glmult_scan.out`, `N_St` = even+odd totals, `N_PS` = Σ k·(histogram)): **equal for all 16 primes 5 ≤ p ≤ 61**. (The third formula is then forced by the rank formula, so it is not an independent test; its integrality for all these primes is the divisibility check mentioned above.) Example: `p = 61`: `g₀ = 4`, `N_St = 270`, `N_PS = 5430`, `N_c = 4500` (all three agree with `glmult_scan.out`).
+
 ### 6.5 COMPUTED: the case `r = n = 3`, `p = 3`
 `glident.py 3 3` (≈ 45 s; `glident_p3_n3.out`): `rank B₃(𝔽₃³) = 66` (free, `bn`/`babel` agree; Julia's `BC₃(𝔽₃³) = ℤ¹⁴⁴ = 66 + 26·3` is consistent, using `B₃(𝔽₃²)=ℤ³` and 13 planes × 2 flags). `⟨χ,χ⟩ = 2` ⇒ exactly **two distinct irreducible constituents, each once**. `χ(−I) = 12` forces dimensions `39 + 27`. The multiplicity of `St⊗(ω∘det)` is 1 (`ω` = the order-2 character of `𝔽₃^*`; `St` has dimension 27) and `⟨V, Ind_B^G(1,ω,ω)⟩ = 1`:
  **`B₃(𝔽₃³)⊗ℂ ≅ (St ⊗ sgn∘det) ⊕ π₃₉`**, `π₃₉ ⊂ Ind_B(1,ω,ω)` of dimension `q(q²+q+1) = 39`.
