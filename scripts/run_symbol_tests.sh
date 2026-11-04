@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 export PATH="$HOME/.elan/bin:$PATH"
 out=$(mktemp -d)
 cases=("$@")
-[ ${#cases[@]} -eq 0 ] && cases=(S3:2:S3_n2:11 S3:3:S3_n3:18 C3:2:C3_n2:5)
+[ ${#cases[@]} -eq 0 ] && cases=(S3:2:S3_n2:11 S3:3:S3_n3:18 C3:2:C3_n2:5 S4:2:S4_n2:107 C2xS3:2:C2xS3_n2:68)
 rc=0
 for c in "${cases[@]}"; do
   IFS=: read -r g n suf cnt <<<"$c"
