@@ -9,7 +9,7 @@ No existing `REVIEW:` definition was changed. New files import only `SNFCert.Pre
 | T1 cleaning preserves the relation lattice | **done** |
 | T2 declarative relations | **done** (core theorem); see below |
 | T3 (B2) side condition | **done**, in general (all groups given by a `GroupEnum`) |
-| T4 order independence | not started |
+| T4 order independence | **not attempted**; obstacle analysed below |
 
 ## T1 — `dropTrivialRows` does not change the lattice (done)
 Files: `SNFCert/PresentedLattice.lean` (imports `SNFCert.Presentation` only), `SNFCert/BC/Clean.lean`.
@@ -84,3 +84,50 @@ Axioms of all of the above: `propext, Classical.choice, Quot.sound`. No `sorry`/
 
 Still *not* proved (T3 adjacent): completeness of `T.subgroups` (every subgroup is found) and of `T.chars` (every homomorphism `H → ℤ/D` is found).
 The proofs above show the *found* subgroups are subgroups and the *found* characters are characters.
+
+## T4 — independence of the `GroupEnum` order: not attempted; what the obstacle is
+Statement wanted: for two enumerations `E, E'` of the same `G`, `Nonempty (BCModel n E ≃+ BCModel n E')`.
+The natural proof builds `σ i := E'.els.idxOf (E.els[i])` (a bijection `[0,|G|) → [0,|G|)`, well defined by `complete`/`nodup`) and maps
+a symbol `(H,Y,β)` of `E` to `(sort σH, sort σY, sort (β ∘ reindex))`, then shows the induced bijection of generators carries the relation lattice of
+`E` onto that of `E'`. Where it breaks, in the order I would hit it:
+1. **Completeness of the enumerations (the real blocker).** The map sends the *found* symbols of `E` to symbols of `E'`, but it is onto the
+   *found* symbols of `E'` only if both runs find *all* subgroups (`T.subgroups`) and *all* characters (`T.chars`). Neither completeness is proved
+   (C7 items 2–3; T3 above only proves that what is found is a subgroup/character). Without it the two symbol lists could in principle differ in size.
+   Proving completeness of `subgroups` needs: every subgroup is a join of cyclic subgroups + the `joinStep` fixpoint argument; for `chars`: every hom `H → ℤ/D`
+   is determined by its values on `greedyGens` and those values satisfy `ord(g)·v ≡ 0`, plus `extendVals` reaching every element.
+2. **Relabelling lemmas.** Every helper (`conjSub`, `conjChr`, `restrictChr`, `csub`, the `Y`/centraliser filters, `sortNat`, `sortBy lexLt`) has to be shown natural
+   in `σ`. The two sorts are the delicate part: `sortBy lexLt` on characters is only a canonical form if `lexLt` is a strict total order (not yet proved), and a
+   character of `H` is a value list *in the order of the sorted index list of `H`*, which `σ` permutes — so the character tables are re-indexed by the
+   permutation that sorts `σH`.
+3. **Bookkeeping**, not hard: the bijection of generators is a column permutation, so by `rowLattice` (T1) it suffices to compare lattices up to this permutation;
+   T2's declarative form helps, because (C), (V), (B2) are then visibly stated in terms of operations that commute with relabelling.
+Empirical evidence (C8 attack (a)): S₃, C₂×S₃, S₄ with scrambled orders give the same symbol set, cokernel and HNF up to relabelling.
+Estimated effort for a full proof: more than a day (mostly item 1).
+
+## What changed in existing files
+* `SNFCert.lean`: five import lines added (`PresentedLattice`, `BC.Clean`, `BC.Declarative`, `BC.SideCondition`, `BC.SymbolFacts`); `SNFCert/Axioms.lean`: the matching imports and `#print axioms` lines.
+* Nothing in `SNFCert/BC/{Group,Char,Model}.lean`, `Presentation.lean`, `Checker.lean`, `Sparse/` was edited. No `REVIEW:` definition changed meaning, no existing statement changed.
+* New `REVIEW:`-marked definitions (for the student to read against spec §1): `Sym.conj/dropAt/diff/setAt/restrict`, `kernelOf`, `GTab.declC/declV/declB2eq/declB2a/declB2b/declRels`,
+  `GTab.declB2aP/declB2bP/declRelsP`. (Plus the non-`REVIEW` support: `genVec`, `interp`, `rowLattice`, `GTab.rawRows`, `ZHom`.)
+
+## Honest list of what is still trusted / unproved after C9
+1. The **symbol list** `T.symbols n` (and with it `subgroups`, `ysOf`, `chars`, `msets`, `generates`) is still code. C9 proves what the found subgroups/characters satisfy
+   (`subgroups_spec`, `symbol_spec`), not that the list is complete or that `ysOf`/`generates` implement "H ≤ Y ≤ Z_G(H)" / "β generates H^∨".
+2. **`colOf` hole** (C2 deviation 6): a relation that mentions a non-symbol silently loses that term. In the declarative form this is the convention `genVec s = 0` for a
+   non-symbol `s` (`interp_single`); it is not excluded. (`rowsInRangeOK` / `chunks_inRange` remain the checks, for the specific groups.)
+   Likewise `genVec` is the *first* occurrence of `s` in `syms`; `syms` having no repetition is not proved (the oracle comparison covers it for the tested groups).
+3. β is stored as a **sorted list** (`sortBy lexLt`); that this is a faithful representation of multisets (totality/antisymmetry of `lexLt`) is not proved.
+4. Independence of the enumeration order (T4), and the link spec = paper (the student's review) — unchanged.
+5. The new `REVIEW:` definitions are themselves statements to be read; they are shorter and quantified, but they are not "obviously" the paper's — the C8 list in §8 still applies.
+
+## Verification performed
+* Each new file: `lake env lean` clean (no errors; a few lint warnings about deprecated `if_pos`/`if_neg` and unused simp arguments remain), `#print axioms` of
+  `rowLattice_dropTrivialRows`, `BCModel.equivRaw`, `GTab.lattice_decl`, `BCModel.equivDecl`, `mem_charSpan_iff`, `side_condition_iff`, `subgroups_spec`, `BCModel.equivDeclP`
+  = `[propext, Classical.choice, Quot.sound]`; `grep` finds no `sorry`/`native_decide`/`axiom` in the new files.
+* Full `lake build`, heavy modules one at a time (see log below).
+
+## Log (container clock; wall-clock for the whole session was not measured separately)
+* Step 0 bootstrap OK. `5cdbf91` T1 (22:39), `86e438c` T2 (22:48), `194c399` T3 part 1 (22:58), `7de7086` T3 complete (23:05). The commit stamps are only
+  the times of the commits; the work before each includes several compile/fix rounds (typical fix loops: simp lemma names, `Fin`/`ℕ` index conversions, `ZMod` casts).
+* Dead ends: none that were abandoned. The first attempt at the `relB2` membership lemma rewrote `getD` inside `simp` and lost the `Fin` form; fixed by
+  rewriting `hc1/hc2 : getD = get` before `simp`. For T3 I first considered a purely list-level proof; going through `ZMod D` and cyclic-group counting was shorter.
