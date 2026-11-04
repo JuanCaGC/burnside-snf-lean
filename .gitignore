@@ -6,3 +6,5 @@
 /paper/*.aux
 /paper/*.log
 /experiments/*/vendor/
+/data/.cache/
+__pycache__/
