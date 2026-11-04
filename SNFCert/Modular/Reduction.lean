@@ -45,7 +45,11 @@ theorem reduction_surj (Q : Matrix (Fin n) (Fin d) K) (S : Matrix (Fin d) (Fin n
   intro u
   exact ⟨u ᵥ* S, by simp [Matrix.vecMul_vecMul, hSQ]⟩
 
-/-- **Reduction certificate, soundness.** -/
+/-- **Reduction certificate, soundness.**
+REVIEW: `Rk` = relation matrix reduced mod the prime; `Kⁿ ⧸ rowSpanK Rk` is `M ⊗ 𝔽_ℓ` (`M = Coker R`).  The three hypotheses
+`Rk * Q = 0`, `S * Q = 1`, `1 - Q * S = Z * Rk` say: `v ↦ v ᵥ* Q` kills the relations, is onto `K^d`, and has kernel exactly the
+relation space.  Conclusion: `M ⊗ 𝔽_ℓ` is explicitly `K^d`; `reductionEquiv_equivariant` says an action matrix `P` with
+`P * Q = Q * A` acts as `x ↦ Aᵀ *ᵥ x` (column convention). -/
 noncomputable def reductionEquiv (Rk : Matrix (Fin m) (Fin n) K) (Q : Matrix (Fin n) (Fin d) K)
     (S : Matrix (Fin d) (Fin n) K) (Z : Matrix (Fin n) (Fin m) K)
     (hRQ : Rk * Q = 0) (hSQ : S * Q = 1) (hker : (1 : Matrix (Fin n) (Fin n) K) - Q * S = Z * Rk) :

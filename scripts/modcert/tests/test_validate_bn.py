@@ -46,6 +46,12 @@ class TestJuliaReport(unittest.TestCase):
         bn, free, tors = invariants(7, 2, 2)
         self.assertEqual((free, dict(tors)), (159, {2: 3, 7: 3}))
 
+    def test_p11_p13_r2_n2(self):     # REPORT table: p=11: (Z/5)^5 x (Z/11)^5 x Z^855 ; p=13: (Z/7)^6 x (Z/13)^6 x Z^1602
+        _, free, tors = invariants(11, 2, 2)
+        self.assertEqual((free, dict(tors)), (855, {5: 5, 11: 5}))
+        _, free, tors = invariants(13, 2, 2)
+        self.assertEqual((free, dict(tors)), (1602, {7: 6, 13: 6}))
+
     def test_p2_r3_n3(self):          # REPORT: N = 28 generators, (Z/2)^8
         bn, free, tors = invariants(2, 3, 3)
         self.assertEqual(bn.N, 28)

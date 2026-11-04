@@ -173,3 +173,11 @@ AI-assisted; no `REVIEW:` definition was changed. Build the heavy modules one at
   definition (with `Θ₂`) for C3xC3, C2xC4, C2xC2, C2xC6 (n=2,3), and the values for C3xC3 (ℤ¹⁵, ℤ³) and C2xC4 (ℤ⁶×(ℤ/2)⁷, (ℤ/2)³) are exactly
   those computed by the Lean model in C8. So the sign of `Θ₂` is validated against Theorem 5.2 on groups where it matters.
   Still to be read by the student in the paper: the statement of (4.2) itself.
+
+## Task R6 (modular-representation certificates, prototype)
+Branch `claude/zealous-faraday-yqci35`; report `docs/reports/R6_modular_certificates.md`. Python in `scripts/modcert/` (own exact
+linear algebra over F_l, MeatAxe-style search, Norton and Steinberg certificates, 31 tests), data in `data/modcert/` (20 certificate
+files, all re-verified by `python3 -m scripts.modcert.check_all`), Lean in `SNFCert/Modular/` (Certificate A / chain / reduction
+soundness, Norton's criterion proved over any field, two generated instances; one root import line). AI-assisted; the student
+should read `bn.py` (the model, validated against the Julia REPORT but not proved equal to the paper's B_n) and the `REVIEW:`
+docstrings in `SNFCert/Modular/`. New finding: B_3(F_3^2) and B_4(F_3^3) reduce mod 3 to St (x) det, not St.

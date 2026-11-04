@@ -34,7 +34,11 @@ theorem colSpan_invariant {ρ : Matrix (Fin d) (Fin d) K} {B : Matrix (Fin d) (F
   refine ⟨X *ᵥ y, ?_⟩
   simp only [Matrix.mulVecLin_apply, Matrix.mulVec_mulVec, ← h]
 
-/-- the `j`-th member of the chain: the span of the columns of `T` whose block index is `< j`. -/
+/-- the `j`-th member of the chain: the span of the columns of `T` whose block index is `< j`.
+REVIEW: `T` is an invertible change of basis whose columns are grouped into consecutive blocks (`blk c` = block of column `c`);
+`chainSub T blk j` is the span of the first `j` blocks.  `chainSub_invariant` says: if `ρ * T = T * S` with `S` block *upper*
+triangular (`S r c = 0` when the block of `c` is below the block of `r`), each `chainSub T blk j` is `ρ`-stable (the lines
+`ρ_g B_i = B_i X_{g,i}` of Certificate B); `finrank_chainSub` says its dimension is the number of columns in the first `j` blocks. -/
 def chainSub (T : Matrix (Fin d) (Fin d) K) (blk : Fin d → ℕ) (j : ℕ) : Submodule K (Fin d → K) :=
   Submodule.span K (Set.range fun c : {c : Fin d // blk c < j} => fun r => T r c.1)
 

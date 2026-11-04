@@ -40,6 +40,13 @@ theorem stable_of_mem_adjoin (ρ : ι → Module.End K V) {a : Module.End K V}
   | add f g _ _ hf hg => intro x hx; simpa using W.add_mem (hf x hx) (hg x hx)
   | mul f g _ _ hf hg => intro x hx; exact hf _ (hg x hx)
 
+/-- **Norton's irreducibility criterion.**
+REVIEW: `V` finite-dimensional over a field `K`; `ρ i` the generators; `Stable ρ W` = `W` is invariant under all of them.
+`ha`: the test element `a` preserves every stable subspace (true for any polynomial in the `ρ i`, `stable_of_mem_adjoin`).
+`hkera`: `ker a` is the line `K ∙ v`; `hkerat`: `ker aᵀ` (`a.dualMap`) is the line `K ∙ w`.
+`hspin`: the only stable subspace containing `v` is `V`; `hspin'`: the only `ρᵀ`-stable subspace of `V*` containing `w` is `V*`.
+Conclusion: the only stable subspaces are `0` and `V`, i.e. `V` is an irreducible representation.
+(`Mathlib` has no Norton criterion; checked by grep for `Norton` / `MeatAxe` in `Mathlib/`.) -/
 theorem norton (ρ : ι → V →ₗ[K] V) (a : V →ₗ[K] V)
     (ha : ∀ W : Submodule K V, Stable ρ W → ∀ x ∈ W, a x ∈ W)
     (v : V) (hv0 : v ≠ 0) (hkera : LinearMap.ker a = Submodule.span K {v})

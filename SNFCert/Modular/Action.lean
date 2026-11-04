@@ -64,7 +64,15 @@ theorem actionMap_one (R : Matrix (Fin m) (Fin n) ℤ) :
   induction x using Submodule.Quotient.induction_on with
   | H v => simp
 
-/-- **Certificate A, soundness.**  If `P` and `Q` are mutually inverse and both preserve the relation lattice
+/-- **Certificate A, soundness.**
+REVIEW: read as follows.  `R` lists the relations of an abelian group `M = Coker R` (rows = relations).  `P` is the matrix of an
+endomorphism `v ↦ v ᵥ* P` of the free group `ℤⁿ` on the generators (for a group action, `P` = permutation matrix of the action on
+generators).  `R * P = X * R` (line 1) says every relation, after applying `P`, is an integer combination of relations, i.e. `P`
+maps the relation lattice into itself; same for `Q` (line 2).  `P * Q = 1 = Q * P` (lines 3-4) say `P`, `Q` are inverse.
+Conclusion: `P` induces an automorphism of `M`, acting on classes by `[v] ↦ [v ᵥ* P]` (`actionEquiv_mk`).
+Nothing says `R` is the relation matrix of `B_n(𝔽_p^r)`; that is the Python model `scripts/modcert/bn.py`.
+
+If `P` and `Q` are mutually inverse and both preserve the relation lattice
 (`R * P = X * R`, `R * Q = Y * R`), `P` induces an *automorphism* of `Coker R`. -/
 def actionEquiv {R : Matrix (Fin m) (Fin n) ℤ} {P Q : Matrix (Fin n) (Fin n) ℤ}
     {X Y : Matrix (Fin m) (Fin m) ℤ} (hP : R * P = X * R) (hQ : R * Q = Y * R)
