@@ -141,3 +141,6 @@ right-inverse lemma; then Theorem 2 applies.
   wrong generators and actually computed `BC_2(S_6)`; the Julia-side assertion against the paper's value caught it.
 - Plan and cloud tasks C1–C6: `docs/PLAN.md`, `tasks/`, `CLAUDE.md`, `docs/spec/bc_definition.md` (draft; the
   student must review the statements). AI assistance: all of this preparation was written by Claude (Sonnet 5.5).
+
+## Task C1 (sparse checker) — branch `claude/focused-edison-0hrzfk`
+Sparse list-based checker (`SNFCert/Sparse/`, `SNFCert/SparseInstances.lean`, `scripts/export_snf_sparse.py`); S₄ ≈ 0.4 s, S₆ ≈ 12 s in the kernel. Details, timings and the trusted-base list: `docs/reports/C1_fast_checker.md`.
