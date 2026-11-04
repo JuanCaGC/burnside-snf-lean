@@ -1,32 +1,36 @@
 $ python3 scripts/count_symbols.py S3 2
 S3 n=2: |G|=6 exponent D=6 #subgroups=6 #abelian(H!=1)=4 #symbols=11
    raw (C) rows = symbols*|G| = 66; distinct non-trivial (C) rows = 16; (V) rows <= 4; (B2) rows <= 6
+   joinStep rounds (known subgroups before round, closure calls): [(1, 4), (5, 16), (6, 16)]; closure calls total = 36; #cyclic reps = 5
+   dedup model: 36 non-trivial raw (C) rows, 298 row comparisons in `acc.contains` (estimate, C rows only)
    rows after dropTrivialRows <= 26  (upper bound: (B2)/(V) rows may coincide or normalise away)
-$ python3 scripts/count_symbols.py S3 3
-S3 n=3: |G|=6 exponent D=6 #subgroups=6 #abelian(H!=1)=4 #symbols=18
-   raw (C) rows = symbols*|G| = 108; distinct non-trivial (C) rows = 26; (V) rows <= 9; (B2) rows <= 27
-   rows after dropTrivialRows <= 62  (upper bound: (B2)/(V) rows may coincide or normalise away)
-$ python3 scripts/count_symbols.py C3 2
-C3 n=2: |G|=3 exponent D=3 #subgroups=2 #abelian(H!=1)=1 #symbols=5
-   raw (C) rows = symbols*|G| = 15; distinct non-trivial (C) rows = 0; (V) rows <= 1; (B2) rows <= 3
-   rows after dropTrivialRows <= 4  (upper bound: (B2)/(V) rows may coincide or normalise away)
-$ python3 scripts/count_symbols.py C2xS3 2
-C2xS3 n=2: |G|=12 exponent D=6 #subgroups=16 #abelian(H!=1)=12 #symbols=68
-   raw (C) rows = symbols*|G| = 816; distinct non-trivial (C) rows = 98; (V) rows <= 21; (B2) rows <= 44
-   rows after dropTrivialRows <= 163  (upper bound: (B2)/(V) rows may coincide or normalise away)
 $ python3 scripts/count_symbols.py S4 2
 S4 n=2: |G|=24 exponent D=12 #subgroups=30 #abelian(H!=1)=20 #symbols=107
    raw (C) rows = symbols*|G| = 2568; distinct non-trivial (C) rows = 442; (V) rows <= 34; (B2) rows <= 66
+   joinStep rounds (known subgroups before round, closure calls): [(1, 16), (17, 253), (30, 392)]; closure calls total = 661; #cyclic reps = 17
+   dedup model: 1992 non-trivial raw (C) rows, 459970 row comparisons in `acc.contains` (estimate, C rows only)
    rows after dropTrivialRows <= 542  (upper bound: (B2)/(V) rows may coincide or normalise away)
-$ python3 scripts/count_symbols.py S4 3
-S4 n=3: |G|=24 exponent D=12 #subgroups=30 #abelian(H!=1)=20 #symbols=205
-   raw (C) rows = symbols*|G| = 4920; distinct non-trivial (C) rows = 896; (V) rows <= 108; (B2) rows <= 360
-   rows after dropTrivialRows <= 1364  (upper bound: (B2)/(V) rows may coincide or normalise away)
+$ python3 scripts/count_symbols.py C2xS3 2
+C2xS3 n=2: |G|=12 exponent D=6 #subgroups=16 #abelian(H!=1)=12 #symbols=68
+   raw (C) rows = symbols*|G| = 816; distinct non-trivial (C) rows = 98; (V) rows <= 21; (B2) rows <= 44
+   joinStep rounds (known subgroups before round, closure calls): [(1, 9), (10, 79), (16, 107)]; closure calls total = 195; #cyclic reps = 10
+   dedup model: 432 non-trivial raw (C) rows, 21294 row comparisons in `acc.contains` (estimate, C rows only)
+   rows after dropTrivialRows <= 163  (upper bound: (B2)/(V) rows may coincide or normalise away)
 $ python3 scripts/count_symbols.py A5 2
 A5 n=2: |G|=60 exponent D=30 #subgroups=59 #abelian(H!=1)=36 #symbols=209
    raw (C) rows = symbols*|G| = 12540; distinct non-trivial (C) rows = 2752; (V) rows <= 52; (B2) rows <= 135
+   joinStep rounds (known subgroups before round, closure calls): [(1, 31), (32, 961), (59, 1641)]; closure calls total = 2633; #cyclic reps = 32
+   dedup model: 11580 non-trivial raw (C) rows, 16109738 row comparisons in `acc.contains` (estimate, C rows only)
    rows after dropTrivialRows <= 2939  (upper bound: (B2)/(V) rows may coincide or normalise away)
 $ python3 scripts/count_symbols.py S5 2
 S5 n=2: |G|=120 exponent D=60 #subgroups=156 #abelian(H!=1)=86 #symbols=749
    raw (C) rows = symbols*|G| = 89880; distinct non-trivial (C) rows = 14348; (V) rows <= 192; (B2) rows <= 500
+   joinStep rounds (known subgroups before round, closure calls): [(1, 66), (67, 4321), (156, 9561)]; closure calls total = 13948; #cyclic reps = 67
+   dedup model: 84840 non-trivial raw (C) rows, 618840566 row comparisons in `acc.contains` (estimate, C rows only)
    rows after dropTrivialRows <= 15040  (upper bound: (B2)/(V) rows may coincide or normalise away)
+$ python3 scripts/count_symbols.py A5 3
+A5 n=3: |G|=60 exponent D=30 #subgroups=59 #abelian(H!=1)=36 #symbols=434
+   raw (C) rows = symbols*|G| = 26040; distinct non-trivial (C) rows = 5692; (V) rows <= 180; (B2) rows <= 810
+   joinStep rounds (known subgroups before round, closure calls): [(1, 31), (32, 961), (59, 1641)]; closure calls total = 2633; #cyclic reps = 32
+   dedup model: 24060 non-trivial raw (C) rows, 69174050 row comparisons in `acc.contains` (estimate, C rows only)
+   rows after dropTrivialRows <= 6682  (upper bound: (B2)/(V) rows may coincide or normalise away)

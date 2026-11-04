@@ -49,14 +49,24 @@ def main(name, n):
         return frozenset(S)
     cyc = {closure([g]) for g in range(N)}
     subs = {frozenset([e])} | cyc
+    # replica of GTab.subgroups / joinStep: reps = one generator per cyclic subgroup; every known subgroup is joined with every
+    # rep not in it; the number of `closure` calls per round is what the kernel pays for (the `nw` theorems of the stage files)
+    rep_gens = []; seen_c = set()
+    for g in range(N):
+        c = closure([g])
+        if c not in seen_c: seen_c.add(c); rep_gens.append(g)
+    known = {frozenset([e]): [()]}          # subgroup -> generating tuple (first found)
+    rounds = []; known_sets = {frozenset([e])}
     while True:
-        new = {closure(list(a) + [x]) if False else frozenset() for a in []}
-        new = set()
-        for A in subs:
-            for C in cyc:
-                if not C <= A: new.add(closure(list(A) + list(C)))
-        if new <= subs: break
-        subs |= new
+        calls = 0; new = set()
+        for A in list(known_sets):
+            for g in rep_gens:
+                if g not in A:
+                    calls += 1; new.add(closure(list(A) + [g]))
+        before = len(known_sets); known_sets |= new
+        rounds.append((before, calls))
+        if len(known_sets) == before: break
+    subs = known_sets
     def order(x):
         k, c = 1, x
         while c != e: c = mul[c][x]; k += 1
@@ -123,6 +133,17 @@ def main(name, n):
             assert t in sset
             if t != s: seen.add((sset[s], sset[t]))
     crow = len(seen)
+    # dedup cost model: simulate `acc.contains r` over the (C) rows in the order of the symbols list (UNTRUSTED estimate:
+    # symbol order differs from Lean's, V/B2 rows ignored); compares = list positions scanned
+    acc = {}; compares = 0; nraw = 0
+    for s_ in symbols:
+        for g in range(N):
+            t = act(g, s_)
+            if t == s_: continue
+            nraw += 1
+            key = (sset[s_], sset[t])
+            if key in acc: compares += acc[key] + 1
+            else: compares += len(acc); acc[key] = len(acc)
     # (V): a row when b_i + b_j = 0 for some i<j ; (B2): one row per pair i<j (b_i==b_j: 1 row; else 1 row)
     v = b2 = 0
     for (Hs, Ys, beta) in symbols:
@@ -132,6 +153,8 @@ def main(name, n):
         if any(all((x + y) % D == 0 for x, y in zip(beta[i], beta[j])) for i, j in pairs): v += 1
     print(f"{name} n={n}: |G|={N} exponent D={D} #subgroups={len(subs)} #abelian(H!=1)={len(abel)} #symbols={len(symbols)}")
     print(f"   raw (C) rows = symbols*|G| = {len(symbols)*N}; distinct non-trivial (C) rows = {crow}; (V) rows <= {v}; (B2) rows <= {b2}")
+    print(f"   joinStep rounds (known subgroups before round, closure calls): {rounds}; closure calls total = {sum(c for _, c in rounds)}; #cyclic reps = {len(rep_gens)}")
+    print(f"   dedup model: {nraw} non-trivial raw (C) rows, {compares} row comparisons in `acc.contains` (estimate, C rows only)")
     print(f"   rows after dropTrivialRows <= {crow + v + b2}  (upper bound: (B2)/(V) rows may coincide or normalise away)")
 if __name__ == "__main__":
     main(sys.argv[1], int(sys.argv[2]))

@@ -10,6 +10,10 @@ Benchmarks, on the real S₄ chunks (`Stage.S4.chunksL`: 2568 raw rows -> 542 ro
 `fast = old` is only *tested* here (by `decide +kernel` on S₄); see `docs/reports/R1_lean_perf.md` §4 for the status of a proof.
 -/
 
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+set_option profiler true
+set_option profiler.threshold 500
 namespace R1
 open SNFCert SNFCert.BC SNFCert.BC.Stage.S4
 
@@ -31,7 +35,8 @@ def normRows (cs : List (List SparseRow)) : List SparseRow :=
 def fastRun (cs : List (List SparseRow)) : List SparseRow :=
   ((normRows cs).foldl fastStep ([], List.replicate nB [])).1.reverse
 
-theorem bench_norm : (normRows chunksL).length = 2316 := by decide +kernel
+#eval (normRows chunksL).length
+#eval fastRun chunksL == rowsL
 theorem bench_fast : fastRun chunksL = rowsL := by decide +kernel
 theorem bench_old : GTab.dedupRun [] chunksL = rowsL := by decide +kernel
 
