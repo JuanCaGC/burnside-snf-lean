@@ -61,3 +61,13 @@ lean_lib HexSmithTheory where srcDir := "vendor/hex-dev"
 lean_lib HexSmithTheoryTests where
   srcDir := "vendor/hex-dev"
   roots := #[`HexSmithTheory.Tests, `HexSmithTheory.QuickstartTests, `HexSmithTheory.LintTests]
+
+-- Our main-project sources, compiled read-only from the repository root into this scratch project's build dir.
+lean_lib SNFCert where
+  srcDir := "../.."
+  roots := #[`SNFCert.Core, `SNFCert.Torsion, `SNFCert.Checker, `SNFCert.Data.Snf, `SNFCert.Data.C2S3,
+    `SNFCert.Instances, `SNFCert.InstancesC2S3]
+
+-- Probe files (data, checks, `smith` runs, bridge).
+lean_lib HexProbe where
+  globs := #[.submodules `HexProbe]
