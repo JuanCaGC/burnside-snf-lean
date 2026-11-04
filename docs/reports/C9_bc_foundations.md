@@ -8,7 +8,7 @@ No existing `REVIEW:` definition was changed. New files import only `SNFCert.Pre
 |---|---|
 | T1 cleaning preserves the relation lattice | **done** |
 | T2 declarative relations | **done** (core theorem); see below |
-| T3 (B2) side condition | not started |
+| T3 (B2) side condition | per-character theorem done; symbol-level in progress |
 | T4 order independence | not started |
 
 ## T1 — `dropTrivialRows` does not change the lattice (done)
@@ -56,3 +56,17 @@ What T2 does *not* remove from the trusted reading (be honest about it):
 * a relation mentioning a non-symbol contributes its other terms (the `colOf` hole of C2/C8): in the declarative form this is the
   convention `genVec s = 0` for a non-symbol `s`. It is not excluded here;
 * β is stored as a sorted list (`sortBy lexLt`), the multiset convention is inside the helpers; `genVec` uses the first occurrence in `syms`.
+
+## T3 — the (B2) side condition (per-character theorem proved; see below for the symbol level)
+File `SNFCert/BC/SideCondition.lean`.
+
+**`mem_charSpan_iff`** (general, no group is fixed): for a table `T`, `D ≠ 0`, a duplicate-free list `H` closed under `T.mul`,
+and value lists `b, δ` with `T.isHom D H b = true`, `T.isHom D H δ = true`:
+`b ∈ charSpan D H [δ] ↔ ∀ x ∈ H, Chr.val H δ x = 0 → Chr.val H b x = 0`
+(= the model's "`b ∈ ⟨δ⟩`" ⇔ the paper's "`b|_{ker δ} = 0`").
+Proof structure: values are read as elements of `ZMod D` (`zc`); the pairs `(δ(x), b(x))` form an additive subgroup `Q` of `(ZMod D)²`
+(finite + closed under `+`, `addSubgroupOfAddClosed`); `zmod_graph` (cyclicity of subgroups of `ZMod D` and counting of
+`t`-torsion elements) gives `m` with `b(x) = m·δ(x)`; the order of `δ` is `|δ(H)| ≤ |H|` (Lagrange in the image subgroup), so
+`m % t ≤ |H|` and the `|H|` rounds of `charSpan` (`go_spec`, by induction on the fuel) reach `b`. The converse direction only uses that
+`charSpan` consists of multiples of `δ` (`charSpan_sound`).
+Axioms: `propext, Classical.choice, Quot.sound`.

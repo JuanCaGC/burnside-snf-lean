@@ -6,6 +6,7 @@ import SNFCert.BC.BC2C2S3
 import SNFCert.BC.BC2S4
 import SNFCert.BC.Clean
 import SNFCert.BC.Declarative
+import SNFCert.BC.SideCondition
 
 /-! Axiom audit: expected `propext, Classical.choice, Quot.sound` only. -/
 #print axioms SNFCert.coker_equiv_pi_zmod
@@ -46,3 +47,5 @@ import SNFCert.BC.Declarative
 #print axioms SNFCert.BC.BCModel.equivRaw
 #print axioms SNFCert.BC.GTab.lattice_decl
 #print axioms SNFCert.BC.BCModel.equivDecl
+#print axioms SNFCert.BC.mem_charSpan_iff
+#print axioms SNFCert.BC.zmod_graph
