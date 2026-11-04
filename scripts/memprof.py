@@ -57,6 +57,8 @@ while True:
     pk["hwm"] = max([pk["hwm"]] + [s.get("VmHWM", 0) for s in sts])
     time.sleep(0.2)
 g = lambda k: pk[k] / 1048576
-print(f"[memprof] rc={rc} wall={time.time()-t0:.1f}s peakRSS={g('rss'):.2f}GB peakAnon={g('anon'):.2f}GB "
+import resource as _r
+_u = _r.getrusage(_r.RUSAGE_CHILDREN)
+print(f"[memprof] rc={rc} wall={time.time()-t0:.1f}s cpu={_u.ru_utime+_u.ru_stime:.0f}s peakRSS={g('rss'):.2f}GB peakAnon={g('anon'):.2f}GB "
       f"peakFile={g('file'):.2f}GB maxHWM={g('hwm'):.2f}GB", file=sys.stderr)
 sys.exit(rc if isinstance(rc, int) else 124)
