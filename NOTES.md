@@ -5,7 +5,7 @@ All Lean work lives in this folder. `~/Groups` is read-only (nothing there was m
 
 ## Status: Phase 1 DONE (proofs); Phase 2 (end-to-end pipeline) mostly done for S_3, S_4
 `lake build` succeeds, no `sorry`; `SNFCert/Axioms.lean` prints only `propext, Classical.choice,
-Quot.sound` for Theorems 1-2, `Certificate.sound`, `S3_group`, `S4_group` (no `native_decide`).
+Quot.sound` for Theorems 1-2, `Certificate.sound`, `S3_group`, `S4_group`, `C2S3_group` (no `native_decide`).
 BC_2(C2 x S3) certificate DONE (see below). Not done: `freeRank_eq_sub_rank` (low priority), definition of BC_n(G) in Lean.
 
 ## Setup
@@ -14,7 +14,7 @@ BC_2(C2 x S3) certificate DONE (see below). Not done: `freeRank_eq_sub_rank` (lo
 - Note: running `lean --version` outside a project made elan download toolchain v4.35.0
   (the `stable` default) automatically; nothing else was installed.
 
-## What is proved / checked so far (`lake build` OK, no `sorry` outside `Experiments/`)
+## Phase 0 results (historical; `Toy.lean` and `Spike/` are NOT built by `lake build`, which only builds modules reachable from `SNFCert.lean`)
 - `SNFCert/Toy.lean`: for A = [[2,4],[6,8]], U = [[1,0],[3,-1]], V = [[1,-2],[0,1]]:
   `U*A*V = diag(2,4)` (`decide +kernel`), `det U = -1`, `det V = 1`, and
   `toyEquiv : (Fin 2 → ℤ) ⧸ rowSpan A ≃+ Π i, ZMod |d i|`. Proof mechanism (this is the
@@ -28,8 +28,8 @@ BC_2(C2 x S3) certificate DONE (see below). Not done: `freeRank_eq_sub_rank` (lo
 - `SNFCert/Spike/Checks.lean`: the real S_3 (10×7) and S_4 (54×32) certificates satisfy a
   list-based Boolean checker (`U*A*V = D`, `U*Uinv = 1`, `V*Vinv = 1`) by `decide +kernel`;
   axioms: only `propext, Classical.choice, Quot.sound`.
-- NOT yet proved: that the Boolean `check` implies the matrix statements (soundness), that D is
-  diagonal with a divisibility chain, and the general theorem. These are Phase 1.
+- Historical: at the end of Phase 0 the soundness of the checker and the general theorem were not yet proved.
+  They are now (Phase 1: `Certificate.sound`, Theorems 1-2; see the sections below).
 
 ## Timings (this machine, includes ~4 s start-up/import; `SNFCert/Spike/Experiments/`)
 | check | S_3 (10×7) | S_4 (54×32) |
@@ -98,8 +98,10 @@ reindexed by `filterEquiv` to `Fin freeRank`); among nonzero ones drop `|d_j| = 
 Soundness. `check = true` gives the hypotheses (`check_spec`) by `decide_eq_true_eq` and the
 right-inverse lemma; then Theorem 2 applies.
 
-## Timings (full `lake build` after changes ≈ 2 min; `Instances.lean` ≈ 105 s, dominated by the two
-`decide +kernel` checks on Matrix equality of the S_4 data and the invariants)
+## Timings of the full `lake build`
+≈ 2 min on the author's Mac (`Instances.lean` ≈ 105 s); **4 min 04 s on a 4-core / 16 GB cloud machine**
+(`Instances.lean` 213 s), where `Instances.lean` needs ≈ 7-10 GB of RAM: never run two builds at once there
+(OOM-killed in the C5 audit). Dominated by the `decide +kernel` checks on Matrix equality of the S_4 data.
 
 ## AI-assisted parts (course requirement)
 - Phase 0 and Phase 1 (all Lean proofs, exporter, spec lemmas) written by Claude (Sonnet 5.5) from the
@@ -127,7 +129,7 @@ right-inverse lemma; then Theorem 2 applies.
   This is exactly the gap "A matches Theorem 5.2 / the intended group" that the proofs do not cover.
 - Performance: one `decide +kernel` for `check = true` took 318 s on C2xS3; proving the four conjuncts
   separately and assembling takes 57 s for the whole file (also applied to S_3, S_4). Full `lake build`
-  ≈ 2 min.
+  ≈ 2 min on the Mac, ≈ 4 min on the cloud machine (see the timings section).
 
 ## 2026-11-04: professor's feedback, hex review, cloud-task kit
 - Feedback (paraphrased by the student): put the group↔matrix connection in Lean ("given a group and matrices,
@@ -141,3 +143,10 @@ right-inverse lemma; then Theorem 2 applies.
   wrong generators and actually computed `BC_2(S_6)`; the Julia-side assertion against the paper's value caught it.
 - Plan and cloud tasks C1–C6: `docs/PLAN.md`, `tasks/`, `CLAUDE.md`, `docs/spec/bc_definition.md` (draft; the
   student must review the statements). AI assistance: all of this preparation was written by Claude (Sonnet 5.5).
+
+## C5 audit (branch `claude/fervent-lamport-g604j9`)
+- Independent red-team audit: `docs/reports/C5_audit.md` (findings, trust base, what is not proved).
+- New: `SNFCert/NegativeTests.lean` (corrupted S₃ certificates are rejected; edge cases; imported by the root),
+  `scripts/audit_reparse.py` (independent re-parse of `Data/*.lean` vs `certs/*.txt`).
+- Open items from the audit: S₃/S₄ source `snf_certificates.txt` is not in the repo (cannot re-compare `Data/Snf.lean`);
+  no Lean link between `A` and `BC_n(G)`; several stale sentences listed in §7 of the report.
