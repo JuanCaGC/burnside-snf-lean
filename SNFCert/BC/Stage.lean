@@ -105,6 +105,32 @@ theorem flatMap_stage {α β : Type} (f : α → List β) :
   | [], _ :: _, h => by cases h
   | _ :: _, [], h => by cases h
 
+
+/-! ## One `joinStep`, piece by piece (bounds the kernel's working set to one subgroup at a time) -/
+
+/-- The new subgroups that `joinStep` derives from the known subgroup `p`. -/
+def newOf (T : GTab) (reps : List ℕ) (p : GSub) : List GSub :=
+  reps.filterMap fun c =>
+    if p.2.contains c then none else some (p.1 ++ [c], T.closure (p.1 ++ [c]))
+
+/-- What `joinStep` does with the list `S ++ new`: sort lexicographically and drop repetitions. -/
+def joinFinish (l : List GSub) : List GSub :=
+  GTab.joinStep.dedup (l.foldr (fun p acc => insertBy (fun a b => lexLt a.2 b.2) p acc) [])
+
+theorem joinStep_eq (T : GTab) (reps : List ℕ) (S : List GSub) :
+    T.joinStep reps S = joinFinish (S ++ S.flatMap (newOf T reps)) := rfl
+
+theorem joinStep_stage {T : GTab} {reps : List ℕ} {S S' : List GSub} {cs : List (List GSub)}
+    (hc : List.Forall₂ (fun p c => newOf T reps p = c) S cs) (h : joinFinish (S ++ cs.flatten) = S') :
+    T.joinStep reps S = S' := by
+  rw [joinStep_eq, flatMap_stage _ _ _ hc, h]
+
+theorem joinStep_length_stage {T : GTab} {reps : List ℕ} {S : List GSub} {cs : List (List GSub)}
+    (hc : List.Forall₂ (fun p c => newOf T reps p = c) S cs)
+    (h : ((joinFinish (S ++ cs.flatten)).length == S.length) = true) :
+    ((T.joinStep reps S).length == S.length) = true := by
+  rw [joinStep_eq, flatMap_stage _ _ _ hc]; exact h
+
 /-! ## Relations -/
 
 /-- The relations contributed by one symbol: (C), (V), (B2). -/

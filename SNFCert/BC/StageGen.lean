@@ -79,13 +79,29 @@ def gen (grp : String) (n : ℕ) (enumName : String) (T : GTab) : IO Unit := do
   out s!"  GTab.ext' (by decide +kernel) (by decide +kernel)"
   out ""
   out s!"def reps : List ℕ := {fN reps}"
-  out s!"def S1 : List GTab.GSub :=\n  {fGSub S1}"
-  out s!"def S2 : List GTab.GSub :=\n  {fGSub S2}"
   out s!"def subsL : List (List ℕ) :=\n  {fNN subs}"
   out "theorem reps_eq : T.cyclicReps = reps := by decide +kernel"
-  out "theorem step1 : T.joinStep reps [([], [T.one])] = S1 := by decide +kernel"
-  out "theorem step2 : T.joinStep reps S1 = S2 := by decide +kernel"
-  out "theorem step3 : ((T.joinStep reps S2).length == S2.length) = true := by decide +kernel"
+  -- the three rounds of the subgroup enumeration, one theorem per known subgroup and round
+  out "def G0_0 : GTab.GSub := ([], [T.one])"
+  out "def S0 : List GTab.GSub := [G0_0]"
+  let rounds : List (ℕ × List GTab.GSub × List GTab.GSub) := [(1, S0, S1), (2, S1, S2), (3, S2, S3)]
+  for (r, prev, next) in rounds do
+    let q := r - 1
+    for (p, i) in prev.zip (List.range prev.length) do
+      out s!"def nw{r}_{i} : List GTab.GSub :=\n  {fGSub (GTab.newOf T reps p)}"
+      out s!"theorem nw{r}_{i}_eq : GTab.newOf T reps G{q}_{i} = nw{r}_{i} := by decide +kernel"
+    out s!"def nws{r} : List (List GTab.GSub) := {names s!"nw{r}_" prev.length}"
+    out s!"theorem nws{r}_eq : List.Forall₂ (fun p c => GTab.newOf T reps p = c) S{q} nws{r} :="
+    out s!"  {consChain s!"nw{r}_" "_eq" prev.length}"
+    if r < 3 then
+      for (g, i) in next.zip (List.range next.length) do
+        out s!"def G{r}_{i} : GTab.GSub := ({fN g.1}, {fN g.2})"
+      out s!"def S{r} : List GTab.GSub := {names s!"G{r}_" next.length}"
+      out s!"theorem step{r} : T.joinStep reps S{q} = S{r} :="
+      out s!"  GTab.joinStep_stage nws{r}_eq (by decide +kernel)"
+    else
+      out s!"theorem step{r} : ((T.joinStep reps S{q}).length == S{q}.length) = true :="
+      out s!"  GTab.joinStep_length_stage nws{r}_eq (by decide +kernel)"
   out s!"theorem subgroups_eq : T.subgroups = subsL :="
   out s!"  GTab.subgroups_stage (f := {T.size - 3}) (by decide +kernel) reps_eq step1 step2 step3 (by decide +kernel) (by decide +kernel) |>.trans (by decide +kernel)"
   out ""
@@ -130,9 +146,14 @@ def gen (grp : String) (n : ℕ) (enumName : String) (T : GTab) : IO Unit := do
     out s!"def c{j} : List SparseRow :=\n  {fRows c}"
   for j in List.range k do
     out s!"theorem c{j}_eq : GTab.chunk T {D} symsAll sym{j} = c{j} := by decide +kernel"
+  out s!"def chunksL : List (List SparseRow) := {names "c" k}"
+  out s!"theorem chunks_eq : List.Forall₂ (fun s c => GTab.chunk T {D} symsAll s = c) symsAll chunksL :="
+  out s!"  {consChain "c" "_eq" k}"
   out s!"def rowsL : List SparseRow :=\n  {fRows rows}"
   out s!"theorem rows_eq : T.relationRows {n} = rowsL :="
-  out s!"  GTab.relationRows_stage symbols_eq exp_eq {consChain "c" "_eq" k} (by decide +kernel)"
+  out s!"  GTab.relationRows_stage symbols_eq exp_eq chunks_eq (by decide +kernel)"
+  out s!"/-- No lookup `colOf` failed: all columns of the *raw* rows (before normalisation) are below `#symbols`. -/"
+  out s!"theorem chunks_inRange : chunksL.all (fun c => c.all (SparseRow.inRange {k})) = true := by decide +kernel"
   out s!"theorem rows_length : rowsL.length = {rows.length} := by decide +kernel"
   out ""
   out s!"end SNFCert.BC.Stage.{grp}"
