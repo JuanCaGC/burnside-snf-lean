@@ -24,6 +24,9 @@ Paper: arXiv:2112.12801 §2 (Möbius inversion) and its use in §5 (Theorem 5.2)
    (the lattice is the subgroup lattice of a finite group; the paper takes it abelian, but the
    statement and the proof do not use that).
 
+3. `mu_map` : `μ` only depends on the interval (needed to compare the Möbius function of the poset `𝓗`
+   of abelian subgroups, of the poset of symbols, and of the subgroup lattice of an abelian group).
+
 Nothing here is a `REVIEW:` definition: `psi`/`phi` are only the coordinate form of the paper's `Ψ`/`Φ`
 on the free module on a poset (not yet on symbols `SC_n(G)`).
 -/
@@ -174,9 +177,51 @@ theorem lemma_2_1 [Fintype (Subgroup G)] {H' H'' : Subgroup G} (_h : H'' ≤ H')
 
 end Subgroups
 
+/-! ## 4. `μ` depends only on the interval -/
+
+section Interval
+
+variable {α β : Type*} [PartialOrder α] [PartialOrder β] [LocallyFiniteOrder α]
+  [LocallyFiniteOrder β] [DecidableEq α] [DecidableEq β]
+
+/-- **The Möbius function depends only on the interval.**  If the order embedding `e : α ↪o β` maps
+every interval `[a, b]` of `α` onto the interval `[e a, e b]` of `β`, then `μ_β(e a, e b) = μ_α(a, b)`.
+
+This is the (unstated) step in the proof of Theorem 5.2 of the paper: "`μ(H',H)` equals the
+corresponding value of the Möbius function of the subgroup lattice of the abelian group `H`", and in
+§5.4: "the intervals of the poset of symbols are isomorphic to intervals of `𝓗`". -/
+theorem mu_map (e : α ↪o β)
+    (he : ∀ a b, Finset.Icc (e a) (e b) = (Finset.Icc a b).map e.toEmbedding) (a b : α) :
+    mu ℤ (e a) (e b) = mu ℤ a b := by
+  suffices H : ∀ n, ∀ b, (Finset.Icc a b).card = n → mu ℤ (e a) (e b) = mu ℤ a b from H _ b rfl
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    intro b h
+    rw [mu_apply, mu_apply]
+    by_cases hab : a = b
+    · subst hab; simp
+    · have hne : e a ≠ e b := fun h => hab (e.injective h)
+      simp only [hab, hne, ite_false]
+      congr 1
+      have hIco : Finset.Ico (e a) (e b) = (Finset.Ico a b).map e.toEmbedding := by
+        rw [← Finset.Icc_erase_right, ← Finset.Icc_erase_right, he, Finset.map_erase]
+        rfl
+      rw [hIco, Finset.sum_map]
+      refine Finset.sum_congr rfl fun x hx => ?_
+      have hx' := Finset.mem_Ico.1 hx
+      have hlt : (Finset.Icc a x).card < n := by
+        rw [← h]
+        exact Finset.card_lt_card
+          (Finset.Icc_ssubset_Icc_right (hx'.1.trans hx'.2.le) le_rfl hx'.2)
+      exact ih _ hlt x rfl
+
+end Interval
+
 end SNFCert.Roadmap
 
 #print axioms SNFCert.Roadmap.phi_psi
 #print axioms SNFCert.Roadmap.psi_phi
 #print axioms SNFCert.Roadmap.weisner_inf
 #print axioms SNFCert.Roadmap.lemma_2_1
+#print axioms SNFCert.Roadmap.mu_map
