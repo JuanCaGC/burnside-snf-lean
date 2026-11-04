@@ -1,0 +1,9 @@
+p= 5  B_2: rank   2 tors 0                      | B_3: rank   0 tors 0                      | g(X1)=  0  rank B3==g: True  rank B2==g+(p-1)/2: True  tors B3==tors B2: True
+p= 7  B_2: rank   3 tors Z/2                    | B_3: rank   0 tors Z/2                    | g(X1)=  0  rank B3==g: True  rank B2==g+(p-1)/2: True  tors B3==tors B2: True
+p=11  B_2: rank   6 tors Z/5                    | B_3: rank   1 tors Z/5                    | g(X1)=  1  rank B3==g: True  rank B2==g+(p-1)/2: True  tors B3==tors B2: True
+p=13  B_2: rank   8 tors Z/7                    | B_3: rank   2 tors Z/7                    | g(X1)=  2  rank B3==g: True  rank B2==g+(p-1)/2: True  tors B3==tors B2: True
+p=17  B_2: rank  13 tors Z/24                   | B_3: rank   5 tors Z/24                   | g(X1)=  5  rank B3==g: True  rank B2==g+(p-1)/2: True  tors B3==tors B2: True
+p=19  B_2: rank  16 tors Z/15                   | B_3: rank   7 tors Z/15                   | g(X1)=  7  rank B3==g: True  rank B2==g+(p-1)/2: True  tors B3==tors B2: True
+p=23  B_2: rank  23 tors Z/22                   | B_3: rank  12 tors Z/22                   | g(X1)= 12  rank B3==g: True  rank B2==g+(p-1)/2: True  tors B3==tors B2: True
+p=29  B_2: rank  36 tors Z/35                   | B_3: rank  22 tors Z/70                   | g(X1)= 22  rank B3==g: True  rank B2==g+(p-1)/2: True  tors B3==tors B2: False
+p=31  B_2: rank  41 tors (Z/2)^2 x Z/40         | B_3: rank  26 tors (Z/2)^2 x Z/40         | g(X1)= 26  rank B3==g: True  rank B2==g+(p-1)/2: True  tors B3==tors B2: True

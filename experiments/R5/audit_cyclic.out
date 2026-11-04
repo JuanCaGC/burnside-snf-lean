@@ -1,0 +1,10 @@
+BC_2(C3): 5 symbols, coker = Z
+BC_3(C3): 9 symbols, coker = 0
+BC_2(C5): 14 symbols, coker = Z^2
+BC_3(C5): 34 symbols, coker = 0
+BC_2(C7): 27 symbols, coker = Z^3 x Z/2
+BC_3(C7): 83 symbols, coker = Z/2
+BC_2(C11): 65 symbols, coker = Z^6 x Z/5
+BC_3(C11): 285 symbols, coker = Z x Z/5
+BC_2(C13): 90 symbols, coker = Z^8 x Z/7
+BC_3(C13): 454 symbols, coker = Z^2 x Z/7
