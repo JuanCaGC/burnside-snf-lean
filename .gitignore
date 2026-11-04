@@ -6,3 +6,10 @@
 /paper/*.aux
 /paper/*.log
 /experiments/*/vendor/
+/paper/*.fdb_latexmk
+/paper/*.fls
+/paper/*.out
+/paper/*.toc
+/paper/*.bbl
+/paper/*.blg
+/paper/*.pdf

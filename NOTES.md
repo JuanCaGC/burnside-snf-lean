@@ -173,3 +173,7 @@ AI-assisted; no `REVIEW:` definition was changed. Build the heavy modules one at
   definition (with `Θ₂`) for C3xC3, C2xC4, C2xC2, C2xC6 (n=2,3), and the values for C3xC3 (ℤ¹⁵, ℤ³) and C2xC4 (ℤ⁶×(ℤ/2)⁷, (ℤ/2)³) are exactly
   those computed by the Lean model in C8. So the sign of `Θ₂` is validated against Theorem 5.2 on groups where it matters.
   Still to be read by the student in the paper: the statement of (4.2) itself.
+
+## Task C6 (branch `claude/jolly-davinci-6qneqx`, report `docs/reports/C6_writeup_draft.md`)
+First LaTeX draft of the write-up: `paper/writeup.tex` (+ `paper/Makefile`, `make -C paper`), 10 pages, 17 `\todo` marks, trust section with two layers
+and the list of what is not proved. AI-written skeleton: the student rewrites it. `scripts/check_tex_names.py` checks that every cited Lean name exists.

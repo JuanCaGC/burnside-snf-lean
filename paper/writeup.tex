@@ -1,0 +1,460 @@
+% =====================================================================================================
+% DRAFT SKELETON.  Written by an AI assistant (Claude) as task C6 of this repository, from the repository
+% as of 2026-11-04 (master after the merges of C1, C2, C3, C5, C7, C8).  The student rewrites it in their
+% own words.  Every red [TODO: ...] marks something uncertain, unverified or unfinished.  Every
+% mathematical claim points to a Lean declaration (typewriter font, namespace SNFCert) or to a file/report.
+% Build:  make -C paper      (needs latexmk + a LaTeX distribution)
+% =====================================================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.95in,bottom=0.95in,left=1in,right=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{url}
+\usepackage{seqsplit}
+\urlstyle{tt}
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\do\.\do\_\do\-\do\*}
+\makeatother
+\Urlmuskip=0mu plus 1mu
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+
+% --- macros -----------------------------------------------------------------------------------------
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\DeclareRobustCommand{\lean}[1]{\texttt{\expandafter\seqsplit\expandafter{\detokenize{#1}}}}          % a Lean declaration or a repository path (breakable, verbatim-like)
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\BC}{\mathrm{BC}}
+\newcommand{\SC}{\mathrm{SC}}
+\newcommand{\Coker}{\operatorname{Coker}}
+\newcommand{\rs}{\operatorname{rowspan}}
+\newcommand{\Hdual}{H^{\vee}}
+\newcommand{\eqv}{\ensuremath{\simeq}\texttt{+}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{Checking Smith normal form certificates for combinatorial Burnside groups in Lean~4\\[2pt]
+\large \textcolor{red}{DRAFT skeleton --- to be rewritten by the author}}
+\author{Juan Camilo Gonz\'alez C.\\ \small NYU Courant, MATH-GA 2650}
+\date{Draft of \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+For a finite group $G$, the combinatorial Burnside group $\BC_n(G)$ of Tschinkel--Yang--Zhang \cite{TYZ} is a
+finitely presented abelian group, so its structure is the Smith normal form of an integer relation matrix.
+We formalise in Lean~4/Mathlib (i)~the statement that a Smith certificate $UAV=D$ determines
+$\Z^n/\rs(A)\cong \Z^{r}\times\prod_i \Z/d_i$, (ii)~a certificate checker with its soundness theorem, dense and
+sparse, (iii)~eight real certificates produced by an untrusted Julia/OSCAR run, and (iv)~a definition of
+$\BC_n(G)$ \emph{inside Lean}, from which we prove $\BC_2(S_3)\cong\Z/2$, $\BC_2(C_2\times S_3)\cong(\Z/2)^5\times\Z/4$ and
+$\BC_2(S_4)\cong(\Z/2)^3$.
+The paper's main point is the section on trust: the cokernel layer is small and kernel-checked; the
+definition layer is only as good as a human reading of the paper, supported by agreement with two independent
+implementations.
+\todo{rewrite the abstract once the final results are fixed (Dec 9)}
+\end{abstract}
+
+% =====================================================================================================
+\section{Introduction and the problem}
+\label{sec:intro}
+
+\paragraph{The groups.}
+Let $G$ be a finite group and $n\ge1$.
+For an abelian subgroup $H\le G$ write $\Hdual=\mathrm{Hom}(H,\mathbb{C}^\times)$.
+We use the \emph{direct} definition of $\BC_n(G)$ from \S4 of \cite{TYZ} (after Kresch--Tschinkel \cite{KT}),
+transcribed in \lean{docs/spec/bc_definition.md}, \S1.
+\begin{itemize}
+\item A \emph{symbol} is a triple $(H,Y,\beta)$ with $H\le G$ abelian and $H\ne1$; $Y$ a subgroup with
+  $H\le Y\le Z_G(H)$; and $\beta=(b_1,\dots,b_r)$ a \emph{multiset} with $1\le r\le n$, all $b_i\in\Hdual\setminus\{0\}$,
+  and the $b_i$ generating $\Hdual$.
+  $\SC_n(G)$ is the free abelian group on the symbols.
+\item $\BC_n(G)=\SC_n(G)/\langle\text{relations}\rangle$ where the relations are
+  \begin{description}[leftmargin=1.2em,itemsep=1pt]
+  \item[(C)] $(H,Y,\beta)=(gHg^{-1},gYg^{-1},\beta^g)$ for every $g\in G$, with $b^g(h')=b(g^{-1}h'g)$;
+  \item[(V)] $(H,Y,\beta)=0$ if $b_i+b_j=0$ for two different \emph{positions} $i\ne j$;
+  \item[(B2)] for every pair of positions $i<j$: if $b_i=b_j$ then $(H,Y,\beta)=(H,Y,\beta\setminus\{b_j\})$ (paper (4.1));
+    otherwise, with $\delta=b_i-b_j$, $\beta_1=\beta[b_i:=\delta]$, $\beta_2=\beta[b_j:=-\delta]$ and $\bar H=\ker\delta$:
+    $(H,Y,\beta)=(H,Y,\beta_1)+(H,Y,\beta_2)$ if some $b_k\in\langle\delta\rangle$, and
+    $(H,Y,\beta)=(H,Y,\beta_1)+(H,Y,\beta_2)+(\bar H,Y,\beta|_{\bar H})$ otherwise (the ``$\Theta_2$ term'', paper (4.2)).
+  \end{description}
+\end{itemize}
+\todo{restate this definition in the author's words and check it against \S4 of arXiv:2112.12801, in particular the
+indices and signs of $\beta_1,\beta_2$, the sign of the $\Theta_2$ term, the wording of (V) (positions vs.\ values),
+and that the paper's $\BC_n$ is this direct quotient and not the Möbius-inverted presentation of its Theorem~5.2. None
+of this has been checked against the paper by any tool; see \S\ref{sec:trust}.}
+
+\paragraph{Why Smith normal form.}
+The relations are integer combinations of the symbols, so $\BC_n(G)\cong\Z^s/\rs(A)$ for an integer matrix
+$A$ with one column per symbol and one row per relation. For $S_3$ and $n=2$ there are $11$ symbols; for $S_4$, $107$.
+The structure of such a group is read off a Smith normal form $UAV=D$.
+
+\paragraph{``Julia searches, Lean certifies.''}
+Computing $U,V,D$ is hard to verify but easy to \emph{check}. The pipeline of this project is
+\begin{center}\small
+\fbox{Julia/OSCAR} $\longrightarrow$ \lean{certs/*.txt} $\longrightarrow$ \fbox{exporter \lean{scripts/export_snf*.py}}\\[2pt]
+$\longrightarrow$ \lean{SNFCert/Data/*.lean} $\longrightarrow$ \fbox{Lean kernel check}
+\end{center}
+(the kernel checks $UAV=D$, $UU^{-1}=1$, $VV^{-1}=1$, $D$ diagonal),
+where the first two boxes are \emph{untrusted}: a wrong $U$ or $V$ makes the kernel check fail; it cannot make a false
+theorem. Julia and OSCAR (the public repository \texttt{JuanCaGC/combinatorial-burnside-groups}, commit \texttt{055d1b5},
+file \texttt{bc/BurnsideC.jl}) are not run in the Lean build; their output is stored in \lean{certs/}.
+\todo{say who wrote the Julia code (the author? with AI help?) and which presentation it implements (Theorem~5.2 of
+\cite{TYZ}, according to \lean{NOTES.md} and \lean{docs/reports/C5_audit.md}, \S8(b)); this was not re-verified here.}
+
+\paragraph{Contributions and roadmap.}
+\S\ref{sec:proved}: the cokernel theorems (\lean{SNFCert.cokerEquivPiZMod}, \lean{SNFCert.cokerEquivFreeTorsion}) and two certificate checkers with soundness
+(\lean{SNFCert.Certificate.sound}, \lean{SNFCert.Sparse.SparseCertificate.sound}).
+\S\ref{sec:certs}: eight real certificates ($S_3$ to $S_6$; the sparse checker does $S_6$, $591\times259$, in about 12~s).
+\S\ref{sec:model}: $\BC_n(G)$ defined in Lean (\lean{SNFCert.BC.BCModel}) and three theorems proved from it.
+\S\ref{sec:trust}: exactly what is trusted, checked, and not checked. \S\ref{sec:related}--\ref{sec:concl}: related work (including the Lean FRO \texttt{hex}), future work, AI assistance.
+
+% =====================================================================================================
+\section{What is proved: the cokernel theorems and the checkers}
+\label{sec:proved}
+
+\paragraph{Conventions.}
+$A\in\Z^{m\times n}$; the \emph{rows} are the relations among $n$ generators.
+$\rs(A)=\{xA: x\in\Z^m\}\subseteq\Z^n$ and $\Coker A=\Z^n/\rs(A)$. In Lean (\lean{SNFCert/Core.lean}):
+\lean{SNFCert.rowSpan}\texttt{ A} is \texttt{LinearMap.range A.vecMulLinear} and \lean{SNFCert.Coker}\texttt{ A} is
+\texttt{(Fin n -> Z) / rowSpan A}. There is no transposition anywhere in Lean (the Julia side works with $\operatorname{coker}(A^{T})$).
+$D\in\Z^{m\times n}$ is \emph{diagonal} (\lean{SNFCert.IsDiagRect}) if $D_{ij}=0$ for $i\ne j$, with $m\ne n$ allowed.
+Put $d_j=D_{jj}$ for $j<m$ and $d_j=0$ for $m\le j<n$ (\lean{SNFCert.diagEntry}),
+$\mathrm{freeRank}(d)=\#\{j:d_j=0\}$ (\lean{SNFCert.freeRank}) and
+$\mathrm{tors}(d)=[\,|d_j| : |d_j|>1\,]$ in index order (\lean{SNFCert.torsionInvariants}).
+
+\begin{theorem}[\lean{SNFCert.cokerEquivPiZMod}]
+\label{thm:1}
+If $U\in\Z^{m\times m}$ and $V\in\Z^{n\times n}$ have unit determinant, $UAV=D$ and $D$ is diagonal, then
+$\Z^n/\rs(A)\ \cong\ \prod_{j<n}\Z/|d_j|$ as abelian groups ($\Z/0=\Z$). (Statement form: \lean{SNFCert.coker_equiv_pi_zmod}.)
+\end{theorem}
+
+\begin{theorem}[\lean{SNFCert.cokerEquivFreeTorsion}]
+\label{thm:2}
+Under the same hypotheses, $\Z^n/\rs(A)\cong \Z^{\mathrm{freeRank}(d)}\times\prod_{i<\ell}\Z/t_i$ where $(t_0,\dots,t_{\ell-1})=\mathrm{tors}(d)$. (Statement form: \lean{SNFCert.coker_equiv_free_prod_torsion}.)
+\end{theorem}
+
+\paragraph{Proof of Theorem~\ref{thm:1} (the five steps of \lean{SNFCert/Core.lean}).}
+\begin{enumerate}[label=(\alph*)]
+\item For unimodular $P$, $\rs(PB)=\rs(B)$: $xPB$ reaches $x'B$ with $x'=xP^{-1}$ (\lean{SNFCert.rowSpan_mul_left}).
+\item $\rs(BQ)=\rs(B)\cdot Q$, the image of $\rs(B)$ under $x\mapsto xQ$ (\lean{SNFCert.rowSpan_mul_right}).
+\item For unimodular $V$ the map $x\mapsto xV$ is a linear automorphism of $\Z^n$ (\lean{SNFCert.vecMulEquiv}); it carries $\rs(A)$
+  onto $\rs(AV)=\rs(UAV)=\rs(D)$ by (b) and (a). Mathlib's \lean{Submodule.Quotient.equiv} transports the quotient.
+\item For rectangular diagonal $D$, $(xD)_j=x_jd_j$ (and $0$ beyond row $m$), hence $\rs(D)=\prod_j d_j\Z$
+  (\lean{SNFCert.vecMul_diag}, \lean{SNFCert.rowSpan_diag}); this is the only place where $m\ne n$ matters.
+\item \lean{Submodule.quotientPi} and \lean{Int.quotientSpanEquivZMod} give $\prod_j\Z/|d_j|$.
+\end{enumerate}
+
+\paragraph{Proof of Theorem~\ref{thm:2}.}
+Pure index bookkeeping, no new mathematics (\lean{SNFCert/Torsion.lean}): split the product by the predicate $d_j=0$
+(\lean{SNFCert.addPiSubtypeProd}); the zero part is $\prod\Z$ (\texttt{ZMod 0} is $\Z$, \lean{SNFCert.zmodZeroEquiv}) reindexed along the
+filtered list to $\mathrm{Fin}(\mathrm{freeRank})\to\Z$ (\lean{SNFCert.freePart}, \lean{SNFCert.filterEquiv});
+among the nonzero entries drop the factors $\Z/1=0$ (\lean{SNFCert.addPiDropTrivial}, \lean{SNFCert.torsionPartIdx}) and reindex the rest by
+\texttt{Fin (torsionInvariants d).length} (\lean{SNFCert.torsionPartFin}); assembled in \lean{SNFCert.piZModEquivFreeTorsion}.
+
+\begin{remark}
+(i) The divisibility chain $d_0\mid d_1\mid\cdots$ is \emph{not} needed for the isomorphisms, so $\mathrm{tors}(d)$ is the list of invariant factors only
+when the chain holds. The chain is tested separately on the real data (\lean{SNFCert.Certificate.checkSmith}, \lean{SNFCert.S3_checkSmith},
+\lean{SNFCert.S4_checkSmith}, \lean{SNFCert.C2S3_checkSmith}) and plays no role in soundness.
+(ii) The results are existence statements (\texttt{Nonempty (\dots\ \eqv{} \dots)}); uniqueness of the invariants is \emph{not} formalised.
+(iii) The hypotheses are satisfiable beyond the large instances: \lean{SNFCert/NegativeTests.lean} builds certificates with $m=0$, $n=0$, $m<n$, $m>n$, zero and negative entries.
+\end{remark}
+
+\subsection{The dense checker}
+\label{sec:dense}
+\paragraph{Glue.} Exported data are \texttt{List (List Int)}; \lean{SNFCert.toMat}\texttt{ m n L} is the matrix with entry $(i,j)$ equal to \texttt{L[i][j]}
+(and $0$ out of range; its spec is \lean{SNFCert.toMat_apply}, and \lean{SNFCert.WF} checks that the shape is exactly $m\times n$).
+
+\paragraph{The check.} A \lean{SNFCert.Certificate}\texttt{ m n} holds $A,U,V,D,U^{-1},V^{-1}$, and \lean{SNFCert.Certificate.check} is the Boolean
+\[
+UAV=D\ \wedge\ U\,U^{-1}=1\ \wedge\ V\,V^{-1}=1\ \wedge\ D\text{ diagonal.}
+\]
+\lean{SNFCert.Certificate.check_spec} turns it into the hypotheses of Theorems~\ref{thm:1}--\ref{thm:2}, and
+\lean{SNFCert.Certificate.sound} states: $\mathtt{check}=\mathtt{true}\Rightarrow\Z^n/\rs(A)\cong\Z^{\mathrm{freeRank}}\times\prod\Z/t_i$.
+
+\paragraph{Why integer inverses.} Mathlib's \texttt{Matrix.det} is a Leibniz sum; \texttt{decide} cannot evaluate it even for $7\times7$ matrices
+(lesson recorded in \lean{NOTES.md}). Unimodularity is therefore certified by an \emph{integer right inverse}: over a commutative ring
+$UU^{-1}=1$ already gives $\det U\in\Z^\times$ (\texttt{Matrix.isUnit\_det\_of\_right\_inverse}). The inverses are computed by the (untrusted) exporter and
+re-checked in the kernel.
+
+\subsection{The sparse checker (task C1)}
+\label{sec:sparse}
+The matrices are very sparse ($A$: 1--7\,\%; for $S_6$, 0.8\,\%), so \lean{SNFCert/Sparse/} stores rows as lists of (column, value) pairs.
+\begin{itemize}
+\item \lean{SNFCert.Sparse.SparseMat.toMat} is \emph{defined} so that entry $(i,j)$ is the sum of the values stored at column $j$ of row $i$ (a trusted
+  glue definition, marked \texttt{REVIEW} in the source).
+\item \lean{SNFCert.Sparse.SparseCertificate} carries $A,U,V,U^{-1},V^{-1}$, the intermediate product $T=UA$ and the diagonal $d$. The check is
+  $\texttt{shape}\wedge UA=T\wedge TV=\mathrm{diag}(d)\wedge UU^{-1}=1\wedge VV^{-1}=1$ (\lean{SNFCert.Sparse.SparseCertificate.check}); supplying $T$
+  means two products are checked instead of a triple product, and $D$ is diagonal by construction (\lean{SNFCert.Sparse.isDiagRect_toMat_diagS}).
+\item \lean{SNFCert.Sparse.toMat_mulS}: the sparse product (a merge of sorted rows) equals the matrix product under the sole hypothesis that the columns of the
+  left factor are below the inner dimension; \emph{no sortedness or non-zero hypothesis is needed for soundness} (they matter only for completeness, i.e.\ for
+  structural list equality to succeed).
+\item \lean{SNFCert.Sparse.SparseCertificate.sound} has the conclusion of \lean{SNFCert.Certificate.sound} and is proved from it (via \lean{SNFCert.Sparse.SparseCertificate.toCertificate}
+  and \lean{SNFCert.Sparse.SparseCertificate.check_toCertificate}): the dense development is reused, not duplicated.
+\end{itemize}
+Everything is structural recursion on \texttt{List}/\texttt{Nat}/a Braun tree of rows; no \texttt{partial}, no \texttt{Array}, no well-founded recursion.
+
+\subsection{Can the checker say ``no''?}
+A checker that never rejects passes every positive test. \lean{SNFCert/NegativeTests.lean} (audit C5) changes one entry of each of $A,U,V,D,U^{-1},V^{-1}$ of the $S_3$ certificate
+(shape kept) and proves \texttt{check = false} by \texttt{decide +kernel}, together with the conjunct that fails (e.g.\ \lean{SNFCert.NegativeTests.mutA_rejected}); a certificate where \emph{only} diagonality fails
+(\lean{SNFCert.NegativeTests.mutDiagOnly_rejected}) and a forged unimodular $U=[2]$ (\lean{SNFCert.NegativeTests.forged_certificate_rejected}) are also rejected. For the sparse checker see \lean{SNFCert.Sparse.S4cert_corrupt_check} and \lean{SNFCert.Sparse.S6cert_corrupt_check}.
+Corruptions that cancel out (e.g.\ changing $A$ and $D$ consistently) are accepted by design: that is the gap of \S\ref{sec:trust}.
+
+% =====================================================================================================
+\section{The real certificates}
+\label{sec:certs}
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrllll@{}}
+\toprule
+cert & $m\times n$ & group $\Coker A$ & dense thm & sparse thm$^\dagger$ & s\\
+\midrule
+$S_3$        & $10\times 7$   & $\Z/2$                                    & \lean{S3_group}   & \lean{S3_sparse_group}   & $<1$\\
+$S_4$        & $54\times 32$  & $(\Z/2)^3$                                & \lean{S4_group}   & \lean{S4_sparse_group}   & 0.4\\
+$C_2{\times}S_3$ & $59\times 42$ & $(\Z/2)^5\times\Z/4$                   & \lean{C2S3_group} & \lean{C2xS3_sparse_group}& 0.8\\
+$A_5$        & $45\times 26$  & $(\Z/2)^3$                                & ---               & \lean{A5_sparse_group}   & 0.3\\
+$D_5$        & $26\times 16$  & $(\Z/2)^2$                                & ---               & \lean{D5_sparse_group}   & 0.5\\
+$D_7$        & $50\times 29$  & $(\Z/2)^2\times\Z/4$                      & ---               & \lean{D7_sparse_group}   & 0.7\\
+$S_5$        & $142\times 68$ & $(\Z/2)^6\times\Z/4$                      & ---               & \lean{S5_sparse_group}   & 1.6\\
+$S_6$        & $591\times 259$& $(\Z/2)^{31}\times(\Z/4)^3\times\Z/8$     & ---               & \lean{S6_sparse_group}   & 11.6\\
+\bottomrule
+\end{tabular}
+\caption{Certificates produced by Julia and certified in Lean. Dense theorems live in the namespace \texttt{SNFCert}, sparse ($^\dagger$) ones in \texttt{SNFCert.Sparse}.
+``sparse (s)'' is the kernel time of the five conjuncts net of the $\approx6.5$~s import, from \lean{docs/reports/C1_fast_checker.md}, \S2,
+on a 4-core cloud container (slower than the author's laptop); differences below $0.5$~s are noise, single runs.
+The theorems are statements about the \emph{matrix} $\texttt{toMat}\ m\ n\ \texttt{Data.X.A}$, not (yet) about $\BC_2(X)$; see \S\ref{sec:trust}.}
+\label{tab:certs}
+\end{table}
+
+\paragraph{How the data enter Lean.}
+\texttt{certs/*.txt} contains blocks \texttt{A}, \texttt{U}, \texttt{V}, \texttt{D}, \texttt{Uinv}, \texttt{Vinv}. The exporters
+(\lean{scripts/export_snf.py} dense, \lean{scripts/export_snf_sparse.py} sparse; both untrusted) check each header \texttt{X (r x c)} against its rows and write
+\lean{SNFCert/Data/*.lean} and \lean{SNFCert/Data/Sparse/*.lean}: ``GENERATED, never edit by hand''. Python also re-checks $UAV=D$ etc.\ as a sanity test; only the Lean checks count.
+The kernel evaluates each conjunct by a separate \texttt{decide +kernel} and the pieces are assembled
+(\lean{SNFCert.Sparse.SparseCertificate.check_of_parts}; for the dense checker \lean{SNFCert.S3_check}). For $C_2\times S_3$ one \texttt{decide} on the whole
+\texttt{check} took 318~s versus 57~s for the whole file with four separate ones (\lean{NOTES.md}, measured on the author's laptop).
+
+\paragraph{What made it fast (task C1).}
+(1) Sparsity plus the supplied $T=UA$. (2) Literals such as \texttt{(0, -1)} cost about $0.1$~s of typeclass inference each under \texttt{import Mathlib}; the generated data therefore uses \texttt{Int.ofNat k}/\texttt{Int.negSucc k}
+(the $S_6$ data file went from a 10-minute timeout to 16~s). (3) Random row access dominated $S_6$; a Braun tree of rows (\lean{SNFCert.Sparse.RowTree}, \lean{SNFCert.Sparse.RowTree.get_ofList}) and consuming the diagonal list as it goes brought it from 48~s to 11.6~s.
+For comparison, the dense checker needs about 121~s for the $S_3$+$S_4$ file and 179~s for $C_2\times S_3$ in the same container and cannot do $S_5$ or $S_6$.
+The dense modules \lean{SNFCert.Instances}, \lean{SNFCert.InstancesC2S3} need 11--12~GB of RAM there, so heavy modules must be built one at a time (\lean{docs/reports/C7_bc_step_e.md}).
+\todo{re-measure on the author's machine; the numbers come from single runs in one cloud container.}
+
+% =====================================================================================================
+\section{Closing the gap: $\BC_n(G)$ defined inside Lean}
+\label{sec:model}
+
+Sections~\ref{sec:proved}--\ref{sec:certs} only say what $\Coker(A)$ is for a \emph{given} matrix. The professor's feedback was to put the
+group-to-matrix connection in Lean (``given a group and matrices, verify''). Tasks C2 and C7 do this.
+
+\subsection{The definition}
+\begin{itemize}
+\item \lean{SNFCert.PresentedGroup}\texttt{ m n rows} is $\Coker$ of \lean{SNFCert.relMatrix}\texttt{ m n rows}, where \texttt{rows} is a list of sparse integer rows
+  (\lean{SNFCert/Presentation.lean}). \lean{SNFCert.relMatrix_eq_toMat} and \lean{SNFCert.PresentedGroup.equiv_of_check} connect it to the unchanged \lean{SNFCert.Certificate.sound}.
+\item A finite Mathlib group enters through \lean{SNFCert.BC.GroupEnum}: a list containing each element exactly once (fields \texttt{nodup}, \texttt{complete}); its
+  multiplication table is \lean{SNFCert.BC.GroupEnum.tab} with proved spec \lean{SNFCert.BC.GroupEnum.tab_spec}. The enumerations of \texttt{Equiv.Perm (Fin 3)}, \texttt{Equiv.Perm (Fin 4)}
+  and \texttt{Multiplicative (ZMod 2) $\times$ Equiv.Perm (Fin 3)} are proved complete and duplicate-free in the kernel.
+\item On the table: subgroups (\lean{SNFCert.BC.GTab.subgroups}), abelian ones, centralisers and the subgroups $Y$ (\lean{SNFCert.BC.GTab.ysOf}), the exponent $D$ of $G$,
+  characters as value lists modulo $D$ (\lean{SNFCert.BC.GTab.chars}), symbols (\lean{SNFCert.BC.GTab.symbols}), and the relations
+  (C), (V), (B2) as \lean{SNFCert.BC.GTab.relC}, \lean{SNFCert.BC.GTab.relV}, \lean{SNFCert.BC.GTab.relB2} (with the $\Theta_2$ term), collected in \lean{SNFCert.BC.GTab.relationRows}.
+\item \lean{SNFCert.BC.BCModel}\texttt{ n E} $=$ \lean{PresentedGroup} on the symbols and \lean{relationRows} of the enumeration \texttt{E}.
+\end{itemize}
+The definitions in \texttt{SNFCert/BC/} carry \texttt{REVIEW:} docstrings explaining, line by line, how the code matches the specification; they are what the author must read against the paper (\S\ref{sec:trust}; the full list, which also names \texttt{relMatrix} and \texttt{dropTrivialRows}, is in \lean{docs/reports/C2_bc_model.md}).
+Choices that differ from the mathematical text (\lean{docs/reports/C2_bc_model.md}, ``Deviations''): characters are $\mathbb{N}$-valued lists mod the exponent $D$ of $G$
+(not functions to \texttt{ZMod D}); relation (C) is imposed for \emph{all} $g\in G$ (not only generators); \texttt{relationRows} merges repeated columns, drops zero coefficients, zero rows and repeated rows
+(\lean{SNFCert.dropTrivialRows}); the (B2) side condition is implemented as ``some $b_k\in\langle\delta\rangle$''.
+
+\subsection{Testing the definition}
+\begin{itemize}
+\item \emph{Julia oracle} (\lean{certs/oracle/}): the symbol sets of the direct definition computed by Julia's \texttt{bc\_direct} for $S_3$ ($n=2,3$), $C_3$, $S_4$, $C_2\times S_3$ ($n=2$) are
+  \emph{equal as sets} to the symbols computed by Lean (\lean{scripts/run_symbol_tests.sh}).
+\item \emph{Independent third implementation} (audit C8, \lean{scripts/audit_bc_py.py}, written from the specification alone, standard library only): symbol sets and the canonical Hermite normal form of the whole
+  relation lattice agree with Lean in 19 labelled (group, $n$) configurations ($S_3$, $C_3$, $S_4$, $C_2\times S_3$, $C_3\times C_3$, $C_2\times C_4$ and re-orderings of the group enumeration), and all eight cokernels of
+  the specification table are reproduced (\lean{docs/reports/C8_bc_audit.md}, \S\S2--3).
+\item \emph{Sensitivity.} Dropping (4.1) or the $b_i\ne b_j$ case of (B2) changes the group in every test case, dropping (V) in 22 of 24, and dropping (C) exactly when $G$ is non-abelian (audit C8, \S4), so those tests have teeth.
+  \textbf{The $\Theta_2$ term is the exception:} $\BC_n$ and the version without $\Theta_2$ have the same abstract group in all 24 (group, $n$) pairs computed, and a wrong sign of $\Theta_2$ is detected only by
+  $C_3\times C_3$ and $C_2\times C_4$ at $n=2$, and only through the row lattice, not the cokernel (audit finding F1). As a follow-up, \lean{scripts/theta_check.jl} compares Julia's Theorem~5.2 presentation (which never uses $\Theta_2$) with the direct definition for
+  $C_3\times C_3$, $C_2\times C_4$, $C_2\times C_2$, $C_2\times C_6$ ($n=2,3$); according to \lean{NOTES.md} they agree and the values for $C_3\times C_3$ ($\Z^{15}$, $\Z^3$) and $C_2\times C_4$
+  ($\Z^6\times(\Z/2)^7$, $(\Z/2)^3$) are those the Lean model gives. \todo{this Julia run is reported in \lean{NOTES.md} only; there is no log file in the repository and I could not rerun it (no Julia in the cloud). Add the output.}
+\end{itemize}
+
+\subsection{The theorems}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{3.3cm}p{7.6cm}rl@{}}
+\toprule
+theorem & statement (\texttt{Nonempty (\dots)}) & matrix & checker\\
+\midrule
+\lean{SNFCert.BC.BC2_S3}   & \texttt{BCModel 2 s3E \eqv{} ZMod 2} & $26\times11$ & dense\\
+\lean{SNFCert.BC.BC2_C2S3} & \texttt{BCModel 2 c2s3E \eqv{} ((Fin 5 -> ZMod 2) $\times$ ZMod 4)} & $163\times68$ & sparse\\
+\lean{SNFCert.BC.BC2_S4}   & \texttt{BCModel 2 s4E \eqv{} (Fin 3 -> ZMod 2)} & $542\times107$ & sparse\\
+\bottomrule
+\end{tabular}
+\caption{Groups proved \emph{from the definition}. All three depend only on \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}
+(\lean{SNFCert/Axioms.lean}); no \texttt{sorry}, no \texttt{native\_decide}.}
+\label{tab:bc}
+\end{table}
+
+\paragraph{Proof architecture.}
+For $S_3$ the kernel evaluates \texttt{relationRows} directly and compares with the exported dense matrix (\lean{SNFCert.BC.S3_rows_dense}). For $C_2\times S_3$ and $S_4$ direct kernel evaluation
+runs out of memory (the first attempt on $S_4$ was killed at 16~GB), so the computation is \emph{staged} (\lean{SNFCert/BC/Stage.lean}, \lean{SNFCert/BC/Stage/*.lean}):
+an untrusted generator (\lean{SNFCert/BC/StageGen.lean}) runs the very same Lean functions in the interpreter and prints literals (multiplication table, subgroups, characters, symbols,
+rows); the kernel then proves one theorem ``\emph{computation} $=$ \emph{literal}'' per stage (e.g.\ \lean{SNFCert.BC.Stage.S4.rows_eq}: \texttt{T.relationRows 2 = rowsL}), glued by short proved lemmas
+(\lean{SNFCert.BC.GTab.subgroups_stage}, \lean{SNFCert.BC.GTab.flatMap_stage}, \dots). A wrong literal can only make a \texttt{decide +kernel} fail; the statements of the final theorems mention only
+\texttt{BCModel} and the target group. A cheap row-by-row agreement test (\lean{SNFCert.rowsAgree}, \lean{SNFCert.relMatrix_eq_of_rowsAgree}) replaces a dense comparison. Finally the sparse certificate
+of the model's matrix is checked and \lean{SNFCert.PresentedGroup.nonempty_equiv_congr} replaces \texttt{rows.length}, \texttt{symbols.length} by numerals.
+Cost on the cloud container (\lean{docs/reports/C7_bc_step_e.md}): the $S_4$ stage module $\approx350$~s and $8.2$~GB peak RSS (of which $\approx6.4$--$7$~GB is the Mathlib baseline), \lean{SNFCert/BC/BC2S4.lean} 19~s.
+\todo{explain in your words why staging does not change what is trusted (hardest part to defend orally).}
+
+% =====================================================================================================
+\section{Trust and gaps}
+\label{sec:trust}
+
+This section is the heart of the report. A Lean theorem is only as meaningful as the statement one reads. There are two layers, with very different risks.
+
+\subsection{Layer 1: the cokernel and certificate layer (small, kernel-checked)}
+\textbf{Claim.} For $\texttt{S3\_group}: \Coker(\texttt{toMat 10 7 Data.S3.A})\cong\Z/2$ (and likewise every theorem of Table~\ref{tab:certs}) a reader must trust exactly:
+\begin{enumerate}[label=(\arabic*)]
+\item the Lean kernel (type checker, including its built-in \texttt{Nat} arithmetic);
+\item the Mathlib definitions occurring in the statement (\texttt{Matrix}, \texttt{vecMul}, \texttt{LinearMap.range}, quotient \texttt{Submodule}, \texttt{ZMod}, \texttt{AddEquiv});
+\item the project definitions \lean{SNFCert.rowSpan}, \lean{SNFCert.Coker}, the glue \lean{SNFCert.toMat} (or \lean{SNFCert.Sparse.SparseMat.toMat}), and the literal list \texttt{Data.S3.A}.
+\end{enumerate}
+\textbf{Not trusted}: Julia, OSCAR, the exporters, \lean{Certificate}, \lean{check}, \lean{IsDiagRect}, \lean{freeRank}, \lean{torsionInvariants}, the sparse algorithms
+(they occur only in proofs); a wrong certificate yields \texttt{check = false}, never a false theorem. \texttt{\#print axioms} for the theorems listed in \lean{SNFCert/Axioms.lean} shows only
+\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; a \texttt{grep} over the modules reachable from \lean{SNFCert.lean} finds no \texttt{sorry}, \texttt{axiom}, \texttt{unsafe}, \texttt{implemented\_by}, \texttt{partial},
+\texttt{opaque}; \texttt{native\_decide} appears only inside a docstring (audit C5, \S6).
+\texttt{decide +kernel} asks the kernel itself to reduce \texttt{Decidable.decide p} to \texttt{true}; unlike \texttt{native\_decide}, it adds no axiom (\texttt{Lean.ofReduceBool}) and trusts neither the compiler nor an evaluator.
+\textbf{Audited}: the independent audit C5 (a different AI session) found no soundness bug; its findings concern meaning, not soundness (\lean{docs/reports/C5_audit.md}). One of them (F2: the source of the $S_3,S_4$ data was not in the repository)
+was, according to \lean{NOTES.md}, fixed by adding \lean{certs/snf_certificates.txt} (I did not rerun the regeneration). \todo{re-run \lean{scripts/audit_reparse.py} on all data files and \texttt{lake build} on the author's machine for the final text; I did not build anything while writing this draft.}
+
+\textbf{What this layer does \emph{not} say} is that the matrix has anything to do with $\BC_n(G)$.
+
+\subsection{An incident that Lean could not see}
+\label{sec:incident}
+A first run of the generator for $C_2\times S_3$ split the generator $(1\,6)(2\,5)(3\,4)$ into three transpositions. The resulting matrix was $591\times259$ with cokernel
+$(\Z/2)^{31}\times(\Z/4)^3\times\Z/8$, the data of the $S_6$ certificate (\lean{NOTES.md} records that the run ``actually computed $\BC_2(S_6)$''). The Julia script's assertion against the paper's value
+$(\Z/2)^5\times\Z/4$ caught it. Had the wrong matrix been exported, the Lean checker would have certified, correctly, a true statement about the wrong matrix (compare \lean{SNFCert.Sparse.S6_sparse_group}):
+nothing in Layer~1 can detect it.
+
+\subsection{Layer 2: the definition layer (large, human-reviewed)}
+\textbf{Claim.} For \texttt{BC2\_S4} the reader must additionally trust that \lean{SNFCert.BC.BCModel} \emph{is} $\BC_2(S_4)$ in the sense of the paper.
+Because \texttt{BCModel} is a thin wrapper over executable code, the objects to read are the \texttt{REVIEW:} definitions:
+\lean{GroupEnum}, \lean{GroupEnum.tab}, \lean{GTab.exponent}, \lean{GTab.subgroups}, \lean{GTab.isAbelian}, \lean{GTab.cent}, \lean{GTab.ysOf} (\lean{SNFCert/BC/Group.lean});
+\lean{Chr.val}, \lean{GTab.isHom}, \lean{GTab.chars} (\lean{Char.lean}); \lean{Sym}, \lean{GTab.generates}, \lean{GTab.symbolsOfH}, \lean{GTab.symbols}, \lean{GTab.relC}, \lean{GTab.relV}, \lean{GTab.relB2},
+\lean{GTab.relationRows}, \lean{BCModel} (\lean{Model.lean}); \lean{relMatrix}, \lean{dropTrivialRows} (\lean{Presentation.lean}); and the statement of the theorem itself. The audit C8 gives a reading order
+(\S8, item 5): \texttt{relB2}, \texttt{relC}, \texttt{relV}, the symbols, the characters, the subgroups, the statement.
+
+\textbf{Evidence we have} (Section~\ref{sec:model}): three implementations of the same specification (Julia, Lean, an independent Python one) agree on symbols, row lattices and cokernels.
+\textbf{What that evidence is not}: all three read the \emph{same textual specification}. Agreement rules out coding errors, not a misreading of the paper. In particular nobody has, so far, compared the specification with the paper's equations:
+the audit C8 could not access the paper (network policy), and the author has still to read (4.2) and the wording of (V) (\lean{NOTES.md}, last paragraph; \lean{docs/reports/C8_bc_audit.md}, \S8).
+Weak spots identified by the audit: the $\Theta_2$ term and its sign (F1); the reading of (V) as ``two different positions'' (F3: with $b$ of order $2$ this kills the symbol $(b,b)$ and hence, by (4.1), $(b)$; the oracle table decides in favour of positions, but that table comes from Julia, not from the paper);
+and the silent lookup \texttt{colOf} (F2; item N8 below). Everything of Layer~1 must of course be trusted as well.
+\todo{after reading the paper, state in one sentence per item (a)--(f) of \lean{docs/reports/C8_bc_audit.md}, \S8, whether the specification matches; and settle the decisions D1--D5 of \lean{docs/spec/bc_definition.md}, which are still marked as drafts.}
+
+\subsection{What is still not proved}
+\label{sec:notproved}
+The following list is the union of the ``not proved'' sections of \lean{docs/reports/C7_bc_step_e.md} and \lean{docs/reports/C8_bc_audit.md} (\S8), updated to the present state.
+\begin{enumerate}[label=(N\arabic*)]\small
+\item \textbf{The model is the paper's definition.} Not a theorem; a reading (above).
+\item \textbf{Theorem~5.2 $\Leftrightarrow$ direct definition.} The matrices of Table~\ref{tab:certs} come from Julia's implementation of the presentation of Theorem~5.2 (e.g.\ $7$ columns for $S_3$ versus $11$ symbols in the direct definition).
+  No Lean statement relates the two presentations. The groups proved from the definition (Table~\ref{tab:bc}) \emph{agree} with the groups certified from Julia's matrices for $S_3$, $S_4$, $C_2\times S_3$, but that is a comparison of results, not a theorem.
+\item $A_5, D_5, D_7, S_5, S_6$: only the cokernel of Julia's matrix is certified; no Lean statement about $\BC_2$ of these groups.
+\item \textbf{Independence of the enumeration order.} The presentation depends on the order of \texttt{GroupEnum.els} only up to relabelling the generators; this is not proved. Empirically the symbol set, row lattice and cokernel
+  are unchanged under re-orderings of $S_3$, $C_2\times S_3$, $S_4$ (audit C8, attack (a)).
+\item \textbf{Completeness of the subgroup and character enumerations.} Subgroups = closure of cyclic subgroups under joins to a fixpoint: Lean certifies that the staged run reaches a fixpoint and the counts match the textbook values (e.g.\ $30$ for $S_4$), but ``every subgroup is found'' is not a theorem.
+  $\#\Hdual=|H|$ is kernel-checked by \lean{SNFCert.BC.charsCountOK} for $S_3$, $C_3$, $D_5$ only; for $C_2\times S_3$, $S_4$ only in the interpreter (audit), with the oracle's symbol sets as evidence.
+\item \textbf{(B2) side condition.} ``Some $b_k\in\langle\delta\rangle$'' versus ``$\beta|_{\ker\delta}$ has a zero entry'': kernel-checked for $S_3$ only (\lean{SNFCert.BC.thetaEquivOK}); elsewhere in the interpreter/Python; the general duality argument is on paper only.
+\item \textbf{Normalisation.} That merging columns, dropping zero rows and repeated rows does not change the row lattice is part of the \emph{definition} (\texttt{relationRows}), not a theorem; the audit verified equal Hermite forms.
+  Likewise (C) is imposed for all $g$ (decision D2) --- the equivalence with ``generators only'' is an argument of the audit, not a Lean theorem.
+\item \textbf{Silent column lookup.} \texttt{colOf} returns \texttt{\#symbols} for a non-symbol and \texttt{relMatrix} ignores such columns, so an out-of-range term would silently vanish. For $C_2\times S_3$ and $S_4$ this is excluded by the kernel theorem
+  \lean{SNFCert.BC.Stage.S4.chunks_inRange} and its twin \lean{SNFCert.BC.Stage.C2xS3.chunks_inRange} (every column of every raw row is in range); for $S_3$ by \lean{SNFCert.BC.s3_inRange2}, but that test is not part of the statement of \texttt{BC2\_S3}.
+\item \textbf{Scope.} Only $n=2$ and three groups ($S_3$, $C_2\times S_3$, $S_4$) are proved from the definition.
+\item \textbf{Glue and tools.} \lean{SNFCert.toMat}, \lean{SNFCert.Sparse.SparseMat.toMat}, \lean{SNFCert.relMatrix} are trusted definitions. Their shape guards (\texttt{WF}) are proved separately and are not part of the group statements.
+  The exporters, generators, the Python SNF (\lean{scripts/snf_py.py}) and the staged-literal generator are untrusted by design.
+\item Uniqueness of invariant factors; the rank-deficient bridge to \texttt{hex} (below); timings are single runs on one container.
+\end{enumerate}
+
+% =====================================================================================================
+\section{Related work}
+\label{sec:related}
+Details and sources: \lean{docs/related_work.md} (state of 2026-11-04). \todo{verify each reference and its details before submission; most come from abstracts or search results, only \texttt{hex} was read in source form.}
+
+\paragraph{Lean FRO \texttt{hex}.}
+The aggregator \texttt{leanprover/hex} contains verified computational algebra; its Smith normal form libraries \texttt{HexSmith}/\texttt{HexSmithTheory} are \emph{not released}; they live in the development monorepo
+\texttt{kim-em/hex-dev} (we inspected commit \lean{84fc884ad040de96603af11ee93109eeace85614}~\cite{hex}). They use the same design as this project: \texttt{IsSNF} with one-sided inverses, a list-based checker \texttt{checkSmithList} with soundness
+\texttt{smith\_of\_check}, an intermediate product $UA$ in the witness, the theorem \texttt{SmithQuotient} $=$ our Theorem~2 (up to presentation), and a \texttt{smith} tactic that runs the algorithm in meta code and hands the
+certificate to the kernel. Nothing there concerns $\BC_n(G)$ or presentations coming from a group.
+Task C3 (\lean{docs/reports/C3_hex_probe.md}; scratch project \lean{experiments/hexprobe/}, outside the main build) found: it builds on our toolchain (Lean 4.35.0, Mathlib v4.35.0) with a custom lakefile;
+its checker accepts our $S_3,S_4,C_2\times S_3,A_5,D_5,D_7$ certificates and its \texttt{smith} tactic reproduces our invariant factors for $S_3,S_4,C_2\times S_3$;
+we proved a bridge from \texttt{SmithQuotient} to our Theorem~2 target type (full column rank only) and re-derived \texttt{S3\_group}, \texttt{S4\_group}, \texttt{C2S3\_group} from it;
+its kernel check is about $3.3\times$ faster than our \emph{dense} checker on the same machine, but it is dense too and ran out of memory on $S_5$. A grep audit of its closure found no \texttt{sorry}/\texttt{axiom}/\texttt{native\_decide} in code but two
+\texttt{implemented\_by} (runtime only), correcting an earlier note.
+\textbf{Verdict}: an independent cross-check and a design reference (the $UA$ trick), not a dependency of the main build (unreleased API, extra packages and a C toolchain, closed literal matrices only).
+
+\paragraph{Mathlib.}
+Only existential statements: \lean{Submodule.smithNormalForm}, \lean{Submodule.quotientEquivPiZMod} (finite quotients only), \lean{Module.equiv_free_prod_directSum}; no matrix-level $UAV=D$ and no computable SNF. Theorems~\ref{thm:1}--\ref{thm:2} fill this gap for explicit rectangular integer matrices.
+
+\paragraph{Other proof assistants.}
+Isabelle/HOL (AFP \texttt{Smith\_Normal\_Form}, Divas\'on--Thiemann \cite{DT}): a verified SNF in a PID setting with a \texttt{Smith\_Certified} theory that checks an externally computed result --- the same pattern as here.
+Coq (CoqEAL \cite{CoqEAL}): verified SNF over elementary divisor rings by refinement. Lean 4 \texttt{NormalForms} \cite{Ji}: verified Kannan--Bachem, but for square nonsingular matrices only, so not applicable here.
+Baanen--Best--Coppola--Dahmen \cite{BBCD}: SageMath computes, Lean checks, with \texttt{decide}/\texttt{native\_decide} on list data --- the same architecture, without scaling.
+
+\paragraph{What remains original.} A cokernel theorem for rectangular, possibly rank-deficient integer matrices with a one-sided-inverse certificate; the Julia$\to$Lean pipeline for $\BC_n(G)$; a sparse checker tuned to these matrices;
+and, above all, a definition of $\BC_n(G)$ in Lean with theorems proved from it. \todo{the claim of originality is the author's to make after checking the literature; I only compiled the list above.}
+
+% =====================================================================================================
+\section{Conclusions, future work, AI assistance}
+\label{sec:concl}
+
+\paragraph{Summary.}
+Proved, with no \texttt{sorry} in the tree (grep) and a green \texttt{lake build} reported by the merged tasks: Theorems~\ref{thm:1}--\ref{thm:2}; dense and sparse certificate checkers with soundness; eight certificates ($S_3$ to $S_6$); a Lean definition of $\BC_n(G)$ for groups given by an
+enumeration; $\BC_2(S_3)$, $\BC_2(C_2\times S_3)$, $\BC_2(S_4)$ proved from it. \emph{Not} proved: that the definition is the paper's, and the items (N1)--(N11) of \S\ref{sec:notproved}.
+\todo{confirm that \texttt{lake build} is green on the commit that is submitted (heavy modules one at a time) and update the table of axioms.}
+
+\paragraph{Future work.}
+\begin{itemize}
+\item \emph{Shrink the trusted definition} (brief \lean{tasks/C9_bc_foundations.md}, not done at the time of writing): prove that \texttt{dropTrivialRows} preserves the row span; state the relations declaratively (quantifiers over $g$, positions $i\ne j$, $i<j$)
+  and prove that \texttt{relationRows} spans exactly them; prove the (B2) side-condition equivalence in general; prove independence of the enumeration order.
+\item \emph{Theorem~5.2 versus the direct definition in Lean}: formalise the Möbius-inverted presentation and the comparison, at least for one group; this would also settle the sign of $\Theta_2$ against the paper.
+\item \emph{Larger groups and $n\ge3$}: the sparse checker handles $S_6$ in about 12~s, but the model evaluation in the kernel is the bottleneck ($S_4$: $\approx350$~s). A packed multiplication table (untried) is the next lever.
+\item \emph{Abstract definition}: state $\BC_n(G)$ with Mathlib's \texttt{Subgroup} and characters into $\mathbb{C}^\times$ and prove a bridge to the computational model (decision D1 of the specification) --- the most convincing statement, and the most work.
+\end{itemize}
+
+\paragraph{AI assistance.}
+\textbf{Course requirement.} Following the repository policy (\lean{CLAUDE.md}, \lean{NOTES.md}), every AI-written part is logged and must be explainable by the author.
+All Lean proofs and tooling in this repository were written by Claude (Anthropic; recorded in the logs as Sonnet~5.5) in coding sessions, under statements and decisions approved by the author for the cokernel layer (Phase~1, \lean{NOTES.md}):
+Theorems~\ref{thm:1}--\ref{thm:2}, the checkers, the exporters, the spec lemmas. Later work was done in separate cloud sessions with written briefs (\lean{tasks/}): C1 (sparse checker), C2 and C7 (the definition of $\BC_n(G)$ and the three theorems), C3 (the \texttt{hex} probe),
+and C6 (a first draft of this text). The two audits, C5 (cokernel layer) and C8 (definition layer), were run by sessions that did not write the code they audited, and their reports are in \lean{docs/reports/}.
+The plan, the specification draft, the briefs and all reports in \lean{docs/} were also written by Claude (\lean{NOTES.md}). \textbf{The statements and definitions flagged \texttt{REVIEW:} were written by the AI and have been reviewed by the author only as far as the author says below.}
+\todo{state precisely, in the first person, which statements and \texttt{REVIEW:} definitions the author has read and approved, which proofs the author can explain (the proof sketches in \lean{NOTES.md} are the oral-defence list), and which parts of
+this text are the author's own. Do not leave this paragraph as written: the course grades understanding.}
+\todo{say whether the Julia implementation (\texttt{BurnsideC.jl}) and the Python helper scripts were AI-assisted.}
+
+\paragraph{Reproducibility.}
+Lean \texttt{v4.35.0}, Mathlib tag \texttt{v4.35.0}; \texttt{bash scripts/cloud\_bootstrap.sh}, then \texttt{lake build}. On a 4-core/16-GB machine build \lean{SNFCert.Instances}, \lean{SNFCert.InstancesC2S3}
+and \lean{SNFCert.BC.Stage.S4} one at a time (parallel builds were OOM-killed; \lean{docs/reports/C7_bc_step_e.md}). Julia/OSCAR are needed only to regenerate \lean{certs/}. Audits: \texttt{bash scripts/run\_c8\_audit.sh all} ($\approx15$~min).
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{TYZ} Yu.~Tschinkel, K.~Yang, Z.~Zhang, \emph{Combinatorial Burnside groups}, arXiv:2112.12801. \todo{check title, authors, year, journal.}
+\bibitem{KT} A.~Kresch, Yu.~Tschinkel, Definition 8.1 as cited in \cite{TYZ}. \todo{full reference.}
+\bibitem{DT} J.~Divas\'on, R.~Thiemann, \emph{A formalization of the Smith normal form in higher-order logic}, J.\ Autom.\ Reason.\ 2022. \url{https://doi.org/10.1007/s10817-022-09631-5}. \todo{verify volume/pages.}
+\bibitem{CoqEAL} C.~Cano, C.~Cohen, M.~D\'en\`es, A.~M\"ortberg, V.~Siles, \emph{Formalized linear algebra over elementary divisor rings in Coq}, LMCS 12(2), 2016, arXiv:1601.07472.
+\bibitem{Ji} J.~Ji, \emph{NormalForms: verified Kannan--Bachem}, arXiv:2607.22524 (2026). \todo{verify title and number; taken from \lean{docs/related\_work.md}.}
+\bibitem{BBCD} A.~Baanen, A.~Best, N.~Coppola, S.~Dahmen, \emph{Certifying rings of integers in number fields}, arXiv:2409.18030.
+\bibitem{hex} Lean FRO, \texttt{leanprover/hex} and \texttt{kim-em/hex-dev}, commit 84fc884 (Smith libraries, unreleased).
+\end{thebibliography}
+
+\end{document}
