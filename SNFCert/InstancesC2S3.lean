@@ -1,4 +1,5 @@
 import SNFCert.Checker
+import SNFCert.SparseSmall
 import SNFCert.Data.C2S3
 
 /-!
@@ -69,16 +70,28 @@ def C2S3cert : Certificate 59 42 where
   Uinv := toMat 59 59 Data.C2xS3.Uinv
   Vinv := toMat 42 42 Data.C2xS3.Vinv
 
-theorem C2S3_UAV : C2S3cert.U * C2S3cert.A * C2S3cert.V = C2S3cert.D := by decide +kernel
-theorem C2S3_UUinv : C2S3cert.U * C2S3cert.Uinv = 1 := by decide +kernel
-theorem C2S3_VVinv : C2S3cert.V * C2S3cert.Vinv = 1 := by decide +kernel
-theorem C2S3_diag : IsDiagRect C2S3cert.D := by decide +kernel
+/-- (R1) The dense data `Data.C2xS3.*` is exactly the dense view of the sparse data `Data.Sparse.C2xS3.*`.
+Plain structural list equality, evaluated by the kernel in a fraction of a second. -/
+theorem C2S3_dense_eq :
+    Sparse.SparseMat.toDense 59 42 Data.Sparse.C2xS3.A = Data.C2xS3.A ∧
+    Sparse.SparseMat.toDense 59 59 Data.Sparse.C2xS3.U = Data.C2xS3.U ∧
+    Sparse.SparseMat.toDense 42 42 Data.Sparse.C2xS3.V = Data.C2xS3.V ∧
+    Sparse.SparseMat.toDense 59 42 (Sparse.diagS 59 Data.Sparse.C2xS3.d) = Data.C2xS3.D ∧
+    Sparse.SparseMat.toDense 59 59 Data.Sparse.C2xS3.Uinv = Data.C2xS3.Uinv ∧
+    Sparse.SparseMat.toDense 42 42 Data.Sparse.C2xS3.Vinv = Data.C2xS3.Vinv := by decide +kernel
 
-/-- Kernel evaluation (`decide +kernel`) of each conjunct of `check`, then assembled.  (One `decide` for
-`check = true` was measured much slower on C2xS3: 318 s versus 57 s for the whole file.) -/
-theorem C2S3_check : C2S3cert.check = true := by
-  simp only [Certificate.check, Bool.and_eq_true, decide_eq_true_eq]
-  exact ⟨⟨⟨C2S3_UAV, C2S3_UUinv⟩, C2S3_VVinv⟩, C2S3_diag⟩
+/-- Kernel evaluation, but of the *sparse* certificate (`SNFCert/SparseSmall.lean`, a fraction of a second), transported to
+the dense `Certificate` by `Sparse.check_of_dense` and `C2S3_dense_eq`.  (Before Task R1 each of the four conjuncts of `check`
+was a dense `decide +kernel` of Mathlib matrix products: 10 s to 4 min and 11-12 GB per file.) -/
+theorem C2S3_check : C2S3cert.check = true :=
+  Sparse.check_of_dense Sparse.C2xS3scert Sparse.C2S3_sparse_check _ _ _ _ _ _
+    C2S3_dense_eq.1 C2S3_dense_eq.2.1 C2S3_dense_eq.2.2.1 C2S3_dense_eq.2.2.2.1
+    C2S3_dense_eq.2.2.2.2.1 C2S3_dense_eq.2.2.2.2.2
+
+theorem C2S3_UAV : C2S3cert.U * C2S3cert.A * C2S3cert.V = C2S3cert.D := (Certificate.check_parts C2S3_check).1
+theorem C2S3_UUinv : C2S3cert.U * C2S3cert.Uinv = 1 := (Certificate.check_parts C2S3_check).2.1
+theorem C2S3_VVinv : C2S3cert.V * C2S3cert.Vinv = 1 := (Certificate.check_parts C2S3_check).2.2.1
+theorem C2S3_diag : IsDiagRect C2S3cert.D := (Certificate.check_parts C2S3_check).2.2.2
 
 /-- Sanity: the diagonal also satisfies the divisibility chain. -/
 theorem C2S3_checkSmith : C2S3cert.checkSmith = true := by
