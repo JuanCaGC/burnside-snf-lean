@@ -163,3 +163,13 @@ definitions in the report).
 `SNFCert.BC.BC2_C2S3` and `SNFCert.BC.BC2_S4` are proved from the definition: the model's symbols/relation rows are computed in the
 kernel in *stages* (`SNFCert/BC/Stage*.lean`, generated literals + `computation = literal` theorems) and fed to the sparse checker.
 AI-assisted; no `REVIEW:` definition was changed. Build the heavy modules one at a time (default parallel `lake build` can be OOM-killed).
+
+## Tasks C7 and C8 (merged) and the Theta_2 check
+- C7: `SNFCert.BC.BC2_C2S3` and `SNFCert.BC.BC2_S4` proved in Lean from the definition (staged literals + sparse certificate);
+  report `docs/reports/C7_bc_step_e.md`. Heavy modules (`Stage/S4` ≈ 350 s and 8 GB on the cloud box) must be built one at a time.
+- C8: independent audit (third implementation in Python, HNF of the row lattices, sensitivity, attacks): no disagreement;
+  report `docs/reports/C8_bc_audit.md`. Main weakness of the *tests* (F1): the `Θ₂` term is invisible to the spec table's cokernels.
+- Follow-up of F1 (local, Julia): `scripts/theta_check.jl` shows Julia's Theorem 5.2 (which never uses `Θ₂`) equals the direct
+  definition (with `Θ₂`) for C3xC3, C2xC4, C2xC2, C2xC6 (n=2,3), and the values for C3xC3 (ℤ¹⁵, ℤ³) and C2xC4 (ℤ⁶×(ℤ/2)⁷, (ℤ/2)³) are exactly
+  those computed by the Lean model in C8. So the sign of `Θ₂` is validated against Theorem 5.2 on groups where it matters.
+  Still to be read by the student in the paper: the statement of (4.2) itself.
