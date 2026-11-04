@@ -10,7 +10,7 @@ with Fractions).  These are an UNTRUSTED helper: Lean re-checks U * Uinv = 1 and
 V * Vinv = 1, which is how unimodularity is certified (Mathlib's `Matrix.det` is a
 Leibniz sum and cannot be evaluated for 10x10 or larger).
 
-usage: export_snf.py CERT.txt OUT.lean
+usage: export_snf.py [--ctor] CERT.txt OUT.lean
 """
 import re
 import sys
@@ -73,8 +73,19 @@ def inverse(M):
     return [[int(x) for x in row] for row in out]
 
 
+CTOR = False   # --ctor: emit Int.ofNat k / Int.negSucc k instead of numerals (see lean_int)
+
+
+def lean_int(v):
+    """`-1` literals cost ~0.1 s of typeclass search EACH under `import Mathlib` (Task C1 found this for the sparse data);
+    `Int.ofNat k` / `Int.negSucc k` need no instance search.  Same value (`-1` reduces to `Int.negSucc 0`)."""
+    if not CTOR:
+        return str(v)
+    return f"Int.ofNat {v}" if v >= 0 else f"Int.negSucc {-v - 1}"
+
+
 def lean_matrix(M):
-    return "[" + ",\n  ".join("[" + ", ".join(str(x) for x in row) + "]" for row in M) + "]"
+    return "[" + ",\n  ".join("[" + ", ".join(lean_int(x) for x in row) + "]" for row in M) + "]"
 
 
 def main(src, dst):
@@ -107,4 +118,6 @@ def main(src, dst):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    args = [a for a in sys.argv[1:] if a != "--ctor"]
+    CTOR = "--ctor" in sys.argv[1:]
+    main(args[0], args[1])
