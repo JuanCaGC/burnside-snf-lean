@@ -194,9 +194,11 @@ By §4, for abelian `G`: `cd(G) = max_{H ≤ G} β(H)`, `cd_ℚ(G) = max_{H≤G}
 
 **5.2b. `B₄(ℤ/p)` for larger primes** (`b4_check.py`, exact Smith forms; `B₄(ℤ/p)=0` for `p = 7,…,23` is in the table above):
 
-| p | 29 | 31 | 37 | 41 | 43 | 47 | 53 | 59 | 61 |
-|---|---|---|---|---|---|---|---|---|---|
-| `B₄(ℤ/p)` | ℤ/2 | 0 | ℤ/2 | (ℤ/2)³ | **ℤ** | 0 | (pending) | (pending) | (pending) |
+| p | 29 | 31 | 37 | 41 | 43 | 47 |
+|---|---|---|---|---|---|---|
+| `B₄(ℤ/p)` | ℤ/2 | 0 | ℤ/2 | (ℤ/2)³ | **ℤ** | 0 |
+
+(`p = 53, 59, 61` were attempted; the first run was killed by the out-of-memory killer when four jobs ran at once and the Python code is too slow/large for `p ≥ 53`, so those are **not computed**. `ℤ/32`, `β` for `n = 5`, was also not completed.)
 
 (`n ≥ 5` was not computed for these primes: for `p = 43` the number of generators of `B₅` is `C(47,5) ≈ 1.5·10⁶`.)
 
