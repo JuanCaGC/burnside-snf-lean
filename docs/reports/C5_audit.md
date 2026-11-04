@@ -146,7 +146,11 @@ those only occur in the proof). For the *interpretation* "this is `BC₂(S₃)`"
 **Timings and an incident.** On this cloud machine (4 cores, 16 GB) a lone `lake build` takes **4 min 04 s**
 (`SNFCert.Instances` 213 s, `Axioms` 8 s), not "≈ 2 min". `Instances.lean` needs ≈ 7–10 GB of RAM:
 two `lake build`s at once were OOM-killed (`Lean exited with code 137`, `dmesg`: memory cgroup). That was my own mistake,
-not a code problem, but it matters for CI sizing. TIMINGS_PLACEHOLDER
+not a code problem, but it matters for CI sizing. Standalone `python3 scripts/timeit.py 1200 <file>` (one Lean process): `Instances.lean` **173 s**,
+`InstancesC2S3.lean` **273 s**, `Toy.lean` 22 s (it still compiles, so D3 is only about what `lake build` covers),
+`NegativeTests.lean` ≈ 17 s on top of `Instances`. Inside `lake build`: `Instances` 168–213 s, `NegativeTests` 16 s.
+So the NOTES/CLAUDE.md figures (S₄ ≈ 34 s, C₂×S₃ ≈ 57 s for the whole file, `Instances` ≈ 105 s) are optimistic by
+roughly 2–5× on this machine.
 
 ## 7. Docs vs reality — issues found (ranked)
 
@@ -154,7 +158,7 @@ not a code problem, but it matters for CI sizing. TIMINGS_PLACEHOLDER
 |---|---|---|---|
 | D1 | `NOTES.md` § "What is proved / checked so far", last bullet | "NOT yet proved: … `check` implies the matrix statements (soundness) …" | Stale: proved in Phase 1 (`Certificate.sound`). Delete or mark as historical |
 | D2 | `NOTES.md` "Timings … full `lake build` ≈ 2 min; `Instances.lean` ≈ 105 s", `CLAUDE.md` "≈ 2 min", "S₄ ≈ 34 s, C₂×S₃ ≈ 57 s" | measured here: 4 min / 213 s (§6). Machine-dependent; say which machine |
-| D3 | `NOTES.md` "`lake build` OK, no `sorry` outside `Experiments/`" (Phase 0 section) | `lake build` only builds modules reachable from the root; `Toy.lean`, `Spike/` are never built by it, so this says nothing about them (see §6 timing for whether `Toy.lean` still compiles) |
+| D3 | `NOTES.md` "`lake build` OK, no `sorry` outside `Experiments/`" (Phase 0 section) | `lake build` only builds modules reachable from the root; `Toy.lean`, `Spike/` are never built by it, so this says nothing about them (I checked: `Toy.lean` does still compile, 22 s; `Spike/` not rebuilt) |
 | D4 | `NOTES.md` Status: axioms printed "for Theorems 1-2, `Certificate.sound`, `S3_group`, `S4_group`" | also `C2S3_group` (true, `Axioms.lean:10`); incomplete, not wrong |
 | D5 | `Instances.lean:158` | "`ℤ³²` / rowspan(A) for … `BC₂(S₃)` (10×7)" | typo: `ℤ⁷`. **Fixed** (comment only) |
 | D6 | `Instances.lean:122,132` | docstrings of `S3_check`/`S4_check` say "measured much slower on C2xS3: 318 s vs 57 s" | copy-paste; belongs to `InstancesC2S3.lean` only |

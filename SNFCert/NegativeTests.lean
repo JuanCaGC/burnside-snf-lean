@@ -273,6 +273,25 @@ example : cCol.check = true := by decide +kernel
 example : freeRank (diagEntry cCol.D) = 0 ∧ torsionInvariants (diagEntry cCol.D) = [] := by
   decide +kernel
 
+/-! ### Orientation, semantically: `rowSpan` is spanned by the ROWS of `A`
+
+`A = [[2, 3]]`: the row `(2, 3)` is in the row span, `(1, 0)` is not (so `Coker A` is not trivial).
+`A' = [[2], [3]]`: the rows are `(2)` and `(3)`, so `(1) = (3) - (2)` is in the row span. -/
+
+example : (![2, 3] : Fin 2 → ℤ) ∈ rowSpan (toMat 1 2 [[2, 3]]) :=
+  LinearMap.mem_range.2 ⟨![1], by
+    ext j; fin_cases j <;> simp [toMat, Matrix.vecMul, dotProduct]⟩
+
+example : (![1, 0] : Fin 2 → ℤ) ∉ rowSpan (toMat 1 2 [[2, 3]]) := by
+  rintro ⟨x, hx⟩
+  have h0 := congrFun hx 0
+  simp [toMat, Matrix.vecMulLinear_apply, Matrix.vecMul, dotProduct] at h0
+  omega
+
+example : (![1] : Fin 1 → ℤ) ∈ rowSpan (toMat 2 1 [[2], [3]]) :=
+  LinearMap.mem_range.2 ⟨![-1, 1], by
+    ext j; fin_cases j; simp [toMat, Matrix.vecMul, dotProduct, Fin.sum_univ_succ]⟩
+
 /-! ### `check` does not need the divisibility chain, `checkSmith` does
 
 `diag(2, 3)`: a valid presentation of `ℤ/2 × ℤ/3` (`torsionInvariants = [2, 3]`, *not* the invariant
