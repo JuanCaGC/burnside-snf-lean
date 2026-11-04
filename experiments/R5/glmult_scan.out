@@ -13,3 +13,5 @@ p=41 mod12= 5 | St even total  60 odd total  80 (chars: 20 even, 20 odd) | PS di
 p=43 mod12= 7 | St even total  63 odd total  84 (chars: 21 even, 21 odd) | PS distinct  861 hist {1: 441, 2: 63, 3: 147, 4: 63, 5: 147} | cusp total 1533.0
 p=47 mod12=11 | St even total  92 odd total 115 (chars: 23 even, 23 odd) | PS distinct 1035 hist {1: 529, 3: 253, 5: 253} | cusp total 2001.0
 p=53 mod12= 5 | St even total 104 odd total 130 (chars: 26 even, 26 odd) | PS distinct 1326 hist {1: 676, 3: 156, 4: 169, 5: 156, 6: 169} | cusp total 2912.0
+p=59 mod12=11 | St even total 145 odd total 174 (chars: 29 even, 29 odd) | PS distinct 1653 hist {1: 841, 4: 406, 6: 406} | cusp total 4031.0
+p=61 mod12= 1 | St even total 120 odd total 150 (chars: 30 even, 30 odd) | PS distinct 1770 hist {1: 900, 3: 60, 4: 225, 5: 210, 6: 225, 7: 150} | cusp total 4500.0

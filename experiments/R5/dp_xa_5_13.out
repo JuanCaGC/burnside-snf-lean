@@ -1,0 +1,20 @@
+p=5 c=2
+  a=1 : k in [1]   (a^2=1, a^-2 mod c? )
+  a=2 : k in [1]   (a^2=4, a^-2 mod c? )
+p=7 c=4
+  a=1 : k in [1]   (a^2=1, a^-2 mod c? )
+  a=2 : k in [1]   (a^2=4, a^-2 mod c? )
+  a=3 : k in [1]   (a^2=9, a^-2 mod c? )
+p=11 c=10
+  a=1 : k in [1]   (a^2=1, a^-2 mod c? )
+  a=2 : k in [1]   (a^2=4, a^-2 mod c? )
+  a=3 : k in [1]   (a^2=9, a^-2 mod c? )
+  a=4 : k in [1]   (a^2=16, a^-2 mod c? )
+  a=5 : k in [1]   (a^2=25, a^-2 mod c? )
+p=13 c=14
+  a=1 : k in [1]   (a^2=1, a^-2 mod c? )
+  a=2 : k in [1]   (a^2=4, a^-2 mod c? )
+  a=3 : k in [1]   (a^2=9, a^-2 mod c? )
+  a=4 : k in [1]   (a^2=16, a^-2 mod c? )
+  a=5 : k in [1]   (a^2=25, a^-2 mod c? )
+  a=6 : k in [1]   (a^2=36, a^-2 mod c? )

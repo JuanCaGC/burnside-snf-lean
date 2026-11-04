@@ -1,0 +1,6 @@
+p=5  Q=(Z/2)^2 | 2z_u=0 for all u: True | #distinct z classes=2 | |<z>|=2^2 | Q/<z>=0 | Q/<z,x1>=0
+p=7  Q=(Z/2)^2 x Z/4 | 2z_u=0 for all u: True | #distinct z classes=3 | |<z>|=2^3 | Q/<z>=Z/2 | Q/<z,x1>=0
+p=11  Q=Z^1 x (Z/2)^4 x Z/10 | 2z_u=0 for all u: True | #distinct z classes=5 | |<z>|=2^5 | Q/<z>=Z^1 x Z/5 | Q/<z,x1>=Z^1
+p=13  Q=Z^2 x (Z/2)^5 x Z/14 | 2z_u=0 for all u: True | #distinct z classes=6 | |<z>|=2^6 | Q/<z>=Z^2 x Z/7 | Q/<z,x1>=Z^2
+p=17  Q=Z^5 x (Z/2)^7 x Z/24 | 2z_u=0 for all u: True | #distinct z classes=8 | |<z>|=2^8 | Q/<z>=Z^5 x Z/12 | Q/<z,x1>=Z^5
+p=19  Q=Z^7 x (Z/2)^8 x Z/30 | 2z_u=0 for all u: True | #distinct z classes=9 | |<z>|=2^9 | Q/<z>=Z^7 x Z/15 | Q/<z,x1>=Z^7

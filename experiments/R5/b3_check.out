@@ -7,3 +7,4 @@ p=19  B_2: rank  16 tors Z/15                   | B_3: rank   7 tors Z/15       
 p=23  B_2: rank  23 tors Z/22                   | B_3: rank  12 tors Z/22                   | g(X1)= 12  rank B3==g: True  rank B2==g+(p-1)/2: True  tors B3==tors B2: True
 p=29  B_2: rank  36 tors Z/35                   | B_3: rank  22 tors Z/70                   | g(X1)= 22  rank B3==g: True  rank B2==g+(p-1)/2: True  tors B3==tors B2: False
 p=31  B_2: rank  41 tors (Z/2)^2 x Z/40         | B_3: rank  26 tors (Z/2)^2 x Z/40         | g(X1)= 26  rank B3==g: True  rank B2==g+(p-1)/2: True  tors B3==tors B2: True
+p=37  B_2: rank  58 tors Z/57                   | B_3: rank  40 tors Z/114                  | g(X1)= 40  rank B3==g: True  rank B2==g+(p-1)/2: True  tors B3==tors B2: False
