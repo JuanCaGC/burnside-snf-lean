@@ -12,7 +12,10 @@ struct GapObj end
 end
 const ZZ = BigInt
 zero_matrix(::Type{BigInt}, m::Int, n::Int) = zeros(BigInt, m, n)
-function snf(M::Matrix{BigInt})            # dense Smith normal form (diagonal entries), pivot = least |entry|
+const MAXCOEF = Ref(0)                    # max |coefficient| seen by an instrumented elimination (measurement variant only)
+const SNFSTATS = Ref(0.0)                  # seconds spent in the stub snf (NOT Nemo/FLINT: reported separately in R2)
+snf(M::Matrix{BigInt}) = (t = time(); r = _snf(M); SNFSTATS[] += time() - t; r)
+function _snf(M::Matrix{BigInt})            # dense Smith normal form (diagonal entries), pivot = least |entry|
     A = copy(M); m, n = size(A)
     D = zeros(BigInt, m, n)
     t = 1
@@ -71,7 +74,7 @@ end
 """Parse the text dump of dump_bcstructure.g into a BCStruct of the loaded module B."""
 function load_structure(B, file::AbstractString; name::AbstractString="G")
     lines = readlines(file)
-    gap_ms = 0.0; order = 0
+    gap_ms = 0.0; order = 0; nmin = 1; nmax = typemax(Int)
     hcl = B.HClass[]
     cur = nothing
     flush() = nothing
@@ -84,6 +87,7 @@ function load_structure(B, file::AbstractString; name::AbstractString="G")
         f = split(ln)
         if f[1] == "GAP_MS"; gap_ms = parse(Float64, f[2]) / 1000
         elseif f[1] == "ORDER"; order = parse(Int, f[2])
+        elseif f[1] == "NRANGE"; nmin, nmax = parse(Int, f[2]), parse(Int, f[3])
         elseif f[1] == "H"
             closeH!(); pairs = Dict{Symbol,Any}[]
             hd = (d=parse.(Int, split(f[2], ",")), cs=parse(Int, f[3]), cz=parse(Int, f[4]), ns=parse(Int, f[5]))
@@ -96,5 +100,5 @@ function load_structure(B, file::AbstractString; name::AbstractString="G")
         end
     end
     closeH!()
-    return B.BCStruct(String(name), order, hcl, gap_ms)
+    return hasfield(B.BCStruct, :nmin) ? B.BCStruct(String(name), order, hcl, gap_ms, nmin, nmax) : B.BCStruct(String(name), order, hcl, gap_ms)
 end

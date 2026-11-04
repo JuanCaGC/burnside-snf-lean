@@ -1,0 +1,22 @@
+R2 patch 0004 -- cokernel_group: drop duplicate residual rows (up to sign) before the dense Smith form. Apply after 0003.
+
+--- a/bc/BurnsideC.jl
++++ b/bc/BurnsideC.jl
+@@ -248,6 +248,17 @@
+         end
+     end
+     liverows = [rows[r] for r in eachindex(rows) if alive[r] && !isempty(rows[r])]
++    # Drop duplicate relations (equal up to sign): after unit-pivot elimination the residual is often thousands of copies of
++    # a few hundred distinct rows (He_7, n=3: 22505 residual rows, see R2 report).  Duplicates never change the cokernel.
++    let seen = Set{Vector{Pair{Int,Int}}}(), kept = Row[]
++        for row in liverows
++            key = sort!(collect(row))
++            key[1].second < 0 && (key = [k => -v for (k, v) in key])
++            key in seen && continue
++            push!(seen, key); push!(kept, row)
++        end
++        liverows = kept
++    end
+     cols = sort!(unique!(reduce(vcat, (collect(keys(r)) for r in liverows); init=Int[])))
+     ncols_left = ncols - neliminated            # generators not yet eliminated
+     if isempty(liverows)

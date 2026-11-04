@@ -1,0 +1,72 @@
+R2 patch 0002 -- bn_quotient: orbit reduction (union-find over generator columns instead of writing (C) rows). Apply after 0001.
+
+--- a/bc/BurnsideC.jl
++++ b/bc/BurnsideC.jl
+@@ -407,16 +407,47 @@
+ elimination, for use with `certify_snf`; the default computation is unchanged.
+ """
+ function bn_quotient(d::Vector{Int}, n::Int, perms::Vector{Vector{Int}};
+-                     extra_vanishing::Bool=false, return_presentation::Bool=false)
++                     extra_vanishing::Bool=false, return_presentation::Bool=false,
++                     orbit_reduce::Bool=!return_presentation)
+     ctx = CharCtx(d)
+     m = ctx.m
+     gens = [ms for ms in multisets(m, n) if generates_all(ctx, ms)]
+     col = Dict{Vector{Int},Int}(g => i for (i, g) in enumerate(gens))
++    # Orbit reduction.  The relations (C) say e_beta = e_{p(beta)} for the generators p of the group A.  Identifying columns
++    # that lie in the same A-orbit (union-find) is exactly the quotient by the span of the (C) relations, so
++    #     Z^gens / (R + C)  =  Z^orbits / pi(R)          (pi = orbit-representative map),
++    # and the (C) rows need not be written at all.  Not used when `return_presentation` (certify_snf wants the original A).
++    rep = collect(1:length(gens))
++    ncols = length(gens)
++    if orbit_reduce && !isempty(perms)
++        parent = collect(1:length(gens))
++        function find(x)
++            while parent[x] != x
++                parent[x] = parent[parent[x]]
++                x = parent[x]
++            end
++            return x
++        end
++        for (i, β) in enumerate(gens), p in perms
++            j = col[sort!([p[x] for x in β])]
++            ri, rj = find(i), find(j)
++            ri != rj && (parent[max(ri, rj)] = min(ri, rj))
++        end
++        label = zeros(Int, length(gens))
++        ncols = 0
++        for i in eachindex(gens)
++            r = find(i)
++            label[r] == 0 && (label[r] = (ncols += 1))
++            rep[i] = label[r]
++        end
++    else
++        orbit_reduce = false
++    end
+     rows = Row[]
+     function addrow!(terms::Pair{Vector{Int},Int}...)
+         row = Row()
+         for (key, coef) in terms
+-            c = col[sort(key)]
++            c = rep[col[sort(key)]]
+             v = get(row, c, 0) + coef
+             v == 0 ? delete!(row, c) : (row[c] = v)
+         end
+@@ -450,14 +481,14 @@
+                 s == 1 && addrow!(β => 1)
+             end
+         end
+-        for p in perms                                   # (C_(H,Y))
++        orbit_reduce || for p in perms                   # (C_(H,Y)), already built into the columns if orbit_reduce
+             βg = [p[x] for x in β]
+             sort(βg) != β && addrow!(β => 1, βg => -1)
+         end
+     end
+     return_presentation && return (rows, length(gens))
+-    G, sz = cokernel_group(rows, length(gens))
+-    return G, (ngens=length(gens), nrels=length(rows), dense=sz)
++    G, sz = cokernel_group(rows, ncols)
++    return G, (ngens=length(gens), norbits=ncols, nrels=length(rows), dense=sz)
+ end
+ 
+ # ---------------------------------------------------------------------------

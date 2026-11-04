@@ -1,0 +1,16 @@
+R2 patch 0001 -- bn_quotient: relations (C) only for GENERATORS of the permutation group (closure kept only as cache key).
+Apply to JuanCaGC/combinatorial-burnside-groups @ 055d1b5 from the repo root with: git apply 0001-*.diff
+
+--- a/bc/BurnsideC.jl
++++ b/bc/BurnsideC.jl
+@@ -539,7 +539,9 @@
+             cl = perm_closure(perms)
+             key = (h.d, n, cl === nothing ? sort(perms) : cl, extra_vanishing)
+             val = get!(cache, key) do
+-                min_generators(h.d) > n ? AbGroup() : first(bn_quotient(h.d, n, cl === nothing ? perms : cl; extra_vanishing))
++                # The closure `cl` is only the canonical cache key.  Relations (C) are needed for *generators* of the group only
++                # (beta = beta^p and beta = beta^q imply beta = beta^(pq)), so use `perms`: |closure|/|perms| times fewer rows.
++                min_generators(h.d) > n ? AbGroup() : first(bn_quotient(h.d, n, unique(perms); extra_vanishing))
+             end
+             total += val
+             push!(summands, Summand(h.Hdesc, h.d, h.Hgens, String(p[:Ydesc]), Int(p[:Ysize]),
