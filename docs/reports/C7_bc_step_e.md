@@ -72,9 +72,10 @@ row (before normalisation, so a failing pair of lookups cannot cancel) is `< #sy
 | `BC2S4.lean` with the dense `denseRows` comparison (first version) | 115 s | 10.5 GB (dense comparison alone: 75 s) |
 | `scripts/regen_stage.sh S4` (interpreter) / `regen_bc_sparse.sh S4` (Dump + `snf_py.py` + export) | 42 s / 42 s | 6.4 GB |
 
-Where the 350 s of `Stage/S4.lean` go: `step2` + `step3` (closures of the subgroup enumeration) ≈ 100 s, the 107 `c{j}_eq` ≈ 1.2 s each
-(≈ 130 s), the 12 `dd` groups ≈ 90 s in total, the rest small. Not optimised further (every `T.mul` walks list rows; a packed table
-would be the next lever, but it changes `GTab`).
+Where the time goes (profile of the previous version of the S₄ module, 316 s, threshold 1.5 s; the final version was only timed as a whole): the ≈ 48
+`newOf` theorems of the three subgroup rounds ≈ 2 s each, the old one-piece `dropTrivialRows` 87 s (now split into 12 `dd` groups),
+and ≈ 130 s for the 107 `c{j}_eq` (≈ 1.2 s each, below the profiler threshold — this last figure is inferred from the total, not measured per theorem).
+Not optimised further (every `T.mul` walks list rows; a packed table would be the next lever, but it changes `GTab`).
 
 `lake build` on a clean `.lake/build` (Mathlib cache present): **the default parallel build is OOM-killed (exit 137) on the old dense
 files `SNFCert.Instances` / `SNFCert.InstancesC2S3`** when they run next to the S₄ stage module (the failure C1/C2 already saw; those two files
