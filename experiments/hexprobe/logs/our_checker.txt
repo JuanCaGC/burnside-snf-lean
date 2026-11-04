@@ -1,0 +1,22 @@
+=== experiments/hexprobe/compare/our_S4.lean: ok in 141.9s
+    type checking took 57.7s
+    type checking took 117s
+    type checking took 127s
+    type checking took 128s
+    cumulative profiling times:
+    	attribute application 0.0561ms
+    	compilation (IR) 0.621ms
+    	compilation (LCNF base) 2.88ms
+type checking took 55.1s
+type checking took 115s
+type checking took 125s
+type checking took 126s
+=== experiments/hexprobe/compare/our_C2xS3.lean: ok in 210.8s
+    type checking took 93.6s
+    type checking took 178s
+    type checking took 202s
+    type checking took 204s
+    cumulative profiling times:
+    	attribute application 0.0686ms
+    	compilation (IR) 0.277ms
+    	compilation (LCNF base) 0.852ms

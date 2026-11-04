@@ -1,0 +1,20 @@
+type checking took 36.6s
+'D7_hexCheck' depends on axioms: [propext]
+elaboration took 36.6s
+'D7_isSNF' depends on axioms: [propext, Classical.choice, Quot.sound]
+cumulative profiling times:
+	attribute application 0.0326ms
+	declTypeLinter 4.81ms
+	elaboration 36.6s
+	fix level params 0.0138ms
+	instantiate metavars 0.0218ms
+	let-to-have transformation 0.0183ms
+	linting 50.1ms
+	module linting 0.191ms
+	parsing 0.9ms
+	process pre-definitions 0.434ms
+	share common exprs 0.0424ms
+	tactic execution 0.892ms
+	tacticAnalysis 1.94ms
+	type checking 36.6s
+	typeclass inference 0.332ms

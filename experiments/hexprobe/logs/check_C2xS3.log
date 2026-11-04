@@ -1,0 +1,20 @@
+type checking took 60.4s
+'C2xS3_hexCheck' depends on axioms: [propext]
+elaboration took 60.4s
+'C2xS3_isSNF' depends on axioms: [propext, Classical.choice, Quot.sound]
+cumulative profiling times:
+	attribute application 0.0284ms
+	declTypeLinter 13.2ms
+	elaboration 60.4s
+	fix level params 0.022ms
+	instantiate metavars 0.0188ms
+	let-to-have transformation 0.021ms
+	linting 121ms
+	module linting 0.105ms
+	parsing 0.843ms
+	process pre-definitions 1.87ms
+	share common exprs 0.0471ms
+	tactic execution 0.579ms
+	tacticAnalysis 3.3ms
+	type checking 60.4s
+	typeclass inference 0.421ms

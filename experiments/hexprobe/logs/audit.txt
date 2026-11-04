@@ -1,0 +1,44 @@
+closure of HexSmithTheory: 111 vendored modules, 43183 lines; 26 external modules (Mathlib/Batteries/Std/Lean/Init)
+libraries: HexArith HexBasic HexDeterminant HexHermite HexHermiteTheory HexMatrix HexMatrixTheory HexRowReduce HexRowReduceTheory HexSmith HexSmithTheory
+
+## sorry: 0 hit(s) (comment tails after `--` ignored; docstring lines may still match)
+
+## native_decide: 1 hit(s) (comment tails after `--` ignored; docstring lines may still match)
+   HexArith/Nat/Prime.lean:701: certificates can be replayed by the kernel without `Mathlib`, `native_decide`,
+
+## axiom: 0 hit(s) (comment tails after `--` ignored; docstring lines may still match)
+
+## unsafe: 0 hit(s) (comment tails after `--` ignored; docstring lines may still match)
+
+## implemented_by: 2 hit(s) (comment tails after `--` ignored; docstring lines may still match)
+   HexBasic/Kernel.lean:114: @[expose, implemented_by iterUpImpl] def iterUp {α : Type} (k : Nat)
+   HexBasic/Kernel.lean:146: @[expose, implemented_by fuelRecImpl] def fuelRec {β : Type} (k : Nat) (base : β)
+
+## extern: 10 hit(s) (comment tails after `--` ignored; docstring lines may still match)
+   HexArith/ExactDiv.lean:23: @[expose, extern "lean_int_div_exact"]
+   HexArith/Montgomery/Context.lean:277: @[expose, extern "lean_hex_mont_to"]
+   HexArith/Montgomery/Context.lean:283: @[expose, extern "lean_hex_mont_from"]
+   HexArith/Montgomery/Context.lean:288: @[expose, extern "lean_hex_mont_mul"]
+   HexArith/Montgomery/Redc.lean:43: @[expose, extern "lean_hex_montgomery_reduce"]
+   HexArith/Nat/ExtendedGcd.lean:66: @[extern "lean_hex_nat_extended_gcd"]
+   HexArith/UInt64/Wide.lean:41: @[expose, extern "lean_hex_uint64_mul_hi"]
+   HexArith/UInt64/Wide.lean:46: @[expose, extern "lean_hex_uint64_mul_full"]
+   HexArith/UInt64/Wide.lean:55: @[expose, extern "lean_hex_uint64_add_carry"]
+   HexArith/UInt64/Wide.lean:64: @[expose, extern "lean_hex_uint64_sub_borrow"]
+
+## partial: 9 hit(s) (comment tails after `--` ignored; docstring lines may still match)
+   HexArith/Barrett/Accumulator.lean:447: `accStep` from an empty accumulator and flush the final partial window. -/
+   HexArith/Nat/Pow.lean:26: `x ^ j` is one more than a multiple of `x - 1`. The witness `k` is the partial
+   HexDeterminant/CauchyBinet.lean:25: Gram matrix. The bulk of the file is a suffix-based partial-assignment
+   HexDeterminant/CauchyBinet.lean:255: /-! # Suffix-based partial assignment
+   HexDeterminant/ColumnLinear.lean:519: Uses a list-based "left prefix" partial assignment, with a Fubini-style
+   HexMatrixTheory/Literal.lean:246: private partial def arrayEntries? (xs : Expr) (budget : Nat) : MetaM (Option (List Expr)) := do
+   HexMatrixTheory/Literal.lean:270: partial def matchLiteral? (n m : Nat) (R : Expr) (A : Expr) (budget : Nat := unfoldBudget) (allowOpen : Bool :
+   HexMatrixTheory/Literal.lean:390: partial def matchVector? (n : Nat) (carrier v : Expr)
+   HexSmithTheory/Tactic.lean:64: partial def presentationInput? (e : Expr) (fuel : Nat := 32) : MetaM (Option Expr) := do
+
+## opaque: 0 hit(s) (comment tails after `--` ignored; docstring lines may still match)
+
+## Classical.choice/ofReduceBool: 0 hit(s) (comment tails after `--` ignored; docstring lines may still match)
+
+## set_option debug/ unsafe: 0 hit(s) (comment tails after `--` ignored; docstring lines may still match)

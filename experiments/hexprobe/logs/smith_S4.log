@@ -1,0 +1,26 @@
+⚠ [9498/9499] Replayed HexProbe.Matrix.S4
+warning: HexProbe/Matrix/S4.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [9499/9499] Built HexProbe.Smith.S4 (46s)
+info: HexProbe/Smith/S4.lean:14:0: type checking took 38.8s
+info: HexProbe/Smith/S4.lean:17:0: 'S4_smith' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HexProbe/Smith/S4.lean:17:0: elaboration took 39s
+info: stderr:
+cumulative profiling times:
+	.olean serialization 62.8ms
+	attribute application 0.0166ms
+	declTypeLinter 1.41ms
+	elaboration 39.1s
+	fix level params 0.0194ms
+	instantiate metavars 0.0372ms
+	let-to-have transformation 0.0368ms
+	linting 16.3ms
+	module linting 0.119ms
+	norm_num 127ms
+	parsing 0.43ms
+	process pre-definitions 0.19ms
+	share common exprs 0.165ms
+	tactic execution 69.9ms
+	tacticAnalysis 1.28ms
+	type checking 38.8s
+	typeclass inference 5.36ms
+Build completed successfully (9499 jobs).

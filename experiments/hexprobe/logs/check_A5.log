@@ -1,0 +1,20 @@
+type checking took 25.3s
+'A5_hexCheck' depends on axioms: [propext]
+elaboration took 25.3s
+'A5_isSNF' depends on axioms: [propext, Classical.choice, Quot.sound]
+cumulative profiling times:
+	attribute application 0.0289ms
+	declTypeLinter 3.05ms
+	elaboration 25.4s
+	fix level params 0.0157ms
+	instantiate metavars 0.0187ms
+	let-to-have transformation 0.017ms
+	linting 68.7ms
+	module linting 0.084ms
+	parsing 0.946ms
+	process pre-definitions 0.655ms
+	share common exprs 0.044ms
+	tactic execution 0.769ms
+	tacticAnalysis 1.2ms
+	type checking 25.3s
+	typeclass inference 0.512ms

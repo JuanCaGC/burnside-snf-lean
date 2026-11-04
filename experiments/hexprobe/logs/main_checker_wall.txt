@@ -1,0 +1,2 @@
+=== SNFCert/Instances.lean: ok in 131.8s
+=== SNFCert/InstancesC2S3.lean: ok in 215.5s
