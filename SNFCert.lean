@@ -5,3 +5,6 @@ import SNFCert.Instances
 import SNFCert.InstancesC2S3
 import SNFCert.Axioms
 import SNFCert.Presentation
+import SNFCert.BC.Group
+import SNFCert.BC.Char
+import SNFCert.BC.Model
