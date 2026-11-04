@@ -114,7 +114,6 @@ def S4cert : Certificate 54 32 where
   Uinv := toMat 54 54 Data.S4.Uinv
   Vinv := toMat 32 32 Data.S4.Vinv
 
-/-- Kernel evaluation (`decide +kernel`): no `native_decide`, no extra axioms. -/
 /-- (R1) The dense data `Data.S3.*` is exactly the dense view of the sparse data `Data.Sparse.S3.*`.
 Plain structural list equality, evaluated by the kernel in a fraction of a second. -/
 theorem S3_dense_eq :

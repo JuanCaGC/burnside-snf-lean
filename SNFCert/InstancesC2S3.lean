@@ -84,7 +84,7 @@ theorem C2S3_dense_eq :
 the dense `Certificate` by `Sparse.check_of_dense` and `C2S3_dense_eq`.  (Before Task R1 each of the four conjuncts of `check`
 was a dense `decide +kernel` of Mathlib matrix products: 10 s to 4 min and 11-12 GB per file.) -/
 theorem C2S3_check : C2S3cert.check = true :=
-  Sparse.check_of_dense Sparse.C2xS3scert Sparse.C2S3_sparse_check _ _ _ _ _ _
+  Sparse.check_of_dense Sparse.C2xS3scert Sparse.C2xS3_sparse_check _ _ _ _ _ _
     C2S3_dense_eq.1 C2S3_dense_eq.2.1 C2S3_dense_eq.2.2.1 C2S3_dense_eq.2.2.2.1
     C2S3_dense_eq.2.2.2.2.1 C2S3_dense_eq.2.2.2.2.2
 
