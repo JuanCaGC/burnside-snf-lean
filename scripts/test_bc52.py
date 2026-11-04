@@ -101,6 +101,8 @@ RECORDED = [
     ("C6xC6", 1, "Z^212"), ("C6xC6", 2, "(Z/2)^93 × (Z/4)^8 × (Z/3)^7 × Z^310"),
     ("S3xS3", 1, "Z^22"), ("S3xS3", 2, "(Z/2)^14 × (Z/4)^3 × Z"), ("S3xS3", 3, "Z/2 × Z"),
     ("S6", 2, "(Z/2)^31 × (Z/4)^3 × Z/8"), ("S6", 3, "(Z/2)^5 × Z/4"),
+    # REPORT.md, "BC_n(F_p^r) as a GL_r-module": spot-checks "independently re-verified" there
+    ("C3xC3", 2, "Z^15"), ("C3xC3", 3, "Z^3"), ("C5xC5", 2, "(Z/5)^2 × Z^70"), ("C3xC3xC3", 3, "Z^144"),
 ]
 SLOW = {("He5", 3), ("S6", 2), ("S6", 3), ("D101", 2), ("S3xS3", 3), ("D4xC3", 3), ("C6xC6", 2), ("A5", 9), ("ASL23", 5)}
 SLOW_GROUPS = {"S6"}
@@ -118,6 +120,71 @@ def test_recorded(quick):
         r = cache[name].bc(n)
         got = r.total if r else None
         check(got == parse_group(exp), f"BC_{n}({name}) = {got}", f"expected {exp}  ({time.time() - t0:.1f}s)")
+
+
+def test_groups():
+    print("(0) the group library: associativity, orders, element-order statistics")
+    expect = {  # name -> (order, {element order: count})
+        "Q8": (8, {1: 1, 2: 1, 4: 6}), "D4": (8, {1: 1, 2: 5, 4: 2}), "S4": (24, {1: 1, 2: 9, 3: 8, 4: 6}),
+        "A4": (12, {1: 1, 2: 3, 3: 8}), "SL23": (24, {1: 1, 2: 1, 3: 8, 4: 6, 6: 8}),
+        "Dic3": (12, {1: 1, 2: 1, 3: 2, 4: 6, 6: 2}), "SD16": (16, {1: 1, 2: 5, 4: 6, 8: 4}),
+        "M16": (16, {1: 1, 2: 3, 4: 4, 8: 8}), "ES27p": (27, {1: 1, 3: 26}), "ES27m": (27, {1: 1, 3: 8, 9: 18}),
+        "ES32p": (32, {1: 1, 2: 19, 4: 12}), "ES32m": (32, {1: 1, 2: 11, 4: 20}), "PSL27": (168, {1: 1, 2: 21, 3: 56, 4: 42, 7: 48}),
+        "A6": (360, {1: 1, 2: 45, 3: 80, 4: 90, 5: 144}), "ASL23": (216, None), "PSL28": (504, {1: 1, 2: 63, 3: 56, 7: 216, 9: 168}),
+        "F7_3": (21, {1: 1, 3: 14, 7: 6}), "AGL1_7": (42, None), "C4:C4": (16, {1: 1, 2: 3, 4: 12}),
+        "C2^2:C4": (16, {1: 1, 2: 7, 4: 8}), "S5": (120, {1: 1, 2: 25, 3: 20, 4: 30, 5: 24, 6: 20}),
+    }
+    for nm, (order, stats) in expect.items():
+        G = make_group(nm)
+        m = G.mul
+        assoc = all(m[m[a][b]][c] == m[a][m[b][c]] for a in range(0, G.n, max(1, G.n // 12))
+                    for b in range(G.n) for c in range(0, G.n, max(1, G.n // 12)))
+        got = dict(Counter(G.orders()))
+        check(G.n == order and assoc and (stats is None or got == stats), f"{nm}: order {G.n}, associative, element orders {got}")
+
+
+def neg_aut(qs):
+    k = len(qs)
+    return tuple(tuple(((-1) % qs[j]) if i == j else 0 for i in range(k)) for j in range(k))
+
+
+def ident_aut(qs):
+    k = len(qs)
+    return tuple(tuple(1 if i == j else 0 for i in range(k)) for j in range(k))
+
+
+# notes 03 section 2 (the student's own Julia output, labelled [C] there): B_2(Z/m) and B_2(Z/m)/(-1)
+B2_CYCLIC = {
+    2: ("0", "0"), 3: ("Z", "Z/2"), 4: ("Z", "Z/2"), 5: ("Z^2", "(Z/2)^2"), 6: ("Z/2 × Z^2", "Z/2 × Z/4"),
+    7: ("Z/2 × Z^3", "(Z/2)^2 × Z/4"), 8: ("Z/4 × Z^3", "(Z/2)^2 × Z/8"), 9: ("Z/3 × Z^5", "(Z/2)^3 × Z/3 × Z"),
+    10: ("(Z/2)^3 × Z/3 × Z^4", "(Z/2)^4 × Z/4 × Z/3"), 11: ("Z/5 × Z^6", "(Z/2)^5 × Z/5 × Z"),
+    12: ("Z/8 × Z^7", "(Z/2)^2 × Z/16 × Z^2"), 13: ("Z/7 × Z^8", "(Z/2)^6 × Z/7 × Z^2"),
+}
+
+# REPORT.md "top piece for larger p": B_2(F_p^2)
+B2_FP2 = {3: "Z^7", 5: "(Z/5)^2 × Z^46", 7: "(Z/2)^3 × (Z/7)^3 × Z^159", 11: "(Z/5)^5 × (Z/11)^5 × Z^855",
+          13: "(Z/7)^6 × (Z/13)^6 × Z^1602"}
+
+
+def test_building_blocks(quick):
+    print("(2b) building blocks B_n(H)/(A) recorded in the notes / REPORT.md")
+    for m, (plain, mod) in B2_CYCLIC.items():
+        qs = tuple(q ** e for p in sorted(factor(m)) for q, e in [(p, factor(m)[p])])
+        a = bc52.bn_quotient(qs, 2, {ident_aut(qs)})
+        b = bc52.bn_quotient(qs, 2, {ident_aut(qs), neg_aut(qs)})
+        check(a == parse_group(plain) and b == parse_group(mod), f"B_2(Z/{m}) = {a};  B_2(Z/{m})/(-1) = {b}")
+    for p, exp in B2_FP2.items():
+        if quick and p > 7:
+            continue
+        a = bc52.bn_quotient((p, p), 2, {ident_aut((p, p))})
+        check(a == parse_group(exp), f"B_2(F_{p}^2) = {a}", f"expected {exp}")
+    # rank of BC_1(AGL(1,p)) = 1 + sigma(m) - tau(m), m = p-1  (REPORT.md "Results beyond the paper")
+    for p in (5, 7, 11, 13, 17):
+        m = p - 1
+        sig = sum(d for d in range(1, m + 1) if m % d == 0)
+        tau = sum(1 for d in range(1, m + 1) if m % d == 0)
+        r = bc52.BC52(make_group(f"AGL1_{p}")).bc(1).total
+        check(r.free == 1 + sig - tau and not r.prim, f"rank BC_1(AGL(1,{p})) = {r.free}", f"formula 1+sigma-tau = {1 + sig - tau}")
 
 
 # --------------------------------------------------------------------------------------------- (3) per-class values
@@ -199,8 +266,10 @@ def test_audit(quick):
 def main():
     quick = "--quick" in sys.argv
     t0 = time.time()
+    test_groups()
     test_linear_algebra()
     test_recorded(quick)
+    test_building_blocks(quick)
     test_classes(quick)
     if "--audit" in sys.argv or "--all" in sys.argv:
         test_audit(quick)

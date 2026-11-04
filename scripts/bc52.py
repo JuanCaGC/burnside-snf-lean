@@ -542,6 +542,30 @@ def _gens_of(G, elems):
 _CACHE = {}
 
 
+class OverLimit(Exception):
+    """a B_n(H) computation exceeded its time limit (SIGALRM) or memory"""
+
+
+def _alarm_handler(signum, frame):
+    raise OverLimit("time limit")
+
+
+def with_limit(seconds, fn, *a, **kw):
+    """run fn(*a, **kw); return None if it takes more than `seconds` (Unix SIGALRM) or runs out of memory"""
+    import signal
+    if not seconds:
+        return fn(*a, **kw)
+    old = signal.signal(signal.SIGALRM, _alarm_handler)
+    signal.alarm(int(seconds))
+    try:
+        return fn(*a, **kw)
+    except (OverLimit, MemoryError):
+        return None
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, old)
+
+
 class Chars:
     """H^vee for H = (+) Z/q_j: characters as vectors c, c(z_j) = exp(2 pi i c_j/q_j); ids 0..m-1 (0 = trivial)"""
 
@@ -626,9 +650,10 @@ def multiset_count(m, n):
     return math.comb(m + n - 1, n)
 
 
-def bn_quotient(qs, n, auts, budget=600000, want_rows=False):
+def bn_quotient(qs, n, auts, budget=30000, want_rows=False):
     """B_n(H)/(C) for H = (+) Z/q_j and the group A of automorphisms `auts` (set of exponent-row tuples).
-    Returns AbGroup, or None if the multiset count exceeds `budget`."""
+    Returns AbGroup, or None if the number of generating multisets exceeds `budget` (default 30000: C(m+n-1,n) with the dense
+    remainder of the unit elimination is the limit of this pure-Python code, see the report)."""
     qs = tuple(qs)
     if prank(qs) > n:
         return AbGroup()  # no multiset of n characters generates H^vee
@@ -636,10 +661,20 @@ def bn_quotient(qs, n, auts, budget=600000, want_rows=False):
     if key in _CACHE:
         return _CACHE[key]
     m = math.prod(qs)
-    if multiset_count(m, n) > budget:
+    if multiset_count(m, n) > 40 * budget:  # hopeless without even counting
         return None
     ch = chars_of(qs)
     add, neg, sub, gm, full = ch.add, ch.neg, ch.sub, ch.gen_mask, ch.full
+    # budget is measured in GENERATING multisets (the actual number of unknowns before the dup-identification)
+    cnt = 0
+    for cb in itertools.combinations_with_replacement(range(m), n):
+        mk = 0
+        for c in cb:
+            mk |= gm[c]
+        if mk == full:
+            cnt += 1
+            if cnt > budget:
+                return None
     vid = {}
     rows = []
 
@@ -753,12 +788,13 @@ class BC52:
         self.classes = classes_HY(G, self.ctx, verbose)
         self.t_classes = time.time() - t0
 
-    def bc(self, n, budget=600000):
+    def bc(self, n, budget=30000, limit=0):
+        """BC_n(G); None if some B_n(H) is over `budget` generating multisets or over `limit` seconds each"""
         t0 = time.time()
         total = AbGroup()
         per = []
         for c in self.classes:
-            g = bn_quotient(c.qs, n, c.auts, budget)
+            g = with_limit(limit, bn_quotient, c.qs, n, c.auts, budget)
             if g is None:
                 return None
             per.append((c, g))
@@ -766,7 +802,7 @@ class BC52:
         return Result(self.G, n, total, per, len(self.classes), time.time() - t0)
 
 
-def bc(G, n, budget=600000):
+def bc(G, n, budget=30000):
     return BC52(G).bc(n, budget)
 
 
