@@ -198,7 +198,7 @@ By §4, for abelian `G`: `cd(G) = max_{H ≤ G} β(H)`, `cd_ℚ(G) = max_{H≤G}
 |---|---|---|---|---|---|---|
 | `B₄(ℤ/p)` | ℤ/2 | 0 | ℤ/2 | (ℤ/2)³ | **ℤ** | 0 |
 
-(`p = 53, 59, 61` were attempted; the first run was killed by the out-of-memory killer when four jobs ran at once and the Python code is too slow/large for `p ≥ 53`, so those are **not computed**. `ℤ/32`, `β` for `n = 5`, was also not completed.)
+(`p = 53, 59, 61` were attempted; the first runs were killed by the out-of-memory killer when four jobs ran at once, and a single rerun for `p = 53` hit my 15-minute timeout without output; the Python code is too slow for `p ≥ 53`, so those are **not computed**. `ℤ/32`, `β` for `n = 5`, was also not completed.)
 
 (`n ≥ 5` was not computed for these primes: for `p = 43` the number of generators of `B₅` is `C(47,5) ≈ 1.5·10⁶`.)
 
