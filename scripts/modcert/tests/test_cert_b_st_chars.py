@@ -85,6 +85,16 @@ class TestSteinberg(unittest.TestCase):
         with self.assertRaises(AssertionError):
             cert_st.check(cert_st.dumps(c))
 
+    def test_twisted_steinberg_p3(self):
+        """B_3(F_3^2) (x) F_3 is St (x) det (explicit intertwiner), and NOT St: the wrong twist must be rejected."""
+        gens = bnmod.standard_generators(3, 2)
+        c = cert_st.build(3, 2, 3, 3, gens, random.Random(1), twist=1)
+        f = cert_st.check(cert_st.dumps(c))
+        self.assertEqual((f["twist"], f["dim"]), (1, 3))
+        bad = cert_st.dumps(c).replace("certSt 3 2 3 3 1", "certSt 3 2 3 3 0")
+        with self.assertRaises(AssertionError):
+            cert_st.check(bad)
+
     def test_odd_p_module_is_not_steinberg(self):
         """p = 3, r = n = 2: M (x) F_3 has dimension 7 != 3 = p^1, so it cannot be St; the checker must refuse."""
         gens = bnmod.standard_generators(3, 2)

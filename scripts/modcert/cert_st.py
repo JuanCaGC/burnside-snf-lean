@@ -1,12 +1,13 @@
 """Steinberg certificate for p = l = 2 (and any (p, r, l=p) in principle):
 
-   certSt p r n l
+   certSt p r n l j          (j = twist exponent, default 0: the module is compared with St_l (x) det^j)
    gens K ; K lines "gen ..."
    dim d
    Phi : d lines of d entries   (an F_l-linear isomorphism  M (x) F_l -> St_l  intertwining the generators)
    u   : d entries              (a vector of M (x) F_l whose orbit under the upper unitriangular Sylow U spans)
 
-Checker: recompute rho_i (module M (x) F_l from bn.py) and sigma_i (St_l from steinberg.py); verify  d = p^{r(r-1)/2},
+Checker: recompute rho_i (module M (x) F_l from bn.py) and sigma_i (St_l (x) det^j from steinberg.py, det(g) read in F_p^x
+inside F_l); verify  d = p^{r(r-1)/2},
 Phi invertible, sigma_i Phi = Phi rho_i for all generators (which generate GL_r(F_p)); U = <E_{i,i+1}(1)> has order
 p^{r(r-1)/2}, consists of upper unitriangular matrices, and {rho_x u : x in U} spans M (x) F_l, so M|_U is the regular module.
 """
@@ -88,14 +89,26 @@ def sylow_module_matrices(rho_gens, gens, p, r, l):
     raise NotImplementedError
 
 
-def build(p, r, n, l, gens, rng):
+def det_mod(g, p):
+    """determinant of an r x r matrix over F_p (Laplace expansion; r is tiny)."""
+    r = len(g)
+    if r == 1:
+        return g[0][0] % p
+    return sum((-1) ** j * g[0][j] * det_mod(tuple(tuple(row[:j] + row[j + 1:]) for row in g[1:]), p) for j in range(r)) % p
+
+
+def twisted(St, gens, p, l, j):
+    return [fplin.mat_scale(pow(det_mod(g, p), j, l), s_, l) for g, s_ in zip(gens, St.sigma)]
+
+
+def build(p, r, n, l, gens, rng, twist=0):
     bn = bnmod.BN(p, r, n)
     Q = modules.QuotientModule(bn, l)
     # rho for the generators of GL and for the unitriangular generators
     mats = [Q.rho(g) for g in gens]
     St = steinberg.SteinbergModule(p, r, l, gens)
     assert St.d == Q.d == p ** (r * (r - 1) // 2), (St.d, Q.d)
-    Phi = find_phi(mats, St.sigma, Q.d, l, rng)
+    Phi = find_phi(mats, twisted(St, gens, p, l, twist), Q.d, l, rng)
     Ugens = unitriangular_generators(p, r)
     Urho = {g: Q.rho(g) for g in Ugens}
     elems = {bnmod.identity(r): fplin.identity(Q.d)}
@@ -108,11 +121,11 @@ def build(p, r, n, l, gens, rng):
                 elems[y] = fplin.mat_mul(elems[x], Urho[g], l)
                 todo.append(y)
     u = find_regular_vector(list(elems.values()), Q.d, l, rng)
-    return dict(p=p, r=r, n=n, l=l, gens=gens, d=Q.d, Phi=Phi, u=u)
+    return dict(p=p, r=r, n=n, l=l, gens=gens, d=Q.d, Phi=Phi, u=u, twist=twist)
 
 
 def dumps(c):
-    out = [f"certSt {c['p']} {c['r']} {c['n']} {c['l']}", f"gens {len(c['gens'])}"]
+    out = [f"certSt {c['p']} {c['r']} {c['n']} {c['l']} {c.get('twist', 0)}", f"gens {len(c['gens'])}"]
     for g in c["gens"]:
         out.append("gen " + " ".join(str(x) for row in g for x in row))
     out.append(f"dim {c['d']}")
@@ -125,9 +138,10 @@ def dumps(c):
 
 def check(text):
     lines = iter(text.strip().split("\n"))
-    tag, p, r, n, l = next(lines).split()
-    assert tag == "certSt"
-    p, r, n, l = int(p), int(r), int(n), int(l)
+    head = next(lines).split()
+    assert head[0] == "certSt"
+    p, r, n, l = map(int, head[1:5])
+    twist = int(head[5]) if len(head) > 5 else 0
     assert l == p, "this checker is for the defining characteristic l = p"
     K = int(next(lines).split()[1])
     gens = []
@@ -147,7 +161,7 @@ def check(text):
     St = steinberg.SteinbergModule(p, r, l, gens)
     assert St.d == d, "St has the wrong dimension"
     fplin.mat_inverse(Phi, l)                                    # Phi invertible
-    for Mm, Ss in zip(mats, St.sigma):
+    for Mm, Ss in zip(mats, twisted(St, gens, p, l, twist)):
         assert fplin.mat_mul(Ss, Phi, l) == fplin.mat_mul(Phi, Mm, l), "Phi does not intertwine"
     # restriction to the Sylow p-subgroup U of upper unitriangular matrices is the regular module
     U = sylow_elements(p, r)
@@ -156,4 +170,4 @@ def check(text):
     for x in U:
         S.add(fplin.mat_vec(Q.rho(x), u, l))
     assert S.dim == d, "the U-orbit of u does not span M (x) F_l"
-    return dict(p=p, r=r, dim=d, U_order=len(U))
+    return dict(p=p, r=r, n=n, twist=twist, dim=d, U_order=len(U))
