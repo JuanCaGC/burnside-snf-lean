@@ -17,40 +17,304 @@ theorem tab_eq : c2s3E.tab = T :=
   GTab.ext' (by decide +kernel) (by decide +kernel)
 
 def reps : List ℕ := [0, 1, 2, 3, 4, 5, 6, 7, 8, 11]
-def S1 : List GTab.GSub :=
-  [([], [0]),
-  ([1], [0, 1]),
-  ([2], [0, 2]),
-  ([3], [0, 3, 5, 7, 9, 10]),
-  ([4], [0, 4]),
-  ([5], [0, 5, 9]),
-  ([6], [0, 6]),
-  ([7], [0, 7]),
-  ([8], [0, 8]),
-  ([11], [0, 11])]
-def S2 : List GTab.GSub :=
-  [([], [0]),
-  ([1], [0, 1]),
-  ([1, 2], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
-  ([1, 4], [0, 1, 4, 5, 8, 9]),
-  ([1, 6], [0, 1, 6, 7]),
-  ([2], [0, 2]),
-  ([2, 5], [0, 2, 5, 6, 9, 11]),
-  ([2, 7], [0, 2, 7, 8]),
-  ([3], [0, 3, 5, 7, 9, 10]),
-  ([4], [0, 4]),
-  ([4, 7], [0, 4, 7, 11]),
-  ([5], [0, 5, 9]),
-  ([6], [0, 6]),
-  ([7], [0, 7]),
-  ([8], [0, 8]),
-  ([11], [0, 11])]
 def subsL : List (List ℕ) :=
   [[0], [0, 1], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], [0, 1, 4, 5, 8, 9], [0, 1, 6, 7], [0, 2], [0, 2, 5, 6, 9, 11], [0, 2, 7, 8], [0, 3, 5, 7, 9, 10], [0, 4], [0, 4, 7, 11], [0, 5, 9], [0, 6], [0, 7], [0, 8], [0, 11]]
 theorem reps_eq : T.cyclicReps = reps := by decide +kernel
-theorem step1 : T.joinStep reps [([], [T.one])] = S1 := by decide +kernel
-theorem step2 : T.joinStep reps S1 = S2 := by decide +kernel
-theorem step3 : ((T.joinStep reps S2).length == S2.length) = true := by decide +kernel
+def G0_0 : GTab.GSub := ([], [T.one])
+def S0 : List GTab.GSub := [G0_0]
+def nw1_0 : List GTab.GSub :=
+  [([1], [0, 1]),
+  ([2], [0, 2]),
+  ([3], [0, 3, 5, 7, 9, 10]),
+  ([4], [0, 4]),
+  ([5], [0, 5, 9]),
+  ([6], [0, 6]),
+  ([7], [0, 7]),
+  ([8], [0, 8]),
+  ([11], [0, 11])]
+theorem nw1_0_eq : GTab.newOf T reps G0_0 = nw1_0 := by decide +kernel
+def nws1 : List (List GTab.GSub) := [nw1_0]
+theorem nws1_eq : List.Forall₂ (fun p c => GTab.newOf T reps p = c) S0 nws1 :=
+  (List.Forall₂.cons nw1_0_eq List.Forall₂.nil)
+def G1_0 : GTab.GSub := ([], [0])
+def G1_1 : GTab.GSub := ([1], [0, 1])
+def G1_2 : GTab.GSub := ([2], [0, 2])
+def G1_3 : GTab.GSub := ([3], [0, 3, 5, 7, 9, 10])
+def G1_4 : GTab.GSub := ([4], [0, 4])
+def G1_5 : GTab.GSub := ([5], [0, 5, 9])
+def G1_6 : GTab.GSub := ([6], [0, 6])
+def G1_7 : GTab.GSub := ([7], [0, 7])
+def G1_8 : GTab.GSub := ([8], [0, 8])
+def G1_9 : GTab.GSub := ([11], [0, 11])
+def S1 : List GTab.GSub := [G1_0, G1_1, G1_2, G1_3, G1_4, G1_5, G1_6, G1_7, G1_8, G1_9]
+theorem step1 : T.joinStep reps S0 = S1 :=
+  GTab.joinStep_stage nws1_eq (by decide +kernel)
+def nw2_0 : List GTab.GSub :=
+  [([1], [0, 1]),
+  ([2], [0, 2]),
+  ([3], [0, 3, 5, 7, 9, 10]),
+  ([4], [0, 4]),
+  ([5], [0, 5, 9]),
+  ([6], [0, 6]),
+  ([7], [0, 7]),
+  ([8], [0, 8]),
+  ([11], [0, 11])]
+theorem nw2_0_eq : GTab.newOf T reps G1_0 = nw2_0 := by decide +kernel
+def nw2_1 : List GTab.GSub :=
+  [([1, 2], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([1, 3], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([1, 4], [0, 1, 4, 5, 8, 9]),
+  ([1, 5], [0, 1, 4, 5, 8, 9]),
+  ([1, 6], [0, 1, 6, 7]),
+  ([1, 7], [0, 1, 6, 7]),
+  ([1, 8], [0, 1, 4, 5, 8, 9]),
+  ([1, 11], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])]
+theorem nw2_1_eq : GTab.newOf T reps G1_1 = nw2_1 := by decide +kernel
+def nw2_2 : List GTab.GSub :=
+  [([2, 1], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([2, 3], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([2, 4], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([2, 5], [0, 2, 5, 6, 9, 11]),
+  ([2, 6], [0, 2, 5, 6, 9, 11]),
+  ([2, 7], [0, 2, 7, 8]),
+  ([2, 8], [0, 2, 7, 8]),
+  ([2, 11], [0, 2, 5, 6, 9, 11])]
+theorem nw2_2_eq : GTab.newOf T reps G1_2 = nw2_2 := by decide +kernel
+def nw2_3 : List GTab.GSub :=
+  [([3, 1], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([3, 2], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([3, 4], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([3, 6], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([3, 8], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([3, 11], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])]
+theorem nw2_3_eq : GTab.newOf T reps G1_3 = nw2_3 := by decide +kernel
+def nw2_4 : List GTab.GSub :=
+  [([4, 1], [0, 1, 4, 5, 8, 9]),
+  ([4, 2], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([4, 3], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([4, 5], [0, 1, 4, 5, 8, 9]),
+  ([4, 6], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([4, 7], [0, 4, 7, 11]),
+  ([4, 8], [0, 1, 4, 5, 8, 9]),
+  ([4, 11], [0, 4, 7, 11])]
+theorem nw2_4_eq : GTab.newOf T reps G1_4 = nw2_4 := by decide +kernel
+def nw2_5 : List GTab.GSub :=
+  [([5, 1], [0, 1, 4, 5, 8, 9]),
+  ([5, 2], [0, 2, 5, 6, 9, 11]),
+  ([5, 3], [0, 3, 5, 7, 9, 10]),
+  ([5, 4], [0, 1, 4, 5, 8, 9]),
+  ([5, 6], [0, 2, 5, 6, 9, 11]),
+  ([5, 7], [0, 3, 5, 7, 9, 10]),
+  ([5, 8], [0, 1, 4, 5, 8, 9]),
+  ([5, 11], [0, 2, 5, 6, 9, 11])]
+theorem nw2_5_eq : GTab.newOf T reps G1_5 = nw2_5 := by decide +kernel
+def nw2_6 : List GTab.GSub :=
+  [([6, 1], [0, 1, 6, 7]),
+  ([6, 2], [0, 2, 5, 6, 9, 11]),
+  ([6, 3], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([6, 4], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([6, 5], [0, 2, 5, 6, 9, 11]),
+  ([6, 7], [0, 1, 6, 7]),
+  ([6, 8], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([6, 11], [0, 2, 5, 6, 9, 11])]
+theorem nw2_6_eq : GTab.newOf T reps G1_6 = nw2_6 := by decide +kernel
+def nw2_7 : List GTab.GSub :=
+  [([7, 1], [0, 1, 6, 7]),
+  ([7, 2], [0, 2, 7, 8]),
+  ([7, 3], [0, 3, 5, 7, 9, 10]),
+  ([7, 4], [0, 4, 7, 11]),
+  ([7, 5], [0, 3, 5, 7, 9, 10]),
+  ([7, 6], [0, 1, 6, 7]),
+  ([7, 8], [0, 2, 7, 8]),
+  ([7, 11], [0, 4, 7, 11])]
+theorem nw2_7_eq : GTab.newOf T reps G1_7 = nw2_7 := by decide +kernel
+def nw2_8 : List GTab.GSub :=
+  [([8, 1], [0, 1, 4, 5, 8, 9]),
+  ([8, 2], [0, 2, 7, 8]),
+  ([8, 3], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([8, 4], [0, 1, 4, 5, 8, 9]),
+  ([8, 5], [0, 1, 4, 5, 8, 9]),
+  ([8, 6], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([8, 7], [0, 2, 7, 8]),
+  ([8, 11], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])]
+theorem nw2_8_eq : GTab.newOf T reps G1_8 = nw2_8 := by decide +kernel
+def nw2_9 : List GTab.GSub :=
+  [([11, 1], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([11, 2], [0, 2, 5, 6, 9, 11]),
+  ([11, 3], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([11, 4], [0, 4, 7, 11]),
+  ([11, 5], [0, 2, 5, 6, 9, 11]),
+  ([11, 6], [0, 2, 5, 6, 9, 11]),
+  ([11, 7], [0, 4, 7, 11]),
+  ([11, 8], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])]
+theorem nw2_9_eq : GTab.newOf T reps G1_9 = nw2_9 := by decide +kernel
+def nws2 : List (List GTab.GSub) := [nw2_0, nw2_1, nw2_2, nw2_3, nw2_4, nw2_5, nw2_6, nw2_7, nw2_8, nw2_9]
+theorem nws2_eq : List.Forall₂ (fun p c => GTab.newOf T reps p = c) S1 nws2 :=
+  (List.Forall₂.cons nw2_0_eq (List.Forall₂.cons nw2_1_eq (List.Forall₂.cons nw2_2_eq (List.Forall₂.cons nw2_3_eq (List.Forall₂.cons nw2_4_eq (List.Forall₂.cons nw2_5_eq (List.Forall₂.cons nw2_6_eq (List.Forall₂.cons nw2_7_eq (List.Forall₂.cons nw2_8_eq (List.Forall₂.cons nw2_9_eq List.Forall₂.nil))))))))))
+def G2_0 : GTab.GSub := ([], [0])
+def G2_1 : GTab.GSub := ([1], [0, 1])
+def G2_2 : GTab.GSub := ([1, 2], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
+def G2_3 : GTab.GSub := ([1, 4], [0, 1, 4, 5, 8, 9])
+def G2_4 : GTab.GSub := ([1, 6], [0, 1, 6, 7])
+def G2_5 : GTab.GSub := ([2], [0, 2])
+def G2_6 : GTab.GSub := ([2, 5], [0, 2, 5, 6, 9, 11])
+def G2_7 : GTab.GSub := ([2, 7], [0, 2, 7, 8])
+def G2_8 : GTab.GSub := ([3], [0, 3, 5, 7, 9, 10])
+def G2_9 : GTab.GSub := ([4], [0, 4])
+def G2_10 : GTab.GSub := ([4, 7], [0, 4, 7, 11])
+def G2_11 : GTab.GSub := ([5], [0, 5, 9])
+def G2_12 : GTab.GSub := ([6], [0, 6])
+def G2_13 : GTab.GSub := ([7], [0, 7])
+def G2_14 : GTab.GSub := ([8], [0, 8])
+def G2_15 : GTab.GSub := ([11], [0, 11])
+def S2 : List GTab.GSub := [G2_0, G2_1, G2_2, G2_3, G2_4, G2_5, G2_6, G2_7, G2_8, G2_9, G2_10, G2_11, G2_12, G2_13, G2_14, G2_15]
+theorem step2 : T.joinStep reps S1 = S2 :=
+  GTab.joinStep_stage nws2_eq (by decide +kernel)
+def nw3_0 : List GTab.GSub :=
+  [([1], [0, 1]),
+  ([2], [0, 2]),
+  ([3], [0, 3, 5, 7, 9, 10]),
+  ([4], [0, 4]),
+  ([5], [0, 5, 9]),
+  ([6], [0, 6]),
+  ([7], [0, 7]),
+  ([8], [0, 8]),
+  ([11], [0, 11])]
+theorem nw3_0_eq : GTab.newOf T reps G2_0 = nw3_0 := by decide +kernel
+def nw3_1 : List GTab.GSub :=
+  [([1, 2], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([1, 3], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([1, 4], [0, 1, 4, 5, 8, 9]),
+  ([1, 5], [0, 1, 4, 5, 8, 9]),
+  ([1, 6], [0, 1, 6, 7]),
+  ([1, 7], [0, 1, 6, 7]),
+  ([1, 8], [0, 1, 4, 5, 8, 9]),
+  ([1, 11], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])]
+theorem nw3_1_eq : GTab.newOf T reps G2_1 = nw3_1 := by decide +kernel
+def nw3_2 : List GTab.GSub :=
+  []
+theorem nw3_2_eq : GTab.newOf T reps G2_2 = nw3_2 := by decide +kernel
+def nw3_3 : List GTab.GSub :=
+  [([1, 4, 2], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([1, 4, 3], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([1, 4, 6], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([1, 4, 7], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([1, 4, 11], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])]
+theorem nw3_3_eq : GTab.newOf T reps G2_3 = nw3_3 := by decide +kernel
+def nw3_4 : List GTab.GSub :=
+  [([1, 6, 2], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([1, 6, 3], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([1, 6, 4], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([1, 6, 5], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([1, 6, 8], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([1, 6, 11], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])]
+theorem nw3_4_eq : GTab.newOf T reps G2_4 = nw3_4 := by decide +kernel
+def nw3_5 : List GTab.GSub :=
+  [([2, 1], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([2, 3], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([2, 4], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([2, 5], [0, 2, 5, 6, 9, 11]),
+  ([2, 6], [0, 2, 5, 6, 9, 11]),
+  ([2, 7], [0, 2, 7, 8]),
+  ([2, 8], [0, 2, 7, 8]),
+  ([2, 11], [0, 2, 5, 6, 9, 11])]
+theorem nw3_5_eq : GTab.newOf T reps G2_5 = nw3_5 := by decide +kernel
+def nw3_6 : List GTab.GSub :=
+  [([2, 5, 1], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([2, 5, 3], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([2, 5, 4], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([2, 5, 7], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([2, 5, 8], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])]
+theorem nw3_6_eq : GTab.newOf T reps G2_6 = nw3_6 := by decide +kernel
+def nw3_7 : List GTab.GSub :=
+  [([2, 7, 1], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([2, 7, 3], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([2, 7, 4], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([2, 7, 5], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([2, 7, 6], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([2, 7, 11], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])]
+theorem nw3_7_eq : GTab.newOf T reps G2_7 = nw3_7 := by decide +kernel
+def nw3_8 : List GTab.GSub :=
+  [([3, 1], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([3, 2], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([3, 4], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([3, 6], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([3, 8], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([3, 11], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])]
+theorem nw3_8_eq : GTab.newOf T reps G2_8 = nw3_8 := by decide +kernel
+def nw3_9 : List GTab.GSub :=
+  [([4, 1], [0, 1, 4, 5, 8, 9]),
+  ([4, 2], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([4, 3], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([4, 5], [0, 1, 4, 5, 8, 9]),
+  ([4, 6], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([4, 7], [0, 4, 7, 11]),
+  ([4, 8], [0, 1, 4, 5, 8, 9]),
+  ([4, 11], [0, 4, 7, 11])]
+theorem nw3_9_eq : GTab.newOf T reps G2_9 = nw3_9 := by decide +kernel
+def nw3_10 : List GTab.GSub :=
+  [([4, 7, 1], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([4, 7, 2], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([4, 7, 3], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([4, 7, 5], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([4, 7, 6], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([4, 7, 8], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])]
+theorem nw3_10_eq : GTab.newOf T reps G2_10 = nw3_10 := by decide +kernel
+def nw3_11 : List GTab.GSub :=
+  [([5, 1], [0, 1, 4, 5, 8, 9]),
+  ([5, 2], [0, 2, 5, 6, 9, 11]),
+  ([5, 3], [0, 3, 5, 7, 9, 10]),
+  ([5, 4], [0, 1, 4, 5, 8, 9]),
+  ([5, 6], [0, 2, 5, 6, 9, 11]),
+  ([5, 7], [0, 3, 5, 7, 9, 10]),
+  ([5, 8], [0, 1, 4, 5, 8, 9]),
+  ([5, 11], [0, 2, 5, 6, 9, 11])]
+theorem nw3_11_eq : GTab.newOf T reps G2_11 = nw3_11 := by decide +kernel
+def nw3_12 : List GTab.GSub :=
+  [([6, 1], [0, 1, 6, 7]),
+  ([6, 2], [0, 2, 5, 6, 9, 11]),
+  ([6, 3], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([6, 4], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([6, 5], [0, 2, 5, 6, 9, 11]),
+  ([6, 7], [0, 1, 6, 7]),
+  ([6, 8], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([6, 11], [0, 2, 5, 6, 9, 11])]
+theorem nw3_12_eq : GTab.newOf T reps G2_12 = nw3_12 := by decide +kernel
+def nw3_13 : List GTab.GSub :=
+  [([7, 1], [0, 1, 6, 7]),
+  ([7, 2], [0, 2, 7, 8]),
+  ([7, 3], [0, 3, 5, 7, 9, 10]),
+  ([7, 4], [0, 4, 7, 11]),
+  ([7, 5], [0, 3, 5, 7, 9, 10]),
+  ([7, 6], [0, 1, 6, 7]),
+  ([7, 8], [0, 2, 7, 8]),
+  ([7, 11], [0, 4, 7, 11])]
+theorem nw3_13_eq : GTab.newOf T reps G2_13 = nw3_13 := by decide +kernel
+def nw3_14 : List GTab.GSub :=
+  [([8, 1], [0, 1, 4, 5, 8, 9]),
+  ([8, 2], [0, 2, 7, 8]),
+  ([8, 3], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([8, 4], [0, 1, 4, 5, 8, 9]),
+  ([8, 5], [0, 1, 4, 5, 8, 9]),
+  ([8, 6], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([8, 7], [0, 2, 7, 8]),
+  ([8, 11], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])]
+theorem nw3_14_eq : GTab.newOf T reps G2_14 = nw3_14 := by decide +kernel
+def nw3_15 : List GTab.GSub :=
+  [([11, 1], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([11, 2], [0, 2, 5, 6, 9, 11]),
+  ([11, 3], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+  ([11, 4], [0, 4, 7, 11]),
+  ([11, 5], [0, 2, 5, 6, 9, 11]),
+  ([11, 6], [0, 2, 5, 6, 9, 11]),
+  ([11, 7], [0, 4, 7, 11]),
+  ([11, 8], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])]
+theorem nw3_15_eq : GTab.newOf T reps G2_15 = nw3_15 := by decide +kernel
+def nws3 : List (List GTab.GSub) := [nw3_0, nw3_1, nw3_2, nw3_3, nw3_4, nw3_5, nw3_6, nw3_7, nw3_8, nw3_9, nw3_10, nw3_11, nw3_12, nw3_13, nw3_14, nw3_15]
+theorem nws3_eq : List.Forall₂ (fun p c => GTab.newOf T reps p = c) S2 nws3 :=
+  (List.Forall₂.cons nw3_0_eq (List.Forall₂.cons nw3_1_eq (List.Forall₂.cons nw3_2_eq (List.Forall₂.cons nw3_3_eq (List.Forall₂.cons nw3_4_eq (List.Forall₂.cons nw3_5_eq (List.Forall₂.cons nw3_6_eq (List.Forall₂.cons nw3_7_eq (List.Forall₂.cons nw3_8_eq (List.Forall₂.cons nw3_9_eq (List.Forall₂.cons nw3_10_eq (List.Forall₂.cons nw3_11_eq (List.Forall₂.cons nw3_12_eq (List.Forall₂.cons nw3_13_eq (List.Forall₂.cons nw3_14_eq (List.Forall₂.cons nw3_15_eq List.Forall₂.nil))))))))))))))))
+theorem step3 : ((T.joinStep reps S2).length == S2.length) = true :=
+  GTab.joinStep_length_stage nws3_eq (by decide +kernel)
 theorem subgroups_eq : T.subgroups = subsL :=
   GTab.subgroups_stage (f := 9) (by decide +kernel) reps_eq step1 step2 step3 (by decide +kernel) (by decide +kernel) |>.trans (by decide +kernel)
 
@@ -1257,7 +1521,633 @@ theorem c64_eq : GTab.chunk T 6 symsAll sym64 = c64 := by decide +kernel
 theorem c65_eq : GTab.chunk T 6 symsAll sym65 = c65 := by decide +kernel
 theorem c66_eq : GTab.chunk T 6 symsAll sym66 = c66 := by decide +kernel
 theorem c67_eq : GTab.chunk T 6 symsAll sym67 = c67 := by decide +kernel
-def rowsL : List SparseRow :=
+def chunksL : List (List SparseRow) := [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15, c16, c17, c18, c19, c20, c21, c22, c23, c24, c25, c26, c27, c28, c29, c30, c31, c32, c33, c34, c35, c36, c37, c38, c39, c40, c41, c42, c43, c44, c45, c46, c47, c48, c49, c50, c51, c52, c53, c54, c55, c56, c57, c58, c59, c60, c61, c62, c63, c64, c65, c66, c67]
+theorem chunks_eq : List.Forall₂ (fun s c => GTab.chunk T 6 symsAll s = c) symsAll chunksL :=
+  (List.Forall₂.cons c0_eq (List.Forall₂.cons c1_eq (List.Forall₂.cons c2_eq (List.Forall₂.cons c3_eq (List.Forall₂.cons c4_eq (List.Forall₂.cons c5_eq (List.Forall₂.cons c6_eq (List.Forall₂.cons c7_eq (List.Forall₂.cons c8_eq (List.Forall₂.cons c9_eq (List.Forall₂.cons c10_eq (List.Forall₂.cons c11_eq (List.Forall₂.cons c12_eq (List.Forall₂.cons c13_eq (List.Forall₂.cons c14_eq (List.Forall₂.cons c15_eq (List.Forall₂.cons c16_eq (List.Forall₂.cons c17_eq (List.Forall₂.cons c18_eq (List.Forall₂.cons c19_eq (List.Forall₂.cons c20_eq (List.Forall₂.cons c21_eq (List.Forall₂.cons c22_eq (List.Forall₂.cons c23_eq (List.Forall₂.cons c24_eq (List.Forall₂.cons c25_eq (List.Forall₂.cons c26_eq (List.Forall₂.cons c27_eq (List.Forall₂.cons c28_eq (List.Forall₂.cons c29_eq (List.Forall₂.cons c30_eq (List.Forall₂.cons c31_eq (List.Forall₂.cons c32_eq (List.Forall₂.cons c33_eq (List.Forall₂.cons c34_eq (List.Forall₂.cons c35_eq (List.Forall₂.cons c36_eq (List.Forall₂.cons c37_eq (List.Forall₂.cons c38_eq (List.Forall₂.cons c39_eq (List.Forall₂.cons c40_eq (List.Forall₂.cons c41_eq (List.Forall₂.cons c42_eq (List.Forall₂.cons c43_eq (List.Forall₂.cons c44_eq (List.Forall₂.cons c45_eq (List.Forall₂.cons c46_eq (List.Forall₂.cons c47_eq (List.Forall₂.cons c48_eq (List.Forall₂.cons c49_eq (List.Forall₂.cons c50_eq (List.Forall₂.cons c51_eq (List.Forall₂.cons c52_eq (List.Forall₂.cons c53_eq (List.Forall₂.cons c54_eq (List.Forall₂.cons c55_eq (List.Forall₂.cons c56_eq (List.Forall₂.cons c57_eq (List.Forall₂.cons c58_eq (List.Forall₂.cons c59_eq (List.Forall₂.cons c60_eq (List.Forall₂.cons c61_eq (List.Forall₂.cons c62_eq (List.Forall₂.cons c63_eq (List.Forall₂.cons c64_eq (List.Forall₂.cons c65_eq (List.Forall₂.cons c66_eq (List.Forall₂.cons c67_eq List.Forall₂.nil))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+def grp0 : List (List SparseRow) := [c0, c1, c2, c3, c4, c5, c6, c7, c8]
+def acc0 : List SparseRow :=
+  [[(0, Int.ofNat 1), (27, Int.negSucc 0)],
+  [(0, Int.ofNat 1), (61, Int.negSucc 0)],
+  [(1, Int.ofNat 1), (28, Int.negSucc 0)],
+  [(1, Int.ofNat 1), (60, Int.negSucc 0)],
+  [(2, Int.ofNat 1), (29, Int.negSucc 0)],
+  [(2, Int.ofNat 1), (63, Int.negSucc 0)],
+  [(2, Int.ofNat 1)],
+  [(2, Int.ofNat 1), (0, Int.negSucc 0)],
+  [(3, Int.ofNat 1), (30, Int.negSucc 0)],
+  [(3, Int.ofNat 1), (62, Int.negSucc 0)],
+  [(3, Int.ofNat 1)],
+  [(3, Int.ofNat 1), (1, Int.negSucc 0)],
+  [(4, Int.ofNat 1), (32, Int.negSucc 0)],
+  [(4, Int.ofNat 1), (12, Int.negSucc 0)],
+  [(4, Int.ofNat 1), (6, Int.negSucc 0), (5, Int.negSucc 0), (55, Int.negSucc 0)],
+  [(5, Int.ofNat 1), (31, Int.negSucc 0)],
+  [(5, Int.ofNat 1), (13, Int.negSucc 0)],
+  [(5, Int.ofNat 1), (6, Int.negSucc 0), (4, Int.negSucc 0), (46, Int.negSucc 0)],
+  [(6, Int.ofNat 1), (33, Int.negSucc 0)],
+  [(6, Int.ofNat 1), (11, Int.negSucc 0)],
+  [(6, Int.ofNat 1), (5, Int.negSucc 0), (4, Int.negSucc 0), (3, Int.negSucc 0)],
+  [(7, Int.ofNat 1), (65, Int.negSucc 0)],
+  [(7, Int.ofNat 1), (45, Int.negSucc 0)],
+  [(8, Int.ofNat 1), (64, Int.negSucc 0)],
+  [(8, Int.ofNat 1), (44, Int.negSucc 0)]]
+theorem dd0_eq : GTab.dedupRun [] grp0 = acc0 := by decide +kernel
+def grp1 : List (List SparseRow) := [c9, c10, c11, c12, c13, c14, c15, c16, c17]
+def acc1 : List SparseRow :=
+  [[(0, Int.ofNat 1), (27, Int.negSucc 0)],
+  [(0, Int.ofNat 1), (61, Int.negSucc 0)],
+  [(1, Int.ofNat 1), (28, Int.negSucc 0)],
+  [(1, Int.ofNat 1), (60, Int.negSucc 0)],
+  [(2, Int.ofNat 1), (29, Int.negSucc 0)],
+  [(2, Int.ofNat 1), (63, Int.negSucc 0)],
+  [(2, Int.ofNat 1)],
+  [(2, Int.ofNat 1), (0, Int.negSucc 0)],
+  [(3, Int.ofNat 1), (30, Int.negSucc 0)],
+  [(3, Int.ofNat 1), (62, Int.negSucc 0)],
+  [(3, Int.ofNat 1)],
+  [(3, Int.ofNat 1), (1, Int.negSucc 0)],
+  [(4, Int.ofNat 1), (32, Int.negSucc 0)],
+  [(4, Int.ofNat 1), (12, Int.negSucc 0)],
+  [(4, Int.ofNat 1), (6, Int.negSucc 0), (5, Int.negSucc 0), (55, Int.negSucc 0)],
+  [(5, Int.ofNat 1), (31, Int.negSucc 0)],
+  [(5, Int.ofNat 1), (13, Int.negSucc 0)],
+  [(5, Int.ofNat 1), (6, Int.negSucc 0), (4, Int.negSucc 0), (46, Int.negSucc 0)],
+  [(6, Int.ofNat 1), (33, Int.negSucc 0)],
+  [(6, Int.ofNat 1), (11, Int.negSucc 0)],
+  [(6, Int.ofNat 1), (5, Int.negSucc 0), (4, Int.negSucc 0), (3, Int.negSucc 0)],
+  [(7, Int.ofNat 1), (65, Int.negSucc 0)],
+  [(7, Int.ofNat 1), (45, Int.negSucc 0)],
+  [(8, Int.ofNat 1), (64, Int.negSucc 0)],
+  [(8, Int.ofNat 1), (44, Int.negSucc 0)],
+  [(9, Int.ofNat 1), (67, Int.negSucc 0)],
+  [(9, Int.ofNat 1), (47, Int.negSucc 0)],
+  [(9, Int.ofNat 1)],
+  [(9, Int.ofNat 1), (7, Int.negSucc 0)],
+  [(10, Int.ofNat 1), (66, Int.negSucc 0)],
+  [(10, Int.ofNat 1), (46, Int.negSucc 0)],
+  [(10, Int.ofNat 1)],
+  [(10, Int.ofNat 1), (8, Int.negSucc 0)],
+  [(11, Int.ofNat 1), (33, Int.negSucc 0)],
+  [(11, Int.ofNat 1), (6, Int.negSucc 0)],
+  [(11, Int.ofNat 1), (13, Int.negSucc 0), (12, Int.negSucc 0), (62, Int.negSucc 0)],
+  [(12, Int.ofNat 1), (32, Int.negSucc 0)],
+  [(12, Int.ofNat 1), (4, Int.negSucc 0)],
+  [(12, Int.ofNat 1), (13, Int.negSucc 0), (11, Int.negSucc 0), (56, Int.negSucc 0)],
+  [(13, Int.ofNat 1), (31, Int.negSucc 0)],
+  [(13, Int.ofNat 1), (5, Int.negSucc 0)],
+  [(13, Int.ofNat 1), (12, Int.negSucc 0), (11, Int.negSucc 0), (10, Int.negSucc 0)],
+  [(14, Int.ofNat 1), (15, Int.negSucc 0)],
+  [(15, Int.ofNat 1), (14, Int.negSucc 0)],
+  [(16, Int.ofNat 1), (26, Int.negSucc 0)],
+  [(16, Int.ofNat 1), (14, Int.negSucc 0)],
+  [(17, Int.ofNat 1), (25, Int.negSucc 0)],
+  [(17, Int.ofNat 1), (22, Int.negSucc 0), (16, Int.negSucc 0)]]
+theorem dd1_eq : GTab.dedupRun acc0 grp1 = acc1 := by decide +kernel
+def grp2 : List (List SparseRow) := [c18, c19, c20, c21, c22, c23, c24, c25, c26]
+def acc2 : List SparseRow :=
+  [[(0, Int.ofNat 1), (27, Int.negSucc 0)],
+  [(0, Int.ofNat 1), (61, Int.negSucc 0)],
+  [(1, Int.ofNat 1), (28, Int.negSucc 0)],
+  [(1, Int.ofNat 1), (60, Int.negSucc 0)],
+  [(2, Int.ofNat 1), (29, Int.negSucc 0)],
+  [(2, Int.ofNat 1), (63, Int.negSucc 0)],
+  [(2, Int.ofNat 1)],
+  [(2, Int.ofNat 1), (0, Int.negSucc 0)],
+  [(3, Int.ofNat 1), (30, Int.negSucc 0)],
+  [(3, Int.ofNat 1), (62, Int.negSucc 0)],
+  [(3, Int.ofNat 1)],
+  [(3, Int.ofNat 1), (1, Int.negSucc 0)],
+  [(4, Int.ofNat 1), (32, Int.negSucc 0)],
+  [(4, Int.ofNat 1), (12, Int.negSucc 0)],
+  [(4, Int.ofNat 1), (6, Int.negSucc 0), (5, Int.negSucc 0), (55, Int.negSucc 0)],
+  [(5, Int.ofNat 1), (31, Int.negSucc 0)],
+  [(5, Int.ofNat 1), (13, Int.negSucc 0)],
+  [(5, Int.ofNat 1), (6, Int.negSucc 0), (4, Int.negSucc 0), (46, Int.negSucc 0)],
+  [(6, Int.ofNat 1), (33, Int.negSucc 0)],
+  [(6, Int.ofNat 1), (11, Int.negSucc 0)],
+  [(6, Int.ofNat 1), (5, Int.negSucc 0), (4, Int.negSucc 0), (3, Int.negSucc 0)],
+  [(7, Int.ofNat 1), (65, Int.negSucc 0)],
+  [(7, Int.ofNat 1), (45, Int.negSucc 0)],
+  [(8, Int.ofNat 1), (64, Int.negSucc 0)],
+  [(8, Int.ofNat 1), (44, Int.negSucc 0)],
+  [(9, Int.ofNat 1), (67, Int.negSucc 0)],
+  [(9, Int.ofNat 1), (47, Int.negSucc 0)],
+  [(9, Int.ofNat 1)],
+  [(9, Int.ofNat 1), (7, Int.negSucc 0)],
+  [(10, Int.ofNat 1), (66, Int.negSucc 0)],
+  [(10, Int.ofNat 1), (46, Int.negSucc 0)],
+  [(10, Int.ofNat 1)],
+  [(10, Int.ofNat 1), (8, Int.negSucc 0)],
+  [(11, Int.ofNat 1), (33, Int.negSucc 0)],
+  [(11, Int.ofNat 1), (6, Int.negSucc 0)],
+  [(11, Int.ofNat 1), (13, Int.negSucc 0), (12, Int.negSucc 0), (62, Int.negSucc 0)],
+  [(12, Int.ofNat 1), (32, Int.negSucc 0)],
+  [(12, Int.ofNat 1), (4, Int.negSucc 0)],
+  [(12, Int.ofNat 1), (13, Int.negSucc 0), (11, Int.negSucc 0), (56, Int.negSucc 0)],
+  [(13, Int.ofNat 1), (31, Int.negSucc 0)],
+  [(13, Int.ofNat 1), (5, Int.negSucc 0)],
+  [(13, Int.ofNat 1), (12, Int.negSucc 0), (11, Int.negSucc 0), (10, Int.negSucc 0)],
+  [(14, Int.ofNat 1), (15, Int.negSucc 0)],
+  [(15, Int.ofNat 1), (14, Int.negSucc 0)],
+  [(16, Int.ofNat 1), (26, Int.negSucc 0)],
+  [(16, Int.ofNat 1), (14, Int.negSucc 0)],
+  [(17, Int.ofNat 1), (25, Int.negSucc 0)],
+  [(17, Int.ofNat 1), (22, Int.negSucc 0), (16, Int.negSucc 0)],
+  [(18, Int.ofNat 1), (24, Int.negSucc 0)],
+  [(18, Int.ofNat 1), (23, Int.negSucc 0), (17, Int.negSucc 0), (57, Int.negSucc 0)],
+  [(19, Int.ofNat 1), (22, Int.negSucc 0)],
+  [(19, Int.ofNat 1), (23, Int.negSucc 0), (18, Int.negSucc 0), (38, Int.negSucc 0)],
+  [(20, Int.ofNat 1)],
+  [(20, Int.ofNat 1), (22, Int.negSucc 0), (19, Int.negSucc 0), (57, Int.negSucc 0)],
+  [(21, Int.ofNat 1), (23, Int.negSucc 0)],
+  [(21, Int.ofNat 1), (24, Int.negSucc 0), (17, Int.negSucc 0)],
+  [(22, Int.ofNat 1), (19, Int.negSucc 0)],
+  [(22, Int.ofNat 1), (24, Int.negSucc 0), (21, Int.negSucc 0), (42, Int.negSucc 0)],
+  [(23, Int.ofNat 1), (21, Int.negSucc 0)],
+  [(23, Int.ofNat 1), (25, Int.negSucc 0), (18, Int.negSucc 0)],
+  [(24, Int.ofNat 1), (18, Int.negSucc 0)],
+  [(24, Int.ofNat 1), (25, Int.negSucc 0), (21, Int.negSucc 0), (57, Int.negSucc 0)],
+  [(25, Int.ofNat 1), (17, Int.negSucc 0)],
+  [(25, Int.ofNat 1), (26, Int.negSucc 0), (19, Int.negSucc 0)],
+  [(26, Int.ofNat 1), (16, Int.negSucc 0)],
+  [(26, Int.ofNat 1), (15, Int.negSucc 0)]]
+theorem dd2_eq : GTab.dedupRun acc1 grp2 = acc2 := by decide +kernel
+def grp3 : List (List SparseRow) := [c27, c28, c29, c30, c31, c32, c33, c34, c35]
+def acc3 : List SparseRow :=
+  [[(0, Int.ofNat 1), (27, Int.negSucc 0)],
+  [(0, Int.ofNat 1), (61, Int.negSucc 0)],
+  [(1, Int.ofNat 1), (28, Int.negSucc 0)],
+  [(1, Int.ofNat 1), (60, Int.negSucc 0)],
+  [(2, Int.ofNat 1), (29, Int.negSucc 0)],
+  [(2, Int.ofNat 1), (63, Int.negSucc 0)],
+  [(2, Int.ofNat 1)],
+  [(2, Int.ofNat 1), (0, Int.negSucc 0)],
+  [(3, Int.ofNat 1), (30, Int.negSucc 0)],
+  [(3, Int.ofNat 1), (62, Int.negSucc 0)],
+  [(3, Int.ofNat 1)],
+  [(3, Int.ofNat 1), (1, Int.negSucc 0)],
+  [(4, Int.ofNat 1), (32, Int.negSucc 0)],
+  [(4, Int.ofNat 1), (12, Int.negSucc 0)],
+  [(4, Int.ofNat 1), (6, Int.negSucc 0), (5, Int.negSucc 0), (55, Int.negSucc 0)],
+  [(5, Int.ofNat 1), (31, Int.negSucc 0)],
+  [(5, Int.ofNat 1), (13, Int.negSucc 0)],
+  [(5, Int.ofNat 1), (6, Int.negSucc 0), (4, Int.negSucc 0), (46, Int.negSucc 0)],
+  [(6, Int.ofNat 1), (33, Int.negSucc 0)],
+  [(6, Int.ofNat 1), (11, Int.negSucc 0)],
+  [(6, Int.ofNat 1), (5, Int.negSucc 0), (4, Int.negSucc 0), (3, Int.negSucc 0)],
+  [(7, Int.ofNat 1), (65, Int.negSucc 0)],
+  [(7, Int.ofNat 1), (45, Int.negSucc 0)],
+  [(8, Int.ofNat 1), (64, Int.negSucc 0)],
+  [(8, Int.ofNat 1), (44, Int.negSucc 0)],
+  [(9, Int.ofNat 1), (67, Int.negSucc 0)],
+  [(9, Int.ofNat 1), (47, Int.negSucc 0)],
+  [(9, Int.ofNat 1)],
+  [(9, Int.ofNat 1), (7, Int.negSucc 0)],
+  [(10, Int.ofNat 1), (66, Int.negSucc 0)],
+  [(10, Int.ofNat 1), (46, Int.negSucc 0)],
+  [(10, Int.ofNat 1)],
+  [(10, Int.ofNat 1), (8, Int.negSucc 0)],
+  [(11, Int.ofNat 1), (33, Int.negSucc 0)],
+  [(11, Int.ofNat 1), (6, Int.negSucc 0)],
+  [(11, Int.ofNat 1), (13, Int.negSucc 0), (12, Int.negSucc 0), (62, Int.negSucc 0)],
+  [(12, Int.ofNat 1), (32, Int.negSucc 0)],
+  [(12, Int.ofNat 1), (4, Int.negSucc 0)],
+  [(12, Int.ofNat 1), (13, Int.negSucc 0), (11, Int.negSucc 0), (56, Int.negSucc 0)],
+  [(13, Int.ofNat 1), (31, Int.negSucc 0)],
+  [(13, Int.ofNat 1), (5, Int.negSucc 0)],
+  [(13, Int.ofNat 1), (12, Int.negSucc 0), (11, Int.negSucc 0), (10, Int.negSucc 0)],
+  [(14, Int.ofNat 1), (15, Int.negSucc 0)],
+  [(15, Int.ofNat 1), (14, Int.negSucc 0)],
+  [(16, Int.ofNat 1), (26, Int.negSucc 0)],
+  [(16, Int.ofNat 1), (14, Int.negSucc 0)],
+  [(17, Int.ofNat 1), (25, Int.negSucc 0)],
+  [(17, Int.ofNat 1), (22, Int.negSucc 0), (16, Int.negSucc 0)],
+  [(18, Int.ofNat 1), (24, Int.negSucc 0)],
+  [(18, Int.ofNat 1), (23, Int.negSucc 0), (17, Int.negSucc 0), (57, Int.negSucc 0)],
+  [(19, Int.ofNat 1), (22, Int.negSucc 0)],
+  [(19, Int.ofNat 1), (23, Int.negSucc 0), (18, Int.negSucc 0), (38, Int.negSucc 0)],
+  [(20, Int.ofNat 1)],
+  [(20, Int.ofNat 1), (22, Int.negSucc 0), (19, Int.negSucc 0), (57, Int.negSucc 0)],
+  [(21, Int.ofNat 1), (23, Int.negSucc 0)],
+  [(21, Int.ofNat 1), (24, Int.negSucc 0), (17, Int.negSucc 0)],
+  [(22, Int.ofNat 1), (19, Int.negSucc 0)],
+  [(22, Int.ofNat 1), (24, Int.negSucc 0), (21, Int.negSucc 0), (42, Int.negSucc 0)],
+  [(23, Int.ofNat 1), (21, Int.negSucc 0)],
+  [(23, Int.ofNat 1), (25, Int.negSucc 0), (18, Int.negSucc 0)],
+  [(24, Int.ofNat 1), (18, Int.negSucc 0)],
+  [(24, Int.ofNat 1), (25, Int.negSucc 0), (21, Int.negSucc 0), (57, Int.negSucc 0)],
+  [(25, Int.ofNat 1), (17, Int.negSucc 0)],
+  [(25, Int.ofNat 1), (26, Int.negSucc 0), (19, Int.negSucc 0)],
+  [(26, Int.ofNat 1), (16, Int.negSucc 0)],
+  [(26, Int.ofNat 1), (15, Int.negSucc 0)],
+  [(27, Int.ofNat 1), (61, Int.negSucc 0)],
+  [(27, Int.ofNat 1), (0, Int.negSucc 0)],
+  [(28, Int.ofNat 1), (60, Int.negSucc 0)],
+  [(28, Int.ofNat 1), (1, Int.negSucc 0)],
+  [(29, Int.ofNat 1), (63, Int.negSucc 0)],
+  [(29, Int.ofNat 1), (2, Int.negSucc 0)],
+  [(29, Int.ofNat 1)],
+  [(29, Int.ofNat 1), (27, Int.negSucc 0)],
+  [(30, Int.ofNat 1), (62, Int.negSucc 0)],
+  [(30, Int.ofNat 1), (3, Int.negSucc 0)],
+  [(30, Int.ofNat 1)],
+  [(30, Int.ofNat 1), (28, Int.negSucc 0)],
+  [(31, Int.ofNat 1), (13, Int.negSucc 0)],
+  [(31, Int.ofNat 1), (5, Int.negSucc 0)],
+  [(31, Int.ofNat 1), (33, Int.negSucc 0), (32, Int.negSucc 0), (66, Int.negSucc 0)],
+  [(32, Int.ofNat 1), (12, Int.negSucc 0)],
+  [(32, Int.ofNat 1), (4, Int.negSucc 0)],
+  [(32, Int.ofNat 1), (33, Int.negSucc 0), (31, Int.negSucc 0), (58, Int.negSucc 0)],
+  [(33, Int.ofNat 1), (11, Int.negSucc 0)],
+  [(33, Int.ofNat 1), (6, Int.negSucc 0)],
+  [(33, Int.ofNat 1), (32, Int.negSucc 0), (31, Int.negSucc 0), (30, Int.negSucc 0)],
+  [(34, Int.ofNat 1), (36, Int.negSucc 0)],
+  [(35, Int.ofNat 1), (37, Int.negSucc 0)]]
+theorem dd3_eq : GTab.dedupRun acc2 grp3 = acc3 := by decide +kernel
+def grp4 : List (List SparseRow) := [c36, c37, c38, c39, c40, c41, c42, c43, c44]
+def acc4 : List SparseRow :=
+  [[(0, Int.ofNat 1), (27, Int.negSucc 0)],
+  [(0, Int.ofNat 1), (61, Int.negSucc 0)],
+  [(1, Int.ofNat 1), (28, Int.negSucc 0)],
+  [(1, Int.ofNat 1), (60, Int.negSucc 0)],
+  [(2, Int.ofNat 1), (29, Int.negSucc 0)],
+  [(2, Int.ofNat 1), (63, Int.negSucc 0)],
+  [(2, Int.ofNat 1)],
+  [(2, Int.ofNat 1), (0, Int.negSucc 0)],
+  [(3, Int.ofNat 1), (30, Int.negSucc 0)],
+  [(3, Int.ofNat 1), (62, Int.negSucc 0)],
+  [(3, Int.ofNat 1)],
+  [(3, Int.ofNat 1), (1, Int.negSucc 0)],
+  [(4, Int.ofNat 1), (32, Int.negSucc 0)],
+  [(4, Int.ofNat 1), (12, Int.negSucc 0)],
+  [(4, Int.ofNat 1), (6, Int.negSucc 0), (5, Int.negSucc 0), (55, Int.negSucc 0)],
+  [(5, Int.ofNat 1), (31, Int.negSucc 0)],
+  [(5, Int.ofNat 1), (13, Int.negSucc 0)],
+  [(5, Int.ofNat 1), (6, Int.negSucc 0), (4, Int.negSucc 0), (46, Int.negSucc 0)],
+  [(6, Int.ofNat 1), (33, Int.negSucc 0)],
+  [(6, Int.ofNat 1), (11, Int.negSucc 0)],
+  [(6, Int.ofNat 1), (5, Int.negSucc 0), (4, Int.negSucc 0), (3, Int.negSucc 0)],
+  [(7, Int.ofNat 1), (65, Int.negSucc 0)],
+  [(7, Int.ofNat 1), (45, Int.negSucc 0)],
+  [(8, Int.ofNat 1), (64, Int.negSucc 0)],
+  [(8, Int.ofNat 1), (44, Int.negSucc 0)],
+  [(9, Int.ofNat 1), (67, Int.negSucc 0)],
+  [(9, Int.ofNat 1), (47, Int.negSucc 0)],
+  [(9, Int.ofNat 1)],
+  [(9, Int.ofNat 1), (7, Int.negSucc 0)],
+  [(10, Int.ofNat 1), (66, Int.negSucc 0)],
+  [(10, Int.ofNat 1), (46, Int.negSucc 0)],
+  [(10, Int.ofNat 1)],
+  [(10, Int.ofNat 1), (8, Int.negSucc 0)],
+  [(11, Int.ofNat 1), (33, Int.negSucc 0)],
+  [(11, Int.ofNat 1), (6, Int.negSucc 0)],
+  [(11, Int.ofNat 1), (13, Int.negSucc 0), (12, Int.negSucc 0), (62, Int.negSucc 0)],
+  [(12, Int.ofNat 1), (32, Int.negSucc 0)],
+  [(12, Int.ofNat 1), (4, Int.negSucc 0)],
+  [(12, Int.ofNat 1), (13, Int.negSucc 0), (11, Int.negSucc 0), (56, Int.negSucc 0)],
+  [(13, Int.ofNat 1), (31, Int.negSucc 0)],
+  [(13, Int.ofNat 1), (5, Int.negSucc 0)],
+  [(13, Int.ofNat 1), (12, Int.negSucc 0), (11, Int.negSucc 0), (10, Int.negSucc 0)],
+  [(14, Int.ofNat 1), (15, Int.negSucc 0)],
+  [(15, Int.ofNat 1), (14, Int.negSucc 0)],
+  [(16, Int.ofNat 1), (26, Int.negSucc 0)],
+  [(16, Int.ofNat 1), (14, Int.negSucc 0)],
+  [(17, Int.ofNat 1), (25, Int.negSucc 0)],
+  [(17, Int.ofNat 1), (22, Int.negSucc 0), (16, Int.negSucc 0)],
+  [(18, Int.ofNat 1), (24, Int.negSucc 0)],
+  [(18, Int.ofNat 1), (23, Int.negSucc 0), (17, Int.negSucc 0), (57, Int.negSucc 0)],
+  [(19, Int.ofNat 1), (22, Int.negSucc 0)],
+  [(19, Int.ofNat 1), (23, Int.negSucc 0), (18, Int.negSucc 0), (38, Int.negSucc 0)],
+  [(20, Int.ofNat 1)],
+  [(20, Int.ofNat 1), (22, Int.negSucc 0), (19, Int.negSucc 0), (57, Int.negSucc 0)],
+  [(21, Int.ofNat 1), (23, Int.negSucc 0)],
+  [(21, Int.ofNat 1), (24, Int.negSucc 0), (17, Int.negSucc 0)],
+  [(22, Int.ofNat 1), (19, Int.negSucc 0)],
+  [(22, Int.ofNat 1), (24, Int.negSucc 0), (21, Int.negSucc 0), (42, Int.negSucc 0)],
+  [(23, Int.ofNat 1), (21, Int.negSucc 0)],
+  [(23, Int.ofNat 1), (25, Int.negSucc 0), (18, Int.negSucc 0)],
+  [(24, Int.ofNat 1), (18, Int.negSucc 0)],
+  [(24, Int.ofNat 1), (25, Int.negSucc 0), (21, Int.negSucc 0), (57, Int.negSucc 0)],
+  [(25, Int.ofNat 1), (17, Int.negSucc 0)],
+  [(25, Int.ofNat 1), (26, Int.negSucc 0), (19, Int.negSucc 0)],
+  [(26, Int.ofNat 1), (16, Int.negSucc 0)],
+  [(26, Int.ofNat 1), (15, Int.negSucc 0)],
+  [(27, Int.ofNat 1), (61, Int.negSucc 0)],
+  [(27, Int.ofNat 1), (0, Int.negSucc 0)],
+  [(28, Int.ofNat 1), (60, Int.negSucc 0)],
+  [(28, Int.ofNat 1), (1, Int.negSucc 0)],
+  [(29, Int.ofNat 1), (63, Int.negSucc 0)],
+  [(29, Int.ofNat 1), (2, Int.negSucc 0)],
+  [(29, Int.ofNat 1)],
+  [(29, Int.ofNat 1), (27, Int.negSucc 0)],
+  [(30, Int.ofNat 1), (62, Int.negSucc 0)],
+  [(30, Int.ofNat 1), (3, Int.negSucc 0)],
+  [(30, Int.ofNat 1)],
+  [(30, Int.ofNat 1), (28, Int.negSucc 0)],
+  [(31, Int.ofNat 1), (13, Int.negSucc 0)],
+  [(31, Int.ofNat 1), (5, Int.negSucc 0)],
+  [(31, Int.ofNat 1), (33, Int.negSucc 0), (32, Int.negSucc 0), (66, Int.negSucc 0)],
+  [(32, Int.ofNat 1), (12, Int.negSucc 0)],
+  [(32, Int.ofNat 1), (4, Int.negSucc 0)],
+  [(32, Int.ofNat 1), (33, Int.negSucc 0), (31, Int.negSucc 0), (58, Int.negSucc 0)],
+  [(33, Int.ofNat 1), (11, Int.negSucc 0)],
+  [(33, Int.ofNat 1), (6, Int.negSucc 0)],
+  [(33, Int.ofNat 1), (32, Int.negSucc 0), (31, Int.negSucc 0), (30, Int.negSucc 0)],
+  [(34, Int.ofNat 1), (36, Int.negSucc 0)],
+  [(35, Int.ofNat 1), (37, Int.negSucc 0)],
+  [(36, Int.ofNat 1), (34, Int.negSucc 0)],
+  [(37, Int.ofNat 1), (35, Int.negSucc 0)],
+  [(38, Int.ofNat 1), (42, Int.negSucc 0)],
+  [(38, Int.ofNat 1), (34, Int.negSucc 0)],
+  [(39, Int.ofNat 1), (43, Int.negSucc 0)],
+  [(39, Int.ofNat 1), (35, Int.negSucc 0)],
+  [(40, Int.ofNat 1)],
+  [(40, Int.ofNat 1), (42, Int.negSucc 0), (38, Int.negSucc 0)],
+  [(41, Int.ofNat 1)],
+  [(41, Int.ofNat 1), (43, Int.negSucc 0), (39, Int.negSucc 0)],
+  [(42, Int.ofNat 1), (38, Int.negSucc 0)],
+  [(42, Int.ofNat 1), (36, Int.negSucc 0)],
+  [(43, Int.ofNat 1), (39, Int.negSucc 0)],
+  [(43, Int.ofNat 1), (37, Int.negSucc 0)],
+  [(44, Int.ofNat 1), (64, Int.negSucc 0)],
+  [(44, Int.ofNat 1), (8, Int.negSucc 0)]]
+theorem dd4_eq : GTab.dedupRun acc3 grp4 = acc4 := by decide +kernel
+def grp5 : List (List SparseRow) := [c45, c46, c47, c48, c49, c50, c51, c52, c53]
+def acc5 : List SparseRow :=
+  [[(0, Int.ofNat 1), (27, Int.negSucc 0)],
+  [(0, Int.ofNat 1), (61, Int.negSucc 0)],
+  [(1, Int.ofNat 1), (28, Int.negSucc 0)],
+  [(1, Int.ofNat 1), (60, Int.negSucc 0)],
+  [(2, Int.ofNat 1), (29, Int.negSucc 0)],
+  [(2, Int.ofNat 1), (63, Int.negSucc 0)],
+  [(2, Int.ofNat 1)],
+  [(2, Int.ofNat 1), (0, Int.negSucc 0)],
+  [(3, Int.ofNat 1), (30, Int.negSucc 0)],
+  [(3, Int.ofNat 1), (62, Int.negSucc 0)],
+  [(3, Int.ofNat 1)],
+  [(3, Int.ofNat 1), (1, Int.negSucc 0)],
+  [(4, Int.ofNat 1), (32, Int.negSucc 0)],
+  [(4, Int.ofNat 1), (12, Int.negSucc 0)],
+  [(4, Int.ofNat 1), (6, Int.negSucc 0), (5, Int.negSucc 0), (55, Int.negSucc 0)],
+  [(5, Int.ofNat 1), (31, Int.negSucc 0)],
+  [(5, Int.ofNat 1), (13, Int.negSucc 0)],
+  [(5, Int.ofNat 1), (6, Int.negSucc 0), (4, Int.negSucc 0), (46, Int.negSucc 0)],
+  [(6, Int.ofNat 1), (33, Int.negSucc 0)],
+  [(6, Int.ofNat 1), (11, Int.negSucc 0)],
+  [(6, Int.ofNat 1), (5, Int.negSucc 0), (4, Int.negSucc 0), (3, Int.negSucc 0)],
+  [(7, Int.ofNat 1), (65, Int.negSucc 0)],
+  [(7, Int.ofNat 1), (45, Int.negSucc 0)],
+  [(8, Int.ofNat 1), (64, Int.negSucc 0)],
+  [(8, Int.ofNat 1), (44, Int.negSucc 0)],
+  [(9, Int.ofNat 1), (67, Int.negSucc 0)],
+  [(9, Int.ofNat 1), (47, Int.negSucc 0)],
+  [(9, Int.ofNat 1)],
+  [(9, Int.ofNat 1), (7, Int.negSucc 0)],
+  [(10, Int.ofNat 1), (66, Int.negSucc 0)],
+  [(10, Int.ofNat 1), (46, Int.negSucc 0)],
+  [(10, Int.ofNat 1)],
+  [(10, Int.ofNat 1), (8, Int.negSucc 0)],
+  [(11, Int.ofNat 1), (33, Int.negSucc 0)],
+  [(11, Int.ofNat 1), (6, Int.negSucc 0)],
+  [(11, Int.ofNat 1), (13, Int.negSucc 0), (12, Int.negSucc 0), (62, Int.negSucc 0)],
+  [(12, Int.ofNat 1), (32, Int.negSucc 0)],
+  [(12, Int.ofNat 1), (4, Int.negSucc 0)],
+  [(12, Int.ofNat 1), (13, Int.negSucc 0), (11, Int.negSucc 0), (56, Int.negSucc 0)],
+  [(13, Int.ofNat 1), (31, Int.negSucc 0)],
+  [(13, Int.ofNat 1), (5, Int.negSucc 0)],
+  [(13, Int.ofNat 1), (12, Int.negSucc 0), (11, Int.negSucc 0), (10, Int.negSucc 0)],
+  [(14, Int.ofNat 1), (15, Int.negSucc 0)],
+  [(15, Int.ofNat 1), (14, Int.negSucc 0)],
+  [(16, Int.ofNat 1), (26, Int.negSucc 0)],
+  [(16, Int.ofNat 1), (14, Int.negSucc 0)],
+  [(17, Int.ofNat 1), (25, Int.negSucc 0)],
+  [(17, Int.ofNat 1), (22, Int.negSucc 0), (16, Int.negSucc 0)],
+  [(18, Int.ofNat 1), (24, Int.negSucc 0)],
+  [(18, Int.ofNat 1), (23, Int.negSucc 0), (17, Int.negSucc 0), (57, Int.negSucc 0)],
+  [(19, Int.ofNat 1), (22, Int.negSucc 0)],
+  [(19, Int.ofNat 1), (23, Int.negSucc 0), (18, Int.negSucc 0), (38, Int.negSucc 0)],
+  [(20, Int.ofNat 1)],
+  [(20, Int.ofNat 1), (22, Int.negSucc 0), (19, Int.negSucc 0), (57, Int.negSucc 0)],
+  [(21, Int.ofNat 1), (23, Int.negSucc 0)],
+  [(21, Int.ofNat 1), (24, Int.negSucc 0), (17, Int.negSucc 0)],
+  [(22, Int.ofNat 1), (19, Int.negSucc 0)],
+  [(22, Int.ofNat 1), (24, Int.negSucc 0), (21, Int.negSucc 0), (42, Int.negSucc 0)],
+  [(23, Int.ofNat 1), (21, Int.negSucc 0)],
+  [(23, Int.ofNat 1), (25, Int.negSucc 0), (18, Int.negSucc 0)],
+  [(24, Int.ofNat 1), (18, Int.negSucc 0)],
+  [(24, Int.ofNat 1), (25, Int.negSucc 0), (21, Int.negSucc 0), (57, Int.negSucc 0)],
+  [(25, Int.ofNat 1), (17, Int.negSucc 0)],
+  [(25, Int.ofNat 1), (26, Int.negSucc 0), (19, Int.negSucc 0)],
+  [(26, Int.ofNat 1), (16, Int.negSucc 0)],
+  [(26, Int.ofNat 1), (15, Int.negSucc 0)],
+  [(27, Int.ofNat 1), (61, Int.negSucc 0)],
+  [(27, Int.ofNat 1), (0, Int.negSucc 0)],
+  [(28, Int.ofNat 1), (60, Int.negSucc 0)],
+  [(28, Int.ofNat 1), (1, Int.negSucc 0)],
+  [(29, Int.ofNat 1), (63, Int.negSucc 0)],
+  [(29, Int.ofNat 1), (2, Int.negSucc 0)],
+  [(29, Int.ofNat 1)],
+  [(29, Int.ofNat 1), (27, Int.negSucc 0)],
+  [(30, Int.ofNat 1), (62, Int.negSucc 0)],
+  [(30, Int.ofNat 1), (3, Int.negSucc 0)],
+  [(30, Int.ofNat 1)],
+  [(30, Int.ofNat 1), (28, Int.negSucc 0)],
+  [(31, Int.ofNat 1), (13, Int.negSucc 0)],
+  [(31, Int.ofNat 1), (5, Int.negSucc 0)],
+  [(31, Int.ofNat 1), (33, Int.negSucc 0), (32, Int.negSucc 0), (66, Int.negSucc 0)],
+  [(32, Int.ofNat 1), (12, Int.negSucc 0)],
+  [(32, Int.ofNat 1), (4, Int.negSucc 0)],
+  [(32, Int.ofNat 1), (33, Int.negSucc 0), (31, Int.negSucc 0), (58, Int.negSucc 0)],
+  [(33, Int.ofNat 1), (11, Int.negSucc 0)],
+  [(33, Int.ofNat 1), (6, Int.negSucc 0)],
+  [(33, Int.ofNat 1), (32, Int.negSucc 0), (31, Int.negSucc 0), (30, Int.negSucc 0)],
+  [(34, Int.ofNat 1), (36, Int.negSucc 0)],
+  [(35, Int.ofNat 1), (37, Int.negSucc 0)],
+  [(36, Int.ofNat 1), (34, Int.negSucc 0)],
+  [(37, Int.ofNat 1), (35, Int.negSucc 0)],
+  [(38, Int.ofNat 1), (42, Int.negSucc 0)],
+  [(38, Int.ofNat 1), (34, Int.negSucc 0)],
+  [(39, Int.ofNat 1), (43, Int.negSucc 0)],
+  [(39, Int.ofNat 1), (35, Int.negSucc 0)],
+  [(40, Int.ofNat 1)],
+  [(40, Int.ofNat 1), (42, Int.negSucc 0), (38, Int.negSucc 0)],
+  [(41, Int.ofNat 1)],
+  [(41, Int.ofNat 1), (43, Int.negSucc 0), (39, Int.negSucc 0)],
+  [(42, Int.ofNat 1), (38, Int.negSucc 0)],
+  [(42, Int.ofNat 1), (36, Int.negSucc 0)],
+  [(43, Int.ofNat 1), (39, Int.negSucc 0)],
+  [(43, Int.ofNat 1), (37, Int.negSucc 0)],
+  [(44, Int.ofNat 1), (64, Int.negSucc 0)],
+  [(44, Int.ofNat 1), (8, Int.negSucc 0)],
+  [(45, Int.ofNat 1), (65, Int.negSucc 0)],
+  [(45, Int.ofNat 1), (7, Int.negSucc 0)],
+  [(46, Int.ofNat 1), (66, Int.negSucc 0)],
+  [(46, Int.ofNat 1), (10, Int.negSucc 0)],
+  [(46, Int.ofNat 1)],
+  [(46, Int.ofNat 1), (44, Int.negSucc 0)],
+  [(47, Int.ofNat 1), (67, Int.negSucc 0)],
+  [(47, Int.ofNat 1), (9, Int.negSucc 0)],
+  [(47, Int.ofNat 1)],
+  [(47, Int.ofNat 1), (45, Int.negSucc 0)],
+  [(49, Int.ofNat 1), (52, Int.negSucc 0)],
+  [(49, Int.ofNat 1), (50, Int.negSucc 0)],
+  [(50, Int.ofNat 1), (52, Int.negSucc 0)],
+  [(50, Int.ofNat 1), (49, Int.negSucc 0)],
+  [(52, Int.ofNat 1), (50, Int.negSucc 0)],
+  [(52, Int.ofNat 1), (49, Int.negSucc 0)]]
+theorem dd5_eq : GTab.dedupRun acc4 grp5 = acc5 := by decide +kernel
+def grp6 : List (List SparseRow) := [c54, c55, c56, c57, c58, c59, c60, c61, c62]
+def acc6 : List SparseRow :=
+  [[(0, Int.ofNat 1), (27, Int.negSucc 0)],
+  [(0, Int.ofNat 1), (61, Int.negSucc 0)],
+  [(1, Int.ofNat 1), (28, Int.negSucc 0)],
+  [(1, Int.ofNat 1), (60, Int.negSucc 0)],
+  [(2, Int.ofNat 1), (29, Int.negSucc 0)],
+  [(2, Int.ofNat 1), (63, Int.negSucc 0)],
+  [(2, Int.ofNat 1)],
+  [(2, Int.ofNat 1), (0, Int.negSucc 0)],
+  [(3, Int.ofNat 1), (30, Int.negSucc 0)],
+  [(3, Int.ofNat 1), (62, Int.negSucc 0)],
+  [(3, Int.ofNat 1)],
+  [(3, Int.ofNat 1), (1, Int.negSucc 0)],
+  [(4, Int.ofNat 1), (32, Int.negSucc 0)],
+  [(4, Int.ofNat 1), (12, Int.negSucc 0)],
+  [(4, Int.ofNat 1), (6, Int.negSucc 0), (5, Int.negSucc 0), (55, Int.negSucc 0)],
+  [(5, Int.ofNat 1), (31, Int.negSucc 0)],
+  [(5, Int.ofNat 1), (13, Int.negSucc 0)],
+  [(5, Int.ofNat 1), (6, Int.negSucc 0), (4, Int.negSucc 0), (46, Int.negSucc 0)],
+  [(6, Int.ofNat 1), (33, Int.negSucc 0)],
+  [(6, Int.ofNat 1), (11, Int.negSucc 0)],
+  [(6, Int.ofNat 1), (5, Int.negSucc 0), (4, Int.negSucc 0), (3, Int.negSucc 0)],
+  [(7, Int.ofNat 1), (65, Int.negSucc 0)],
+  [(7, Int.ofNat 1), (45, Int.negSucc 0)],
+  [(8, Int.ofNat 1), (64, Int.negSucc 0)],
+  [(8, Int.ofNat 1), (44, Int.negSucc 0)],
+  [(9, Int.ofNat 1), (67, Int.negSucc 0)],
+  [(9, Int.ofNat 1), (47, Int.negSucc 0)],
+  [(9, Int.ofNat 1)],
+  [(9, Int.ofNat 1), (7, Int.negSucc 0)],
+  [(10, Int.ofNat 1), (66, Int.negSucc 0)],
+  [(10, Int.ofNat 1), (46, Int.negSucc 0)],
+  [(10, Int.ofNat 1)],
+  [(10, Int.ofNat 1), (8, Int.negSucc 0)],
+  [(11, Int.ofNat 1), (33, Int.negSucc 0)],
+  [(11, Int.ofNat 1), (6, Int.negSucc 0)],
+  [(11, Int.ofNat 1), (13, Int.negSucc 0), (12, Int.negSucc 0), (62, Int.negSucc 0)],
+  [(12, Int.ofNat 1), (32, Int.negSucc 0)],
+  [(12, Int.ofNat 1), (4, Int.negSucc 0)],
+  [(12, Int.ofNat 1), (13, Int.negSucc 0), (11, Int.negSucc 0), (56, Int.negSucc 0)],
+  [(13, Int.ofNat 1), (31, Int.negSucc 0)],
+  [(13, Int.ofNat 1), (5, Int.negSucc 0)],
+  [(13, Int.ofNat 1), (12, Int.negSucc 0), (11, Int.negSucc 0), (10, Int.negSucc 0)],
+  [(14, Int.ofNat 1), (15, Int.negSucc 0)],
+  [(15, Int.ofNat 1), (14, Int.negSucc 0)],
+  [(16, Int.ofNat 1), (26, Int.negSucc 0)],
+  [(16, Int.ofNat 1), (14, Int.negSucc 0)],
+  [(17, Int.ofNat 1), (25, Int.negSucc 0)],
+  [(17, Int.ofNat 1), (22, Int.negSucc 0), (16, Int.negSucc 0)],
+  [(18, Int.ofNat 1), (24, Int.negSucc 0)],
+  [(18, Int.ofNat 1), (23, Int.negSucc 0), (17, Int.negSucc 0), (57, Int.negSucc 0)],
+  [(19, Int.ofNat 1), (22, Int.negSucc 0)],
+  [(19, Int.ofNat 1), (23, Int.negSucc 0), (18, Int.negSucc 0), (38, Int.negSucc 0)],
+  [(20, Int.ofNat 1)],
+  [(20, Int.ofNat 1), (22, Int.negSucc 0), (19, Int.negSucc 0), (57, Int.negSucc 0)],
+  [(21, Int.ofNat 1), (23, Int.negSucc 0)],
+  [(21, Int.ofNat 1), (24, Int.negSucc 0), (17, Int.negSucc 0)],
+  [(22, Int.ofNat 1), (19, Int.negSucc 0)],
+  [(22, Int.ofNat 1), (24, Int.negSucc 0), (21, Int.negSucc 0), (42, Int.negSucc 0)],
+  [(23, Int.ofNat 1), (21, Int.negSucc 0)],
+  [(23, Int.ofNat 1), (25, Int.negSucc 0), (18, Int.negSucc 0)],
+  [(24, Int.ofNat 1), (18, Int.negSucc 0)],
+  [(24, Int.ofNat 1), (25, Int.negSucc 0), (21, Int.negSucc 0), (57, Int.negSucc 0)],
+  [(25, Int.ofNat 1), (17, Int.negSucc 0)],
+  [(25, Int.ofNat 1), (26, Int.negSucc 0), (19, Int.negSucc 0)],
+  [(26, Int.ofNat 1), (16, Int.negSucc 0)],
+  [(26, Int.ofNat 1), (15, Int.negSucc 0)],
+  [(27, Int.ofNat 1), (61, Int.negSucc 0)],
+  [(27, Int.ofNat 1), (0, Int.negSucc 0)],
+  [(28, Int.ofNat 1), (60, Int.negSucc 0)],
+  [(28, Int.ofNat 1), (1, Int.negSucc 0)],
+  [(29, Int.ofNat 1), (63, Int.negSucc 0)],
+  [(29, Int.ofNat 1), (2, Int.negSucc 0)],
+  [(29, Int.ofNat 1)],
+  [(29, Int.ofNat 1), (27, Int.negSucc 0)],
+  [(30, Int.ofNat 1), (62, Int.negSucc 0)],
+  [(30, Int.ofNat 1), (3, Int.negSucc 0)],
+  [(30, Int.ofNat 1)],
+  [(30, Int.ofNat 1), (28, Int.negSucc 0)],
+  [(31, Int.ofNat 1), (13, Int.negSucc 0)],
+  [(31, Int.ofNat 1), (5, Int.negSucc 0)],
+  [(31, Int.ofNat 1), (33, Int.negSucc 0), (32, Int.negSucc 0), (66, Int.negSucc 0)],
+  [(32, Int.ofNat 1), (12, Int.negSucc 0)],
+  [(32, Int.ofNat 1), (4, Int.negSucc 0)],
+  [(32, Int.ofNat 1), (33, Int.negSucc 0), (31, Int.negSucc 0), (58, Int.negSucc 0)],
+  [(33, Int.ofNat 1), (11, Int.negSucc 0)],
+  [(33, Int.ofNat 1), (6, Int.negSucc 0)],
+  [(33, Int.ofNat 1), (32, Int.negSucc 0), (31, Int.negSucc 0), (30, Int.negSucc 0)],
+  [(34, Int.ofNat 1), (36, Int.negSucc 0)],
+  [(35, Int.ofNat 1), (37, Int.negSucc 0)],
+  [(36, Int.ofNat 1), (34, Int.negSucc 0)],
+  [(37, Int.ofNat 1), (35, Int.negSucc 0)],
+  [(38, Int.ofNat 1), (42, Int.negSucc 0)],
+  [(38, Int.ofNat 1), (34, Int.negSucc 0)],
+  [(39, Int.ofNat 1), (43, Int.negSucc 0)],
+  [(39, Int.ofNat 1), (35, Int.negSucc 0)],
+  [(40, Int.ofNat 1)],
+  [(40, Int.ofNat 1), (42, Int.negSucc 0), (38, Int.negSucc 0)],
+  [(41, Int.ofNat 1)],
+  [(41, Int.ofNat 1), (43, Int.negSucc 0), (39, Int.negSucc 0)],
+  [(42, Int.ofNat 1), (38, Int.negSucc 0)],
+  [(42, Int.ofNat 1), (36, Int.negSucc 0)],
+  [(43, Int.ofNat 1), (39, Int.negSucc 0)],
+  [(43, Int.ofNat 1), (37, Int.negSucc 0)],
+  [(44, Int.ofNat 1), (64, Int.negSucc 0)],
+  [(44, Int.ofNat 1), (8, Int.negSucc 0)],
+  [(45, Int.ofNat 1), (65, Int.negSucc 0)],
+  [(45, Int.ofNat 1), (7, Int.negSucc 0)],
+  [(46, Int.ofNat 1), (66, Int.negSucc 0)],
+  [(46, Int.ofNat 1), (10, Int.negSucc 0)],
+  [(46, Int.ofNat 1)],
+  [(46, Int.ofNat 1), (44, Int.negSucc 0)],
+  [(47, Int.ofNat 1), (67, Int.negSucc 0)],
+  [(47, Int.ofNat 1), (9, Int.negSucc 0)],
+  [(47, Int.ofNat 1)],
+  [(47, Int.ofNat 1), (45, Int.negSucc 0)],
+  [(49, Int.ofNat 1), (52, Int.negSucc 0)],
+  [(49, Int.ofNat 1), (50, Int.negSucc 0)],
+  [(50, Int.ofNat 1), (52, Int.negSucc 0)],
+  [(50, Int.ofNat 1), (49, Int.negSucc 0)],
+  [(52, Int.ofNat 1), (50, Int.negSucc 0)],
+  [(52, Int.ofNat 1), (49, Int.negSucc 0)],
+  [(54, Int.ofNat 1)],
+  [(54, Int.ofNat 1), (48, Int.negSucc 0)],
+  [(55, Int.ofNat 1), (58, Int.negSucc 0)],
+  [(55, Int.ofNat 1), (56, Int.negSucc 0)],
+  [(55, Int.ofNat 1)],
+  [(55, Int.ofNat 1), (49, Int.negSucc 0)],
+  [(56, Int.ofNat 1), (58, Int.negSucc 0)],
+  [(56, Int.ofNat 1), (55, Int.negSucc 0)],
+  [(56, Int.ofNat 1)],
+  [(56, Int.ofNat 1), (50, Int.negSucc 0)],
+  [(57, Int.ofNat 1)],
+  [(57, Int.ofNat 1), (51, Int.negSucc 0)],
+  [(58, Int.ofNat 1), (56, Int.negSucc 0)],
+  [(58, Int.ofNat 1), (55, Int.negSucc 0)],
+  [(58, Int.ofNat 1)],
+  [(58, Int.ofNat 1), (52, Int.negSucc 0)],
+  [(59, Int.ofNat 1)],
+  [(59, Int.ofNat 1), (53, Int.negSucc 0)],
+  [(60, Int.ofNat 1), (28, Int.negSucc 0)],
+  [(60, Int.ofNat 1), (1, Int.negSucc 0)],
+  [(61, Int.ofNat 1), (27, Int.negSucc 0)],
+  [(61, Int.ofNat 1), (0, Int.negSucc 0)],
+  [(62, Int.ofNat 1), (30, Int.negSucc 0)],
+  [(62, Int.ofNat 1), (3, Int.negSucc 0)],
+  [(62, Int.ofNat 1)],
+  [(62, Int.ofNat 1), (60, Int.negSucc 0)]]
+theorem dd6_eq : GTab.dedupRun acc5 grp6 = acc6 := by decide +kernel
+def grp7 : List (List SparseRow) := [c63, c64, c65, c66, c67]
+def acc7 : List SparseRow :=
   [[(0, Int.ofNat 1), (27, Int.negSucc 0)],
   [(0, Int.ofNat 1), (61, Int.negSucc 0)],
   [(1, Int.ofNat 1), (28, Int.negSucc 0)],
@@ -1421,8 +2311,16 @@ def rowsL : List SparseRow :=
   [(67, Int.ofNat 1), (47, Int.negSucc 0)],
   [(67, Int.ofNat 1)],
   [(67, Int.ofNat 1), (65, Int.negSucc 0)]]
+theorem dd7_eq : GTab.dedupRun acc6 grp7 = acc7 := by decide +kernel
+def rowsL : List SparseRow := acc7
+theorem chunks_split : chunksL = grp0 ++ (grp1 ++ (grp2 ++ (grp3 ++ (grp4 ++ (grp5 ++ (grp6 ++ (grp7))))))) := by decide +kernel
+theorem rows_dd : dropTrivialRows chunksL.flatten = rowsL := by
+  rw [GTab.dropTrivialRows_eq, chunks_split, GTab.dedupRun_append, dd0_eq, GTab.dedupRun_append, dd1_eq, GTab.dedupRun_append, dd2_eq, GTab.dedupRun_append, dd3_eq, GTab.dedupRun_append, dd4_eq, GTab.dedupRun_append, dd5_eq, GTab.dedupRun_append, dd6_eq, dd7_eq]
+  rfl
 theorem rows_eq : T.relationRows 2 = rowsL :=
-  GTab.relationRows_stage symbols_eq exp_eq (List.Forall₂.cons c0_eq (List.Forall₂.cons c1_eq (List.Forall₂.cons c2_eq (List.Forall₂.cons c3_eq (List.Forall₂.cons c4_eq (List.Forall₂.cons c5_eq (List.Forall₂.cons c6_eq (List.Forall₂.cons c7_eq (List.Forall₂.cons c8_eq (List.Forall₂.cons c9_eq (List.Forall₂.cons c10_eq (List.Forall₂.cons c11_eq (List.Forall₂.cons c12_eq (List.Forall₂.cons c13_eq (List.Forall₂.cons c14_eq (List.Forall₂.cons c15_eq (List.Forall₂.cons c16_eq (List.Forall₂.cons c17_eq (List.Forall₂.cons c18_eq (List.Forall₂.cons c19_eq (List.Forall₂.cons c20_eq (List.Forall₂.cons c21_eq (List.Forall₂.cons c22_eq (List.Forall₂.cons c23_eq (List.Forall₂.cons c24_eq (List.Forall₂.cons c25_eq (List.Forall₂.cons c26_eq (List.Forall₂.cons c27_eq (List.Forall₂.cons c28_eq (List.Forall₂.cons c29_eq (List.Forall₂.cons c30_eq (List.Forall₂.cons c31_eq (List.Forall₂.cons c32_eq (List.Forall₂.cons c33_eq (List.Forall₂.cons c34_eq (List.Forall₂.cons c35_eq (List.Forall₂.cons c36_eq (List.Forall₂.cons c37_eq (List.Forall₂.cons c38_eq (List.Forall₂.cons c39_eq (List.Forall₂.cons c40_eq (List.Forall₂.cons c41_eq (List.Forall₂.cons c42_eq (List.Forall₂.cons c43_eq (List.Forall₂.cons c44_eq (List.Forall₂.cons c45_eq (List.Forall₂.cons c46_eq (List.Forall₂.cons c47_eq (List.Forall₂.cons c48_eq (List.Forall₂.cons c49_eq (List.Forall₂.cons c50_eq (List.Forall₂.cons c51_eq (List.Forall₂.cons c52_eq (List.Forall₂.cons c53_eq (List.Forall₂.cons c54_eq (List.Forall₂.cons c55_eq (List.Forall₂.cons c56_eq (List.Forall₂.cons c57_eq (List.Forall₂.cons c58_eq (List.Forall₂.cons c59_eq (List.Forall₂.cons c60_eq (List.Forall₂.cons c61_eq (List.Forall₂.cons c62_eq (List.Forall₂.cons c63_eq (List.Forall₂.cons c64_eq (List.Forall₂.cons c65_eq (List.Forall₂.cons c66_eq (List.Forall₂.cons c67_eq List.Forall₂.nil)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) (by decide +kernel)
+  GTab.relationRows_stage symbols_eq exp_eq chunks_eq rows_dd
+/-- No lookup `colOf` failed: all columns of the *raw* rows (before normalisation) are below `#symbols`. -/
+theorem chunks_inRange : chunksL.all (fun c => c.all (SparseRow.inRange 68)) = true := by decide +kernel
 theorem rows_length : rowsL.length = 163 := by decide +kernel
 
 end SNFCert.BC.Stage.C2xS3

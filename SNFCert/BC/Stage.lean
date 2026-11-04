@@ -131,6 +131,23 @@ theorem joinStep_length_stage {T : GTab} {reps : List ℕ} {S : List GSub} {cs :
     ((T.joinStep reps S).length == S.length) = true := by
   rw [joinStep_eq, flatMap_stage _ _ _ hc]; exact h
 
+/-! ## `dropTrivialRows`, group by group -/
+
+/-- One step of the repetition-dropping fold of `dropTrivialRows`. -/
+def dedupStep (acc : List SparseRow) (r : SparseRow) : List SparseRow :=
+  if acc.contains r then acc else acc ++ [r]
+
+/-- `dropTrivialRows` of the concatenation of the lists `cs`, continued from the accumulator `acc`. -/
+def dedupRun (acc : List SparseRow) (cs : List (List SparseRow)) : List SparseRow :=
+  ((cs.flatten.map SparseRow.normalize).filter fun r => !r.isEmpty).foldl dedupStep acc
+
+theorem dropTrivialRows_eq (cs : List (List SparseRow)) :
+    dropTrivialRows cs.flatten = dedupRun [] cs := rfl
+
+theorem dedupRun_append (acc : List SparseRow) (c1 c2 : List (List SparseRow)) :
+    dedupRun acc (c1 ++ c2) = dedupRun (dedupRun acc c1) c2 := by
+  simp [dedupRun, List.flatten_append, List.map_append, List.filter_append, List.foldl_append]
+
 /-! ## Relations -/
 
 /-- The relations contributed by one symbol: (C), (V), (B2). -/

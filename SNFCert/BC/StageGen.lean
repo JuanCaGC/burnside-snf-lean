@@ -38,6 +38,8 @@ def names (pre : String) (k : ℕ) : String :=
   "[" ++ ", ".intercalate ((List.range k).map fun i => s!"{pre}{i}") ++ "]"
 
 /-- `.cons p0 (.cons p1 … .nil)` for proof terms named `pre0, pre1, …`. -/
+def names' (l : List String) : String := "[" ++ ", ".intercalate l ++ "]"
+
 def consChain (pre suf : String) (k : ℕ) : String :=
   (List.range k).foldr (fun i acc => s!"(List.Forall₂.cons {pre}{i}{suf} {acc})") "List.Forall₂.nil"
 
@@ -149,9 +151,27 @@ def gen (grp : String) (n : ℕ) (enumName : String) (T : GTab) : IO Unit := do
   out s!"def chunksL : List (List SparseRow) := {names "c" k}"
   out s!"theorem chunks_eq : List.Forall₂ (fun s c => GTab.chunk T {D} symsAll s = c) symsAll chunksL :="
   out s!"  {consChain "c" "_eq" k}"
-  out s!"def rowsL : List SparseRow :=\n  {fRows rows}"
+  -- the repetition-dropping fold of `dropTrivialRows`, in groups of chunks
+  let gsz := 9
+  let ng := (k + gsz - 1) / gsz
+  let mut acc : List SparseRow := []
+  let mut accs : List (List SparseRow) := []
+  for g in List.range ng do
+    let ids := (List.range k).filter fun j => j / gsz == g
+    out s!"def grp{g} : List (List SparseRow) := {names' (ids.map fun j => s!"c{j}")}"
+    let rowsOfGroup := (ids.map fun j => chunks.getD j []).flatten
+    acc := (rowsOfGroup.map SparseRow.normalize |>.filter fun r => !r.isEmpty).foldl GTab.dedupStep acc
+    accs := accs ++ [acc]
+    out s!"def acc{g} : List SparseRow :=\n  {fRows acc}"
+    let prev := if g == 0 then "[]" else s!"acc{g-1}"
+    out s!"theorem dd{g}_eq : GTab.dedupRun {prev} grp{g} = acc{g} := by decide +kernel"
+  out s!"def rowsL : List SparseRow := acc{ng-1}"
+  out s!"theorem chunks_split : chunksL = {(List.range ng).foldr (fun g r => if r == "" then s!"grp{g}" else s!"grp{g} ++ ({r})") ""} := by decide +kernel"
+  out s!"theorem rows_dd : dropTrivialRows chunksL.flatten = rowsL := by"
+  out s!"  rw [GTab.dropTrivialRows_eq, chunks_split, {", ".intercalate ((List.range (ng-1)).map fun g => s!"GTab.dedupRun_append, dd{g}_eq")}, dd{ng-1}_eq]"
+  out "  rfl"
   out s!"theorem rows_eq : T.relationRows {n} = rowsL :="
-  out s!"  GTab.relationRows_stage symbols_eq exp_eq chunks_eq (by decide +kernel)"
+  out s!"  GTab.relationRows_stage symbols_eq exp_eq chunks_eq rows_dd"
   out s!"/-- No lookup `colOf` failed: all columns of the *raw* rows (before normalisation) are below `#symbols`. -/"
   out s!"theorem chunks_inRange : chunksL.all (fun c => c.all (SparseRow.inRange {k})) = true := by decide +kernel"
   out s!"theorem rows_length : rowsL.length = {rows.length} := by decide +kernel"
