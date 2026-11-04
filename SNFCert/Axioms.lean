@@ -1,5 +1,6 @@
 import SNFCert.Instances
 import SNFCert.InstancesC2S3
+import SNFCert.BC.BC2S3
 import SNFCert.SparseInstances
 
 /-! Axiom audit: expected `propext, Classical.choice, Quot.sound` only. -/
@@ -24,3 +25,4 @@ import SNFCert.SparseInstances
 #print axioms SNFCert.Sparse.S6_sparse_group
 #print axioms SNFCert.Sparse.S4cert_corrupt_check
 #print axioms SNFCert.Sparse.S6cert_corrupt_check
+#print axioms SNFCert.BC.BC2_S3

@@ -153,3 +153,8 @@ right-inverse lemma; then Theorem 2 applies.
 
 ## Task C1 (sparse checker) — branch `claude/focused-edison-0hrzfk`
 Sparse list-based checker (`SNFCert/Sparse/`, `SNFCert/SparseInstances.lean`, `scripts/export_snf_sparse.py`); S₄ ≈ 0.4 s, S₆ ≈ 12 s in the kernel. Details, timings and the trusted-base list: `docs/reports/C1_fast_checker.md`.
+
+## Task C2 (branch `claude/zealous-davinci-aelvcs`, report `docs/reports/C2_bc_model.md`)
+`BC_n(G)` is now defined inside Lean (`SNFCert/BC/`), symbol sets equal the Julia oracle for S3, C3, S4, C2xS3, and
+`SNFCert.BC.BC2_S3 : Nonempty (BCModel 2 s3E ≃+ ZMod 2)` is proved from the definition (AI-assisted; to be reviewed — list of `REVIEW:`
+definitions in the report).

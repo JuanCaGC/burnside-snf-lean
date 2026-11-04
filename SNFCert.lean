@@ -5,4 +5,13 @@ import SNFCert.Instances
 import SNFCert.InstancesC2S3
 import SNFCert.SparseInstances
 import SNFCert.Axioms
+import SNFCert.Presentation
+import SNFCert.BC.Group
+import SNFCert.BC.Char
+import SNFCert.BC.Model
+import SNFCert.BC.Groups
+import SNFCert.BC.Export
+import SNFCert.BC.Tests
+import SNFCert.BC.BC2S3
+import SNFCert.BC.GroupsS4C2S3
 import SNFCert.NegativeTests
