@@ -81,6 +81,18 @@ def group_list():
     return L
 
 
+def rle(inv):
+    """invariant factors d_1 | d_2 | ... in run-length form: [2,2,2,4] -> '2*3 4'"""
+    out, i = [], 0
+    while i < len(inv):
+        j = i
+        while j < len(inv) and inv[j] == inv[i]:
+            j += 1
+        out.append(str(inv[i]) if j - i == 1 else f"{inv[i]}*{j - i}")
+        i = j
+    return " ".join(out)
+
+
 # ------------------------------------------------------------------------------------------ worker
 def init_worker(mem_gb):
     lim = int(mem_gb * 2 ** 30)
@@ -115,7 +127,7 @@ def run_group(args):
             break
         tot = r.total
         rows.append(dict(group=name, family=fam, order=G.n, n=n, free_rank=tot.free,
-                         torsion_invariants=" ".join(map(str, tot.invariants())) if tot.prim else "",
+                         torsion_invariants=rle(tot.invariants()) if tot.prim else "",
                          torsion_primary=" ".join(f"{q}^{m}" for q, m in sorted(tot.prim.items(), key=lambda t: (next(iter(bc52.factor(t[0]))), t[0]))),
                          value=str(tot), n_classes=len(B.classes),
                          n_classes_nonzero=sum(1 for c, g in r.per_class if not g.is_zero()), seconds=round(dt, 2), status="ok"))

@@ -4,6 +4,7 @@ Prints markdown to stdout; docs/reports/R3_explore.md quotes it.   usage: bc_exp
 sections: cd conj42 vanishing dihedral cyclic abelian
 Everything here is COMPUTED or a comparison of computed data with a stated formula; nothing is a proof."""
 import csv
+csv.field_size_limit(10 ** 9)
 import math
 import os
 import sys
@@ -117,6 +118,22 @@ def section_conj42(rows, meta, A):
     print("|---|---|---|---|---|")
     for o, g, cd, a_ in lit[:40]:
         print(f"| {g} | {o} | {a_} | {fmt(math.log2(a_))} | {cd} |")
+    # lower-bound violations over ALL groups (complete or not): cd_lb <= cd(G), so a violation is a genuine counterexample
+    allv = defaultdict(list)
+    for g, a in A.items():
+        h = maxab(meta, g)[0]
+        if a["cd"] > math.log2(h) + 1e-12:
+            allv["cd > log2 a (literal integral)"].append((g, h, a["cd"]))
+        if a["cd"] > math.ceil(math.log2(h) - 1e-12):
+            allv["cd > ceil(log2 a)"].append((g, h, a["cd"]))
+        if a["cdq"] > math.log(h, 3) + 1 + 1e-12:
+            allv["cdQ > log3 a + 1 (literal rational)"].append((g, h, a["cdq"]))
+    print("\nGenuine counterexamples from LOWER bounds, over ALL groups in the table (complete or not):\n")
+    for k in ("cd > log2 a (literal integral)", "cd > ceil(log2 a)", "cdQ > log3 a + 1 (literal rational)"):
+        v = allv.get(k, [])
+        a_vals = sorted({h for _, h, _ in v})
+        print(f"- {k}: {len(v)} groups; values of a(G) involved: {a_vals}; examples: "
+              + ", ".join(f"{g}(a={h},cd>={c})" for g, h, c in sorted(v, key=lambda t: (t[1], t[0]))[:12]))
     # the table cd vs a for a-values
     print("\nLargest cd observed for each value of a(G) (complete data only):\n")
     byA = defaultdict(list)
@@ -243,10 +260,65 @@ def section_cyclic(rows, meta, A):
     print("primes where |torsion| != (p^2-1)/24 (factor in last column):", [(p, str(e)) for p, e, _ in anomalies])
 
 
+def gauss(n, k, q):
+    if k < 0 or k > n:
+        return 0
+    num = den = 1
+    for i in range(k):
+        num *= q ** (n - i) - 1
+        den *= q ** (i + 1) - 1
+    return num // den
+
+
 def section_abelian(rows, meta, A):
-    print("\n## Abelian G: BC_n(G) = (+)_{H'' <= H' <= G} B_n(H'')  (Paper (6.1))\n")
-    print("so rank and torsion of BC_n(G) are determined by the function H |-> B_n(H) and the numbers s(G/H) = #subgroups of G/H. "
-          "Closed forms found/tested below.\n")
+    print("\n## Abelian G\n")
+    print("READ (Paper (6.1), Thm 5.2 for abelian G): BC_n(G) = (+)_{H'' <= H' <= G} B_n(H''), i.e. B_n(H'') appears "
+          "s(G/H'') = #subgroups of G/H'' times.  Everything below is a consequence of this + computation.\n")
+    # (i) n = 1
+    print("### n = 1 (PROVED from (6.1) + B_1(H) = Z^{phi(|H|)} for H cyclic, 0 otherwise)\n")
+    print("rank BC_1(G) = sum_{1 != g in G} #{H' <= G : <g> <= H'}.  Checked against the table for every abelian G in it:\n")
+    bad, tested = [], 0
+    for g, m in meta.items():
+        if m["abelian"] != "1" or 1 not in rows[g] or rows[g][1]["status"] != "ok":
+            continue
+        G = bc52.make_group(g)
+        B = bc52.BC52(G)
+        subs = list(B.ab.values())
+        pred = 0
+        for x in range(1, G.n):
+            cm = B.ctx.cyc_mask[x]
+            pred += sum(1 for K in subs if K.mask & cm == cm)
+        tested += 1
+        if pred != int(rows[g][1]["free_rank"]) or rows[g][1]["torsion_primary"]:
+            bad.append(g)
+    print(f"{tested} abelian groups tested, mismatches: {bad or 'none'}\n")
+    # (ii) elementary abelian 2-groups
+    print("### G = (Z/2)^r\n")
+    print("B_n(F_2^m) = 0 for m != n in all computed cases (m <= 4, n <= 4) and B_n(F_2^n) = (Z/2)^{2^{n(n-1)/2}} (n <= 4: "
+          "the 'Steinberg' pattern of REPORT.md).  Granting this (CONJECTURE for n >= 5), (6.1) gives\n")
+    print("    BC_n((Z/2)^r) = (Z/2)^{ 2^{n(n-1)/2} * [r choose n]_2 * S_2(r-n) },  S_2(k) = #subgroups of F_2^k = sum_j [k choose j]_2, and 0 for n > r.\n")
+    print("| r | n | computed | formula | agree |")
+    print("|---|---|---|---|---|")
+    for r in range(1, 7):
+        g = "x".join(["C2"] * r)
+        for n in range(1, 5):
+            if g not in rows or n not in rows[g] or rows[g][n]["status"] != "ok":
+                continue
+            S2 = sum(gauss(r - n, j, 2) for j in range(0, r - n + 1)) if n <= r else 0
+            exp_ = 2 ** (n * (n - 1) // 2) * gauss(r, n, 2) * S2 if n <= r else 0
+            row = rows[g][n]
+            got = int(row["torsion_primary"].split("^")[1]) if row["torsion_primary"] else 0
+            ok = (got == exp_ and row["free_rank"] in ("0", 0)) if True else False
+            if n == 1:  # B_1(Z/2) = Z, free: the formula is for the torsion Steinberg part only
+                continue
+            print(f"| {r} | {n} | {row['value']} | (Z/2)^{exp_} | {'yes' if ok else '**NO**'} |")
+    # (iii) cd of abelian groups
+    print("\n### cd and cd_Q of abelian groups of order <= 32 (lower bounds; complete data only)\n")
+    print("| G | order | cd | cd_Q | log2|G| | log3|G|+1 |")
+    print("|---|---|---|---|---|---|")
+    items = [(int(meta[g]["order"]), g) for g in A if meta[g]["abelian"] == "1" and A[g]["complete"] and int(meta[g]["order"]) <= 32]
+    for o, g in sorted(items):
+        print(f"| {g} | {o} | {A[g]['cd']} | {A[g]['cdq']} | {fmt(math.log2(o))} | {fmt(math.log(o, 3) + 1)} |")
 
 
 def phi(n):
