@@ -1,5 +1,6 @@
 import SNFCert.BC.Stage.S4
 import SNFCert.Sparse.Soundness
+import SNFCert.BC.RowAgree
 import SNFCert.Data.Sparse.BCModelS4
 
 /-!
@@ -10,8 +11,8 @@ Pipeline (see `docs/reports/C7_bc_step_e.md`):
 1. `SNFCert/BC/Stage/S4.lean` (generated literals + kernel theorems `computation = literal`) proves
    `s4E.tab.relationRows 2 = rowsL` and `(s4E.tab.symbols 2).length = 107`, i.e. the relation matrix of the
    *model* (542 × 107) is the literal `rowsL`;
-2. `denseRows 107 rowsL = denseRows 107 Data.A` : the sparse, column-sorted data `A` of the certificate has the same entries
-   as `rowsL`;
+2. `rowsAgree rowsL A = true` (`SNFCert/BC/RowAgree.lean`): the sparse, column-sorted data `A` of the certificate has
+   the same coefficients as `rowsL`, hence the same relation matrix;
 3. the sparse certificate `U A V = D` is checked (`SparseCertificate.check`), giving the group.
 -/
 
@@ -35,7 +36,7 @@ theorem shape : rows.length = 542 ∧ (s4E.tab.symbols 2).length = 107 := by
   rw [rows_eq, symbols_eq]; exact ⟨Stage.S4.rows_length, Stage.S4.symbols_length⟩
 
 /-- The certificate data and the model's rows are the same matrix. -/
-theorem dense_eq : denseRows 107 Stage.S4.rowsL = denseRows 107 Data.Sparse.BCModelS4.A := by
+theorem rows_agree : rowsAgree Stage.S4.rowsL Data.Sparse.BCModelS4.A = true := by
   decide +kernel
 
 def cert : SparseCertificate 542 107 where
@@ -63,7 +64,7 @@ theorem cert_invariants :
 
 /-- The relation matrix of the model is the certificate's `A`. -/
 theorem relMatrix_eq : relMatrix 542 107 rows = SparseMat.toMat 542 107 cert.A := by
-  rw [rows_eq, relMatrix_eq_toMat, dense_eq, ← relMatrix_eq_toMat]; rfl
+  rw [rows_eq]; exact (relMatrix_eq_of_rowsAgree rows_agree).trans rfl
 
 /-- `ℤ/2 × ℤ/2 × ℤ/2` as listed by the torsion invariants `[2, 2, 2]`, rewritten as `Fin 3 → ZMod 2`. -/
 def groupEquiv :

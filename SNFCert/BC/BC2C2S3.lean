@@ -1,5 +1,6 @@
 import SNFCert.BC.Stage.C2xS3
 import SNFCert.Sparse.Soundness
+import SNFCert.BC.RowAgree
 import SNFCert.Data.Sparse.BCModelC2xS3
 
 /-!
@@ -10,8 +11,8 @@ Pipeline (see `docs/reports/C7_bc_step_e.md`):
 1. `SNFCert/BC/Stage/C2xS3.lean` (generated literals + kernel theorems `computation = literal`) proves
    `c2s3E.tab.relationRows 2 = rowsL` and `(c2s3E.tab.symbols 2).length = 68`, i.e. the relation matrix of the
    *model* (163 × 68) is the literal `rowsL`;
-2. `denseRows 68 rowsL = denseRows 68 Data.A` : the sparse, column-sorted data `A` of the certificate has the same entries
-   as `rowsL`;
+2. `rowsAgree rowsL A = true` (`SNFCert/BC/RowAgree.lean`): the sparse, column-sorted data `A` of the certificate has
+   the same coefficients as `rowsL`, hence the same relation matrix;
 3. the sparse certificate `U A V = D` is checked (`SparseCertificate.check`), giving the group.
 -/
 
@@ -35,7 +36,7 @@ theorem shape : rows.length = 163 ∧ (c2s3E.tab.symbols 2).length = 68 := by
   rw [rows_eq, symbols_eq]; exact ⟨Stage.C2xS3.rows_length, Stage.C2xS3.symbols_length⟩
 
 /-- The certificate data and the model's rows are the same matrix. -/
-theorem dense_eq : denseRows 68 Stage.C2xS3.rowsL = denseRows 68 Data.Sparse.BCModelC2xS3.A := by
+theorem rows_agree : rowsAgree Stage.C2xS3.rowsL Data.Sparse.BCModelC2xS3.A = true := by
   decide +kernel
 
 def cert : SparseCertificate 163 68 where
@@ -63,7 +64,7 @@ theorem cert_invariants :
 
 /-- The relation matrix of the model is the certificate's `A`. -/
 theorem relMatrix_eq : relMatrix 163 68 rows = SparseMat.toMat 163 68 cert.A := by
-  rw [rows_eq, relMatrix_eq_toMat, dense_eq, ← relMatrix_eq_toMat]; rfl
+  rw [rows_eq]; exact (relMatrix_eq_of_rowsAgree rows_agree).trans rfl
 
 /-- `ℤ^6`-shaped list of cyclic groups `ℤ/2 × … × ℤ/2 × ℤ/4`, rewritten as `(Fin 5 → ZMod 2) × ZMod 4`. -/
 def snocAddEquiv {n : ℕ} (α : Fin (n + 1) → Type) [∀ i, AddCommGroup (α i)] :
