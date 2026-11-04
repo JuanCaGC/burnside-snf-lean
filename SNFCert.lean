@@ -8,3 +8,7 @@ import SNFCert.Presentation
 import SNFCert.BC.Group
 import SNFCert.BC.Char
 import SNFCert.BC.Model
+import SNFCert.BC.Groups
+import SNFCert.BC.Export
+import SNFCert.BC.Tests
+import SNFCert.BC.BC2S3

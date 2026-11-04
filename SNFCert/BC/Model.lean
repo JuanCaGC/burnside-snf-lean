@@ -117,11 +117,13 @@ def relB2 (D : ℕ) (syms : List Sym) (s : Sym) : List SparseRow :=
           [base ++ [(colOf syms s3, -1)]]
     else []
 
-/-- **REVIEW:** all relations of `BC_n(G)` as sparse rows: (C) for every `g ∈ G`, (V) and (B2). -/
+/-- **REVIEW:** all relations of `BC_n(G)` as sparse rows: (C) for every `g ∈ G`, (V) and (B2).
+Rows are normalised (repeated columns merged, zero coefficients removed) and rows that are
+identically zero (e.g. (C) with `g` fixing the symbol: `s = s`) are dropped: they impose nothing. -/
 def relationRows (T : GTab) (n : ℕ) : List SparseRow :=
   let syms := T.symbols n
   let D := T.exponent
-  syms.flatMap fun s => T.relC syms s ++ relV D syms s ++ relB2 D syms s
+  dropTrivialRows (syms.flatMap fun s => T.relC syms s ++ relV D syms s ++ relB2 D syms s)
 
 end GTab
 

@@ -38,6 +38,22 @@ the given relations. `m` is the number of rows (kept as a separate argument so t
 a numeral in the kernel). -/
 abbrev PresentedGroup (m n : ℕ) (rows : List SparseRow) : Type := Coker (relMatrix m n rows)
 
+/-- Add `a` to the coefficient of column `c` of the row. -/
+def SparseRow.addTerm : SparseRow → ℕ → ℤ → SparseRow
+  | [], c, a => [(c, a)]
+  | (c', a') :: t, c, a => if c' == c then (c', a' + a) :: t else (c', a') :: SparseRow.addTerm t c a
+
+/-- Normal form of a sparse row: repeated columns merged, zero coefficients removed.
+(`coeff` is unchanged, see `SparseRow.coeff_normalize`; used to drop relations `0 = 0`.) -/
+def SparseRow.normalize (r : SparseRow) : SparseRow :=
+  (r.foldl (fun acc p => SparseRow.addTerm acc p.1 p.2) []).filter fun p => p.2 != 0
+
+/-- Normalise every row, drop the rows that are identically zero (they impose no relation) and the
+repetitions of a row (a relation imposed twice is imposed once). -/
+def dropTrivialRows (rows : List SparseRow) : List SparseRow :=
+  ((rows.map SparseRow.normalize).filter fun r => !r.isEmpty).foldl
+    (fun acc r => if acc.contains r then acc else acc ++ [r]) []
+
 /-- Rows lie in the column range. (Used to rule out silently dropped terms.) -/
 def SparseRow.inRange (n : ℕ) (r : SparseRow) : Bool := r.all fun p => decide (p.1 < n)
 
@@ -77,5 +93,12 @@ theorem PresentedGroup.equiv_of_check {m n : ℕ} (rows : List SparseRow) (c : C
   obtain ⟨e⟩ := c.sound h
   rw [hA] at e
   exact ⟨e⟩
+
+/-- The sizes `m`, `n` of a presented group may be replaced by equal numbers (used to pass from
+`rows.length`, `#symbols` to numerals). -/
+theorem PresentedGroup.nonempty_equiv_congr {rows : List SparseRow} {m n m' n' : ℕ}
+    (hm : m' = m) (hn : n' = n) (T : Type) [AddCommGroup T]
+    (h : Nonempty (PresentedGroup m n rows ≃+ T)) : Nonempty (PresentedGroup m' n' rows ≃+ T) := by
+  subst hm hn; exact h
 
 end SNFCert
