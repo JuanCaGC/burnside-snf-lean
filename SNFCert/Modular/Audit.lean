@@ -1,3 +1,4 @@
+import SNFCert.Modular.Norton
 import SNFCert.Modular.Data.P2R2N2L2
 import SNFCert.Modular.Data.P3R2N2L3
 
@@ -13,3 +14,6 @@ import SNFCert.Modular.Data.P3R2N2L3
 #print axioms SNFCert.Modular.Data.P3R2N2L3.aut0
 #print axioms SNFCert.Modular.Data.P3R2N2L3.dims
 #print axioms SNFCert.Modular.Data.P3R2N2L3.invariant0
+#print axioms SNFCert.Modular.norton
+#print axioms SNFCert.Modular.norton_adjoin
+#print axioms SNFCert.Modular.stable_of_mem_adjoin
