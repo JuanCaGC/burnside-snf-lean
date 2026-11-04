@@ -109,46 +109,62 @@ end Inversion
 
 section Weisner
 
-variable {L : Type*} [Lattice L] [OrderTop L] [Fintype L] [DecidableEq L] [DecidableLE L]
-  [LocallyFiniteOrder L]
+variable {L : Type*} [Lattice L] [Fintype L] [DecidableEq L] [DecidableLE L] [LocallyFiniteOrder L]
 
-/-- **Dual Weisner theorem.** In a finite lattice with top, for `c ≤ a < ⊤`:
-`∑_{x ⊓ a = c} μ(x, ⊤) = 0`.  (If `c ≰ a` the sum is empty, so `c ≤ a` need not be assumed.)
+omit [Fintype L] in
+/-- `[x ⊓ a = c] = ∑_{y ∈ [c,a], y ≤ x} μ(c,y)` (Möbius inversion on `[c, x ⊓ a]`). -/
+theorem indicator_inf_eq (a c x : L) :
+    (if x ⊓ a = c then (1 : ℤ) else 0) = ∑ y ∈ Icc c a, if y ≤ x then mu ℤ c y else 0 := by
+  have h := sum_Icc_mu_right (𝕜 := ℤ) c (x ⊓ a)
+  have hI : Icc c (x ⊓ a) = (Icc c a).filter (· ≤ x) := by
+    ext y; simp only [mem_Icc, le_inf_iff, mem_filter]; tauto
+  rw [← sum_filter, ← hI, h]
+  by_cases hx : x ⊓ a = c
+  · simp [hx]
+  · simp [hx, Ne.symm hx]
 
-Proof (written out): `[x ⊓ a = c] = ∑_{y ∈ [c, x ⊓ a]} μ(c,y) = ∑_{y ∈ [c,a], y ≤ x} μ(c,y)` and
-`∑_{x ≥ y} μ(x,⊤) = [y = ⊤]`, which is `0` for `y ≤ a < ⊤`. -/
-theorem weisner_inf {a c : L} (ha : a ≠ ⊤) :
-    ∑ x ∈ univ.filter (fun x => x ⊓ a = c), mu ℤ x ⊤ = 0 := by
-  have key : ∀ x : L, (if x ⊓ a = c then (1 : ℤ) else 0) =
-      ∑ y ∈ Icc c a, if y ≤ x then mu ℤ c y else 0 := by
-    intro x
-    have h := sum_Icc_mu_right (𝕜 := ℤ) c (x ⊓ a)
-    have hI : Icc c (x ⊓ a) = (Icc c a).filter (· ≤ x) := by
-      ext y; simp only [mem_Icc, le_inf_iff, mem_filter]; tauto
-    rw [← sum_filter, ← hI, h]
-    by_cases hx : x ⊓ a = c
-    · simp [hx]
-    · simp [hx, Ne.symm hx]
-  have hI : ∀ y : L, ∑ x : L, mu ℤ x ⊤ * (if y ≤ x then mu ℤ c y else 0) =
-      mu ℤ c y * (if y = ⊤ then 1 else 0) := by
+/-- **Dual Weisner theorem, interval form** (no top needed): in a finite lattice, for `¬ t ≤ a`,
+`∑_{x ≤ t, x ⊓ a = c} μ(x, t) = 0`.  This is the form in which the paper uses Lemma 2.1 (ambient group
+`H` inside a bigger group, `t := H`, `a := H′ ⊊ H` — here `a` need not be below `t`).
+
+Proof (written out): by `indicator_inf_eq`, the sum is `∑_{y ∈ [c,a]} μ(c,y) ∑_{x ∈ [y,t]} μ(x,t)` and
+`∑_{x∈[y,t]} μ(x,t) = [y = t]`, which is `0` because `y ≤ a` and `¬ t ≤ a`. -/
+theorem weisner_inf_le {a c : L} (t : L) (ha : ¬ t ≤ a) :
+    ∑ x ∈ univ.filter (· ≤ t), (if x ⊓ a = c then mu ℤ x t else 0) = 0 := by
+  have hI : ∀ y : L, ∑ x ∈ univ.filter (· ≤ t), mu ℤ x t * (if y ≤ x then mu ℤ c y else 0) =
+      mu ℤ c y * (if y = t then 1 else 0) := by
     intro y
-    rw [← sum_Icc_mu_left (𝕜 := ℤ) y ⊤]
-    have : Icc y ⊤ = univ.filter (y ≤ ·) := by ext; simp
-    rw [this, mul_sum, sum_filter]
-    refine sum_congr rfl fun x _ => ?_
-    split_ifs <;> simp [mul_comm]
-  calc ∑ x ∈ univ.filter (fun x => x ⊓ a = c), mu ℤ x ⊤
-      = ∑ x : L, mu ℤ x ⊤ * (if x ⊓ a = c then (1 : ℤ) else 0) := by
-        rw [sum_filter]; refine sum_congr rfl fun x _ => ?_; split_ifs <;> simp
-    _ = ∑ x : L, ∑ y ∈ Icc c a, mu ℤ x ⊤ * (if y ≤ x then mu ℤ c y else 0) := by
-        refine sum_congr rfl fun x _ => ?_; rw [key x, mul_sum]
-    _ = ∑ y ∈ Icc c a, ∑ x : L, mu ℤ x ⊤ * (if y ≤ x then mu ℤ c y else 0) := sum_comm
-    _ = ∑ y ∈ Icc c a, mu ℤ c y * (if y = ⊤ then 1 else 0) := sum_congr rfl fun y _ => hI y
+    have hIcc : Icc y t = (univ.filter (· ≤ t)).filter (y ≤ ·) := by ext; simp [and_comm]
+    calc ∑ x ∈ univ.filter (· ≤ t), mu ℤ x t * (if y ≤ x then mu ℤ c y else 0)
+        = ∑ x ∈ (univ.filter (· ≤ t)).filter (y ≤ ·), mu ℤ x t * mu ℤ c y := by
+          rw [Finset.sum_filter (s := univ.filter (· ≤ t)) (p := (y ≤ ·))]
+          refine sum_congr rfl fun x _ => ?_
+          split_ifs <;> simp
+      _ = (∑ x ∈ Icc y t, mu ℤ x t) * mu ℤ c y := by rw [hIcc, sum_mul]
+      _ = mu ℤ c y * (if y = t then 1 else 0) := by
+          rw [sum_Icc_mu_left (𝕜 := ℤ) y t, mul_comm]
+  calc ∑ x ∈ univ.filter (· ≤ t), (if x ⊓ a = c then mu ℤ x t else 0)
+      = ∑ x ∈ univ.filter (· ≤ t), mu ℤ x t * (if x ⊓ a = c then (1 : ℤ) else 0) := by
+        refine sum_congr rfl fun x _ => ?_; split_ifs <;> simp
+    _ = ∑ x ∈ univ.filter (· ≤ t), ∑ y ∈ Icc c a, mu ℤ x t * (if y ≤ x then mu ℤ c y else 0) := by
+        refine sum_congr rfl fun x _ => ?_; rw [indicator_inf_eq a c x, mul_sum]
+    _ = ∑ y ∈ Icc c a, ∑ x ∈ univ.filter (· ≤ t), mu ℤ x t * (if y ≤ x then mu ℤ c y else 0) :=
+        sum_comm
+    _ = ∑ y ∈ Icc c a, mu ℤ c y * (if y = t then 1 else 0) := sum_congr rfl fun y _ => hI y
     _ = 0 := by
         refine sum_eq_zero fun y hy => ?_
         have hya : y ≤ a := (mem_Icc.1 hy).2
-        have : y ≠ ⊤ := fun h => ha (top_le_iff.1 (h ▸ hya))
+        have : y ≠ t := fun h => ha (h ▸ hya)
         simp [this]
+
+variable [OrderTop L]
+
+/-- **Dual Weisner theorem** (`t = ⊤`). In a finite lattice with top, for `a ≠ ⊤`:
+`∑_{x ⊓ a = c} μ(x, ⊤) = 0`.  (If `c ≰ a` the sum is empty, so `c ≤ a` need not be assumed.) -/
+theorem weisner_inf {a c : L} (ha : a ≠ ⊤) :
+    ∑ x ∈ univ.filter (fun x => x ⊓ a = c), mu ℤ x ⊤ = 0 := by
+  have := weisner_inf_le (c := c) (⊤ : L) (fun h => ha (top_le_iff.1 h))
+  simpa [sum_filter] using this
 
 end Weisner
 
@@ -174,6 +190,15 @@ theorem lemma_2_1 [Fintype (Subgroup G)] {H' H'' : Subgroup G} (_h : H'' ≤ H')
     (hne : H' ≠ ⊤) :
     ∑ H ∈ (univ : Finset (Subgroup G)).filter (fun H => H ⊓ H' = H''), mu ℤ H ⊤ = 0 :=
   weisner_inf hne
+
+open scoped Classical in
+/-- **Lemma 2.1 in the form used in the proof of Theorem 5.2**: `H` is the (abelian) ambient subgroup, `H′` a
+subgroup *not containing* `H` (in the paper `H′ := H̄ ⊊ H`), `H″` any subgroup:
+`∑_{K ≤ H, K ∩ H′ = H″} μ(K, H) = 0`, with `μ` the Möbius function of the subgroup lattice of `G`
+(equal to that of the subgroup lattice of `H` by `mu_map`). -/
+theorem lemma_2_1' [Fintype (Subgroup G)] {H H' H'' : Subgroup G} (hne : ¬ H ≤ H') :
+    ∑ K ∈ (univ : Finset (Subgroup G)).filter (· ≤ H), (if K ⊓ H' = H'' then mu ℤ K H else 0) = 0 :=
+  weisner_inf_le H hne
 
 end Subgroups
 
@@ -224,4 +249,6 @@ end SNFCert.Roadmap
 #print axioms SNFCert.Roadmap.psi_phi
 #print axioms SNFCert.Roadmap.weisner_inf
 #print axioms SNFCert.Roadmap.lemma_2_1
+#print axioms SNFCert.Roadmap.weisner_inf_le
+#print axioms SNFCert.Roadmap.lemma_2_1'
 #print axioms SNFCert.Roadmap.mu_map

@@ -173,3 +173,9 @@ AI-assisted; no `REVIEW:` definition was changed. Build the heavy modules one at
   definition (with `Θ₂`) for C3xC3, C2xC4, C2xC2, C2xC6 (n=2,3), and the values for C3xC3 (ℤ¹⁵, ℤ³) and C2xC4 (ℤ⁶×(ℤ/2)⁷, (ℤ/2)³) are exactly
   those computed by the Lean model in C8. So the sign of `Θ₂` is validated against Theorem 5.2 on groups where it matters.
   Still to be read by the student in the paper: the statement of (4.2) itself.
+
+## Task R4 (branch `claude/gallant-hopper-1ao6lj`, report `docs/reports/R4_formal_roadmap.md`)
+Critical reading of paper §2–§5 (arXiv v1, read directly this time), roadmap L0–L12 for formalising Theorem 5.2, and the first pieces:
+`SNFCert/Roadmap/` — Möbius inversion on finite posets, Weisner/paper Lemma 2.1, `mu_map` (`Mobius.lean`); abstract isomorphism
+`Coker(Thm 5.2 matrix) ≃+ BCModel 2 E` for S₃, S₄, C₂×S₃ (`Thm52Cross.lean`); explicit Ψ-induced isomorphism for S₃, n=2 (`PsiS3.lean`).
+AI-assisted; the Python checks in `scripts/r4_*.py` (Theorem 5.2 content on 17 (G,n), (4.3), Lemma 2.1/Cor 2.2) are evidence, not proofs.
