@@ -173,3 +173,9 @@ AI-assisted; no `REVIEW:` definition was changed. Build the heavy modules one at
   definition (with `Θ₂`) for C3xC3, C2xC4, C2xC2, C2xC6 (n=2,3), and the values for C3xC3 (ℤ¹⁵, ℤ³) and C2xC4 (ℤ⁶×(ℤ/2)⁷, (ℤ/2)³) are exactly
   those computed by the Lean model in C8. So the sign of `Θ₂` is validated against Theorem 5.2 on groups where it matters.
   Still to be read by the student in the paper: the statement of (4.2) itself.
+
+## Task R5 (open problems: formulas, bounds, Problem 6.1)
+Branch `claude/friendly-goodall-viinle`; report `docs/reports/R5_open_problems.md`, scripts and raw outputs in `experiments/R5/` (not imported by the root).
+Proved: `BC_n(D_p) ≅ B_n(ℤ/p)/(−1)`; `B_n((ℤ/2)^r) = 0` for `n > r`; a reduction of the `GL₂(𝔽_p)`-module structure of `B₂(𝔽_p²)` to the cyclic problem.
+Computed/conjectural (clearly labelled in the report): structure of `BC₂(D_p)` (p ≤ 31), rank/torsion formulas for `B₂(𝔽_p²)`, counterexamples to the literal Conjecture 4.2.
+No Lean file changed. The paper itself could not be fetched (arXiv 403); paper statements are from `docs/paper_notes/`.
