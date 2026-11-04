@@ -1,0 +1,12 @@
+# scripts/r2/run_timed.sh 'SymmetricGroup(N)' 1 99   (= the student's BCStructure algorithm + timers; output copied from the terminal)
+--- S7
+ConjugacyClassesSubgroups: 1929 ms, 96 classes
+total BCStructureTimed ms: 2881
+sum over H (ms): Centralizer+Normalizer 216  IntermediateSubgroups 392  Orbits(N,Ys) 119  Normalizer(N,Y)+SmallGeneratingSet+matrices 224
+--- S8 (no pruning)
+ConjugacyClassesSubgroups: 9162 ms, 296 classes
+total BCStructureTimed ms: 21513
+sum over H (ms): Centralizer+Normalizer 727  IntermediateSubgroups 5369  Orbits(N,Ys) 1667  Normalizer(N,Y)+SmallGeneratingSet+matrices 4583
+  d=[ 2 ] |C|=1440 #Y=1455 #orbits=56  CN=7 inter=2793 orbits=974 stab=448 ms
+# S8 with pruning (nmin,nmax) = (1,99) / (2,2) / (2,3) / (2,5): total 20466 / 11854 / 12177 / 11571 ms; H kept 60 / 41 / 53 / 56
+# (ConjugacyClassesSubgroups stays 9.1-9.2 s in all four)

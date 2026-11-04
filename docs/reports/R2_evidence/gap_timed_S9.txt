@@ -1,0 +1,28 @@
+--- S9 nmin,nmax = 1 99
+k)); continue; fi;
+ConjugacyClassesSubgroups: 26134 ms, 554 classes
+total BCStructureTimed ms: 171025
+sum over H (ms): Centralizer+Normalizer 1203  IntermediateSubgroups 
+121266  Orbits(N,Ys) 12660  Normalizer(N,Y)+SmallGeneratingSet+matrices 9756
+H kept: 81  skipped by rank>nmax: 0
+  d=[ 2 ] |C|=10080 #Y=11300 #orbits=96  CN=6 inter=108539 orbits=8573 stab=
+1494 ms
+  d=[ 2 ] |C|=960 #Y=2388 #orbits=225  CN=6 inter=7352 orbits=1765 stab=
+2561 ms
+  d=[ 3 ] |C|=2160 #Y=1455 #orbits=56  CN=6 inter=2175 orbits=1002 stab=
+1696 ms
+  d=[ 2 ] |C|=384 #Y=600 #orbits=99  CN=11 inter=967 orbits=344 stab=1795 ms
+  d=[ 2 ] |C|=288 #Y=372 #orbits=70  CN=16 inter=548 orbits=242 stab=369 ms
+--- S9 nmin,nmax = 2 2
+k)); continue; fi;
+ConjugacyClassesSubgroups: 25736 ms, 554 classes
+total BCStructureTimed ms: 36529
+sum over H (ms): Centralizer+Normalizer 879  IntermediateSubgroups 
+4267  Orbits(N,Ys) 1822  Normalizer(N,Y)+SmallGeneratingSet+matrices 3817
+H kept: 59  skipped by rank>nmax: 22
+  d=[ 3 ] |C|=2160 #Y=1455 #orbits=56  CN=5 inter=2600 orbits=1091 stab=
+1702 ms
+  d=[ 2, 2 ] |C|=480 #Y=156 #orbits=19  CN=10 inter=278 orbits=190 stab=291 ms
+  d=[ 2, 2 ] |C|=480 #Y=156 #orbits=19  CN=8 inter=187 orbits=84 stab=236 ms
+  d=[ 2, 2 ] |C|=64 #Y=67 #orbits=41  CN=15 inter=46 orbits=48 stab=404 ms
+  d=[ 4 ] |C|=480 #Y=156 #orbits=19  CN=11 inter=251 orbits=97 stab=139 ms
