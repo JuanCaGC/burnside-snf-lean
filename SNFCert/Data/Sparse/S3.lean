@@ -2,7 +2,8 @@
 import Mathlib
 
 /-! Sparse certificate data for `S3`: rows are lists of `(column, value)`, columns strictly
-increasing, values nonzero.  `T = U * A`; `d` is the diagonal of `D`.  No lemmas here. -/
+increasing, values nonzero (written as `Int.ofNat k` / `Int.negSucc k`).  `T = U * A`; `d` is the diagonal
+of `D`.  No lemmas here. -/
 
 -- large list literals exceed the default elaboration budget
 set_option maxHeartbeats 0
@@ -15,72 +16,72 @@ def mA : Nat := 10
 def nA : Nat := 7
 
 def A : List (List (Nat × Int)) :=
-  [[(0, -1), (1, 1)],
-  [(1, 1)],
-  [(2, 1), (3, -1)],
-  [(2, -1), (3, 1)],
-  [(2, -1), (4, 1)],
-  [(4, 1), (6, -1)],
-  [(5, 1)],
-  [(4, -1), (5, 1), (6, -1)],
-  [(3, -1), (6, 1)],
-  [(4, -1), (6, 1)]]
+  [[(0, Int.negSucc 0), (1, Int.ofNat 1)],
+  [(1, Int.ofNat 1)],
+  [(2, Int.ofNat 1), (3, Int.negSucc 0)],
+  [(2, Int.negSucc 0), (3, Int.ofNat 1)],
+  [(2, Int.negSucc 0), (4, Int.ofNat 1)],
+  [(4, Int.ofNat 1), (6, Int.negSucc 0)],
+  [(5, Int.ofNat 1)],
+  [(4, Int.negSucc 0), (5, Int.ofNat 1), (6, Int.negSucc 0)],
+  [(3, Int.negSucc 0), (6, Int.ofNat 1)],
+  [(4, Int.negSucc 0), (6, Int.ofNat 1)]]
 
 def U : List (List (Nat × Int)) :=
-  [[(0, -1), (1, 1)],
-  [(1, 1)],
-  [(4, -1), (6, 1), (7, -1)],
-  [(2, -1), (4, -1), (6, 1), (7, -1)],
-  [(6, 1), (7, -1)],
-  [(6, 1)],
-  [(2, -1), (4, -1), (6, 1), (7, -1), (8, 1)],
-  [(2, 1), (4, 1), (8, -1), (9, 1)],
-  [(2, 1), (3, 1)],
-  [(2, -1), (4, -1), (5, 1), (8, 1)]]
+  [[(0, Int.negSucc 0), (1, Int.ofNat 1)],
+  [(1, Int.ofNat 1)],
+  [(4, Int.negSucc 0), (6, Int.ofNat 1), (7, Int.negSucc 0)],
+  [(2, Int.negSucc 0), (4, Int.negSucc 0), (6, Int.ofNat 1), (7, Int.negSucc 0)],
+  [(6, Int.ofNat 1), (7, Int.negSucc 0)],
+  [(6, Int.ofNat 1)],
+  [(2, Int.negSucc 0), (4, Int.negSucc 0), (6, Int.ofNat 1), (7, Int.negSucc 0), (8, Int.ofNat 1)],
+  [(2, Int.ofNat 1), (4, Int.ofNat 1), (8, Int.negSucc 0), (9, Int.ofNat 1)],
+  [(2, Int.ofNat 1), (3, Int.ofNat 1)],
+  [(2, Int.negSucc 0), (4, Int.negSucc 0), (5, Int.ofNat 1), (8, Int.ofNat 1)]]
 
 def V : List (List (Nat × Int)) :=
-  [[(0, 1)],
-  [(1, 1)],
-  [(2, 1), (6, -1)],
-  [(3, 1), (6, -1)],
-  [(4, 1), (6, -1)],
-  [(5, 1)],
-  [(6, 1)]]
+  [[(0, Int.ofNat 1)],
+  [(1, Int.ofNat 1)],
+  [(2, Int.ofNat 1), (6, Int.negSucc 0)],
+  [(3, Int.ofNat 1), (6, Int.negSucc 0)],
+  [(4, Int.ofNat 1), (6, Int.negSucc 0)],
+  [(5, Int.ofNat 1)],
+  [(6, Int.ofNat 1)]]
 
 def Uinv : List (List (Nat × Int)) :=
-  [[(0, -1), (1, 1)],
-  [(1, 1)],
-  [(2, 1), (3, -1)],
-  [(2, -1), (3, 1), (8, 1)],
-  [(2, -1), (4, 1)],
-  [(4, 1), (6, -1), (9, 1)],
-  [(5, 1)],
-  [(4, -1), (5, 1)],
-  [(3, -1), (6, 1)],
-  [(4, -1), (6, 1), (7, 1)]]
+  [[(0, Int.negSucc 0), (1, Int.ofNat 1)],
+  [(1, Int.ofNat 1)],
+  [(2, Int.ofNat 1), (3, Int.negSucc 0)],
+  [(2, Int.negSucc 0), (3, Int.ofNat 1), (8, Int.ofNat 1)],
+  [(2, Int.negSucc 0), (4, Int.ofNat 1)],
+  [(4, Int.ofNat 1), (6, Int.negSucc 0), (9, Int.ofNat 1)],
+  [(5, Int.ofNat 1)],
+  [(4, Int.negSucc 0), (5, Int.ofNat 1)],
+  [(3, Int.negSucc 0), (6, Int.ofNat 1)],
+  [(4, Int.negSucc 0), (6, Int.ofNat 1), (7, Int.ofNat 1)]]
 
 def Vinv : List (List (Nat × Int)) :=
-  [[(0, 1)],
-  [(1, 1)],
-  [(2, 1), (6, 1)],
-  [(3, 1), (6, 1)],
-  [(4, 1), (6, 1)],
-  [(5, 1)],
-  [(6, 1)]]
+  [[(0, Int.ofNat 1)],
+  [(1, Int.ofNat 1)],
+  [(2, Int.ofNat 1), (6, Int.ofNat 1)],
+  [(3, Int.ofNat 1), (6, Int.ofNat 1)],
+  [(4, Int.ofNat 1), (6, Int.ofNat 1)],
+  [(5, Int.ofNat 1)],
+  [(6, Int.ofNat 1)]]
 
 def T : List (List (Nat × Int)) :=
-  [[(0, 1)],
-  [(1, 1)],
-  [(2, 1), (6, 1)],
-  [(3, 1), (6, 1)],
-  [(4, 1), (6, 1)],
-  [(5, 1)],
-  [(6, 2)],
+  [[(0, Int.ofNat 1)],
+  [(1, Int.ofNat 1)],
+  [(2, Int.ofNat 1), (6, Int.ofNat 1)],
+  [(3, Int.ofNat 1), (6, Int.ofNat 1)],
+  [(4, Int.ofNat 1), (6, Int.ofNat 1)],
+  [(5, Int.ofNat 1)],
+  [(6, Int.ofNat 2)],
   [],
   [],
   []]
 
 def d : List Int :=
-  [1, 1, 1, 1, 1, 1, 2]
+  [Int.ofNat 1, Int.ofNat 1, Int.ofNat 1, Int.ofNat 1, Int.ofNat 1, Int.ofNat 1, Int.ofNat 2]
 
 end SNFCert.Data.Sparse.S3
