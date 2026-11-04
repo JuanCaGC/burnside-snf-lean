@@ -148,5 +148,8 @@ right-inverse lemma; then Theorem 2 applies.
 - Independent red-team audit: `docs/reports/C5_audit.md` (findings, trust base, what is not proved).
 - New: `SNFCert/NegativeTests.lean` (corrupted S₃ certificates are rejected; edge cases; imported by the root),
   `scripts/audit_reparse.py` (independent re-parse of `Data/*.lean` vs `certs/*.txt`).
-- Open items from the audit: S₃/S₄ source `snf_certificates.txt` is not in the repo (cannot re-compare `Data/Snf.lean`);
+- Open items from the audit: S₃/S₄ source `snf_certificates.txt` was not in the repo (F2; now added as `certs/snf_certificates.txt`, `Data/Snf.lean` regenerates byte-identically);
   no Lean link between `A` and `BC_n(G)`; several stale sentences listed in §7 of the report.
+
+## Task C1 (sparse checker) — branch `claude/focused-edison-0hrzfk`
+Sparse list-based checker (`SNFCert/Sparse/`, `SNFCert/SparseInstances.lean`, `scripts/export_snf_sparse.py`); S₄ ≈ 0.4 s, S₆ ≈ 12 s in the kernel. Details, timings and the trusted-base list: `docs/reports/C1_fast_checker.md`.
