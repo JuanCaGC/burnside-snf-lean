@@ -13,7 +13,7 @@ Labels: **MEASURED** (a command I ran, quoted), **PROVED** (argument written out
 3. **Where S₉ spends its time (MEASURED, real GAP)**: 171 s total; `IntermediateSubgroups` 121 s, of which **108 s for the single class H = ⟨(12)⟩** (|C|=10080, 11300 subgroups Y). That H ≅ ℤ/2 contributes **0** for every n ≥ 2 (proved, §3). `ConjugacyClassesSubgroups` is only 26 s. The student's hypothesis in `REPORT.md` ("probably `IntermediateSubgroups`") is confirmed, and the cause is specific.
 4. **Patch 0006** skips classes with B_n(H)=0 on the requested range before touching GAP's lattice code: S₉ n=2: 171 s → 36 s (4.7×), S₈ 20.5 s → 11.9 s; results identical on 11 groups (33 checks).
 5. **Julia side**: (C) is written for *every element of the closure* of the stabiliser image (e.g. 72 rows per generator in S₈, H=C₂⁴). Using generators (0001) or, better, merging columns by orbit (0002) cuts rows/columns by ≈|A|. After elimination the residual dense matrix is mostly **duplicate rows** (He₇, n=3: 22 505 rows for 37 columns → 2 050 after dedupe, 0004).
-6. Combined effect in the harness (non-Smith part dominated): S₈ n=5 8.2 s → 3.3 s, S₉ n=3 1.13 s → 0.10 s, He₅ n=3 0.20 s → 0.04 s, peak RSS S₈ n=5 0.70 → 0.48 GB. He₇ / He₁₁: see §5.
+6. Combined effect in the harness (non-Smith part dominated): S₈ n=5 8.2 s → 3.3 s, S₉ n=3 1.13 s → 0.10 s, He₅ n=3 0.20 s → 0.04 s, peak RSS S₈ n=5 0.70 → 0.48 GB. He₇ n=3: 54 s → 2.6 s (21×); He₁₁ n=3 still not completed (§5).
 7. Equivalence of the six patches with the baseline: 104 `(group, n, extra_vanishing)` cases, totals **and every one of 11 888 per-[H,Y] summands** identical (`compare_all.jl`).
 8. **Correctness risks found**: no Int-overflow check in the elimination (max |coef| seen: 11 886 for He₇ n=3, growing — 0005 adds checked arithmetic); the `perm_closure === nothing` branch is correct but silently the *efficient* one; `bc_structure` result silently depends on nothing about n, so pruning (0006) adds a range guard; `CharCtx` is O(|H|²) memory. No wrong result was found.
 9. **Lean/Python cross-check (§6)**: the Theorem-5.2 path (`bc`) and the direct definition (`bc_direct`, Lean `Model.lean`, `audit_bc_py.py`) are *different presentations* (padded n-tuples without Θ₂ vs. symbols with Θ₂); (C) for generators vs. all g; one real difference of data: the certificates built by `scripts/gen_cert.jl` use the closure rows (S₄: 54 rows; generators only: 47).
@@ -123,7 +123,7 @@ Profile of the orbit-reduced code on S₈ n=5 (`prof_bc.jl`, Julia `Profile`): 6
 **Proofs of equivalence (PROVED).**
 * *0001*: (C) rows for generators p₁..p_s of A generate (as a lattice) the rows β−p(β) for all p ∈ A, because β−pq(β) = (β−q(β)) + (q(β)−p(q(β))) and q(β) is again a column. So the relation lattice is unchanged.
 * *0002*: let π: ℤ^g→ℤ^{orbits}, e_β ↦ e_{rep(β)}. ker π is spanned by e_β−e_β′ for β,β′ in one A-orbit, which equals the span of e_β−e_{p(β)} (p generators; connected components of the orbit graph = union-find classes). Hence ℤ^g/(R+C) ≅ ℤ^{orbits}/π(R), with the same free rank and torsion. `return_presentation=true` (used by `certify_snf`/`gen_cert.jl`) keeps the original unreduced rows (`orbit_reduce` defaults to false there), so certificates are unchanged.
-* *0003*: for a finite abelian group Ĥ and a subset S: ⟨S⟩=Ĥ ⇔ ⟨S⟩+pĤ=Ĥ for all primes p | |Ĥ| (otherwise Ĥ/⟨S⟩ ≠ 0 has a prime p with p(Ĥ/⟨S⟩)≠Ĥ/⟨S⟩). For Ĥ=⊕ℤ/d_i, Ĥ/pĤ ≅ 𝔽_p^{#{i: p|d_i}} via (c_i mod p). So generation ⇔ rank of the vectors over 𝔽_p equals #{i : p | d_i} for each p. Also verified exhaustively on 398 248 multisets for 24 groups `d` (`/tmp` script reproduced as `scripts/r2/test_generates_equiv.jl`).
+* *0003*: for a finite abelian group Ĥ and a subset S: ⟨S⟩=Ĥ ⇔ ⟨S⟩+pĤ=Ĥ for all primes p | |Ĥ| (otherwise Ĥ/⟨S⟩ ≠ 0 has a prime p with p(Ĥ/⟨S⟩)≠Ĥ/⟨S⟩). For Ĥ=⊕ℤ/d_i, Ĥ/pĤ ≅ 𝔽_p^{#{i: p|d_i}} via (c_i mod p). So generation ⇔ rank of the vectors over 𝔽_p equals #{i : p | d_i} for each p. Also verified exhaustively on 398 248 multisets for 24 groups `d` (`scripts/r2/test_generates_equiv.jl`; set the path in it to a copy of `BurnsideC.jl` with patches 0001–0003).
 * *0004*: removing duplicate rows (up to sign) does not change the row lattice.
 
 ## 5. Measurements of the patch stack (harness; `scripts/r2/bench_bc.jl`, warm second run, same dumps, results compared with the baseline each time)
@@ -139,7 +139,10 @@ Profile of the orbit-reduced code on S₈ n=5 (`prof_bc.jl`, Julia `Profile`): 6
 
 Noise is ±20 % (shared machine, 1 run each; the 0003 column is sometimes slower than 0002 for that reason — I would not claim 0003 is a win on its own). Peak RSS, S₈ n=5, cold run (`scripts/memtime.py`): baseline 0.70 GB, patched 0.48 GB.
 
-HE7_HE11_PLACEHOLDER
+### He₇ and He₁₁ (the cases where the Julia side is the limit)
+* **He₇ n=3** (`bench_bc.jl`, warm; stub Smith; result `(ℤ/2)^178 × (ℤ/4)^32 × ℤ^120` identical in all variants): baseline **54.4 s** (stub-SNF 28.9 s) → 0002: 44.5 s → 0004: 3.0 s → full stack (0006): **2.56 s** (stub-SNF 0.65 s), i.e. **21×**. The two large steps are orbit reduction (columns 20 160 → 2 880) and dedupe of the residual (22 505 → 2 050 rows). Per-key probe (`he7_probe`): residual after elimination (22 505×37) with 0002 vs (2 050×36) with 0004.
+* **He₁₁ n=3** (student: "did not finish within ~8 min", `scaling_log.txt`). Closure of A is only 11 (`|A|=11` for the twelve `[H,Y]` with d=[11,11]), so the baseline would write ≈ 3·10⁵×(11+3) ≈ 4·10⁶ rows (≈1 GB of Dicts) — not re-run. With the full stack the pipeline gets through generation, orbit reduction and unit-pivot elimination and reaches the dense Smith step with a residual of **25 443 × 211** (probe with the stub `snf` replaced by an error that prints the size); this took 390 s wall and **peak RSS 8.15 GB** in my harness (`memtime.py`). A first complete run (`run_one.jl`, stub Smith) was killed with rc=−9 (OOM-type kill) at 115 s / 6.5 GB while another job was running, so **I have no successful He₁₁ n=3 result**. CONJECTURE: with Nemo's `snf` on 25 443×211 (and a row-compression step, proposal 7) it fits; UNTESTED. Memory (Dict-per-row, 3·10⁵ multisets materialised) is the next limit — proposals 8 (orderly generation) and a compact row format.
+
 
 ## 6. Cross-check with the Lean model (`SNFCert/BC/Model.lean`) and the Python audit (READ + MEASURED where stated)
 
@@ -162,6 +165,6 @@ HE7_HE11_PLACEHOLDER
 
 ## 8. Files
 * `docs/patches/julia/0001…0006-*.diff` + `README.md`.
-* `scripts/r2/`: `dump_bcstructure.g`, `run_dump.sh`, `bcs_timed.g`, `run_timed.sh`, `shim_nooscar.jl`, `validate_nooscar.jl`, `bench_bc.jl`, `phase_profile.jl`, `prof_bc.jl`, `maxcoef.jl`, `compare_all.jl`, `compare_pruned.jl`, `cert_rows.jl`, `run_one.jl`, `smoke_nooscar.jl`, `test_generates_equiv.jl`.
+* `scripts/r2/`: `dump_bcstructure.g`, `run_dump.sh`, `bcs_timed.g`, `run_timed.sh`, `shim_nooscar.jl`, `validate_nooscar.jl`, `bench_bc.jl`, `phase_profile.jl`, `prof_bc.jl`, `maxcoef.jl`, `compare_all.jl`, `compare_pruned.jl`, `cert_rows.jl`, `run_one.jl`, `make_dumps.sh`, `smoke_nooscar.jl`, `test_generates_equiv.jl`.
 * `docs/reports/R2_evidence/`: raw logs quoted above.
 Reproduce: `export PATH=<conda env>/bin:$PATH; bash scripts/r2/run_dump.sh 'SymmetricGroup(8)' /tmp/dumps/S8.txt; julia scripts/r2/validate_nooscar.jl /tmp/dumps` (the dump directory must contain `S3 S4 … S8 A5 A6 C2xS3 D4 He3 He5` as in `validate_nooscar.jl`; see its header).
