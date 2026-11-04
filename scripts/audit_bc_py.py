@@ -268,7 +268,7 @@ class Model:
         beta2 = tuple(sorted(tuple(b[pos[compose(compose(gi, h2), g)]] for h2 in H2) for b in beta))
         return (H2, Y2, beta2)
 
-    def rows(self, C="all", V=True, B41=True, B2neq=True, theta=True, gens=None):
+    def rows(self, C="all", V=True, B41=True, B2neq=True, theta=True, gens=None, theta_cond="restrict", mutant=None):
         G, D = self.G, self.G.D
         rows = []
         idx = self.index
@@ -300,16 +300,27 @@ class Model:
                         delta = vsub(bi, bj, D)
                         b1 = list(beta); b1[i] = delta
                         b2 = list(beta); b2[j] = vsub(bj, bi, D)
+                        if mutant == "beta1_plus":        # MUTANT: b_i := b_i + b_j
+                            b1[i] = vadd(bi, bj, D)
+                        if mutant == "beta2_plus":        # MUTANT: b_j := b_j + b_i
+                            b2[j] = vadd(bj, bi, D)
                         t1 = (H, Y, tuple(sorted(b1)))
                         t2 = (H, Y, tuple(sorted(b2)))
                         terms = [(s, 1), (t1, -1), (t2, -1)]
                         if theta:
                             keep = [k for k, d in enumerate(delta) if d == 0]  # ker delta, as positions in H
+                            if mutant == "theta_kerbi":   # MUTANT: restrict to ker(b_i) instead of ker(b_i - b_j)
+                                keep = [k for k, d in enumerate(bi) if d == 0]
                             restr = [tuple(b[k] for k in keep) for b in beta]
-                            if all(any(x) for x in restr):  # no zero entry
+                            if theta_cond == "restrict":
+                                cond = all(any(x) for x in restr)  # beta|ker(delta) has no zero entry
+                            else:  # "span": no b_k lies in <delta>
+                                multiples = span([delta], D, len(H))
+                                cond = all(b not in multiples for b in beta)
+                            if cond:
                                 Hb = tuple(H[k] for k in keep)
                                 t3 = (Hb, Y, tuple(sorted(restr)))
-                                terms.append((t3, -1))
+                                terms.append((t3, +1 if mutant == "theta_plus" else -1))
                         rows.append(combine(terms, idx))
         return [r for r in rows if r]
 
@@ -564,6 +575,44 @@ def cmd_theta():
               f"({fmt_coker(*c1)} vs {fmt_coker(*c2)})  rows {len(r1)} vs {len(r2)}")
 
 
+def cmd_thetacond():
+    """attack (c): 'some b_k in <delta>'  vs  'beta|ker(delta) has a zero entry' -- same relation rows?"""
+    bad = 0
+    for g, n in [("S3", 2), ("S3", 3), ("C3", 3), ("C4", 3), ("D5", 2), ("D5", 3), ("S4", 2), ("S4", 3), ("C2xS3", 2),
+                 ("C2xS3", 3), ("C2xC2", 3), ("C3xC3", 3), ("C2xC4", 3), ("D4", 3), ("Q8", 3), ("A4", 3), ("C2xC2xC2", 3)]:
+        M = Model(make_group(g), n)
+        r1, r2 = M.rows(theta_cond="restrict"), M.rows(theta_cond="span")
+        same = r1 == r2
+        bad += not same
+        print(f"{g:9} n={n}: rows identical (as lists): {same}   #symbols={len(M.symbols)} #rows={len(r1)}")
+    print("TOTAL disagreements:", bad)
+
+
+MUTANTS = ["theta_plus", "theta_kerbi", "beta1_plus", "beta2_plus"]
+
+
+def cmd_mutants():
+    """Do wrong versions of the relations change (i) the cokernel, (ii) the row lattice?  (undetected = weak test)"""
+    cases = [("C3", 2), ("S3", 2), ("S3", 3), ("D5", 2), ("S4", 2), ("C2xS3", 2), ("C2xC2", 2), ("C3xC3", 2), ("C2xC4", 2),
+             ("D4", 2), ("A4", 2)]
+    print("mutant | " + " | ".join(f"{g} n={n}" for g, n in cases))
+    out = {m: [] for m in MUTANTS}
+    for g, n in cases:
+        M = Model(make_group(g), n)
+        base = M.rows()
+        hb, cb = hnf(base, len(M.symbols)), coker_invariants(base, len(M.symbols))
+        for m in MUTANTS:
+            try:
+                r = M.rows(mutant=m)
+            except KeyError:
+                out[m].append("not a symbol")
+                continue
+            h, c = hnf(r, len(M.symbols)), coker_invariants(r, len(M.symbols))
+            out[m].append(("lattice+coker differ" if c != cb else "coker same, lattice differs") if h != hb else "NOT DETECTED")
+    for m in MUTANTS:
+        print(f"{m} | " + " | ".join(out[m]))
+
+
 def cmd_groupfacts():
     for g in ["C3", "C4", "S3", "D5", "S4", "C2xS3", "C2xS3deg5"]:
         G = make_group(g)
@@ -598,6 +647,10 @@ def main():
     elif a[0] == "sensitivity-extra":  # extra groups with non-cyclic abelian subgroups, where Theta_2 can matter
         cases = [(g, n) for g in ["C2xC2", "C3xC3", "C2xC4", "D4", "Q8", "A4", "C2xC2xC2"] for n in (2, 3)]
         cmd_sensitivity(cases)
+    elif a[0] == "mutants":
+        cmd_mutants()
+    elif a[0] == "thetacond":
+        cmd_thetacond()
     elif a[0] == "theta":
         cmd_theta()
     elif a[0] == "groupfacts":
