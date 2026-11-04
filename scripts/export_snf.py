@@ -27,7 +27,7 @@ def parse(path):
     i = 0
     while i < len(lines):
         ln = lines[i]
-        m = re.fullmatch(r"([AUVD]) \((\d+) x (\d+)\)", ln)
+        m = re.fullmatch(r"(A|U|V|D|Uinv|Vinv) \((\d+) x (\d+)\)", ln)
         if m:
             assert cur is not None, "matrix before any title line"
             name, r, c = m.group(1), int(m.group(2)), int(m.group(3))
@@ -45,10 +45,13 @@ def parse(path):
             blocks.append((title, cur))
             i += 1
     for title, mats in blocks:
-        assert sorted(mats) == ["A", "D", "U", "V"], f"{title}: blocks {sorted(mats)}"
+        assert set(["A", "D", "U", "V"]) <= set(mats) <= set(["A", "D", "U", "V", "Uinv", "Vinv"]), \
+            f"{title}: blocks {sorted(mats)}"
         shape = {k: (len(M), len(M[0])) for k, M in mats.items()}
         mm, nn = shape["A"]
-        assert shape == {"A": (mm, nn), "U": (mm, mm), "V": (nn, nn), "D": (mm, nn)}, (title, shape)
+        want = {"A": (mm, nn), "U": (mm, mm), "V": (nn, nn), "D": (mm, nn),
+                "Uinv": (mm, mm), "Vinv": (nn, nn)}
+        assert shape == {k: want[k] for k in shape}, (title, shape)
     return blocks
 
 
@@ -83,8 +86,10 @@ def main(src, dst):
     for title, mats in parse(src):
         ns = re.sub(r"[^A-Za-z0-9]", "", title.split()[0])   # "S_3 n=2; ..." -> S3, "C2xS3 n=2; ..." -> C2xS3
         out += [f"namespace SNFCert.Data.{ns}", f"/-- {title} -/"]
-        mats["Uinv"] = inverse(mats["U"])
-        mats["Vinv"] = inverse(mats["V"])
+        # inverses: use those written by the Julia generator if present, else compute (Fractions)
+        for X in ("U", "V"):
+            if X + "inv" not in mats:
+                mats[X + "inv"] = inverse(mats[X])
         # untrusted sanity checks (Lean re-checks everything): U A V = D, U Uinv = I
         mul = lambda X, Y: [[sum(a * b for a, b in zip(r, c)) for c in zip(*Y)] for r in X]
         assert mul(mul(mats["U"], mats["A"]), mats["V"]) == mats["D"], "U A V != D"

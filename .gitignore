@@ -1,1 +1,7 @@
 /.lake
+
+# scratch projects / vendored third-party code (never committed)
+/experiments/*/.lake/
+/vendor/
+/paper/*.aux
+/paper/*.log

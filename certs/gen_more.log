@@ -1,0 +1,29 @@
+=== S5
+S5 n=2: 16 [H,Y] blocks; A size = (142, 68); structure+presentation 1.5 s; certify_snf 0.0 s
+U*A*V == D: true; det(U) = 1; det(V) = 1; Smith chain: true
+certificate group = (Z/2)^6 × Z/4; bc(st, n).total = (Z/2)^6 × Z/4; match: true
+paper value = (Z/2)^6 × Z/4; match: true
+wrote certs/s5_n2.txt
+=== A5
+A5 n=2: 5 [H,Y] blocks; A size = (45, 26); structure+presentation 1.5 s; certify_snf 0.0 s
+U*A*V == D: true; det(U) = -1; det(V) = 1; Smith chain: true
+certificate group = (Z/2)^3; bc(st, n).total = (Z/2)^3; match: true
+paper value = (Z/2)^3; match: true
+wrote certs/a5_n2.txt
+=== D5
+D5 n=2: 2 [H,Y] blocks; A size = (26, 16); structure+presentation 1.4 s; certify_snf 0.0 s
+U*A*V == D: true; det(U) = -1; det(V) = 1; Smith chain: true
+certificate group = (Z/2)^2; bc(st, n).total = (Z/2)^2; match: true
+wrote certs/d5_n2.txt
+=== D7
+D7 n=2: 2 [H,Y] blocks; A size = (50, 29); structure+presentation 1.3 s; certify_snf 0.0 s
+U*A*V == D: true; det(U) = -1; det(V) = 1; Smith chain: true
+certificate group = (Z/2)^2 × Z/4; bc(st, n).total = (Z/2)^2 × Z/4; match: true
+wrote certs/d7_n2.txt
+=== S6
+S6 n=2: 70 [H,Y] blocks; A size = (591, 259); structure+presentation 2.0 s; certify_snf 0.1 s
+U*A*V == D: true; det(U) = -1; det(V) = 1; Smith chain: true
+certificate group = (Z/2)^31 × (Z/4)^3 × Z/8; bc(st, n).total = (Z/2)^31 × (Z/4)^3 × Z/8; match: true
+paper value = (Z/2)^31 × (Z/4)^3 × Z/8; match: true
+wrote certs/s6_n2.txt
+FINISHED
