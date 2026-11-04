@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Phase 0 spike: snf_certificates.txt -> Lean data file.
+"""Certificate text file (certs/*.txt) -> Lean data module (the production exporter).
 
 Reads the plain-text certificate file written by ~/Groups/bc/verify_certificates.jl
 (blocks "A (m x n)", "U ...", "V ...", "D ...", one matrix row per line) and writes
