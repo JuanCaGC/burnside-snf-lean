@@ -1,0 +1,8 @@
+✖ [634/634] Building HexProbe.Data.S5 (396s)
+trace: .> LEAN_PATH=/home/user/burnside-snf-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/user/burnside-snf-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/user/burnside-snf-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/user/burnside-snf-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/user/burnside-snf-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/user/burnside-snf-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/user/burnside-snf-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/user/burnside-snf-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/user/burnside-snf-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/user/burnside-snf-lean/experiments/hexprobe/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /home/user/burnside-snf-lean/experiments/hexprobe/HexProbe/Data/S5.lean -o /home/user/burnside-snf-lean/experiments/hexprobe/.lake/build/lib/lean/HexProbe/Data/S5.olean -i /home/user/burnside-snf-lean/experiments/hexprobe/.lake/build/lib/lean/HexProbe/Data/S5.ilean -c /home/user/burnside-snf-lean/experiments/hexprobe/.lake/build/ir/HexProbe/Data/S5.c --setup /home/user/burnside-snf-lean/experiments/hexprobe/.lake/build/ir/HexProbe/Data/S5.setup.json --json
+error: HexProbe/Data/S5.lean:156:4: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Some required targets logged failures:
+- HexProbe.Data.S5
+error: build failed

@@ -3,6 +3,7 @@
 import HexSmith.Kernel
 
 set_option maxHeartbeats 0
+set_option maxRecDepth 100000
 
 namespace HexProbe.Data.S5
 
