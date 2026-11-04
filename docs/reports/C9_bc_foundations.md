@@ -8,7 +8,7 @@ No existing `REVIEW:` definition was changed. New files import only `SNFCert.Pre
 |---|---|
 | T1 cleaning preserves the relation lattice | **done** |
 | T2 declarative relations | **done** (core theorem); see below |
-| T3 (B2) side condition | per-character theorem done; symbol-level in progress |
+| T3 (B2) side condition | **done**, in general (all groups given by a `GroupEnum`) |
 | T4 order independence | not started |
 
 ## T1 — `dropTrivialRows` does not change the lattice (done)
@@ -57,16 +57,30 @@ What T2 does *not* remove from the trusted reading (be honest about it):
   convention `genVec s = 0` for a non-symbol `s`. It is not excluded here;
 * β is stored as a sorted list (`sortBy lexLt`), the multiset convention is inside the helpers; `genVec` uses the first occurrence in `syms`.
 
-## T3 — the (B2) side condition (per-character theorem proved; see below for the symbol level)
-File `SNFCert/BC/SideCondition.lean`.
+## T3 — the (B2) side condition, in general (done)
+Files `SNFCert/BC/SideCondition.lean` (arithmetic, no group fixed) and `SNFCert/BC/SymbolFacts.lean` (the model).
 
-**`mem_charSpan_iff`** (general, no group is fixed): for a table `T`, `D ≠ 0`, a duplicate-free list `H` closed under `T.mul`,
-and value lists `b, δ` with `T.isHom D H b = true`, `T.isHom D H δ = true`:
-`b ∈ charSpan D H [δ] ↔ ∀ x ∈ H, Chr.val H δ x = 0 → Chr.val H b x = 0`
-(= the model's "`b ∈ ⟨δ⟩`" ⇔ the paper's "`b|_{ker δ} = 0`").
-Proof structure: values are read as elements of `ZMod D` (`zc`); the pairs `(δ(x), b(x))` form an additive subgroup `Q` of `(ZMod D)²`
-(finite + closed under `+`, `addSubgroupOfAddClosed`); `zmod_graph` (cyclicity of subgroups of `ZMod D` and counting of
-`t`-torsion elements) gives `m` with `b(x) = m·δ(x)`; the order of `δ` is `|δ(H)| ≤ |H|` (Lagrange in the image subgroup), so
-`m % t ≤ |H|` and the `|H|` rounds of `charSpan` (`go_spec`, by induction on the fuel) reach `b`. The converse direction only uses that
-`charSpan` consists of multiples of `δ` (`charSpan_sound`).
-Axioms: `propext, Classical.choice, Quot.sound`.
+**`mem_charSpan_iff`** (`SideCondition.lean`): for a table `T`, `D ≠ 0`, a duplicate-free list `H` closed under `T.mul`, and value lists
+`b, δ` with `ZHom T D H b`, `ZHom T D H δ` (`ZHom.of_isHom`: `isHom` implies it; `zhom_csub`: differences of homomorphisms are homomorphisms):
+`b ∈ charSpan D H [δ] ↔ ∀ x ∈ H, Chr.val H δ x = 0 → Chr.val H b x = 0`.
+Proof: values are read in `ZMod D` (`zc`, `zc_cadd`, `zc_cnsmul`, `chr_ext`); the pairs `(δ(x), b(x))` form an additive subgroup `Q`
+of `(ZMod D)²` (`addSubgroupOfAddClosed`: finite + closed under `+`); `zmod_graph` (subgroups of `ZMod D` are cyclic, counting `t`-torsion in a
+cyclic group) gives `m` with `b(x) = m·δ(x)`; by Lagrange in the image subgroup `I` of `δ`, `(m % |I|)•δ = m•δ` and `|I| ≤ |H|`, so the `|H|`
+rounds of `charSpan` suffice (`go_spec`, induction on the fuel, `charSpan_sound`, `cnsmul_mem_charSpan`). The other direction uses only that
+members of `⟨δ⟩` are multiples of `δ`.
+
+**What makes it apply to the model** (`SymbolFacts.lean`, for `E : GroupEnum G`):
+* `GroupEnum.isGroupTab E : E.tab.IsGroupTab` — closed, associative, `T.one` is the identity (from `tab_spec` + group axioms; includes `T.one = idxOf 1`);
+* `closure_spec` — `T.closure gens` is duplicate-free, contains `1`, closed under multiplication (the fixpoint iteration with fuel `|G|` really reaches it);
+* `subgroups_spec` — every `H ∈ T.subgroups` is duplicate-free, `< |G|`, closed under multiplication (via `joinStep_good`, `cyclicReps_lt`);
+* `symbol_spec` — a symbol has `s.H ∈ T.subgroups` and every `b ∈ s.β` is an `isHom` character of `s.H`; `exponent_pos`;
+* **`side_condition_iff E n hs i j`**: for a symbol `s ∈ E.tab.symbols n` and positions `i, j`,
+  `(∃ b ∈ s.β, b ∈ charSpan D s.H [b_i − b_j]) ↔ (∃ b ∈ s.β, β|_{ker δ}`-entry `b|_{ker δ} = 0)` (`restrictChr … = czero …`).
+  This replaces the C2/C8 kernel tests (`thetaEquivOK`: S₃, and the C8 Lean runs for 14 configurations) by a proof for every group.
+* `declB2aP`, `declB2bP`, `declRelsP` — the declarative relations with the paper's wording of the side condition ("`β|_{H̄}` has a / no zero entry");
+  **`declRelsP_eq : E.tab.declRelsP n = E.tab.declRels n`** and **`BCModel.equivDeclP`**: `BCModel n E ≃+ ℤ^{#symbols} ⧸ image of span (declRelsP)`.
+
+Axioms of all of the above: `propext, Classical.choice, Quot.sound`. No `sorry`/`native_decide`.
+
+Still *not* proved (T3 adjacent): completeness of `T.subgroups` (every subgroup is found) and of `T.chars` (every homomorphism `H → ℤ/D` is found).
+The proofs above show the *found* subgroups are subgroups and the *found* characters are characters.

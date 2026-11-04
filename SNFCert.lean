@@ -10,6 +10,7 @@ import SNFCert.PresentedLattice
 import SNFCert.BC.Clean
 import SNFCert.BC.Declarative
 import SNFCert.BC.SideCondition
+import SNFCert.BC.SymbolFacts
 import SNFCert.BC.Group
 import SNFCert.BC.Char
 import SNFCert.BC.Model

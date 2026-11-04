@@ -7,6 +7,7 @@ import SNFCert.BC.BC2S4
 import SNFCert.BC.Clean
 import SNFCert.BC.Declarative
 import SNFCert.BC.SideCondition
+import SNFCert.BC.SymbolFacts
 
 /-! Axiom audit: expected `propext, Classical.choice, Quot.sound` only. -/
 #print axioms SNFCert.coker_equiv_pi_zmod
@@ -49,3 +50,10 @@ import SNFCert.BC.SideCondition
 #print axioms SNFCert.BC.BCModel.equivDecl
 #print axioms SNFCert.BC.mem_charSpan_iff
 #print axioms SNFCert.BC.zmod_graph
+#print axioms SNFCert.BC.side_condition_iff
+#print axioms SNFCert.BC.subgroups_spec
+#print axioms SNFCert.BC.closure_spec
+#print axioms SNFCert.BC.symbol_spec
+#print axioms SNFCert.BC.GroupEnum.isGroupTab
+#print axioms SNFCert.BC.declRelsP_eq
+#print axioms SNFCert.BC.BCModel.equivDeclP

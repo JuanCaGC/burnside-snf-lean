@@ -8,7 +8,7 @@ The code of `relB2` decides "some `b_k ∈ ⟨δ⟩`" with `charSpan D H [δ]` (
 "`β|_{ker δ}` has a zero entry".  C2 and C8 only *tested* the equivalence (S₃, …).  Here it is a theorem:
 
 **`mem_charSpan_iff`**: for a duplicate-free list `H` closed under the table multiplication and
-homomorphisms `b, δ : H → ℤ/D` (value lists, `isHom`),
+homomorphisms `b, δ : H → ℤ/D` (value lists, `ZHom`; `isHom` implies it),
 `b ∈ charSpan D H [δ] ↔ ∀ x ∈ H, δ(x) = 0 → b(x) = 0`.
 
 Ingredients, all proved here:
@@ -376,6 +376,57 @@ theorem zc_hom (T : GTab) (D : ℕ) [NeZero D] (H : List ℕ) {χ : Chr} (h : T.
   rw [zc_pos, zc_pos, zc_pos, hadd a ha c hc, ZMod.natCast_mod]; push_cast; rfl
 
 
+/-- `χ` is a homomorphism `H → ℤ/D`, stated for the `ZMod D` entries (weaker than `isHom`, and closed
+under differences): right length, entries `< D`, and additive on the elements of `H`. -/
+def ZHom (T : GTab) (D : ℕ) (H : List ℕ) (χ : Chr) : Prop :=
+  χ.length = H.length ∧ (∀ x ∈ χ, x < D) ∧
+    ∀ a ∈ H, ∀ c ∈ H, zc D χ (posOf (T.mul a c) H) = zc D χ (posOf a H) + zc D χ (posOf c H)
+
+theorem ZHom.of_isHom (T : GTab) (D : ℕ) [NeZero D] (H : List ℕ) {χ : Chr}
+    (h : T.isHom D H χ = true) : ZHom T D H χ := by
+  obtain ⟨hl, hlt, -⟩ := isHom_spec h
+  exact ⟨hl, hlt, fun a ha c hc => zc_hom T D H h ha hc⟩
+
+theorem length_cneg (D : ℕ) (a : Chr) : (cneg D a).length = a.length := by simp [cneg]
+
+theorem zc_cneg (D : ℕ) [NeZero D] (a : Chr) (p : ℕ) : zc D (cneg D a) p = - zc D a p := by
+  by_cases hp : p < a.length
+  · have hpz : p < (cneg D a).length := by rw [length_cneg]; exact hp
+    unfold zc
+    rw [List.getD_eq_getElem _ _ hp, List.getD_eq_getElem _ _ hpz]
+    simp only [cneg, List.getElem_map]
+    rw [ZMod.natCast_mod, Nat.cast_sub (Nat.mod_lt _ (Nat.pos_of_ne_zero (NeZero.ne D))).le,
+      ZMod.natCast_self, ZMod.natCast_mod]
+    ring
+  · have h1 : (cneg D a).length ≤ p := by rw [length_cneg]; omega
+    unfold zc
+    rw [getD_zero_of_ge a (by omega), getD_zero_of_ge _ h1]; simp
+
+theorem lt_cneg (D : ℕ) (hD : 0 < D) (a : Chr) : ∀ x ∈ cneg D a, x < D := by
+  intro x hx
+  obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hx
+  simp only [cneg, List.getElem_map]
+  exact Nat.mod_lt _ hD
+
+theorem zc_csub (D : ℕ) [NeZero D] (a b : Chr) (L : ℕ) (ha : a.length = L) (hb : b.length = L)
+    (p : ℕ) : zc D (csub D a b) p = zc D a p - zc D b p := by
+  unfold csub
+  rw [zc_cadd D a (cneg D b) L ha (by rw [length_cneg, hb]), zc_cneg]
+  ring
+
+/-- Differences of homomorphisms are homomorphisms. -/
+theorem zhom_csub (T : GTab) (D : ℕ) [NeZero D] (H : List ℕ) {b₁ b₂ : Chr}
+    (h₁ : ZHom T D H b₁) (h₂ : ZHom T D H b₂) : ZHom T D H (csub D b₁ b₂) := by
+  obtain ⟨l₁, -, hom₁⟩ := h₁
+  obtain ⟨l₂, -, hom₂⟩ := h₂
+  refine ⟨?_, ?_, ?_⟩
+  · unfold csub; rw [length_cadd, length_cneg, l₁, l₂]; simp
+  · exact lt_cadd D (Nat.pos_of_ne_zero (NeZero.ne D)) _ _
+  · intro a ha c hc
+    rw [zc_csub D _ _ H.length l₁ l₂, zc_csub D _ _ H.length l₁ l₂, zc_csub D _ _ H.length l₁ l₂,
+      hom₁ a ha c hc, hom₂ a ha c hc]
+    ring
+
 theorem natCast_eq_zero_of_lt {D u : ℕ} (hu : u < D) (h : ((u : ℕ) : ZMod D) = 0) : u = 0 :=
   Nat.eq_zero_of_dvd_of_lt ((ZMod.natCast_eq_zero_iff u D).mp h) hu
 
@@ -384,10 +435,10 @@ multiplication of the table, and `b`, `δ` homomorphisms `H → ℤ/D` (value li
 `b ∈ ⟨δ⟩` (`charSpan D H [δ]`, the code) iff `b` vanishes on `ker δ`. -/
 theorem mem_charSpan_iff (T : GTab) (D : ℕ) [NeZero D] (H : List ℕ) (hnd : H.Nodup)
     (hHc : ∀ x ∈ H, ∀ y ∈ H, T.mul x y ∈ H) {b δ : Chr}
-    (hb : T.isHom D H b = true) (hδ : T.isHom D H δ = true) :
+    (hb : ZHom T D H b) (hδ : ZHom T D H δ) :
     b ∈ charSpan D H [δ] ↔ ∀ x ∈ H, Chr.val H δ x = 0 → Chr.val H b x = 0 := by
-  obtain ⟨hbL, hblt, -⟩ := isHom_spec hb
-  obtain ⟨hδL, hδlt, -⟩ := isHom_spec hδ
+  obtain ⟨hbL, hblt, hbh⟩ := hb
+  obtain ⟨hδL, hδlt, hδh⟩ := hδ
   have hDpos : 0 < D := Nat.pos_of_ne_zero (NeZero.ne D)
   constructor
   · intro hmem x hx hx0
@@ -410,7 +461,7 @@ theorem mem_charSpan_iff (T : GTab) (D : ℕ) [NeZero D] (H : List ℕ) (hnd : H
       have hadd : ∀ p ∈ P, ∀ q ∈ P, p + q ∈ P := by
         rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
         exact ⟨T.mul x y, hHc x hx y hy, by
-          simp [Prod.ext_iff, zc_hom T D H hδ hx hy, zc_hom T D H hb hx hy]⟩
+          simp [hδh x hx y hy, hbh x hx y hy]⟩
       let Q := addSubgroupOfAddClosed P hne hadd
       have hker : ∀ p ∈ Q, p.1 = 0 → p.2 = 0 := by
         rintro _ ⟨x, hx, rfl⟩ h1
