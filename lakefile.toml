@@ -48,6 +48,7 @@ globs = [
   "SNFCert.BC.GroupsS4C2S3", "SNFCert.BC.Export", "SNFCert.BC.Tests", "SNFCert.BC.Clean",
   "SNFCert.BC.Declarative", "SNFCert.BC.SideCondition", "SNFCert.BC.SymbolFacts",
   "SNFCert.BC.RowAgree", "SNFCert.BC.Stage", "SNFCert.BC.StageGen",
+  "SNFCert.BC.Fast", "SNFCert.BC.StageGenF",   # fast kernel definitions + generator (task R9)
   "SNFCert.Lib.GroupTab", "SNFCert.Lib.BCGeneric", "SNFCert.Lib.BCCert", "SNFCert.Lib.BCAuto",   # group-table input + generic bc_of_check (task L3/L4)
 ]
 
@@ -64,6 +65,7 @@ roots = ["SNFCert.Instances"]
 globs = [
   "SNFCert.Instances", "SNFCert.InstancesC2S3", "SNFCert.SparseSmall", "SNFCert.SparseInstances",
   "SNFCert.Data.+", "SNFCert.BC.BC2S3", "SNFCert.BC.BC2C2S3", "SNFCert.BC.BC2S4", "SNFCert.BC.Stage.C2xS3", "SNFCert.BC.Stage.S4", "SNFCert.BC.Stage.S4Parts.+",
+  "SNFCert.BC.GroupA5", "SNFCert.BC.BC2A5", "SNFCert.BC.StageF.S4.+", "SNFCert.BC.StageF.C2xS3.+", "SNFCert.BC.StageF.A5.+",   # task R9
   "SNFCert.Lib.Examples", "SNFCert.Lib.Data.+",
 ]
 
