@@ -13,13 +13,15 @@ numbers to compare. Labels: **MEASURED** (a command I ran), **PROVED** (Lean bui
    certificate of the model's own 2939×209 matrix (not Julia's reduced 45×26 one). This agrees with `certs/a5_n2.txt` (which says `(ℤ/2)³`).
 2. **MEASURED** — the whole A₅ staged evaluation (26 modules in the first version, `StageF/A5`) costs **791 CPU-s in total, of which ≈ 580 CPU-s are above the 8 s/module import floor**
    (708 s wall, sequential, on the loaded machine). R1's extrapolation for the old functions was **1–1.5 h** of *kernel* time (CONJECTURE, power-law fit);
-   the old code on S₄ costs 193 CPU-s above floor, the new code 53 (§3). A₅ is ≈ 6× the work of S₄ in the new code, not ≈ 20–30×.
+   the old code on S₄ costs 193 CPU-s above floor, the new code 53 (§3). A₅ is ≈ 7–11× the work of S₄ in the new code (583 vs 81 / 53 CPU-s above floor), not the ≈ 20–30× of the old code.
 3. **PROVED** — the speed-ups are *new definitions next to the old ones with proved equality* (`SNFCert/BC/Fast.lean`, nothing in `Group/Char/Model/Stage.lean` touched):
    `mulP` (whole multiplication table packed in one natural number, GMP-accelerated), `closureB` (bitmask per round instead of the cubic scan), `ivP` (packed inverse table),
    `chunkF` (the (C) rows with them), `insAll` (sorting step in pieces), and a **set-cover replacement of the quadratic `dropTrivialRows` fold** (§2.4).
 4. **The final list is not the same list.** `StageF.<G>.rows_mem : ∀ x, x ∈ rowsL ↔ x ∈ T.relationRows n` (same *members*); by C9's lattice results this is all the presented group needs
    (`PresentedGroup.equivOfMemIff`, `BCModel.nonempty_equiv_of_mem_iff`). In the interpreter the staged `rowsL` is also *equal as a list* to `relationRows` for S₄ and C₂×S₃ (generator sanity check, not a theorem).
-5. See §5 for what is **not** verified (a full `lake build` of the final tree; A₅ second-version stage; private-memory table for every part; S₅).
+5. **Not met:** the ~6 GB private-memory target. Two A₅ modules are above it (MEASURED: `Base`/`tab_eq` 9.3 GB, `SubStep`/the sorting step ≈ 7.7 GB). I wrote the fixes (row-wise `tab_eq`, piecewise sort), proved them, and they work on S₄/C₂×S₃,
+   but for A₅ they are **negative results** (§2.5: the row-wise assembly takes > 10 CPU-min in the elaborator; the piecewise sort needs 2.7 MB of accumulator literals = 325 CPU-s). The committed A₅ stage does not use them.
+6. See §5 for what is **not** verified (a full `lake build` of the whole project/merged tree; S₅).
 
 ## 1. What was built (files)
 | file | content |
@@ -60,9 +62,14 @@ The kernel checks `selMask (normNE grp.flatten) mask = out` and `coverPtr rowsL 
 `PresentedGroup.equivOfMemIff` (equal row spans via `rowSpan_relMatrix`, `rowLattice_congr`) and `BCModel.nonempty_equiv_of_mem_iff` transport a certificate for `rowsL` to `BCModel`.
 A bad pointer/mask can only make a `decide +kernel` fail.
 
-### 2.5 Staging that was added in the second version (see §4 for its status)
-* `GroupEnum.tab_stage`: `E.tab = T` row by row (`tab_row_i : E.els.map (fun b => idxOf (E.els.getD i 1 * b)) = tabL.getD i []`): one-piece `tab_eq` for A₅ needs **9.3 GB private** (MEASURED, `fpmon.py`).
-* `insAll`, `joinFinish_eq_insAll`, `insAll_append`: the sorting step of `joinStep` (insertion sort, quadratic in the ≈ 1800 candidate subgroups of round 3: **one 178 s / 7.7 GB kernel run** in the first A₅ version) is cut into pieces of 150 elements, one small theorem per piece (`StepLits`, `StepP*`), the pieces being independent (each takes a literal accumulator).
+### 2.5 Two further staging devices — written, proved, and (honestly) **not a win for A₅**
+* `GroupEnum.tab_stage`: `E.tab = T` row by row. Motivation: the one-piece `tab_eq` for A₅ needs **9.3 GB private** (MEASURED, `fpmon.py`). The 60 row theorems
+  themselves are cheap (≈ 1 s each in the kernel), but **assembling them into `tab_eq` took > 10 CPU-minutes in the elaborator** (two variants tried: a 60-arm `match`, and a
+  `List.forall_mem_cons` chain; also with the rows replaced by `sorry`, so it is the assembly, not the kernel; cause not understood). The lemma stays in `Fast.lean`, the generator emits the one-piece form.
+* `insAll`, `joinFinish_eq_insAll`, `insAll_append` (generator flag `pieces`): the sorting step of `joinStep` (insertion sort, quadratic in the ≈ 1800 candidate subgroups of round 3:
+  **one 150 CPU-s / ≈ 7.7 GB private kernel run** in A₅) is cut into pieces of 150 elements, one small theorem per piece. It works (S₄ and C₂×S₃ build green, §3.1: Step* ≈ 13 CPU-s above floor on S₄ instead of 9 for the single sort),
+  but for A₅ the *literals* it needs (the accumulator after every piece: 2.7 MB of Lean text) cost **325 CPU-s to elaborate** (`StepLits`, MEASURED under heavy paging) — more than the single sort it replaces. A better design (not done):
+  sort the pieces independently and prove a merge, or let the accumulators be implicit.
 
 ## 3. Measurements
 Method: `python3 scripts/stage_times.py SNFCert/BC/StageF/<G>` builds the modules of a staged directory one at a time in dependency order with `lake build`, and prints per module the
@@ -102,13 +109,17 @@ Critical path with enough cores ≈ Base 45 → SubLits 40 → SubP ≈ 25 → S
 `BC2A5` itself: 44.7 s wall, 50.8 s user + 6.8 s sys for `lake build SNFCert.BC.BC2A5` (includes building `Data.Sparse.BCModelA5` once more) — MEASURED.
 **Private memory** (peak physical footprint polled by `fpmon.py`, baseline of an import-only module 0.64 GB): `Base` (one-piece `tab_eq`) **9.28 GB**, `SubP2` 1.21 GB. By `time -l` max RSS (which includes ≈ 5.5 GB of mapped Mathlib): `SubStep` 13.2 GB (⇒ ≈ 7.7 GB private), `CovP2` 9.0 GB (⇒ ≈ 3.5 GB), the rest ≤ 7 GB. So **two modules of the first version exceeded the 6 GB target**; the second version (§2.5) was written to fix exactly these two.
 
-## 4. Status of the second A₅ version (honest)
-The second-version generator (row-wise `tab_eq`, piecewise sort) is **verified on S₄ and C₂×S₃** (tables above, `lake build` of every module green).
-For A₅ the regenerated files are committed, but at the time of writing the full sequential build of the second version had **not finished** on the swapping machine (it was still in `Base`):
-STATUS_V3_PLACEHOLDER
+## 4. Final state of the branch
+* `StageF/A5/*` = generator output **without** `pieces` and with one-piece `tab_eq` = byte-identical to the first version that was built green (checked with `diff -rq` against the files of commit `d9a9d8d`); `BC2_A5` builds on it.
+* `StageF/S4/*`, `StageF/C2xS3/*` = generator output **with** `pieces`.  They were built green with a row-wise `tab_eq` variant (§3.1, §3.2); the committed files use the one-piece `tab_eq` (same as the first version, which also built green);
+  that exact combination was regenerated but its build was **not finished** (machine out of memory/swap, I stopped it to give A₅ the CPU).
+* **Built green, in exactly this committed form** (`python3 scripts/stage_times.py`, every module `rc=0`): `StageF/A5/*` (26 modules; `docs/reports/R9_data/a5_final_rebuild_under_swap_times.tsv` — only the
+  modules that were not yet up to date were recompiled in that run, and the machine had 20–40 GB of swap in use, so its times are meaningless; the clean numbers are the first-version ones in §3.3),
+  `StageF/S4/*` (21 modules), `StageF/C2xS3/*` (17 modules), then `lake build SNFCert.BC.BC2A5` → `'SNFCert.BC.BC2_A5' depends on axioms: [propext, Classical.choice, Quot.sound]`, `Build completed successfully`.
+* Not built after the last edit: the root `SNFCert.lean` / `SNFCert/Axioms.lean` additions (import lines and `#print axioms` lines for `StageF.*.rows_mem`, `closureB_eq`, … — each theorem is part of a module that built green, but the audit file itself was not elaborated).
 
 ## 5. What I did not do / could not verify
-* **No full `lake build` of the final tree** was completed (the machine was swapping and other sessions were building); what *was* built green: `SNFCert.BC.Fast`, `GroupA5`, `StageF.S4.*`, `StageF.C2xS3.*` (second version), `StageF.A5.*` and `BC2A5` (first version), `Data.Sparse.BCModelA5`.
+* **No full `lake build` of the whole project** was completed (the machine had 40 GB of swap in use and other sessions were building); `master` has meanwhile advanced (186 files; only `SNFCert.lean` conflicts, import lines). What *was* built green is listed in §4.
 * The C₂×S₃ and S₄ *theorems* `BC2_C2S3`, `BC2_S4` are unchanged and were not rebuilt here; the new `StageF.S4/C2xS3` give the same `rows_mem` form but I did not add `BC2_S4`-style final theorems for them.
 * The generator's `T.relationRows n` sanity comparison (`rowsList == T.relationRows n`) runs only for |G| ≤ 24 (the reference is quadratic in the interpreter); for A₅ the kernel proves `rows_mem` instead.
 * `colOf` (`syms.idxOf`) and `relB2` were not optimised; they are probably the largest part of the 0.6 s/chunk that remains. `joinStep`'s insertion sort is cut into pieces but still quadratic in total.
