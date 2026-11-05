@@ -30,7 +30,7 @@ rev = "v4.35.0"
 name = "SNFCertCore"
 roots = ["SNFCert.Core", "SNFCert.Torsion", "SNFCert.Checker"]
 globs = ["SNFCert.Core", "SNFCert.Torsion", "SNFCert.Checker", "SNFCert.Sparse.+",
-  "SNFCert.Cert.Parse", "SNFCert.Cert.Lemmas", "SNFCert.Cert.Cmd", "SNFCert.Cert.GroupFile"]   # + `#snf_cert` command (task L1)
+  "SNFCert.Cert.Parse", "SNFCert.Cert.Lemmas", "SNFCert.Cert.Target", "SNFCert.Cert.Cmd", "SNFCert.Cert.GroupFile"]   # + `#snf_cert` command (task L1)
 
 # Presentations of abelian groups by relation lists.
 [[lean_lib]]
@@ -82,7 +82,7 @@ roots = ["SNFCert.Axioms"]
 globs = [
   "SNFCert.Axioms", "SNFCert.NegativeTests", "SNFCert.NegativeTestsC10",
   "SNFCert.BC.AuditC8", "SNFCert.BC.AuditC8Main",
-  "SNFCert.Cert.TestSmall", "SNFCert.Cert.TestS5", "SNFCert.Cert.TestS6", "SNFCert.Cert.TestNegative", "SNFCert.Lib.GroupTabTests",
+  "SNFCert.Cert.TestSmall", "SNFCert.Cert.TestS5", "SNFCert.Cert.TestS6", "SNFCert.Cert.TestNegative", "SNFCert.Cert.TestTarget", "SNFCert.Lib.GroupTabTests",
   "SNFCert.Lib.TestBCCmd",
 ]
 

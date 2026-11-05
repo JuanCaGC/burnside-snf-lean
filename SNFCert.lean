@@ -46,11 +46,13 @@ import SNFCert.BC.StageF.S4.Glue
 import SNFCert.BC.StageF.C2xS3.Glue
 import SNFCert.BC.StageF.A5.Glue
 import SNFCert.BC.BC2A5
+import SNFCert.Cert.Target
 import SNFCert.Cert.Cmd
 import SNFCert.Cert.TestSmall
 import SNFCert.Cert.TestS5
 import SNFCert.Cert.TestS6
 import SNFCert.Cert.TestNegative
+import SNFCert.Cert.TestTarget
 import SNFCert.Lib.GroupTab
 import SNFCert.Lib.BCGeneric
 import SNFCert.Lib.Examples

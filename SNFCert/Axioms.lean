@@ -11,6 +11,7 @@ import SNFCert.BC.Clean
 import SNFCert.BC.Declarative
 import SNFCert.BC.SideCondition
 import SNFCert.BC.SymbolFacts
+import SNFCert.Cert.Target
 
 /-! Axiom audit: expected `propext, Classical.choice, Quot.sound` only. -/
 #print axioms SNFCert.coker_equiv_pi_zmod
@@ -75,3 +76,9 @@ import SNFCert.BC.SymbolFacts
 #print axioms SNFCert.BC.mem_relationRows_stage
 #print axioms SNFCert.BC.BCModel.nonempty_equiv_of_mem_iff
 #print axioms SNFCert.BC.GroupEnum.tab_stage
+-- task L6 (target matrix, strict mode)
+#print axioms SNFCert.Cert.sparse_group_target
+#print axioms SNFCert.Cert.dense_group_target
+#print axioms SNFCert.Cert.sparse_group_list
+#print axioms SNFCert.Cert.dense_group_list
+#print axioms SNFCert.Cert.strictify
