@@ -1,7 +1,7 @@
 # SNFCert — Lean 4 verification of Smith-normal-form certificates (and of combinatorial Burnside groups)
 
 A Lean 4 + Mathlib library, started as a course project (NYU Courant, MATH-GA 2650) by Juan Camilo González C. and now being
-packaged so that other people can depend on it. **Status: pre-release (`v0.0`), API not stable, no license declared yet.**
+packaged so that other people can depend on it. **Status: pre-release (`v0.0`), API not stable. License: MIT (see `LICENSE`).**
 
 ## What it is
 
@@ -107,5 +107,5 @@ review (`REVIEW:` docstrings); the course rewards understanding and verification
 
 ## License
 
-TODO(student): choose and add a license (OSI) — decision D-L4 in `docs/design/decisions.md`. Until a `LICENSE` file exists, no
-permission to reuse is granted.
+MIT, see [`LICENSE`](LICENSE) (chosen by the student on 2026-11-05; decision D-L4 in `docs/design/decisions.md`). Whether the repository becomes
+public is a separate decision that is still pending.

@@ -2,7 +2,7 @@
 
 Short version: if `lake build` is green, `#print axioms` of a theorem lists only `propext, Classical.choice, Quot.sound`,
 and you accept the **statements** listed in §2, then the theorem is true. Nothing produced by Julia, OSCAR, Python or an
-exporter has to be trusted: bad data makes `decide +kernel` fail, it cannot prove a false statement.
+exporter has to be trusted: bad data makes `decide +kernel` fail, or at most proves a true statement about a *different* matrix than the one you meant: the kernel certifies the cokernel of the matrix it is given, and that this matrix is the relation matrix of `BC_n(G)` is a separate link (see §3 and the `bc_of_check` hypothesis `hA`).
 
 Provenance: almost all proofs were written with AI assistance (Claude) and are logged in `NOTES.md`; the *statements* are the
 student's to review (`CLAUDE.md`, rule 2). Pointers below are `file:line` in the tree at the time of writing (`f690ab6`+);
@@ -84,7 +84,7 @@ The Julia `certify.jl` (Theorem 5.2 matrices) is a *separate* path: its matrix i
    non-symbol to column `#symbols`, which `relMatrix` ignores (never triggered; controlled by `rowsInRangeOK` for the concrete groups);
    F3 (V) is read for positions; `lexLt` being a total order is assumed.
 5. **Modular certificates** (`SNFCert/Modular/*`): format soundness is proved; that `R` is the relation matrix of `B_n(𝔽_p^r)` is validated
-   numerically only, and Norton's criterion is proved but not wired to the data (`docs/reports/C10_audit_merged.md` §0 item 6).
+   numerically only, and Norton's criterion is proved (R6) and, since R8, stated for explicit matrices (`Modular/NortonMat`, `NortonChain`) and kernel-checked on the small instances `(2,2,2)` and `(3,2,2)` (`docs/reports/R8_modular_next.md` §0 items 1–3); the match of `R` with `B_n(𝔽_p^r)` itself is still validated numerically only, and larger instances (e.g. `(3,2,3)`) are not done.
 6. **Scale.** The kernel is the limit; A₅-size groups are not certified against the definition (`docs/design/library.md` §10 item 3).
 
 ## 5. Checks you can re-run

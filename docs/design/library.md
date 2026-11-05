@@ -65,7 +65,7 @@ enumeración de subgrupos/caracteres (sigue abierto en los informes C7/C8/C9).
 (`BC2S3`, `BC2S4`, `BC2C2S3`) escritas a mano + etapas generadas (`Stage/*`).
 
 **Obstáculos concretos para un tercero (todos leídos en el repo):**
-1. No hay `LICENSE` (MEDIDO: `ls LICENSE*` vacío), ni CI (`.github` no existe), ni tags, ni docs generadas, ni API declarada estable.
+1. (Estado al escribir el diseño; hoy ya hay `LICENSE` MIT y `scripts/ci.sh`.) No había `LICENSE` (MEDIDO: `ls LICENSE*` vacío), ni CI (`.github` no existe), ni tags, ni docs generadas, ni API declarada estable.
 2. Un grupo entra por `GroupEnum G` sobre un grupo de Mathlib, con completitud y ausencia de duplicados probadas por `decide +kernel`
    (`SNFCert/BC/Groups.lean`). Cada grupo nuevo = un archivo Lean escrito a mano.
 3. Cada resultado es un archivo hecho a mano con el patrón de `BC2S3.lean` (datos generados por Python → `denseRows … = Data.A` → cuatro conjuntos → `check`). No hay un teorema genérico `bc_of_check`.

@@ -28,13 +28,16 @@ namespace SNFCert.Lib
 
 /-! ## The generic theorem for a dense certificate -/
 
-/-- **REVIEW (generic `bc_of_check`).**  Let `E` enumerate a finite group `G`, `n ≥ 0`, and let `c` be a dense
+/-- **REVIEW (generic `bc_of_check`).**  Let `E` enumerate a finite group `G`, `n : ℕ`, and let `c` be a dense
 SNF certificate for an `m × k` matrix.
 * `hm`, `hk` : the numbers `m`, `k` are the number of relations and of symbols that the model computes
   (`relationRows`, `symbols`), exactly as in `BC2S3.lean` (`S3_shape`); proved by `decide +kernel` for concrete groups;
 * `hA`       : the matrix `c.A` **is** the relation matrix computed by the model, entry by entry
   (`denseRows k rows` is the dense list of the sparse rows; `toMat` reads the list as a matrix);
 * `h`        : `c.check = true` (`U A V = D`, `U Uinv = 1`, `V Vinv = 1`, `D` diagonal — `Checker.lean`, unchanged).
+**Scope:** the specification (`docs/spec/bc_definition.md`, line 10) covers `n ≥ 1` only.  The theorem is stated for every `n : ℕ`
+because the proof is uniform, but for `n = 0` the model has no symbols (`symbolsOfH` uses `List.range n`), so `BCModel 0 E` is trivial and
+does **not** represent the paper's `BC₀(G)` (audit `docs/reports/GPT_audit_library_PARTIAL.md`; the graded convention is not modelled).
 Conclusion: `BC_n(G)` (= `BCModel n E`) is isomorphic to `ℤ^f × Π ℤ/dᵢ` where `f = freeRank (diagEntry D)` and
 `d = torsionInvariants (diagEntry D)` are read off the diagonal of `D`.  Proof: `PresentedGroup.equiv_of_check`
 (which applies `Certificate.sound`) and the size bookkeeping `PresentedGroup.nonempty_equiv_congr`; no per-group argument. -/

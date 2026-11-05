@@ -8,7 +8,7 @@ y sin comprometer nada irreversible**, así (cada una se puede revertir antes de
 | D-L1 | un paquete, varias `lean_lib` definidas por *módulos* (sin mover archivos ni cambiar nombres de módulo) | no rompe ramas en curso (R9) ni las rutas de los informes | sí |
 | D-L2 | los enunciados públicos de §4.1 son *propuestas*; cada uno se promueve con docstring `REVIEW:` y espera la aprobación de la estudiante antes de la v0.1 | regla del curso: los enunciados son de la estudiante | sí |
 | D-L3 | **conservar `BCModel`/`GroupEnum`** (no se cambia nada marcado `REVIEW:`); la entrada por tabla construye un grupo de Mathlib desde la tabla y su `GroupEnum` | evita invalidar `BC2_*` y las auditorías C8/C10 | sí |
-| D-L4 | **sin `LICENSE` y repositorio privado todavía**; añadir licencia y hacerlo público son decisiones de la estudiante (no las toman los agentes) | es legal y de cara al exterior | – |
+| D-L4 | **licencia MIT (decidida por la estudiante el 2026-11-05; archivo `LICENSE`)**; el repositorio sigue privado: hacerlo público es decisión pendiente de la estudiante | es legal y de cara al exterior | – |
 | D-L5 | alcance objetivo antes del 9 dic: F0–F4 (v0.5), F5–F6 como trabajo futuro | §9 de library.md | sí |
 | D-L6 | `SNFCert.Core` se mantiene en el mismo repo; separarlo es posterior | menos mantenimiento | sí |
 | D-L7 | formato de intercambio: texto (`cert v1`) | continuidad con `certs/*.txt` | sí |

@@ -69,7 +69,7 @@ BC_2(C2 x S3) certificate DONE (see below). Not done: `freeRank_eq_sub_rank` (lo
 | `SNFCert/Instances.lean` | shape checks, 64 entry spot-checks against `snf_certificates.txt`, `S3_check`, `S4_check`, `S3_group`, `S4_group` |
 | `SNFCert/Data/C2S3.lean`, `SNFCert/InstancesC2S3.lean` | BC_2(C2 x S3): generated data and `C2S3_check`, `C2S3_group` |
 | `SNFCert/Axioms.lean` | `#print axioms` audit |
-| `SNFCert/Toy.lean`, `SNFCert/Spike/` | Phase 0 material (kept for reference; not imported by the root) |
+| `SNFCert/Toy.lean`, `SNFCert/Spike/` | Phase 0 material (kept for reference; not imported by the root; in the `SNFCertResearch` lib) |
 
 ## Phase 1 decisions (author's review of the draft)
 - `check` = `U*A*V = D`, `U*Uinv = 1`, `V*Vinv = 1`, `D` diagonal. Only right inverses
@@ -217,11 +217,11 @@ No Lean file changed. The paper itself could not be fetched in that session (arX
 ## F1 packaging (branch `claude/f1-packaging-8a2de8`)
 Library split in `lakefile.toml`, `TRUST.md`, `scripts/ci.sh`, `scripts/check_layers.py`, `ci/`. Report: `docs/reports/F1_packaging.md`. No Lean file touched.
 ## Task L1 (`#snf_cert`, branch `claude/gracious-feynman-fvt7ak`, report `docs/reports/L1_snf_cert_cmd.md`)
-New `SNFCert/Cert/{Parse,Lemmas,Cmd}.lean` (not imported by the root): `#snf_cert "certs/x.txt" [block "S_4"] [dense] as name` reads a certificate text file at elaboration time and adds
+New `SNFCert/Cert/{Parse,Lemmas,Cmd}.lean` (imported by the root since the 2026-11-05 integration): `#snf_cert "certs/x.txt" [block "S_4"] [dense] as name` reads a certificate text file at elaboration time and adds
 `Nonempty (Coker A ≃+ (Fin f → ℤ) × Π ℤ/Tᵢ)` with `A` from the file, proved by the kernel (sparse checker by default; `dense` = legacy checker). S₆ in 27 s / 2 GB; dense design stops at S₄ (92 s, 9.7 GB). Negative tests: `Cert/TestNegative.lean`.
 AI-written (statements in `Lemmas.lean` and the command's `REVIEW:` docstring need the student's read).
 ## Task L3/L4 (library spikes S3 + S4)
-Branch `claude/adoring-goodall-3xpeqz`; report `docs/reports/L3L4_generic_bc.md`; code in `SNFCert/Lib/` (`GroupTab`, `BCGeneric`, `Examples`, `GroupTabTests`, `Data/BCModelC3`; not imported by the root).
+Branch `claude/adoring-goodall-3xpeqz`; report `docs/reports/L3L4_generic_bc.md`; code in `SNFCert/Lib/` (`GroupTab`, `BCGeneric`, `Examples`, `GroupTabTests`, `Data/BCModelC3`; imported by the root since the 2026-11-05 integration).
 Cayley-table input with decidable `IsGroupTab` (practical to |G| = 48; 120 runs out of memory) and a generic `bc_of_check`; `BC₂(S₃)` and `BC₂(C₃)` re-derived with no per-group proof file. No existing statement changed.
 
 

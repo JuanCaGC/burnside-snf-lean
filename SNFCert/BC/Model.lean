@@ -77,7 +77,8 @@ def symbols (T : GTab) (n : ℕ) : List Sym :=
   let D := T.exponent
   (T.subgroups.filter fun H => H != [T.one] && T.isAbelian H).flatMap (T.symbolsOfH D n)
 
-/-- Column of a symbol (`= #symbols` if it is not a symbol, which `relationRows_inRange` rules out). -/
+/-- Column of a symbol (`= #symbols` if it is not a symbol).  That this never happens is **not** a theorem: it is checked
+per concrete group by `rowsInRangeOK` (`BC/AuditC8Main.lean`, `Stage.lean`); `relMatrix` ignores out-of-range entries. -/
 def colOf (syms : List Sym) (s : Sym) : ℕ := syms.idxOf s
 
 /-! ### Relations -/
