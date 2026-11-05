@@ -5,3 +5,7 @@ SNFCert.Checker	9.0	6.52	0
 SNFCert.Sparse.Defs	8.9	6.53	0
 SNFCert.Sparse.Soundness	10.3	6.56	0
 SNFCert.Sparse.Bridge	9.2	6.51	0
+SNFCert.Data.Sparse.S3	9.1	6.51	0
+SNFCert.Data.Sparse.S4	10.5	6.53	0
+SNFCert.Data.Sparse.C2xS3	11.3	6.54	0
+SNFCert.SparseSmall	10.2	6.59	0
