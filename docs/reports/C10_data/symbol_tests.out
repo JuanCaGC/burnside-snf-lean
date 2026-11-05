@@ -1,0 +1,14 @@
+OK   Lean=11 oracle=11  (/tmp/tmp.nj7j8ccKwg/S3_n2.txt vs certs/oracle/direct_symbols_S3_n2.txt)
+   (S3:2:S3_n2:11 took 8 s)
+OK   Lean=18 oracle=18  (/tmp/tmp.nj7j8ccKwg/S3_n3.txt vs certs/oracle/direct_symbols_S3_n3.txt)
+   (S3:3:S3_n3:18 took 7 s)
+OK   Lean=5 oracle=5  (/tmp/tmp.nj7j8ccKwg/C3_n2.txt vs certs/oracle/direct_symbols_C3_n2.txt)
+   (C3:2:C3_n2:5 took 7 s)
+OK   Lean=107 oracle=107  (/tmp/tmp.nj7j8ccKwg/S4_n2.txt vs certs/oracle/direct_symbols_S4_n2.txt)
+   (S4:2:S4_n2:107 took 23 s)
+OK   Lean=68 oracle=68  (/tmp/tmp.nj7j8ccKwg/C2xS3_n2.txt vs certs/oracle/direct_symbols_C2xS3_n2.txt)
+   (C2xS3:2:C2xS3_n2:68 took 7 s)
+
+real	0m52.247s
+user	0m37.641s
+sys	0m14.367s

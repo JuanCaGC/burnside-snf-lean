@@ -1,0 +1,12 @@
+OK   C3 n=2 matrix 4 5 : free=1 tors=[] (8 s)
+OK   C3 n=3 matrix 12 9 : free=0 tors=[] (7 s)
+OK   C4 n=2 matrix 10 11 : free=1 tors=[] (7 s)
+OK   S3 n=2 matrix 26 11 : free=0 tors=[2] (6 s)
+OK   S3 n=3 matrix 50 18 : free=0 tors=[] (7 s)
+OK   D5 n=2 matrix 74 24 : free=0 tors=[2, 2] (7 s)
+OK   S4 n=2 matrix 542 107 : free=0 tors=[2, 2, 2] (36 s)
+OK   C2xS3 n=2 matrix 163 68 : free=0 tors=[2, 2, 2, 2, 2, 4] (10 s)
+
+real	1m27.770s
+user	1m4.155s
+sys	0m23.062s
