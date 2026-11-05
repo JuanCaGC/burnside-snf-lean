@@ -38,6 +38,8 @@ structure Block where
   title : String
   line : Nat
   mats : Array (String × Nat × DMat)
+  /-- the declared `(rows, cols)` of each matrix, in file order (needed for `0 × n` / `m × 0`, where the rows do not carry `n`) -/
+  dims : Array (String × Nat × Nat) := #[]
 deriving Inhabited
 
 /-- The dense data of a block after shape validation and filling in `Uinv`/`Vinv`. -/
@@ -115,8 +117,6 @@ def parseBlocks (s : String) : Except String (Array Block) := do
       let b := blocks.back!
       if b.mats.any (·.1 == name) then
         throw s!"line {i+1}: duplicate matrix `{name}` in block `{b.title}`"
-      if r == 0 || c == 0 then
-        throw s!"line {i+1}: `{ln}`: dimensions must be positive"
       if i + 1 + r > lines.size then
         throw s!"line {i+1}: block `{b.title}`: matrix {name} has fewer than {r} rows (file ends at line {lines.size})"
       let mut rows : DMat := Array.mkEmpty r
@@ -128,7 +128,7 @@ def parseBlocks (s : String) : Except String (Array Block) := do
           if row.size != c then
             throw s!"line {i+2+k}: matrix {name}, row {k}: has {row.size} entries, header `{ln}` says {c}"
           rows := rows.push row
-      blocks := blocks.pop.push { b with mats := b.mats.push (name, i + 1, rows) }
+      blocks := blocks.pop.push { b with mats := b.mats.push (name, i + 1, rows), dims := b.dims.push (name, r, c) }
       i := i + 1 + r
     | none =>
       if isTitle ln then
@@ -186,19 +186,20 @@ def Block.toData (b : Block) : Except String Data := do
   let some U := b.get? "U" | throw s!"{t}: missing matrix U"
   let some V := b.get? "V" | throw s!"{t}: missing matrix V"
   let some D := b.get? "D" | throw s!"{t}: missing matrix D"
-  let m := A.size
-  let n := A[0]!.size
-  let shape (M : DMat) := (M.size, M[0]!.size)
-  unless shape U == (m, m) do throw s!"{t}: U is {(shape U).1} x {(shape U).2}, expected {m} x {m} (A is {m} x {n})"
-  unless shape V == (n, n) do throw s!"{t}: V is {(shape V).1} x {(shape V).2}, expected {n} x {n} (A is {m} x {n})"
-  unless shape D == (m, n) do throw s!"{t}: D is {(shape D).1} x {(shape D).2}, expected {m} x {n} (A is {m} x {n})"
+  -- shapes come from the headers (rows have been checked against them), so `0 × n` and `m × 0` are fine
+  let dim (k : String) : Nat × Nat := ((b.dims.find? (·.1 == k)).map fun (_, r, c) => (r, c)).getD (0, 0)
+  let (m, n) := dim "A"
+  let shape (k : String) (_M : DMat) := dim k
+  unless shape "U" U == (m, m) do throw s!"{t}: U is {(shape "U" U).1} x {(shape "U" U).2}, expected {m} x {m} (A is {m} x {n})"
+  unless shape "V" V == (n, n) do throw s!"{t}: V is {(shape "V" V).1} x {(shape "V" V).2}, expected {n} x {n} (A is {m} x {n})"
+  unless shape "D" D == (m, n) do throw s!"{t}: D is {(shape "D" D).1} x {(shape "D" D).2}, expected {m} x {n} (A is {m} x {n})"
   let mut computed := false
   let mut Ui := b.get? "Uinv"
   let mut Vi := b.get? "Vinv"
   if let some X := Ui then
-    unless shape X == (m, m) do throw s!"{t}: Uinv is {(shape X).1} x {(shape X).2}, expected {m} x {m}"
+    unless shape "Uinv" X == (m, m) do throw s!"{t}: Uinv is {(shape "Uinv" X).1} x {(shape "Uinv" X).2}, expected {m} x {m}"
   if let some X := Vi then
-    unless shape X == (n, n) do throw s!"{t}: Vinv is {(shape X).1} x {(shape X).2}, expected {n} x {n}"
+    unless shape "Vinv" X == (n, n) do throw s!"{t}: Vinv is {(shape "Vinv" X).1} x {(shape "Vinv" X).2}, expected {n} x {n}"
   if Ui.isNone then
     Ui := intInverse? U
     if Ui.isNone then throw s!"{t}: Uinv absent and U is not invertible over ℤ"
@@ -210,8 +211,10 @@ def Block.toData (b : Block) : Except String Data := do
   return { title := b.title, m, n, A, U, V, D, Uinv := Ui.get!, Vinv := Vi.get!, invComputed := computed }
 
 /-- Parse a file and select one block: `sel = none` requires a single block; `some (.inl i)` the `i`-th (0-based);
-`some (.inr t)` the (unique) block whose title starts with `t`. -/
-def parseCert (s : String) (sel : Option (Nat ⊕ String) := none) : Except String Data := do
+`some (.inr t)` the (unique) block whose title starts with `t`.  Also returns the titles of the blocks that were
+**not** selected: in the legacy multi-block format they are parsed (syntax, header sizes) but their matrices are never
+checked (policy of `docs/spec/formats.md`; the command reports them with an info message). -/
+def parseCertInfo (s : String) (sel : Option (Nat ⊕ String) := none) : Except String (Data × Array String) := do
   let bs ← parseBlocks s
   if bs.isEmpty then throw "no blocks found"
   -- `CERT 1` is stricter than the legacy format: one certificate, the six matrices in the order A U V D Uinv Vinv
@@ -220,18 +223,26 @@ def parseCert (s : String) (sel : Option (Nat ⊕ String) := none) : Except Stri
     if (bs[0]!.mats.map (·.1)).toList != matNames then
       throw s!"`CERT 1`: the matrices must be exactly {matNames} in this order; found {(bs[0]!.mats.map (·.1)).toList}"
   let titles := String.intercalate "; " (bs.toList.map (·.title))
+  let pick (k : Nat) : Except String (Data × Array String) := do
+    let d ← bs[k]!.toData
+    let others := ((bs.toList.zipIdx).filter (·.2 != k)).map (·.1.title)
+    return (d, others.toArray)
   match sel with
   | none =>
     if bs.size != 1 then
       throw s!"the file has {bs.size} blocks; select one with `block \"<title prefix>\"` or `block <index>`; blocks: {titles}"
-    bs[0]!.toData
+    pick 0
   | some (.inl i) =>
-    if h : i < bs.size then bs[i].toData
+    if i < bs.size then pick i
     else throw s!"block index {i} out of range; the file has {bs.size} blocks: {titles}"
   | some (.inr t) =>
-    let c := bs.filter (·.title.startsWith t)
-    if c.size == 1 then c[0]!.toData
-    else throw s!"{c.size} blocks have a title starting with `{t}` (need exactly one); blocks: {titles}"
+    let c := (bs.toList.zipIdx).filter (·.1.title.startsWith t)
+    if c.length == 1 then pick c[0]!.2
+    else throw s!"{c.length} blocks have a title starting with `{t}` (need exactly one); blocks: {titles}"
+
+/-- `parseCertInfo` without the list of unselected blocks. -/
+def parseCert (s : String) (sel : Option (Nat ⊕ String) := none) : Except String Data :=
+  (parseCertInfo s sel).map (·.1)
 
 /-! ## Sparse arithmetic (untrusted pre-checks and the intermediate product `T = U·A`) -/
 

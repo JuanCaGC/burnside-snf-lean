@@ -56,6 +56,7 @@ import SNFCert.Cert.TestS5
 import SNFCert.Cert.TestS6
 import SNFCert.Cert.TestNegative
 import SNFCert.Cert.TestTarget
+import SNFCert.Cert.TestEdge
 import SNFCert.Lib.GroupTab
 import SNFCert.Lib.BCGeneric
 import SNFCert.Lib.Examples
