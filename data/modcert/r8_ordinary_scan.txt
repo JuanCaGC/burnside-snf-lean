@@ -1,0 +1,6 @@
+p=3   l=17       dim=7      <chi,chi>=2     | St even total 0    odd total 1    (per char: g(X0)=0 + [odd]: OK) | PS distinct 1    hist {1: 1} | cusp total 0 | dim-check, norm-check passed | 0.0s
+p=5   l=97       dim=46     <chi,chi>=10    | St even total 0    odd total 2    (per char: g(X0)=0 + [odd]: OK) | PS distinct 5    hist {1: 4, 2: 1} | cusp total 0 | dim-check, norm-check passed | 0.0s
+p=7   l=331      dim=159    <chi,chi>=27    | St even total 0    odd total 3    (per char: g(X0)=0 + [odd]: OK) | PS distinct 12   hist {1: 9, 2: 3} | cusp total 3 | dim-check, norm-check passed | 0.1s
+p=11  l=1721     dim=855    <chi,chi>=105   | St even total 5    odd total 10   (per char: g(X0)=1 + [odd]: OK) | PS distinct 35   hist {1: 25, 2: 10} | cusp total 15 | dim-check, norm-check passed | 9.1s
+p=13  l=3209     dim=1602   <chi,chi>=174   | St even total 0    odd total 6    (per char: g(X0)=0 + [odd]: OK) | PS distinct 57   hist {1: 42, 2: 9, 3: 6} | cusp total 36 | dim-check, norm-check passed | 43.4s
+p=17  l=8849     dim=4424   <chi,chi>=424   | St even total 8    odd total 16   (per char: g(X0)=1 + [odd]: OK) | PS distinct 108  hist {1: 80, 2: 12, 3: 16} | cusp total 80 | dim-check, norm-check passed | 753.3s
