@@ -343,6 +343,17 @@ theorem mem_rowsL_iff {chunksL : List (List SparseRow)} {gs : List (List (List S
   · intro hx; exact h1 x (hrows ▸ hx)
   · intro hx; exact h2 x hx
 
+/-- **Glue for the whole stage**: the staged `symbols`, `exponent`, chunks and covers give the members of `relationRows`. -/
+theorem mem_relationRows_stage {T : GTab} {n D : ℕ} {syms : List Sym} {cs : List (List SparseRow)}
+    {gs : List (List (List SparseRow))} {os : List (List SparseRow)} {ms : List (List Bool)} {ps : List (List ℕ)}
+    {rowsL : List SparseRow} (hs : T.symbols n = syms) (hD : T.exponent = D)
+    (hc : List.Forall₂ (fun s c => GTab.chunk T D syms s = c) syms cs)
+    (hsplit : cs = gs.flatten) (hrows : rowsL = os.flatten) (hok : GroupsOK rowsL gs os ms ps = true) :
+    ∀ x, x ∈ rowsL ↔ x ∈ T.relationRows n := by
+  intro x
+  rw [GTab.relationRows_eq, hs, hD, GTab.flatMap_stage _ _ _ hc]
+  exact mem_rowsL_iff hsplit hrows hok x
+
 /-- Two row lists with the same members present isomorphic groups. -/
 def PresentedGroup.equivOfMemIff (n : ℕ) {l l' : List SparseRow} (h : ∀ r, r ∈ l ↔ r ∈ l') :
     PresentedGroup l.length n l ≃+ PresentedGroup l'.length n l' :=
