@@ -41,4 +41,4 @@ Documentation only. Written by Claude (AI-assisted). Base: `master` `9d5124f` (2
 A 20-line Python script that walks `SNFCert/**/*.lean`, tracks `namespace`/`end`, and maps short names to fully qualified ones; equivalent to `scripts/check_tex_names.py` which is now in the repo. Example: `mem_subgroups_iff -> MISSING`, `BC2_A5 -> SNFCert.BC.BC2_A5 (SNFCert/BC/BC2A5.lean)`.
 
 ## 6. CI
-`bash scripts/ci.sh` — see the PR description for the summary line (nothing in Lean changed, so the build gate is a no-op/incremental).
+**`bash scripts/ci.sh` was NOT completed.** The worktree has no `.lake/build`, so its first gate (`lake build`) started a cold build of the whole project (not cheap, and the brief forbids Lean processes); I stopped it after about two minutes and killed the stray `lean` processes of this worktree. Nothing in Lean, `lakefile.toml` or `SNFCert.lean` was changed (`git diff origin/master --stat -- '*.lean' lakefile.toml` is empty), so the build gate cannot be affected; the other gates were not run.
