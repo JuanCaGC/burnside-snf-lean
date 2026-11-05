@@ -1,0 +1,26 @@
+[ OK ]  BC_2(S3)      Z/2                                               2.47 s
+[ OK ]  BC_3(S3)      0                                                 0.0 s
+[ OK ]  BC_2(S4)      (Z/2)^3                                           0.04 s
+[ OK ]  BC_3(S4)      0                                                 0.0 s
+[ OK ]  BC_2(S5)      (Z/2)^6 × Z/4                                     0.01 s
+[ OK ]  BC_3(S5)      0                                                 0.0 s
+[ OK ]  BC_2(S6)      (Z/2)^31 × (Z/4)^3 × Z/8                          0.01 s
+[ OK ]  BC_3(S6)      (Z/2)^5 × Z/4                                     0.0 s
+[ OK ]  BC_2(A5)      (Z/2)^3                                           0.0 s
+[ OK ]  BC_3(A5)      0                                                 0.0 s
+[ OK ]  BC_4(A5)      0                                                 0.0 s
+[ OK ]  BC_2(C2xS3)   (Z/2)^5 × Z/4                                     0.0 s
+[ OK ]  BC_3(C2xS3)   0                                                 0.0 s
+[ OK ]  BC_2(D4)      (Z/2)^3                                           0.0 s
+[ OK ]  BC_2(He3)     Z^26                                              0.0 s
+[ OK ]  BC_3(He3)     Z^4                                               0.0 s
+[ OK ]  BC_2(He5)     Z^124                                             0.0 s
+[ OK ]  BC_3(He5)     (Z/2)^36 × Z^36                                   0.36 s
+[ OK ]  BC_2(A6)      (Z/2)^7 × Z/4 × Z                                 0.0 s
+[ OK ]  BC_3(A6)      Z/2 × Z                                           0.0 s
+[ OK ]  BC_4(A6)      0                                                 0.01 s
+[ OK ]  BC_2(S7)      (Z/2)^57 × (Z/4)^12 × (Z/8)^2 × Z/3               0.0 s
+[ OK ]  BC_3(S7)      (Z/2)^16 × Z/4                                    0.01 s
+[ OK ]  BC_2(S8)      (Z/2)^290 × (Z/4)^30 × (Z/8)^6 × Z/16 × (Z/3)^2 × Z0.01 s
+[ OK ]  BC_3(S8)      (Z/2)^122 × (Z/4)^4 × Z/8 × Z                     0.13 s
+passed: 25  failed: 0   total bc() time: 3.07 s

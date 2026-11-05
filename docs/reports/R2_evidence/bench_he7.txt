@@ -1,0 +1,4 @@
+He7 n=3   bc/BurnsideC.jl       total 54.441   s   of which stub-SNF 28.943   s   (reference)   (Z/2)^178 × (Z/4)^32 ×
+He7 n=3   patched/v2.jl         total 44.506   s   of which stub-SNF 22.325   s   same result   (Z/2)^178 × (Z/4)^32 ×
+He7 n=3   patched/v4.jl         total 2.966    s   of which stub-SNF 0.9      s   same result   (Z/2)^178 × (Z/4)^32 ×
+He7 n=3   patched/v6.jl         total 2.557    s   of which stub-SNF 0.648    s   same result   (Z/2)^178 × (Z/4)^32 ×

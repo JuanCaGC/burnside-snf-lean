@@ -1,0 +1,120 @@
+R2 patch 0003 -- bn_quotient: Frattini-quotient test replaces BFS in generates_all; packed integer column keys. Apply after 0002.
+
+--- a/bc/BurnsideC.jl
++++ b/bc/BurnsideC.jl
+@@ -334,6 +334,64 @@
+     return count == ctx.m
+ end
+ 
++"""
++Fast equivalent of `generates_all` (no BFS over H^).  A subset S of a finite abelian group A generates A iff for every prime p | |A|
++the image of S spans A/pA (if <S> != A, A/<S> is non-trivial and has a prime p with p(A/<S>) != A/<S>, i.e. <S> + pA != A).  For
++A = prod Z/d_i we have A/pA = (Z/p)^{#{i : p | d_i}} via  c |-> (c_i mod p)_{p | d_i}.  So: rank over F_p of these vectors == #{i : p | d_i}.
++"""
++struct FrattiniTest
++    primes::Vector{Int}
++    dims::Vector{Int}
++    coords::Vector{Matrix{Int}}      # coords[k][a, :] = (c_i mod p_k)_{i : p_k | d_i} for character index a
++    scratch::Matrix{Int}
++end
++
++function FrattiniTest(ctx::CharCtx)
++    ps = sort!(unique([prime_of(q) for d in ctx.d for q in prime_power_factors(d)]))
++    dims = Int[]; coords = Matrix{Int}[]
++    for p in ps
++        idx = [i for i in eachindex(ctx.d) if ctx.d[i] % p == 0]
++        push!(dims, length(idx))
++        push!(coords, [ctx.chars[a][i] % p for a in 1:ctx.m, i in idx])
++    end
++    return FrattiniTest(ps, dims, coords, zeros(Int, max(8, length(ctx.d)), maximum(dims; init=1)))
++end
++
++"""Does the multiset `ms` (character indices, zero character = 1 allowed) generate H^ ?  Same answer as `generates_all`."""
++function generates_fast(ft::FrattiniTest, ms::AbstractVector{<:Integer})
++    for k in eachindex(ft.primes)
++        p, r, X = ft.primes[k], ft.dims[k], ft.coords[k]
++        M = ft.scratch
++        nr = 0
++        for a in ms                                   # collect the nonzero vectors, then Gaussian elimination mod p
++            a == 1 && continue
++            nr += 1
++            nr > size(M, 1) && (M = zeros(Int, 2nr, size(M, 2)))
++            for j in 1:r; M[nr, j] = X[a, j]; end
++        end
++        rank = 0
++        for j in 1:r
++            piv = 0
++            for i in rank+1:nr
++                M[i, j] % p != 0 && (piv = i; break)
++            end
++            piv == 0 && continue
++            rank += 1
++            if piv != rank
++                for jj in 1:r; M[rank, jj], M[piv, jj] = M[piv, jj], M[rank, jj]; end
++            end
++            inv = invmod(M[rank, j], p)
++            for i in rank+1:nr
++                f = (M[i, j] * inv) % p
++                f == 0 && continue
++                for jj in j:r; M[i, jj] = mod(M[i, jj] - f * M[rank, jj], p); end
++            end
++        end
++        rank == r || return false
++    end
++    return true
++end
++
+ """Permutation of character indices induced by an automorphism matrix
+ M (g_j^g = prod_i g_i^M[j][i]):  (b^g)(g_j) = b(g_j^g)."""
+ function char_perm(ctx::CharCtx, M::Matrix{Int})
+@@ -411,8 +469,30 @@
+                      orbit_reduce::Bool=!return_presentation)
+     ctx = CharCtx(d)
+     m = ctx.m
+-    gens = [ms for ms in multisets(m, n) if generates_all(ctx, ms)]
+-    col = Dict{Vector{Int},Int}(g => i for (i, g) in enumerate(gens))
++    ft = FrattiniTest(ctx)
++    gens = [ms for ms in multisets(m, n) if generates_fast(ft, ms)]
++    # Column lookup by a packed integer key (the sorted multiset read as a base-m number) instead of Dict{Vector{Int},Int}:
++    # no hashing of vectors; falls back to vector keys only if m^n does not fit in 62 bits.
++    packed = n * log2(m) < 62
++    buf = zeros(Int, n)
++    colof = if packed
++        pc = Dict{Int,Int}()
++        sizehint!(pc, length(gens))
++        for (i, g) in enumerate(gens)
++            k = 0
++            for x in g; k = k * m + (x - 1); end
++            pc[k] = i
++        end
++        function (key)
++            copyto!(buf, key); sort!(buf)             # insertion sort on <= n entries, no allocation
++            k = 0
++            for x in buf; k = k * m + (x - 1); end
++            return pc[k]
++        end
++    else
++        vc = Dict{Vector{Int},Int}(g => i for (i, g) in enumerate(gens))
++        key -> vc[sort(key)]
++    end
+     # Orbit reduction.  The relations (C) say e_beta = e_{p(beta)} for the generators p of the group A.  Identifying columns
+     # that lie in the same A-orbit (union-find) is exactly the quotient by the span of the (C) relations, so
+     #     Z^gens / (R + C)  =  Z^orbits / pi(R)          (pi = orbit-representative map),
+@@ -429,7 +509,7 @@
+             return x
+         end
+         for (i, β) in enumerate(gens), p in perms
+-            j = col[sort!([p[x] for x in β])]
++            j = colof([p[x] for x in β])
+             ri, rj = find(i), find(j)
+             ri != rj && (parent[max(ri, rj)] = min(ri, rj))
+         end
+@@ -447,7 +527,7 @@
+     function addrow!(terms::Pair{Vector{Int},Int}...)
+         row = Row()
+         for (key, coef) in terms
+-            c = rep[col[sort(key)]]
++            c = rep[colof(key)]
+             v = get(row, c, 0) + coef
+             v == 0 ? delete!(row, c) : (row[c] = v)
+         end

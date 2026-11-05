@@ -1,0 +1,13 @@
+R2 patch 0005 -- cokernel_group: checked Int arithmetic in the unit-pivot elimination (OverflowError instead of silent wraparound). Apply after 0004.
+
+--- a/bc/BurnsideC.jl
++++ b/bc/BurnsideC.jl
+@@ -227,7 +227,7 @@
+                 row2 = rows[r2]
+                 f = row2[c] * ε
+                 for (k, v) in row
+-                    nv = get(row2, k, 0) - f * v
++                    nv = Base.Checked.checked_sub(get(row2, k, 0), Base.Checked.checked_mul(f, v))   # OverflowError instead of silent wraparound
+                     if nv == 0
+                         delete!(row2, k)
+                         delete!(colrows[k], r2)

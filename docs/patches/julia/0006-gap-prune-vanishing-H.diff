@@ -1,0 +1,85 @@
+R2 patch 0006 -- GAP side: skip classes H with B_n(H)=0 for all n in [nmin,nmax] BEFORE Centralizer/IntermediateSubgroups; Julia plumbing
+(bc_structure(G; nmin, nmax), BCStruct range, guard in bc). Touches bc/bc_structure.g and bc/BurnsideC.jl. Apply after 0005.
+
+--- a/bc/BurnsideC.jl
++++ b/bc/BurnsideC.jl
+@@ -613,7 +613,10 @@
+     order::Int
+     hclasses::Vector{HClass}
+     gap_seconds::Float64
++    nmin::Int                    # the structure is valid for nmin <= n <= nmax: classes H with B_n(H) = 0 on that whole range
++    nmax::Int                    # (see BCVanishes in bc_structure.g) were not enumerated
+ end
++BCStruct(name, order, hclasses, gap_seconds) = BCStruct(name, order, hclasses, gap_seconds, 1, typemax(Int))   # old 4-argument form (tomlib.jl)
+ 
+ npairs(st::BCStruct) = sum(length(h.pairs) for h in st.hclasses)
+ 
+@@ -622,15 +625,15 @@
+ gapobj(G) = G.X
+ 
+ """Group-theoretic part (GAP): classes [H,Y] and the Aut(H)-action of their stabilisers."""
+-function bc_structure(G; name::AbstractString="G")
++function bc_structure(G; name::AbstractString="G", nmin::Int=1, nmax::Int=typemax(Int))
+     load_gap!()
+-    t = @elapsed raw = GAP.gap_to_julia(GAP.Globals.BCStructure(gapobj(G)); recursive=true)
++    t = @elapsed raw = GAP.gap_to_julia(GAP.Globals.BCStructure(gapobj(G), nmin, min(nmax, 1_000_000)); recursive=true)
+     hcl = HClass[]
+     for h in raw
+         push!(hcl, HClass(h[:Hdesc], Int.(h[:d]), String.(h[:Hgens]), Int(h[:classsize]),
+                           Int(h[:Csize]), Int(h[:Nsize]), h[:pairs]))
+     end
+-    return BCStruct(String(name), Int(GAP.Globals.Size(gapobj(G))), hcl, t)
++    return BCStruct(String(name), Int(GAP.Globals.Size(gapobj(G))), hcl, t, nmin, nmax)
+ end
+ 
+ _intmat(x) = Matrix{Int}(reduce(hcat, [Int.(r) for r in x])')
+@@ -650,6 +653,8 @@
+ 
+ """BC_n(G) via Theorem 5.2 from a precomputed `bc_structure`."""
+ function bc(st::BCStruct, n::Int; extra_vanishing::Bool=false, cache=Dict{Any,AbGroup}())
++    st.nmin <= n <= st.nmax || throw(ArgumentError(
++        "bc_structure was computed for $(st.nmin) <= n <= $(st.nmax) (vanishing classes H were pruned); got n = $n"))
+     t0 = time()
+     total = AbGroup()
+     summands = Summand[]
+--- a/bc/bc_structure.g
++++ b/bc/bc_structure.g
+@@ -11,14 +11,36 @@
+ # d_i = |g_i|.  For g in N_G(H)  n  N_G(Y)  the action on H is recorded as the
+ # integer matrix M with  g_j^g = prod_i g_i^(M[j][i]).
+ 
+-BCStructure := function(G)
+-  local res, cl, H, gens, d, C, N, Ys, inter, orbs, orb, Y, S, mats, g, M, pairs, desc;
++# BCVanishes(d, nmin, nmax): true iff B_n(H) = 0 for EVERY n in [nmin, nmax], H = <g_1> x ... x <g_k>, d_i = |g_i|, so that the class
++# of H (and all its [H,Y]) can be skipped before the expensive Centralizer / IntermediateSubgroups / Orbits work.
++#  (i)  B_n(H) = 0 when n < (minimal number of generators of H^) = max p-rank of H;  here: p-rank > nmax  (then also < n for all n <= nmax).
++#  (ii) B_n(Z/2) = 0 for n >= 2:  generators are the multisets (0^(n-k), 1^k), k >= 1; for k >= 2 relation (V) (1+1 = 0) kills them and
++#       (B=) gives (1,1,..) = (0,1,..), so k = 1 dies too.  Used only when nmin >= 2.
++BCVanishes := function(d, nmin, nmax)
++  local p, rk;
++  rk := 0;
++  for p in Set(Concatenation(List(d, PrimeDivisors))) do
++    rk := Maximum(rk, Number(d, q -> q mod p = 0));
++  od;
++  if rk > nmax then return true; fi;
++  if d = [2] and nmin >= 2 then return true; fi;
++  return false;
++end;
++
++# BCStructure(G)              all classes (as before)
++# BCStructure(G, nmin, nmax)  only the classes H that can contribute for some n in [nmin, nmax]
++BCStructure := function(arg)
++  local G, nmin, nmax, res, cl, H, gens, d, C, N, Ys, inter, orbs, orb, Y, S, mats, g, M, pairs, desc;
++  G := arg[1];
++  nmin := 1; nmax := infinity;
++  if Length(arg) >= 3 then nmin := arg[2]; nmax := arg[3]; fi;
+   res := [];
+   for cl in ConjugacyClassesSubgroups(G) do
+     H := Representative(cl);
+     if Size(H) > 1 and IsAbelian(H) then
+       gens := IndependentGeneratorsOfAbelianGroup(H);
+       d    := List(gens, Order);
++      if BCVanishes(d, nmin, nmax) then continue; fi;
+       C    := Centralizer(G, H);
+       N    := Normalizer(G, H);
+       if Size(C) = Size(H) then
