@@ -1,0 +1,22 @@
+=== mut1
+✖ [9058/9058] Building SNFCert.Instances (14s)
+error: SNFCert/Instances.lean:125:74: Tactic `decide` proved that the proposition
+error: build failed
+=== mut2
+✖ [9056/9056] Building SNFCert.SparseSmall (6.5s)
+error: SNFCert/SparseSmall.lean:32:45: Tactic `decide` proved that the proposition
+error: build failed
+=== mut3
+✖ [9052/9052] Building SNFCert.Modular.Data.P3R2N2L3 (48s)
+error: SNFCert/Modular/Data/P3R2N2L3.lean:28:76: Tactic `decide` proved that the proposition
+error: SNFCert/Modular/Data/P3R2N2L3.lean:30:77: Tactic `decide` proved that the proposition
+error: SNFCert/Modular/Data/P3R2N2L3.lean:56:76: Tactic `decide` proved that the proposition
+error: SNFCert/Modular/Data/P3R2N2L3.lean:58:77: Tactic `decide` proved that the proposition
+error: SNFCert/Modular/Data/P3R2N2L3.lean:75:34: Tactic `decide` proved that the proposition
+=== mut4
+✖ [9058/9063] Building SNFCert.BC.Stage.S4Parts.A2 (19s)
+error: SNFCert/BC/Stage/S4Parts/A2.lean:12:56: Tactic `decide` proved that the proposition
+error: SNFCert/BC/Stage/S4Parts/A2.lean:13:56: Tactic `decide` proved that the proposition
+error: SNFCert/BC/Stage/S4Parts/A2.lean:16:56: Tactic `decide` proved that the proposition
+error: SNFCert/BC/Stage/S4Parts/A2.lean:17:56: Tactic `decide` proved that the proposition
+error: SNFCert/BC/Stage/S4Parts/A2.lean:18:56: Tactic `decide` proved that the proposition

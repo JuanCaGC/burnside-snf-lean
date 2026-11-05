@@ -1,0 +1,26 @@
+BCModelS3.lean: namespace BCModelS3  defs=['A', 'D', 'U', 'Uinv', 'V', 'Vinv'] consts={'mA': 26, 'nA': 11}
+  shape A=26x11; UAV=D, UUinv=I, VVinv=I (both sides), D diagonal: OK; free rank 0; torsion [2]; chain True; density(A)=0.171
+C2S3.lean: namespace C2xS3  defs=['A', 'D', 'U', 'Uinv', 'V', 'Vinv'] consts={'mA': 59, 'nA': 42}
+  shape A=59x42; UAV=D, UUinv=I, VVinv=I (both sides), D diagonal: OK; free rank 0; torsion [2, 2, 2, 2, 2, 4]; chain True; density(A)=0.049
+  vs certs/c2s3_certificate.txt: 1 title block(s)
+    A: identical  (distinguishable from: transpose,rowrev,colrev)
+    U: identical  (distinguishable from: transpose,rowrev,colrev)
+    V: identical  (distinguishable from: transpose,rowrev,colrev)
+    D: identical  (distinguishable from: transpose,rowrev,colrev)
+    Uinv: identical  (distinguishable from: transpose,rowrev,colrev)
+    Vinv: identical  (distinguishable from: transpose,rowrev,colrev)
+Snf.lean: namespace S3  defs=['A', 'D', 'U', 'Uinv', 'V', 'Vinv'] consts={'mA': 10, 'nA': 7}
+  shape A=10x7; UAV=D, UUinv=I, VVinv=I (both sides), D diagonal: OK; free rank 0; torsion [2]; chain True; density(A)=0.271
+  vs certs/snf_certificates.txt: 2 title block(s)
+    A: identical  (distinguishable from: transpose,rowrev,colrev)
+    U: identical  (distinguishable from: transpose,rowrev,colrev)
+    V: identical  (distinguishable from: transpose,rowrev,colrev)
+    D: identical  (distinguishable from: transpose,rowrev,colrev)
+Traceback (most recent call last):
+  File "/home/user/burnside-snf-lean/scripts/audit_reparse_ctor.py", line 40, in <module>
+    sys.exit(A.main(sys.argv[1:]))
+             ~~~~~~^^^^^^^^^^^^^^
+  File "/home/user/burnside-snf-lean/scripts/audit_reparse.py", line 118, in main
+    same = b[k] == mats[k]
+           ~^^^
+KeyError: 'Uinv'
