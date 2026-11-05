@@ -173,3 +173,8 @@ AI-assisted; no `REVIEW:` definition was changed. Build the heavy modules one at
   definition (with `Θ₂`) for C3xC3, C2xC4, C2xC2, C2xC6 (n=2,3), and the values for C3xC3 (ℤ¹⁵, ℤ³) and C2xC4 (ℤ⁶×(ℤ/2)⁷, (ℤ/2)³) are exactly
   those computed by the Lean model in C8. So the sign of `Θ₂` is validated against Theorem 5.2 on groups where it matters.
   Still to be read by the student in the paper: the statement of (4.2) itself.
+
+## Task R3 (branch `claude/vibrant-knuth-mfgvrp`, report `docs/reports/R3_explore.md`)
+Pure-Python implementation of Theorem 5.2 (`scripts/bc52.py`, groups in `scripts/bc_groups.py`), validated against `audit_bc_py.py` (52/52 agreements on |G| <= 24) and against
+every value in the Julia repo's `validation_output.txt` that Python can reach; data for ~255 groups in `data/bc_table.csv` (`status = not_reached` means "too big for this code", never zero);
+conjecture tests and numerical patterns (Conjecture 4.2 integral/rational, dihedral formula, rank of `B_2(Z/N)` vs modular curves) are in the report, each labelled COMPUTED / CONJECTURE / READ.

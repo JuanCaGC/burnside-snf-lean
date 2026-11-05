@@ -232,6 +232,9 @@ AUDIT_CASES = [  # (group, n): groups of order <= 24; the first six are the spec
     ("C7", 2), ("C7", 3), ("S3xC3", 2), ("C3xC2xC2", 2), ("F7_3", 2), ("D4xC2", 2), ("Q8xC2", 2), ("D9", 2),
     ("C2xC2xC4", 2), ("SL23", 2), ("C2xA4", 2), ("D10", 2), ("D11", 2), ("C10", 2), ("C12", 2), ("D6", 2),
     ("C2xC6", 2), ("Dic4", 2), ("Dic5", 2),
+    # n = 3 where BC_3(G) is NOT zero (so that a vanishing cokernel does not hide an error)
+    ("C8", 3), ("C9", 3), ("C10", 3), ("C2xC4", 3), ("C2xC2xC2", 3), ("D7", 3), ("D8", 3), ("Q16", 3), ("SD16", 3),
+    ("C12", 3), ("C11", 3),
 ]
 AUDIT_QUICK = {("C3", 2), ("S3", 2), ("S3", 3), ("D5", 2), ("S4", 2), ("C2xS3", 2), ("C2xC2", 2), ("C2xC2", 3),
                ("D4", 2), ("Q8", 2), ("A4", 2), ("Dic3", 2), ("C5", 3), ("C7", 3), ("C9", 2), ("D7", 2)}

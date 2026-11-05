@@ -190,9 +190,9 @@ def section_conj42(rows, meta, A):
 
 def section_vanishing(rows, meta, A):
     print("\n## Proposition 4.1: BC_n(G) = 0 for n >= l + a - 1.  How sharp?\n")
-    print("`l` = exponent of G (the paper uses the maximal element order; for the groups here the exponent can exceed it, so "
-          "we also report the real maximal element order is NOT used: this table uses exponent `l`, an upper bound for it, so "
-          "the bound shown is >= the paper's).\n")
+    print("READ (Paper §4.4, Prop. 4.1; docs/paper_notes/02 §4.4): l = maximal ORDER OF AN ELEMENT of G, a = maximal order of an abelian "
+          "subgroup; BC_n(G) = 0 for n >= l + a - 1 (the proof uses relation (4.3), taken from [8]).  Table below uses exactly this l "
+          "(column `max_element_order` of data/group_invariants.csv).\n")
     print("| G | order | l | a | l+a-1 | cd (lower bd) | first n with 2 zeros | slack = (l+a-1) - cd |")
     print("|---|---|---|---|---|---|---|---|")
     items = []
@@ -208,7 +208,7 @@ def section_vanishing(rows, meta, A):
         slacks.append((bound - a["cd"], g))
     for o, g, a, m in items[:60]:
         bound = int(m["vanishing_bound"])
-        print(f"| {g} | {o} | {m['exponent']} | {m['max_abelian_order']} | {bound} | {a['cd']} | {a['cd'] + 1} | {bound - a['cd']} |")
+        print(f"| {g} | {o} | {m.get('max_element_order', m['exponent'])} | {m['max_abelian_order']} | {bound} | {a['cd']} | {a['cd'] + 1} | {bound - a['cd']} |")
     print(f"\n(first 60 of {len(items)} complete groups shown; sorted by order)")
     print("\nsmallest slack over all complete groups:", min(slacks))
     print("ratio (l+a-1)/(cd) , median:", sorted((int(meta[g]['vanishing_bound']) / max(1, A[g]['cd']) for _, g, _, _ in items))[len(items) // 2])
@@ -236,10 +236,11 @@ def section_dihedral(rows, meta, A):
     for p, ok, s in res:
         print(f"| {p} | {'yes' if ok else '**NO**'} | {s if len(s) < 90 else s[:87] + '...'} |")
     print(f"\nagree for {sum(1 for r in res if r[1])} of {len(res)} primes 5 <= p <= 113.")
-    # composite n: D_n for odd n  -> sum over divisors
-    print("\n### D_n for n composite\n")
-    print("For n odd, Theorem 5.2 gives (D) BC_2(D_n) = (+)_{d | n, d > 1} (B_2(Z/d)/(-1))^{tau(n/d)} "
-          "(classes [C_d, C_e], d | e | n; C_2 reflections contribute 0). Check by computation (COMPUTED vs COMPUTED):\n")
+    # composite n: D_n
+    print("\n### D_n for every n (not only primes)\n")
+    print("Consequence of Thm 5.2 (classes [C_d, C_e], d | e | n, d >= 3, with N_G(C_d) = G acting by +-1; for n even also the Klein-four "
+          "subgroups) -- CONJECTURE/COMPUTED, the extra term for n even is read off from the data:\n")
+    print("    BC_2(D_n) = (Z/2)^{2 [n even]}  (+)  (+)_{d | n, d >= 3}  ( B_2(Z/d)/(-1) )^{tau(n/d)}\n")
     def ident(qs):
         k = len(qs)
         return tuple(tuple(1 if i == j else 0 for i in range(k)) for j in range(k))
@@ -248,20 +249,26 @@ def section_dihedral(rows, meta, A):
         k = len(qs)
         return tuple(tuple(((-1) % qs[j]) if i == j else 0 for i in range(k)) for j in range(k))
     ok_all = True
-    for n in [9, 15, 21, 25, 27, 33, 35, 39, 45, 49, 51, 55, 63, 75]:
+    tested = []
+    for n in list(range(3, 61)):
         G = bc52.make_group(f"D{n}")
-        tot = bc52.BC52(G).bc(2, budget=10 ** 6).total
-        pred = AbGroup()
-        for d in range(2, n + 1):
+        tot = bc52.BC52(G).bc(2, budget=10 ** 7).total
+        pred = AbGroup(0, {2: 2} if n % 2 == 0 else {})
+        for d in range(3, n + 1):
             if n % d == 0:
-                qs = tuple(q ** e for p_, in [(p,) for p in sorted(factor(d))] for q, e in [(p_, factor(d)[p_])])
-                b = bc52.bn_quotient(qs, 2, {ident(qs), neg(qs)}, budget=10 ** 6)
+                f = factor(d)
+                qs = tuple(p_ ** f[p_] for p_ in sorted(f))
+                b = bc52.bn_quotient(qs, 2, {ident(qs), neg(qs)}, budget=10 ** 7)
                 tau = sum(1 for e in range(1, n + 1) if n % e == 0 and e % d == 0)
                 for _ in range(tau):
                     pred = pred + b
-        ok_all &= tot == pred
-        print(f"- D_{n}: {'matches' if tot == pred else '**MISMATCH**'}   BC_2 = {tot}")
-    print(f"\nall odd composite n tested match the divisor-sum: {ok_all}")
+        ok = tot == pred
+        ok_all &= ok
+        tested.append((n, ok))
+    bad = [n for n, ok in tested if not ok]
+    print(f"formula tested for all n = 3..60 ({len(tested)} values): holds for {len(tested) - len(bad)}; failures: {bad or 'none'}")
+    print("(The formula is a presentation of the computed numbers through the same Thm 5.2 machinery, so it checks the class "
+          "bookkeeping, not the definition; what it adds is that the Klein four-groups always contribute exactly (Z/2)^2.)")
 
 
 def section_cyclic(rows, meta, A):
@@ -511,7 +518,31 @@ def section_pgroups(rows, meta, A):
         print(f"| {N} | {nz} | {fr} | {'yes' if A[g]['complete'] else 'no: n=%s not reached' % miss[:2]} |")
 
 
-SECTIONS = ["cd", "conj42", "vanishing", "dihedral", "cyclic", "b2rank", "xdelta", "agl", "abelian", "pgroups"]
+SELECTED = ["C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C12", "C15", "C16", "C20", "C24", "C25", "C27",
+            "C2xC2", "C2xC4", "C2xC2xC2", "C3xC3", "C2xC6", "C3xC9", "C4xC4", "C2xC2xC4", "C2xC8", "C5xC5", "C2xC2xC2xC2", "C3xC3xC3",
+            "S3", "D4", "Dic2", "Dic3", "D5", "D6", "D7", "D8", "Dic4", "SD16", "M16", "A4", "S4", "A5", "S5", "SL23", "AGL1_5", "AGL1_7",
+            "F7_3", "F13_3", "ES27p", "ES27m", "ES32p", "ES32m", "He5", "A6", "S6", "PSL27", "PSL28", "ASL23", "D3xC2", "S3xS3"]
+
+
+def section_selected(rows, meta, A):
+    print("\n## Selected values (n = 1..5; `?` = not reached by the pure-Python code, NOT zero)\n")
+    print("| G | order | BC_1 | BC_2 | BC_3 | BC_4 | BC_5 | source of the check |")
+    print("|---|---|---|---|---|---|---|---|")
+    src = {"S3": "paper+Julia", "S4": "paper+Julia", "S5": "paper+Julia", "S6": "paper+Julia", "A5": "paper+Julia", "A6": "paper+Julia", "PSL27": "paper+Julia",
+           "ASL23": "paper+Julia", "D4": "paper+Julia", "D5": "paper+Julia", "D6": "paper+Julia", "D7": "paper+Julia", "He5": "paper+Julia (n=2,3)",
+           "ES27p": "paper+Julia (n=2,3; = He3)", "PSL28": "notes", "C3": "paper (n=2)", "A4": "audit", "Dic2": "audit (Q8)", "Dic3": "audit", "D8": "audit", "SD16": "audit",
+           "M16": "audit", "Dic4": "audit (Q16)", "SL23": "audit (n=2,3)", "C2xC2": "audit", "C2xC4": "audit", "C2xC2xC2": "audit", "C3xC3": "audit+REPORT.md"}
+    for g in SELECTED:
+        if g not in rows:
+            continue
+        cells = []
+        for n in range(1, 6):
+            r = rows[g].get(n)
+            cells.append("" if r is None else ("?" if r["status"] != "ok" else r["value"]))
+        print(f"| {g} | {meta[g]['order']} | " + " | ".join(c if len(c) < 60 else c[:57] + "..." for c in cells) + f" | {src.get(g, 'none (new)')} |")
+
+
+SECTIONS = ["cd", "conj42", "vanishing", "dihedral", "cyclic", "b2rank", "xdelta", "agl", "abelian", "pgroups", "selected"]
 
 if __name__ == "__main__":
     want = sys.argv[1:] or SECTIONS

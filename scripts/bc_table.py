@@ -109,9 +109,10 @@ def run_group(args):
     except (MemoryError, Exception) as e:  # noqa: BLE001
         return fam, name, [], None, f"setup failed: {type(e).__name__}: {e}"
     l, a, maxl = B.invariants() if not G.is_abelian() else (G.exponent(), G.n, [G.n])
-    inv = dict(group=name, family=fam, order=G.n, abelian=int(G.is_abelian()), exponent=l, max_abelian_order=a,
-               maximal_abelian_orders=" ".join(map(str, maxl)), vanishing_bound=l + a - 1, n_classes=len(B.classes),
-               class_seconds=round(B.t_classes, 2))
+    lmax = max(G.orders())
+    inv = dict(group=name, family=fam, order=G.n, abelian=int(G.is_abelian()), exponent=l, max_element_order=lmax,
+               max_abelian_order=a, maximal_abelian_orders=" ".join(map(str, maxl)), vanishing_bound=lmax + a - 1,
+               n_classes=len(B.classes), class_seconds=round(B.t_classes, 2))
     zeros = 0
     for n in range(1, NMAX + 1):
         t1 = time.time()
@@ -140,12 +141,44 @@ def run_group(args):
 
 FIELDS = ["group", "family", "order", "n", "free_rank", "torsion_invariants", "torsion_primary", "value", "n_classes",
           "n_classes_nonzero", "seconds", "status"]
-INV_FIELDS = ["group", "family", "order", "abelian", "exponent", "max_abelian_order", "maximal_abelian_orders",
-              "vanishing_bound", "n_classes", "class_seconds", "total_seconds"]
+INV_FIELDS = ["group", "family", "order", "abelian", "exponent", "max_element_order", "max_abelian_order",
+              "maximal_abelian_orders", "vanishing_bound", "n_classes", "class_seconds", "total_seconds"]
+
+
+def inv_only(args):
+    fam, name, ncl = args
+    G = make_group(name)
+    if G.is_abelian():  # no need to enumerate the classes: the only maximal abelian subgroup is G
+        l, a, maxl, nclasses, tcl = G.exponent(), G.n, [G.n], ncl, ""
+    else:
+        B = bc52.BC52(G)
+        l, a, maxl = B.invariants()
+        nclasses, tcl = len(B.classes), round(B.t_classes, 2)
+    lmax = max(G.orders())
+    return dict(group=name, family=fam, order=G.n, abelian=int(G.is_abelian()), exponent=l, max_element_order=lmax,
+                max_abelian_order=a, maximal_abelian_orders=" ".join(map(str, maxl)), vanishing_bound=lmax + a - 1,
+                n_classes=nclasses, class_seconds=tcl, total_seconds="")
+
+
+def refresh_invariants(path, jobs, mem):
+    """recompute group_invariants.csv (no BC_n computation) for every group that occurs in bc_table.csv"""
+    seen = {}
+    with open(os.path.join(ROOT, "data", "bc_table.csv")) as f:
+        for r in csv.DictReader(f):
+            seen[r["group"]] = (r["family"], r["n_classes"])
+    tasks = [(fam, g, ncl) for g, (fam, ncl) in sorted(seen.items(), key=lambda t: int(t[1][1]))]
+    tasks.reverse()
+    with mp.Pool(jobs, initializer=init_worker, initargs=(mem,)) as pool, open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, INV_FIELDS)
+        w.writeheader()
+        for row in pool.imap_unordered(inv_only, tasks):
+            w.writerow(row)
+            f.flush()
 
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--refresh-invariants", action="store_true", help="only recompute data/group_invariants.csv")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--only", default="")
     ap.add_argument("--family", default="")
@@ -156,6 +189,9 @@ def main():
     ap.add_argument("--inv", default=os.path.join(ROOT, "data", "group_invariants.csv"))
     ap.add_argument("--append", action="store_true")
     a = ap.parse_args()
+    if a.refresh_invariants:
+        refresh_invariants(a.inv, a.jobs, a.mem)
+        return
     L = group_list()
     if a.only:
         want = set(a.only.split(","))
