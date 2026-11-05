@@ -55,3 +55,6 @@ None (no packaging fix was needed). Protected statements untouched.
 
 ## NOT DONE
 git-URL `require`; second-Mathlib baseline; build time of the aggregate; Windows/Linux runs; docs-site (doc-gen4) for downstream.
+
+## CI run (after merging master d2d3ba4+)
+`bash scripts/ci.sh`: PASS lake build (615s, cold worktree), forbidden tokens, axioms gate, python suites, layer check, **downstream project (7 s when the parent is already built; 38 s in the earlier isolated run)** — CI: ALL GATES PASSED (MEASURED).
