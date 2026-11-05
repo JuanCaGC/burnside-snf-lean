@@ -86,7 +86,18 @@ the bridge is *about* the model computed by `BC2S3`; moving `BridgeS3` to the Ex
 * `ζ_6` is `Circle.exp (2π/6)`; the isomorphism class of the abstract group does not depend on that choice, but the *symbols* `φ j` do (they are concrete functions).
 * The statements `bridge_S3`, `map_relBC_eq` and the definitions `Hk`, `ch`, `val`, `φ`, `fe` carry `REVIEW:` docstrings; **the student should check** (a) that `Hidx`/`chrTab` are the model's data (they are — `symbols_tie`),
   and (b) that R7's `Sym`/`Rel` (reviewed separately) is the paper's definition: B2 proves the model equals R7's abstract group, it does not re-audit R7's reading of the paper.
-* Timings (MEASURED, loaded 24 GB shared machine, one Lean process): see the CI summary appended below.
+* Timings (MEASURED, loaded 24 GB shared machine, other Lean sessions running): `lake env lean SNFCert/Roadmap/BridgeS3.lean` ≈ 3 min wall but ≈ 14 s user CPU (mostly swapping/contention); on an idle machine the file took 5–7 s until the last two parts were added. The file is ≈ 775 lines (about twice the 400-line estimate; the extra is docstrings, the ⊆/⊇ lemmas and the Stage 2/tie additions).
+
+## CI summary (`bash scripts/ci.sh`, run once at the end)
+```
+PASS  lake build (40s)
+PASS  forbidden tokens (0s)
+PASS  axioms gate (7s)
+PASS  python suites (15s)
+PASS  layer check (0s)
+CI: ALL GATES PASSED
+```
+`#print axioms` of `bridge_S3`, `BC2_S3_abstract`, `BCprime2_S3_abstract`, `symbols_tie`: `propext, Classical.choice, Quot.sound` (printed at the end of the file).
 
 ## 7. Reproduce
 ```bash
