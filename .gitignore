@@ -17,3 +17,6 @@ __pycache__/
 /paper/*.blg
 /paper/*.pdf
 /data/.cache/
+
+# task R9: A/B copies of the staged files with the ORIGINAL statements (regenerate with `StageGenF.lean GROUPold`)
+/SNFCert/BC/StageF/*old/

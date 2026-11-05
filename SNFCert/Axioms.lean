@@ -4,6 +4,7 @@ import SNFCert.BC.BC2S3
 import SNFCert.SparseInstances
 import SNFCert.BC.BC2C2S3
 import SNFCert.BC.BC2S4
+import SNFCert.BC.BC2A5
 import SNFCert.BC.Clean
 import SNFCert.BC.Declarative
 import SNFCert.BC.SideCondition
@@ -57,3 +58,18 @@ import SNFCert.BC.SymbolFacts
 #print axioms SNFCert.BC.GroupEnum.isGroupTab
 #print axioms SNFCert.BC.declRelsP_eq
 #print axioms SNFCert.BC.BCModel.equivDeclP
+-- task R9 (fast staging, A5)
+#print axioms SNFCert.BC.BC2_A5
+#print axioms SNFCert.BC.StageF.A5.rows_mem
+#print axioms SNFCert.BC.StageF.A5.symbols_eq
+#print axioms SNFCert.BC.StageF.A5.chunks_inRange
+#print axioms SNFCert.BC.StageF.S4.rows_mem
+#print axioms SNFCert.BC.StageF.C2xS3.rows_mem
+#print axioms SNFCert.BC.closureB_eq
+#print axioms SNFCert.BC.mulP_eq
+#print axioms SNFCert.BC.ivP_eq
+#print axioms SNFCert.BC.GTab.newOfB_eq
+#print axioms SNFCert.BC.chunkF_eq
+#print axioms SNFCert.BC.mem_relationRows_stage
+#print axioms SNFCert.BC.BCModel.nonempty_equiv_of_mem_iff
+#print axioms SNFCert.BC.GroupEnum.tab_stage

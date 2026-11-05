@@ -32,3 +32,9 @@ import SNFCert.Roadmap.Thm52Cross
 import SNFCert.Roadmap.PresentedIso
 import SNFCert.Roadmap.PsiS3
 import SNFCert.Modular.All
+import SNFCert.BC.Fast
+import SNFCert.BC.GroupA5
+import SNFCert.BC.StageF.S4.Glue
+import SNFCert.BC.StageF.C2xS3.Glue
+import SNFCert.BC.StageF.A5.Glue
+import SNFCert.BC.BC2A5
