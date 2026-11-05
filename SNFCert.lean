@@ -40,3 +40,12 @@ import SNFCert.Roadmap.Thm52S3
 import SNFCert.Roadmap.Thm52Decomp
 import SNFCert.Roadmap.Thm52Example
 import SNFCert.Modular.All
+import SNFCert.Cert.Cmd
+import SNFCert.Cert.TestSmall
+import SNFCert.Cert.TestS5
+import SNFCert.Cert.TestS6
+import SNFCert.Cert.TestNegative
+import SNFCert.Lib.GroupTab
+import SNFCert.Lib.BCGeneric
+import SNFCert.Lib.Examples
+import SNFCert.Lib.GroupTabTests

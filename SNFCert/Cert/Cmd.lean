@@ -22,7 +22,7 @@ theorem myThm : Nonempty (Coker (toMat m n A)           ≃+ (Fin f → ℤ) × 
 where `m n`, the literal matrix `A`, `f` and the list `T` are *terms built from the file*, with the proof
 `SNFCert.Cert.sparse_group …` (resp. `dense_group …`) whose hypotheses are `of_decide_eq_true (Eq.refl true)` (what
 `decide +kernel` produces) so that the **kernel** evaluates every check.  The declaration is added with `addDecl`
-(no tactic, no `native_decide`, no new axiom).  See `docs/reports/L1_snf_cert_cmd.md` for what has to be trusted.
+(no tactic, no compiled-code evaluation of the proof, no new axiom).  See `docs/reports/L1_snf_cert_cmd.md` for what has to be trusted.
 
 * `set_option snfCert.precheck false` skips the elaborator-side (untrusted) pre-check, so that a corrupted file is
   rejected by the *kernel* (used by the negative tests).  With the default (`true`) a corrupted file gives a
