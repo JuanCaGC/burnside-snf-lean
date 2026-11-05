@@ -1,4 +1,5 @@
 import SNFCert.Checker
+import SNFCert.SparseSmall
 import SNFCert.Data.Snf
 
 /-!
@@ -113,27 +114,50 @@ def S4cert : Certificate 54 32 where
   Uinv := toMat 54 54 Data.S4.Uinv
   Vinv := toMat 32 32 Data.S4.Vinv
 
-/-- Kernel evaluation (`decide +kernel`): no `native_decide`, no extra axioms. -/
-theorem S3_UAV : S3cert.U * S3cert.A * S3cert.V = S3cert.D := by decide +kernel
-theorem S3_UUinv : S3cert.U * S3cert.Uinv = 1 := by decide +kernel
-theorem S3_VVinv : S3cert.V * S3cert.Vinv = 1 := by decide +kernel
-theorem S3_diag : IsDiagRect S3cert.D := by decide +kernel
+/-- (R1) The dense data `Data.S3.*` is exactly the dense view of the sparse data `Data.Sparse.S3.*`.
+Plain structural list equality, evaluated by the kernel in a fraction of a second. -/
+theorem S3_dense_eq :
+    Sparse.SparseMat.toDense 10 7 Data.Sparse.S3.A = Data.S3.A ∧
+    Sparse.SparseMat.toDense 10 10 Data.Sparse.S3.U = Data.S3.U ∧
+    Sparse.SparseMat.toDense 7 7 Data.Sparse.S3.V = Data.S3.V ∧
+    Sparse.SparseMat.toDense 10 7 (Sparse.diagS 10 Data.Sparse.S3.d) = Data.S3.D ∧
+    Sparse.SparseMat.toDense 10 10 Data.Sparse.S3.Uinv = Data.S3.Uinv ∧
+    Sparse.SparseMat.toDense 7 7 Data.Sparse.S3.Vinv = Data.S3.Vinv := by decide +kernel
 
-/-- Kernel evaluation (`decide +kernel`) of each conjunct of `check`, then assembled.  (One `decide` for
-`check = true` was measured much slower on C2xS3: 318 s versus 57 s for the whole file.) -/
-theorem S3_check : S3cert.check = true := by
-  simp only [Certificate.check, Bool.and_eq_true, decide_eq_true_eq]
-  exact ⟨⟨⟨S3_UAV, S3_UUinv⟩, S3_VVinv⟩, S3_diag⟩
-theorem S4_UAV : S4cert.U * S4cert.A * S4cert.V = S4cert.D := by decide +kernel
-theorem S4_UUinv : S4cert.U * S4cert.Uinv = 1 := by decide +kernel
-theorem S4_VVinv : S4cert.V * S4cert.Vinv = 1 := by decide +kernel
-theorem S4_diag : IsDiagRect S4cert.D := by decide +kernel
+/-- Kernel evaluation, but of the *sparse* certificate (`SNFCert/SparseSmall.lean`, a fraction of a second), transported to
+the dense `Certificate` by `Sparse.check_of_dense` and `S3_dense_eq`.  (Before Task R1 each of the four conjuncts of `check`
+was a dense `decide +kernel` of Mathlib matrix products: 10 s to 4 min and 11-12 GB per file.) -/
+theorem S3_check : S3cert.check = true :=
+  Sparse.check_of_dense Sparse.S3scert Sparse.S3_sparse_check _ _ _ _ _ _
+    S3_dense_eq.1 S3_dense_eq.2.1 S3_dense_eq.2.2.1 S3_dense_eq.2.2.2.1
+    S3_dense_eq.2.2.2.2.1 S3_dense_eq.2.2.2.2.2
 
-/-- Kernel evaluation (`decide +kernel`) of each conjunct of `check`, then assembled.  (One `decide` for
-`check = true` was measured much slower on C2xS3: 318 s versus 57 s for the whole file.) -/
-theorem S4_check : S4cert.check = true := by
-  simp only [Certificate.check, Bool.and_eq_true, decide_eq_true_eq]
-  exact ⟨⟨⟨S4_UAV, S4_UUinv⟩, S4_VVinv⟩, S4_diag⟩
+theorem S3_UAV : S3cert.U * S3cert.A * S3cert.V = S3cert.D := (Certificate.check_parts S3_check).1
+theorem S3_UUinv : S3cert.U * S3cert.Uinv = 1 := (Certificate.check_parts S3_check).2.1
+theorem S3_VVinv : S3cert.V * S3cert.Vinv = 1 := (Certificate.check_parts S3_check).2.2.1
+theorem S3_diag : IsDiagRect S3cert.D := (Certificate.check_parts S3_check).2.2.2
+/-- (R1) The dense data `Data.S4.*` is exactly the dense view of the sparse data `Data.Sparse.S4.*`.
+Plain structural list equality, evaluated by the kernel in a fraction of a second. -/
+theorem S4_dense_eq :
+    Sparse.SparseMat.toDense 54 32 Data.Sparse.S4.A = Data.S4.A ∧
+    Sparse.SparseMat.toDense 54 54 Data.Sparse.S4.U = Data.S4.U ∧
+    Sparse.SparseMat.toDense 32 32 Data.Sparse.S4.V = Data.S4.V ∧
+    Sparse.SparseMat.toDense 54 32 (Sparse.diagS 54 Data.Sparse.S4.d) = Data.S4.D ∧
+    Sparse.SparseMat.toDense 54 54 Data.Sparse.S4.Uinv = Data.S4.Uinv ∧
+    Sparse.SparseMat.toDense 32 32 Data.Sparse.S4.Vinv = Data.S4.Vinv := by decide +kernel
+
+/-- Kernel evaluation, but of the *sparse* certificate (`SNFCert/SparseSmall.lean`, a fraction of a second), transported to
+the dense `Certificate` by `Sparse.check_of_dense` and `S4_dense_eq`.  (Before Task R1 each of the four conjuncts of `check`
+was a dense `decide +kernel` of Mathlib matrix products: 10 s to 4 min and 11-12 GB per file.) -/
+theorem S4_check : S4cert.check = true :=
+  Sparse.check_of_dense Sparse.S4scert Sparse.S4_sparse_check _ _ _ _ _ _
+    S4_dense_eq.1 S4_dense_eq.2.1 S4_dense_eq.2.2.1 S4_dense_eq.2.2.2.1
+    S4_dense_eq.2.2.2.2.1 S4_dense_eq.2.2.2.2.2
+
+theorem S4_UAV : S4cert.U * S4cert.A * S4cert.V = S4cert.D := (Certificate.check_parts S4_check).1
+theorem S4_UUinv : S4cert.U * S4cert.Uinv = 1 := (Certificate.check_parts S4_check).2.1
+theorem S4_VVinv : S4cert.V * S4cert.Vinv = 1 := (Certificate.check_parts S4_check).2.2.1
+theorem S4_diag : IsDiagRect S4cert.D := (Certificate.check_parts S4_check).2.2.2
 
 /-- Sanity: both diagonals also satisfy the divisibility chain. -/
 theorem S3_checkSmith : S3cert.checkSmith = true := by
