@@ -119,8 +119,10 @@ def process(name, mats, out_dir, src):
            f"/-! Sparse certificate data for `{name}`: rows are lists of `(column, value)`, columns strictly",
            "increasing, values nonzero (written as `Int.ofNat k` / `Int.negSucc k`).  `T = U * A`; `d` is the diagonal\nof `D`.  No lemmas here. -/", "",
            "-- large list literals exceed the default elaboration budget",
-           "set_option maxHeartbeats 0", "",
-           f"namespace SNFCert.Data.Sparse.{name}", "",
+           "set_option maxHeartbeats 0", ""]
+    if m > 1500:   # task R9: list literals with thousands of elements need a deeper recursion limit
+        out += ["-- list literals with thousands of elements (task R9)", "set_option maxRecDepth 100000", ""]
+    out += [f"namespace SNFCert.Data.Sparse.{name}", "",
            f"/-- Rows of A. -/", f"def mA : Nat := {m}", f"/-- Columns of A. -/", f"def nA : Nat := {n}", ""]
     for nm, X in (("A", sA), ("U", sU), ("V", sV), ("Uinv", sUi), ("Vinv", sVi), ("T", T)):
         out += [f"def {nm} : List (List (Nat × Int)) :=", "  " + lean_sparse(X), ""]
