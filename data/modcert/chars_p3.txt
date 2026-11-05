@@ -1,0 +1,22 @@
+== alpha = sign (q=3)
+<lin*pi, lin> 1
+<psi1,psi1> 1
+<psi2,psi2> 1
+<psi1,psi2> 0
+deg psi1 3
+deg psi2 4
+dim M(x)Q 7
+chi_M == psi1+psi2 on all of G True
+<chi_M,chi_M> 2
+classes [(12, Fraction(-1, 1), -1, Fraction(0, 1)), (6, Fraction(1, 1), 1, Fraction(0, 1)), (6, Fraction(1, 1), 1, Fraction(0, 1)), (6, Fraction(-1, 1), -1, Fraction(0, 1)), (8, Fraction(-1, 1), 0, Fraction(-1, 1)), (8, Fraction(1, 1), 0, Fraction(1, 1)), (1, 7, 3, Fraction(4, 1)), (1, Fraction(-1, 1), 3, Fraction(-4, 1))]
+== alpha = trivial
+<lin*pi, lin> 1
+<psi1,psi1> 1
+<psi2,psi2> 2
+<psi1,psi2> 1
+deg psi1 3
+deg psi2 4
+dim M(x)Q 7
+chi_M == psi1+psi2 on all of G False
+<chi_M,chi_M> 2
+classes [(12, Fraction(-1, 1), 1, Fraction(2, 1)), (6, Fraction(1, 1), -1, Fraction(0, 1)), (6, Fraction(1, 1), -1, Fraction(0, 1)), (6, Fraction(-1, 1), -1, Fraction(0, 1)), (8, Fraction(-1, 1), 0, Fraction(1, 1)), (8, Fraction(1, 1), 0, Fraction(1, 1)), (1, 7, 3, Fraction(4, 1)), (1, Fraction(-1, 1), 3, Fraction(4, 1))]

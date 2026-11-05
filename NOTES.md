@@ -185,3 +185,11 @@ Critical reading of paper §2–§5 (arXiv v1, read directly this time), roadmap
 `SNFCert/Roadmap/` — Möbius inversion on finite posets, Weisner/paper Lemma 2.1, `mu_map` (`Mobius.lean`); abstract isomorphism
 `Coker(Thm 5.2 matrix) ≃+ BCModel 2 E` for S₃, S₄, C₂×S₃ (`Thm52Cross.lean`); explicit Ψ-induced isomorphism for S₃, n=2 (`PsiS3.lean`).
 AI-assisted; the Python checks in `scripts/r4_*.py` (Theorem 5.2 content on 17 (G,n), (4.3), Lemma 2.1/Cor 2.2) are evidence, not proofs.
+
+## Task R6 (modular-representation certificates, prototype)
+Branch `claude/zealous-faraday-yqci35`; report `docs/reports/R6_modular_certificates.md`. Python in `scripts/modcert/` (own exact
+linear algebra over F_l, MeatAxe-style search, Norton and Steinberg certificates, 31 tests), data in `data/modcert/` (20 certificate
+files, all re-verified by `python3 -m scripts.modcert.check_all`), Lean in `SNFCert/Modular/` (Certificate A / chain / reduction
+soundness, Norton's criterion proved over any field, two generated instances; one root import line). AI-assisted; the student
+should read `bn.py` (the model, validated against the Julia REPORT but not proved equal to the paper's B_n) and the `REVIEW:`
+docstrings in `SNFCert/Modular/`. New finding: B_3(F_3^2) and B_4(F_3^3) reduce mod 3 to St (x) det, not St.

@@ -1,0 +1,19 @@
+{'p': 2, 'r': 2, 'n': 2, 'N': 3, 'M': '(Z/2)^2', 'd': 2, 'divisible': True, 'U_free_summands': 1, 'U_free': True}
+{'p': 2, 'r': 2, 'n': 3, 'N': 10, 'M': '0', 'd': 0, 'divisible': True}
+{'p': 2, 'r': 2, 'n': 4, 'N': 22, 'M': '0', 'd': 0, 'divisible': True}
+{'p': 2, 'r': 3, 'n': 3, 'N': 28, 'M': '(Z/2)^8', 'd': 8, 'divisible': True, 'U_free_summands': 1, 'U_free': True}
+{'p': 2, 'r': 3, 'n': 4, 'N': 147, 'M': '0', 'd': 0, 'divisible': True}
+{'p': 2, 'r': 3, 'n': 5, 'N': 476, 'M': '0', 'd': 0, 'divisible': True}
+{'p': 2, 'r': 4, 'n': 4, 'N': 840, 'M': '(Z/2)^64', 'd': 64, 'divisible': True, 'U_free_summands': 1, 'U_free': True}
+{'p': 3, 'r': 2, 'n': 2, 'N': 24, 'M': 'Z^7', 'd': 7, 'divisible': False, 'U_free_summands': 2, 'U_free': False}
+{'p': 3, 'r': 2, 'n': 3, 'N': 128, 'M': 'Z^3', 'd': 3, 'divisible': True, 'U_free_summands': 1, 'U_free': True}
+{'p': 3, 'r': 2, 'n': 4, 'N': 438, 'M': '0', 'd': 0, 'divisible': True}
+{'p': 3, 'r': 3, 'n': 3, 'N': 1872, 'M': 'Z^66', 'd': 66, 'divisible': False, 'U_free_summands': 2, 'U_free': False}
+{'p': 5, 'r': 2, 'n': 2, 'N': 240, 'M': '(Z/5)^2 x Z^46', 'd': 48, 'divisible': False, 'U_free_summands': 8, 'U_free': False}
+{'p': 5, 'r': 2, 'n': 3, 'N': 2720, 'M': '(Z/2)^18 x Z^22', 'd': 22, 'divisible': False, 'U_free_summands': 4, 'U_free': False}
+{'p': 7, 'r': 2, 'n': 2, 'N': 1008, 'M': '(Z/14)^3 x Z^159', 'd': 162, 'divisible': False, 'U_free_summands': 21, 'U_free': False}
+{'p': 5, 'r': 2, 'n': 4, 'N': 20060, 'M': '(Z/2)^6', 'd': 0, 'divisible': True, 'secs': 2.4}
+{'p': 5, 'r': 2, 'n': 5, 'N': 118004, 'M': '0', 'd': 0, 'divisible': True, 'secs': 29.3}
+{'p': 3, 'r': 3, 'n': 4, 'N': 21528, 'M': 'Z^27', 'd': 27, 'divisible': True, 'U_free_summands': 1, 'U_free': True, 'secs': 9.9}
+{'p': 7, 'r': 2, 'n': 3, 'N': 20160, 'M': '(Z/2)^73 x (Z/4)^16 x Z^87', 'd': 87, 'divisible': False, 'U_free_summands': 12, 'U_free': False, 'secs': 179.1}
+{'p': 3, 'r': 2, 'n': 5, 'N': 1206, 'M': '0', 'd': 0, 'divisible': True, 'secs': 0.1}

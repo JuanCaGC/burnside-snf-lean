@@ -1,0 +1,11 @@
+certSt 3 2 3 3 1
+gens 3
+gen 1 1 0 1
+gen 0 1 1 0
+gen 2 0 0 1
+dim 3
+Phi
+1 0 0
+0 0 1
+2 1 2
+u 0 2 1

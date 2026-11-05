@@ -1,0 +1,9 @@
+certSt 2 2 2 2 0
+gens 2
+gen 1 1 0 1
+gen 0 1 1 0
+dim 2
+Phi
+1 0
+1 1
+u 0 1

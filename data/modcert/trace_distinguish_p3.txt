@@ -1,0 +1,5 @@
+(p,r,n,l)=(3,2,3,3) sampled 40 group elements: dets seen [1, 2]; 19 with tr_M != tr_St; tr_M == det*tr_St on every sample: True
+example (det, tr_M, tr_St): (2, 2, 1) => M is NOT isomorphic to St (traces are isomorphism invariants)
+(p,r,n,l)=(3,3,4,3) sampled 40 group elements: dets seen [1, 2]; 8 with tr_M != tr_St; tr_M == det*tr_St on every sample: True
+example (det, tr_M, tr_St): (2, 1, 2) => M is NOT isomorphic to St (traces are isomorphism invariants)
+(p,r,n,l)=(2,3,3,2) sampled 40 group elements: dets seen [1]; 0 with tr_M != tr_St; tr_M == det*tr_St on every sample: True

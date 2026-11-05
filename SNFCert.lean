@@ -31,3 +31,4 @@ import SNFCert.Roadmap.Mobius
 import SNFCert.Roadmap.Thm52Cross
 import SNFCert.Roadmap.PresentedIso
 import SNFCert.Roadmap.PsiS3
+import SNFCert.Modular.All
