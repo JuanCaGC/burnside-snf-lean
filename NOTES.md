@@ -220,3 +220,6 @@ Library split in `lakefile.toml`, `TRUST.md`, `scripts/ci.sh`, `scripts/check_la
 New `SNFCert/Cert/{Parse,Lemmas,Cmd}.lean` (not imported by the root): `#snf_cert "certs/x.txt" [block "S_4"] [dense] as name` reads a certificate text file at elaboration time and adds
 `Nonempty (Coker A ≃+ (Fin f → ℤ) × Π ℤ/Tᵢ)` with `A` from the file, proved by the kernel (sparse checker by default; `dense` = legacy checker). S₆ in 27 s / 2 GB; dense design stops at S₄ (92 s, 9.7 GB). Negative tests: `Cert/TestNegative.lean`.
 AI-written (statements in `Lemmas.lean` and the command's `REVIEW:` docstring need the student's read).
+## Task L3/L4 (library spikes S3 + S4)
+Branch `claude/adoring-goodall-3xpeqz`; report `docs/reports/L3L4_generic_bc.md`; code in `SNFCert/Lib/` (`GroupTab`, `BCGeneric`, `Examples`, `GroupTabTests`, `Data/BCModelC3`; not imported by the root).
+Cayley-table input with decidable `IsGroupTab` (practical to |G| = 48; 120 runs out of memory) and a generic `bc_of_check`; `BC₂(S₃)` and `BC₂(C₃)` re-derived with no per-group proof file. No existing statement changed.
