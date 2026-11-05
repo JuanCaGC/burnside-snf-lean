@@ -456,4 +456,54 @@ theorem fwd_one (s : ASym) {b : S3 → Circle} (hs : s.β = b ::ₘ 0) :
     rw [← β_eq, hs]; simp
   exact map_eq_single ch _ h
 
+
+/-! ## The relation vectors, compared with the rows of the model's matrix -/
+
+/-- The relation matrix of `BCModel 2 s3E` (the exported data, checked in `BC2S3` to be `relMatrix 26 11 S3rows`). -/
+abbrev A : Matrix (Fin 26) (Fin 11) ℤ := toMat 26 11 Data.BCModelS3.A
+
+theorem A_eq : A = relMatrix 26 11 BC.S3rows := BC.S3bc_A
+
+/-- `v` is a row of the model's matrix. -/
+abbrev Arow (i : Fin 26) : Fin 11 → ℤ := fun j => A i j
+
+abbrev inRows (v : Fin 11 → ℤ) : Prop := ∃ i : Fin 26, Arow i = v
+
+abbrev hasCol (m : Multiset (Fin 5)) : Prop := ∃ j, mm j = m
+
+/-- (V): `(H,Y,β)` with `β = {c, c'}`, `c + c' = 0`. -/
+abbrev okV (c c' : Fin 5) : Prop := hasCol {c, c'} ∧ ∀ x : S3, (val c x + val c' x) % 6 = 0
+def vV (c c' : Fin 5) : Fin 11 → ℤ := e (ix {c, c'})
+
+/-- (4.1): `({c,c}) - ({c})`. -/
+abbrev okE (c : Fin 5) : Prop := hasCol {c, c} ∧ hasCol {c}
+def vE (c : Fin 5) : Fin 11 → ℤ := e (ix {c, c}) - e (ix {c})
+
+/-- (4.2) with `Θ₂ = 0`: `{c1,c2} - {c1-c2, c2} - {c1, c2-c1}`. -/
+abbrev okB (c1 c2 : Fin 5) : Prop :=
+  hasCol {c1, c2} ∧ c1 ≠ c2 ∧ csubOK c1 c2 (csub c1 c2) ∧ csubOK c2 c1 (csub c2 c1) ∧
+    hasCol {csub c1 c2, c2} ∧ hasCol {c1, csub c2 c1}
+def vB (c1 c2 : Fin 5) : Fin 11 → ℤ :=
+  e (ix {c1, c2}) - e (ix {csub c1 c2, c2}) - e (ix {c1, csub c2 c1})
+
+/-- (C): `s - s^g`. -/
+abbrev okC (j : Fin 11) (g : S3) : Prop := hasCol ((mm j).map (cact g))
+def vC (j : Fin 11) (g : S3) : Fin 11 → ℤ := e j - e (ix ((mm j).map (cact g)))
+
+theorem inRows_V : ∀ c c' : Fin 5, okV c c' → inRows (vV c c') := by decide +kernel
+theorem inRows_E : ∀ c : Fin 5, okE c → inRows (vE c) := by decide +kernel
+theorem inRows_B : ∀ c1 c2 : Fin 5, okB c1 c2 → inRows (vB c1 c2) := by decide +kernel
+theorem inRows_C : ∀ (j : Fin 11) (g : S3), okC j g → vC j g = 0 ∨ inRows (vC j g) := by decide +kernel
+
+/-- Every row of the model's matrix is a (V), (4.1), (4.2) or (C) vector. -/
+abbrev kindV (i : Fin 26) : Prop := ∃ c c', okV c c' ∧ Arow i = vV c c'
+abbrev kindE (i : Fin 26) : Prop := ∃ c, okE c ∧ Arow i = vE c
+abbrev kindB (i : Fin 26) : Prop := ∃ c1 c2, okB c1 c2 ∧ Arow i = vB c1 c2
+abbrev kindC (i : Fin 26) : Prop := ∃ (j : Fin 11) (g : S3), okC j g ∧ Arow i = vC j g
+
+set_option synthInstance.maxSize 4096 in
+set_option synthInstance.maxHeartbeats 400000 in
+/-- Every row of the model's matrix is a (V), (4.1), (4.2) or (C) vector. -/
+theorem rows_cases : ∀ i : Fin 26, kindV i ∨ kindE i ∨ kindB i ∨ kindC i := by decide +kernel
+
 end SNFCert.Roadmap.BridgeS3
