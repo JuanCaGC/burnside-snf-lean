@@ -48,7 +48,7 @@ globs = [
   "SNFCert.BC.GroupsS4C2S3", "SNFCert.BC.Export", "SNFCert.BC.Tests", "SNFCert.BC.Clean",
   "SNFCert.BC.Declarative", "SNFCert.BC.SideCondition", "SNFCert.BC.SymbolFacts",
   "SNFCert.BC.RowAgree", "SNFCert.BC.Stage", "SNFCert.BC.StageGen",
-  "SNFCert.BC.Fast", "SNFCert.BC.StageGenF",   # fast kernel definitions + generator (task R9)
+  "SNFCert.BC.Fast",   # fast kernel definitions (task R9)
   "SNFCert.Lib.GroupTab", "SNFCert.Lib.BCGeneric", "SNFCert.Lib.BCCert", "SNFCert.Lib.BCAuto",   # group-table input + generic bc_of_check (task L3/L4)
 ]
 
@@ -73,7 +73,7 @@ globs = [
 [[lean_lib]]
 name = "SNFCertResearch"
 roots = ["SNFCert.Modular.All"]
-globs = ["SNFCert.Modular.+", "SNFCert.Spike.+", "SNFCert.Toy", "SNFCert.BC.Dump"]
+globs = ["SNFCert.Modular.+", "SNFCert.Spike.+", "SNFCert.Toy", "SNFCert.BC.Dump", "SNFCert.BC.StageGenF"]
 
 # Audit gates: `#print axioms`, negative tests, the C8 audit.  Import everything; nothing imports them.
 [[lean_lib]]
