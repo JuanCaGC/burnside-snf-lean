@@ -476,3 +476,34 @@ def rho_of_class_factory(p, l):
     def f(c):
         return Q.rho(c["rep"])
     return f, Q.d
+
+
+# ------------------------------------------------------------------ (A) vs (B): reduction mod p of the ordinary character
+def crosscheck(p, l):
+    """Brauer character of the F_p-composition factors of M (x) F_p (computed from eigenvalues of M (x) F_p, part B) versus the restriction
+    to the p-regular classes of the ordinary character chi_M (part A, computed from M (x) F_l):
+        sum_{a>=1} n_{a,b} Br(L(a,b))  ==  chi_M |_{p-regular}        (exactly, in Z[zeta_{p^2-1}], class by class)
+    The factors L(0,b) (1-dimensional) are the p-torsion of M (M (x) F_p = (M/tors) (x) F_p + tors (x) F_p); their number is
+    reported and must equal dim_{F_p}(M (x) F_p) - rank."""
+    f, d = rho_of_class_factory(p, p)
+    sol = decompose_brauer(p, f, d)
+    G, rank, vals = class_values_ordinary(p, l)
+    N = G.N
+    ok = True
+    for ci, c in enumerate(G.classes):
+        if c["kind"] == "b":
+            continue
+        lhs = Cyc(N)
+        for (a, b), n in sol.items():
+            if a == 0:
+                continue
+            m = simple_eigs(G, a, b, c)
+            for k, mult in enumerate(m):
+                if mult:
+                    lhs = lhs + Cyc.zeta(N, k, mult * n)
+        rhs = Cyc.zeta(N, 0, vals[ci])
+        diff = lhs + rhs.scale(-1)
+        if any(x != 0 for x in diff.norm()):
+            ok = False
+    n_one_dim = sum(n for (a, b), n in sol.items() if a == 0)
+    return dict(ok=ok, mod_p_dim=d, rank=rank, one_dim_factors=sorted((b, n) for (a, b), n in sol.items() if a == 0), n_one_dim=n_one_dim)

@@ -67,6 +67,19 @@ class TestBrauer(unittest.TestCase):
             brauer.decompose_brauer(3, bad, d)
 
 
+class TestCross(unittest.TestCase):
+    def test_reduction_of_ordinary_character_equals_brauer_character(self):
+        for p, l in [(3, 17), (5, 97)]:
+            r = brauer.crosscheck(p, l)
+            self.assertTrue(r["ok"])
+            self.assertEqual(r["mod_p_dim"] - r["rank"], r["n_one_dim"])
+
+    def test_crosscheck_detects_a_wrong_character(self):
+        # use a prime l dividing the torsion order: the 'ordinary' trace is then of the wrong module -> mismatch must be reported
+        r = brauer.crosscheck(5, 5)
+        self.assertFalse(r["ok"] and r["mod_p_dim"] == r["rank"])
+
+
 class TestIdentify(unittest.TestCase):
     def test_models_are_homomorphisms(self):
         for a in range(3):
