@@ -360,4 +360,14 @@ def PresentedGroup.equivOfMemIff (n : ℕ) {l l' : List SparseRow} (h : ∀ r, r
   (Submodule.quotEquivOfEq _ _
     ((rowSpan_relMatrix n l).trans ((rowLattice_congr h).trans (rowSpan_relMatrix n l').symm))).toAddEquiv
 
+/-- **From the staged row list to `BCModel`.**  If `rowsL` has the same members as `relationRows` and `N` is the number of symbols,
+then `BCModel n E ≃+ T` follows from `PresentedGroup rowsL.length N rowsL ≃+ T` (the group presented by the staged list). -/
+theorem BCModel.nonempty_equiv_of_mem_iff (n : ℕ) {G : Type} [Group G] [DecidableEq G] (E : GroupEnum G)
+    {rowsL : List SparseRow} {N : ℕ} (hN : (E.tab.symbols n).length = N)
+    (h : ∀ x, x ∈ rowsL ↔ x ∈ E.tab.relationRows n) (T : Type) [AddCommGroup T]
+    (e : Nonempty (PresentedGroup rowsL.length N rowsL ≃+ T)) : Nonempty (BCModel n E ≃+ T) := by
+  subst hN
+  obtain ⟨e⟩ := e
+  exact ⟨(PresentedGroup.equivOfMemIff _ (fun r => (h r).symm)).trans e⟩
+
 end SNFCert.BC

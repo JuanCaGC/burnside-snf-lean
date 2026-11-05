@@ -96,8 +96,9 @@ def gen (grp : String) (n : ℕ) (enumName groupImport : String) (T : GTab) (dir
     masks := masks ++ [mk]; outs := outs ++ [ot]; normsG := normsG ++ [ns]
   let rowsList := rowsAll.toList
   let ptrs : List (List ℕ) := normsG.map fun ns => ns.map fun r => seen.getD r 0
-  unless rowsList.length == (T.relationRows n).length do throw (IO.userError "internal: row count differs from relationRows")
-  unless rowsList == T.relationRows n do throw (IO.userError "internal: rows differ from relationRows")
+  -- the reference `relationRows` is quadratic in the interpreter: only compared for small groups (sanity, not trusted)
+  if T.size ≤ 24 then
+    unless rowsList == T.relationRows n do throw (IO.userError "internal: rows differ from relationRows")
   -- plan of the parts
   let rounds : List (ℕ × List GTab.GSub × List GTab.GSub) := [(1, S0, S1), (2, S1, S2), (3, S2, S3)]
   let subEntries : List (ℕ × ℕ) := rounds.flatMap fun (r, prev, _) => (List.range prev.length).map fun i => (r, i)
@@ -276,11 +277,14 @@ def gen (grp : String) (n : ℕ) (enumName groupImport : String) (T : GTab) (dir
   IO.eprintln s!"[gen] {grp} n={n}: |G|={T.size} subgroups={subs.length} abelian={abs.length} symbols={k} raw chunk rows={(chunks.map List.length).sum} rows={rowsList.length} parts={parts.length}"
 
 def main (args : List String) : IO UInt32 := do
-  let grp := args.getD 0 "C2xS3"
+  let grp0 := args.getD 0 "C2xS3"
   let n := (args.getD 1 "2").toNat!
   let dir := args.getD 2 "."
-  let old := args.getD 3 "" == "old"
-  match grp with
+  -- a group name with suffix `old` (e.g. `S4old`) emits the original statements, for A/B timing on the same literals
+  let old := grp0.endsWith "old" || args.getD 3 "" == "old"
+  let grp := grp0
+  let base := if grp0.endsWith "old" then grp0.dropEnd 3 |>.toString else grp0
+  match base with
   | "C2xS3" => gen grp n "c2s3E" "SNFCert.BC.GroupsS4C2S3" c2s3E.tab dir old
   | "S4" => gen grp n "s4E" "SNFCert.BC.GroupsS4C2S3" s4E.tab dir old
   | "A5" => gen grp n "a5E" "SNFCert.BC.GroupA5" a5E.tab dir old
