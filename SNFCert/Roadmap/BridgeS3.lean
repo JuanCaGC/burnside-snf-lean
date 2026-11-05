@@ -23,6 +23,9 @@ namespace SNFCert.Roadmap.BridgeS3
 
 abbrev S3 := Equiv.Perm (Fin 3)
 
+/-- Abstract symbols of `SC₂(S₃)` (R7). -/
+abbrev ASym := SNFCert.Roadmap.Thm52.Sym S3 2
+
 /-- Index of a group element in the model's enumeration `s3els` of `Perm (Fin 3)`. -/
 def idx (g : S3) : ℕ := BC.s3els.idxOf g
 
@@ -156,5 +159,193 @@ theorem ch_gen : ∀ (c : Fin 5) (x : S3), x ∈ Hk (cH c) → ch c x = 1 → x 
 theorem ch_inj : Function.Injective ch := by
   have : ∀ c c' : Fin 5, (∀ x : S3, val c x % 6 = val c' x % 6) → c = c' := by decide +kernel
   exact fun c c' h => this c c' ((lift_eq_iff _ _).1 h)
+
+
+/-! ## The 11 symbols -/
+
+/-- **REVIEW:** the multisets `β` of the 11 columns of `BCModel 2 s3E` (order of `(s3E.tab.symbols 2)`), as
+lists of the 5 characters above. -/
+def mmL : Fin 11 → List (Fin 5) :=
+  ![[0], [0, 0], [1], [1, 1], [2], [3], [2, 2], [2, 3], [3, 3], [4], [4, 4]]
+
+def mm (j : Fin 11) : Multiset (Fin 5) := (mmL j : Multiset (Fin 5))
+
+/-- The subgroup `H` of column `j` (index into `Hidx`). -/
+def hh : Fin 11 → Fin 4 := ![0, 0, 1, 1, 2, 2, 2, 2, 2, 3, 3]
+
+theorem mm_hh : ∀ j : Fin 11, ∀ c ∈ mmL j, cH c = hh j := by decide +kernel
+theorem mmL_card : ∀ j : Fin 11, 1 ≤ (mmL j).length ∧ (mmL j).length ≤ 2 := by decide +kernel
+theorem mm_inj : ∀ j j' : Fin 11, mm j = mm j' → j = j' := by decide +kernel
+
+theorem mm_hh' (j : Fin 11) (c : Fin 5) (hc : c ∈ mm j) : cH c = hh j := mm_hh j c hc
+
+theorem card_mm (j : Fin 11) : 1 ≤ Multiset.card (mm j) ∧ Multiset.card (mm j) ≤ 2 := mmL_card j
+
+/-- **REVIEW:** the abstract symbol `(H, Y, β)` of column `j`: `H = Hk (hh j)`, `Y = H` and `β = ch` of the
+model's characters.  (For `S₃` the side condition `H ≤ Y ≤ Z(H)` forces `Y = H`, see `sym_eq_phi`.) -/
+noncomputable def φ (j : Fin 11) : ASym where
+  H := Hk (hh j)
+  Y := Hk (hh j)
+  hHY := le_rfl
+  hY := fun y hy => Subgroup.mem_centralizer_iff.2 fun x hx => Hk_comm _ x y hx hy
+  β := (mm j).map ch
+  isChr := fun b hb => by
+    obtain ⟨c, hc, rfl⟩ := Multiset.mem_map.1 hb
+    rw [← mm_hh' j c hc]; exact isChr_ch c
+  ne_one := fun b hb => by
+    obtain ⟨c, _, rfl⟩ := Multiset.mem_map.1 hb
+    exact ch_ne_one c
+  card_pos := by rw [Multiset.card_map]; exact (card_mm j).1
+  card_le := by rw [Multiset.card_map]; exact (card_mm j).2
+  gen := fun x hx h => by
+    obtain ⟨c, hc⟩ := Multiset.card_pos_iff_exists_mem.1 (Nat.lt_of_succ_le (card_mm j).1)
+    refine ch_gen c x ?_ (h _ (Multiset.mem_map_of_mem _ hc))
+    rw [mm_hh' j c hc]; exact hx
+
+theorem φ_β (j : Fin 11) : (φ j).β = (mm j).map ch := rfl
+theorem φ_H (j : Fin 11) : (φ j).H = Hk (hh j) := rfl
+
+theorem φ_inj : Function.Injective φ := by
+  intro j j' h
+  have h1 := congrArg Thm52.Sym.β h
+  exact mm_inj j j' (Multiset.map_injective ch_inj h1)
+
+/-! ### Completeness: every abstract symbol of `S₃` (for `n = 2`) is some `φ j` -/
+
+theorem Hk_pow_mem {h : Fin 4} {x : S3} (hx : x ∈ Hk h) (n : ℕ) : x ^ n ∈ Hk h := Subgroup.pow_mem _ hx n
+
+/-- Every subgroup `H ≠ 1` of `S₃` with `H ≤ Z(H)` is one of the four `Hk h`. -/
+theorem H_cases (H : Subgroup S3) (hcomm : ∀ x ∈ H, ∀ y ∈ H, x * y = y * x) (hne : H ≠ ⊥) :
+    ∃ h, H = Hk h := by
+  obtain ⟨⟨x, hx⟩, hx1⟩ := (Subgroup.ne_bot_iff_exists_ne_one.1 hne)
+  have key : ∀ x : S3, x ≠ 1 → ∃ h : Fin 4, idx x ∈ Hidx h ∧ (∀ y : S3, x * y = y * x → idx y ∈ Hidx h) ∧
+      ∀ y : S3, idx y ∈ Hidx h → ∃ n : Fin 3, y = x ^ (n : ℕ) := by decide +kernel
+  obtain ⟨h, h1, h2, h3⟩ := key x (fun e => hx1 (Subtype.ext e))
+  refine ⟨h, le_antisymm (fun y hy => h2 y (hcomm x hx y hy) ) ?_⟩
+  intro y hy
+  obtain ⟨n, rfl⟩ := h3 y hy
+  exact H.pow_mem hx n
+
+
+/-! #### Characters of the four subgroups are exactly the model's characters -/
+
+/-- A generator of `Hk h` and its order (`C₂` or `C₃`). -/
+def gh : Fin 4 → S3 := ![Equiv.swap 1 2, Equiv.swap 0 1, finRotate 3, Equiv.swap 0 2]
+def ordh : Fin 4 → ℕ := ![2, 2, 3, 2]
+
+theorem gh_mem : ∀ h : Fin 4, gh h ∈ Hk h := by
+  have : ∀ h : Fin 4, idx (gh h) ∈ Hidx h := by decide +kernel
+  exact this
+
+theorem gh_pow_ord : ∀ h : Fin 4, gh h ^ ordh h = 1 := by decide +kernel
+
+theorem ordh_dvd : ∀ h : Fin 4, ordh h ∣ 6 := by decide
+
+theorem Hk_pow : ∀ (h : Fin 4) (x : S3), x ∈ Hk h → ∃ n : Fin 3, n.val < ordh h ∧ x = gh h ^ n.val := by
+  have : ∀ (h : Fin 4) (x : S3), idx x ∈ Hidx h → ∃ n : Fin 3, n.val < ordh h ∧ x = gh h ^ n.val := by
+    decide +kernel
+  exact this
+
+theorem key_k : ∀ (h : Fin 4) (k : Fin 6), (k.val * ordh h) % 6 = 0 → k.val ≠ 0 →
+    ∃ c, cH c = h ∧ ∀ n : Fin 3, n.val < ordh h → val c (gh h ^ n.val) % 6 = (k.val * n.val) % 6 := by
+  decide +kernel
+
+theorem _root_.SNFCert.Roadmap.Thm52.IsChr.pow_apply {H : Subgroup S3} {b : S3 → Circle} (hb : IsChr H b) {x : S3} (hx : x ∈ H) (n : ℕ) :
+    b (x ^ n) = b x ^ n := by
+  induction n with
+  | zero => simp [hb.map_one']
+  | succ n ih => rw [pow_succ, hb.2 _ (H.pow_mem hx n) _ hx, ih, pow_succ]
+
+/-- Every nontrivial character of `Hk h` (R7's sense) is one of the model's characters. -/
+theorem chr_cases (h : Fin 4) (b : S3 → Circle) (hb : IsChr (Hk h) b) (hne : b ≠ 1) :
+    ∃ c, cH c = h ∧ b = ch c := by
+  have hg : gh h ∈ Hk h := gh_mem h
+  have hz : b (gh h) ^ ordh h = 1 := by rw [← hb.pow_apply hg, gh_pow_ord, hb.map_one']
+  have hz6 : b (gh h) ^ 6 = 1 := by
+    obtain ⟨m, hm⟩ := ordh_dvd h
+    rw [hm, pow_mul, hz, one_pow]
+  obtain ⟨k, hk6, hk⟩ : ∃ k < 6, ζ ^ k = b (gh h) := by
+    obtain ⟨i, hi, hi'⟩ := ζ_prim.eq_pow_of_pow_eq_one (ξ := ((b (gh h) : Circle) : ℂ))
+      (by simpa using congrArg (fun w : Circle => (w : ℂ)) hz6)
+    exact ⟨i, hi, Circle.coe_injective (by simpa using hi')⟩
+  have hkord : (k * ordh h) % 6 = 0 := by
+    rw [← ζ_pow_eq_one_iff, pow_mul, hk, hz]
+  have hk0 : k ≠ 0 := by
+    rintro rfl
+    apply hne
+    funext x
+    by_cases hx : x ∈ Hk h
+    · obtain ⟨n, -, rfl⟩ := Hk_pow h x hx
+      rw [hb.pow_apply hg, ← hk]; simp
+    · exact hb.1 x hx
+  obtain ⟨c, hc, hv⟩ := key_k h ⟨k, hk6⟩ hkord hk0
+  refine ⟨c, hc, funext fun x => ?_⟩
+  by_cases hx : x ∈ Hk h
+  · obtain ⟨n, hn, rfl⟩ := Hk_pow h x hx
+    rw [hb.pow_apply hg, ← hk, ch_apply, ← pow_mul, ζ_pow_eq_iff]
+    exact (hv n hn).symm
+  · rw [hb.1 x hx, ch_apply, val_off c x (by rwa [hc]), pow_zero]
+
+theorem exists_map_of_forall (h : Fin 4) (β : Multiset (S3 → Circle))
+    (hβ : ∀ b ∈ β, ∃ c, cH c = h ∧ b = ch c) : ∃ m : Multiset (Fin 5), β = m.map ch ∧ ∀ c ∈ m, cH c = h := by
+  induction β using Multiset.induction_on with
+  | empty => exact ⟨0, rfl, by simp⟩
+  | cons b β ih =>
+    obtain ⟨c, hc, rfl⟩ := hβ b (Multiset.mem_cons_self _ _)
+    obtain ⟨m, hm, hmc⟩ := ih (fun b hb => hβ b (Multiset.mem_cons_of_mem hb))
+    refine ⟨c ::ₘ m, by simp [hm], ?_⟩
+    intro c' hc'
+    rcases Multiset.mem_cons.1 hc' with rfl | h'
+    · exact hc
+    · exact hmc c' h'
+
+theorem exists_col : (∀ a : Fin 5, ∃ j, mm j = {a} ∧ hh j = cH a) ∧
+    (∀ a b : Fin 5, cH a = cH b → ∃ j, mm j = {a, b} ∧ hh j = cH a) := by
+  decide +kernel
+
+/-- **Completeness.**  Every abstract symbol of `S₃` at `n = 2` is the symbol of one of the 11 model columns. -/
+theorem sym_eq_phi (s : ASym) : ∃ j, φ j = s := by
+  have hcomm : ∀ x ∈ s.H, ∀ y ∈ s.H, x * y = y * x := fun x hx y hy =>
+    Subgroup.mem_centralizer_iff.1 (s.hY (s.hHY hy)) x hx
+  have hbot : s.H ≠ ⊥ := by
+    intro hH
+    obtain ⟨b, hb⟩ := Multiset.card_pos_iff_exists_mem.1 s.card_pos
+    obtain ⟨x, hx⟩ := Function.ne_iff.1 (s.ne_one b hb)
+    by_cases hxH : x ∈ s.H
+    · rw [hH, Subgroup.mem_bot] at hxH
+      exact hx (by rw [hxH]; exact (s.isChr b hb).map_one')
+    · exact hx ((s.isChr b hb).1 x hxH)
+  obtain ⟨h, hH⟩ := H_cases s.H hcomm hbot
+  have hY : s.Y = s.H := by
+    refine le_antisymm (fun y hy => ?_) s.hHY
+    rw [hH]
+    refine cent_le h y fun x hx => ?_
+    rw [← hH] at hx
+    exact (Subgroup.mem_centralizer_iff.1 (s.hY hy) x hx)
+  have hβ : ∀ b ∈ s.β, ∃ c, cH c = h ∧ b = ch c := fun b hb =>
+    chr_cases h b (hH ▸ s.isChr b hb) (s.ne_one b hb)
+  obtain ⟨m, hm, hmc⟩ := exists_map_of_forall h s.β hβ
+  have hcard : Multiset.card m = 1 ∨ Multiset.card m = 2 := by
+    have h1 := s.card_pos; have h2 := s.card_le
+    rw [hm, Multiset.card_map] at h1 h2; omega
+  obtain ⟨j, hj, hjh⟩ : ∃ j, mm j = m ∧ hh j = h := by
+    rcases hcard with h1 | h2
+    · obtain ⟨a, rfl⟩ := Multiset.card_eq_one.1 h1
+      obtain ⟨j, hj, hjh⟩ := exists_col.1 a
+      exact ⟨j, hj, hjh.trans (hmc a (Multiset.mem_singleton_self a))⟩
+    · obtain ⟨a, b, rfl⟩ := Multiset.card_eq_two.1 h2
+      have ha := hmc a (by simp)
+      have hb := hmc b (by simp)
+      obtain ⟨j, hj, hjh⟩ := exists_col.2 a b (ha.trans hb.symm)
+      exact ⟨j, hj, hjh.trans ha⟩
+  refine ⟨j, Thm52.Sym.ext ?_ ?_ ?_⟩
+  · rw [φ_H, hjh, hH]
+  · rw [show (φ j).Y = Hk (hh j) from rfl, hjh, hY, hH]
+  · rw [φ_β, hj, hm]
+
+theorem φ_surj : Function.Surjective φ := sym_eq_phi
+
+/-- **The dictionary.**  Columns of the model `≃` abstract symbols of `S₃` at `n = 2`. -/
+noncomputable def φeq : Fin 11 ≃ ASym := Equiv.ofBijective φ ⟨φ_inj, φ_surj⟩
 
 end SNFCert.Roadmap.BridgeS3
