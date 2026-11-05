@@ -116,6 +116,7 @@ Critical path with enough cores ≈ Base 45 → SubLits 40 → SubP ≈ 25 → S
 * **Built green, in exactly this committed form** (`python3 scripts/stage_times.py`, every module `rc=0`): `StageF/A5/*` (26 modules; `docs/reports/R9_data/a5_final_rebuild_under_swap_times.tsv` — only the
   modules that were not yet up to date were recompiled in that run, and the machine had 20–40 GB of swap in use, so its times are meaningless; the clean numbers are the first-version ones in §3.3),
   `StageF/S4/*` (21 modules), `StageF/C2xS3/*` (17 modules), then `lake build SNFCert.BC.BC2A5` → `'SNFCert.BC.BC2_A5' depends on axioms: [propext, Classical.choice, Quot.sound]`, `Build completed successfully`.
+* After merging current `master` (only `SNFCert.lean` conflicted; both import blocks kept) `lake build SNFCert.BC.BC2A5` was re-run: green. The rest of the merged project (`Modular`, `Cert`, `Lib`, …) was not rebuilt by me.
 * Not built after the last edit: the root `SNFCert.lean` / `SNFCert/Axioms.lean` additions (import lines and `#print axioms` lines for `StageF.*.rows_mem`, `closureB_eq`, … — each theorem is part of a module that built green, but the audit file itself was not elaborated).
 
 ## 5. What I did not do / could not verify
