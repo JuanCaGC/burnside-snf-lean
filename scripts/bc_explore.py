@@ -41,22 +41,23 @@ def has_free(r):
 
 
 def analyse(rows, meta):
-    """per group: cd lower bound, cd_Q lower bound, whether the vanishing is 'observed' (>= 2 consecutive zeros
-    after the last non-zero n, all computed), and the first n not reached"""
+    """per group: cd / cd_Q lower bounds and completeness flags.
+    maxn   = largest m such that BC_1..BC_m are all computed;
+    cd     = largest n <= maxn with BC_n != 0;      complete = cd+1 <= maxn  (one computed zero after the last non-zero)
+    strict = cd+2 <= maxn                            (two computed zeros after it)
+    cdq    = largest n <= maxn with free rank > 0;   cdq_complete = cdq+1 <= maxn"""
     out = {}
     for g, byn in rows.items():
-        ns = sorted(byn)
-        ok = [n for n in ns if byn[n]["status"] == "ok"]
-        nz = [n for n in ok if nonzero(byn[n])]
-        fr = [n for n in ok if has_free(byn[n])]
+        maxn = 0
+        while (maxn + 1) in byn and byn[maxn + 1]["status"] == "ok":
+            maxn += 1
+        nz = [n for n in range(1, maxn + 1) if nonzero(byn[n])]
+        fr = [n for n in range(1, maxn + 1) if has_free(byn[n])]
         cd = max(nz) if nz else 0
         cdq = max(fr) if fr else 0
-        notr = [n for n in ns if byn[n]["status"] != "ok"]
-        # complete: no gaps up to the largest computed n, and at least two zeros after cd
-        last_ok = max(ok) if ok else 0
-        complete = not notr and last_ok >= cd + 2
-        out[g] = dict(cd=cd, cdq=cdq, complete=complete, first_missing=min(notr) if notr else None,
-                      maxn=last_ok)
+        notr = [n for n in sorted(byn) if byn[n]["status"] != "ok"]
+        out[g] = dict(cd=cd, cdq=cdq, complete=cd + 1 <= maxn, strict=cd + 2 <= maxn, cdq_complete=cdq + 1 <= maxn,
+                      first_missing=min(notr) if notr else None, maxn=maxn)
     return out
 
 
@@ -65,13 +66,29 @@ def fmt(x):
 
 
 def section_cd(rows, meta, A):
-    print("\n## cd(G) and cd_Q(G): lower bounds from the table (exact when `complete`)\n")
-    print("`cd` = largest n with BC_n(G) != 0 among the computed n; it equals cd(G) if BC_m = 0 for all m > n "
-          "(we only checked two consecutive further n, so this is a COMPUTED lower bound, not a proof).\n")
+    print("\n## cd(G) and cd_Q(G): lower bounds from the table\n")
+    print("`cd` = largest n with BC_n(G) != 0 among the computed n (all of 1..maxn computed).  It equals cd(G) iff BC_m = 0 for all m > n; "
+          "the table can only show one or two further zeros, so cd is a COMPUTED lower bound that is exact if BC_n never 'comes back'.\n")
     cnt = Counter()
     for g, a in A.items():
-        cnt[(a["complete"])] += 1
-    print(f"groups in the table: {len(A)}; with a complete (>=2 zeros after the last nonzero) computation: {cnt[True]}\n")
+        cnt["groups"] += 1
+        cnt["complete (>=1 zero after last nonzero)"] += a["complete"]
+        cnt["strict (>=2 zeros)"] += a["strict"]
+        cnt["cdQ-complete"] += a["cdq_complete"]
+    for k, v in cnt.items():
+        print(f"- {k}: {v}")
+    # monotonicity of 'BC_n = 0': does a zero BC_n ever come back to non-zero for a larger computed n?
+    comeback, comeback_q = [], []
+    for g, byn in rows.items():
+        ok = [n for n in sorted(byn) if byn[n]["status"] == "ok"]
+        z = [n for n in ok if not nonzero(byn[n])]
+        if z and any(nonzero(byn[n]) for n in ok if n > min(z)):
+            comeback.append(g)
+        zq = [n for n in ok if not has_free(byn[n])]
+        if zq and any(has_free(byn[n]) for n in ok if n > min(zq)):
+            comeback_q.append(g)
+    print(f"- groups where some BC_n = 0 but BC_n' != 0 for a larger computed n': {comeback or 'none'}")
+    print(f"- groups where the free rank of BC_n is 0 but positive for a larger computed n': {comeback_q or 'none'}\n")
 
 
 def maxab(meta, g):
@@ -87,6 +104,7 @@ def section_conj42(rows, meta, A):
           "student's notes), |H| = the SMALLEST order of a maximal abelian subgroup (the reading 'for every maximal H'), "
           "and the SECOND-largest.\n")
     comp = {g: a for g, a in A.items() if a["complete"]}
+    compq = {g: a for g, a in A.items() if a["cdq_complete"]}
     reads = {
         "largest (a(G))": lambda g: maxab(meta, g)[0],
         "smallest maximal abelian": lambda g: min(maxab(meta, g)[1]),
@@ -96,16 +114,19 @@ def section_conj42(rows, meta, A):
         "cd <= ceil(log2|H|)": lambda a, h: a["cd"] <= math.ceil(math.log2(h) - 1e-12),
         "cd <= floor(log2|H|)+1": lambda a, h: a["cd"] <= math.floor(math.log2(h) + 1e-12) + 1,
         "cd <= log2|H| + 1": lambda a, h: a["cd"] <= math.log2(h) + 1 + 1e-12,
+        "cd <= floor(log2(|H|+1))  [guess]": lambda a, h: a["cd"] <= math.floor(math.log2(h + 1) + 1e-12),
         "cdQ <= log3|H|+1  (literal)": lambda a, h: a["cdq"] <= math.log(h, 3) + 1 + 1e-12,
         "cdQ <= ceil(log3|H|)+1": lambda a, h: a["cdq"] <= math.ceil(math.log(h, 3) - 1e-12) + 1,
         "cdQ <= floor(log3|H|)+1": lambda a, h: a["cdq"] <= math.floor(math.log(h, 3) + 1e-12) + 1,
     }
-    print(f"Evaluated on the {len(comp)} groups with complete data:\n")
+    print(f"Integral bounds evaluated on the {len(comp)} groups whose cd is bracketed (one computed zero after the last nonzero n); "
+          f"rational bounds on the {len(compq)} groups with cd_Q bracketed.\n")
     print("| reading of H | bound | groups violating | #violations |")
     print("|---|---|---|---|")
     for rn, rf in reads.items():
         for bn, bf in bounds.items():
-            bad = [g for g, a in comp.items() if not bf(a, rf(g))]
+            pool = compq if bn.startswith("cdQ") else comp
+            bad = [g for g, a in pool.items() if not bf(a, rf(g))]
             short = ", ".join(sorted(bad, key=lambda s: (meta[s]["order"].zfill(5), s))[:14]) + (" ..." if len(bad) > 14 else "")
             print(f"| {rn} | {bn} | {short or '-'} | {len(bad)} |")
     # smallest violating examples for the literal reading
@@ -126,14 +147,33 @@ def section_conj42(rows, meta, A):
             allv["cd > log2 a (literal integral)"].append((g, h, a["cd"]))
         if a["cd"] > math.ceil(math.log2(h) - 1e-12):
             allv["cd > ceil(log2 a)"].append((g, h, a["cd"]))
+        if a["cd"] > math.floor(math.log2(h + 1) + 1e-12):
+            allv["cd > floor(log2(a+1))"].append((g, h, a["cd"]))
         if a["cdq"] > math.log(h, 3) + 1 + 1e-12:
             allv["cdQ > log3 a + 1 (literal rational)"].append((g, h, a["cdq"]))
     print("\nGenuine counterexamples from LOWER bounds, over ALL groups in the table (complete or not):\n")
-    for k in ("cd > log2 a (literal integral)", "cd > ceil(log2 a)", "cdQ > log3 a + 1 (literal rational)"):
+    for k in ("cd > log2 a (literal integral)", "cd > ceil(log2 a)", "cd > floor(log2(a+1))", "cdQ > log3 a + 1 (literal rational)"):
         v = allv.get(k, [])
         a_vals = sorted({h for _, h, _ in v})
         print(f"- {k}: {len(v)} groups; values of a(G) involved: {a_vals}; examples: "
               + ", ".join(f"{g}(a={h},cd>={c})" for g, h, c in sorted(v, key=lambda t: (t[1], t[0]))[:12]))
+    # how often is each bound attained?
+    att = Counter()
+    for g, a in comp.items():
+        h = maxab(meta, g)[0]
+        att["groups"] += 1
+        att["cd = floor(log2(a+1))"] += a["cd"] == math.floor(math.log2(h + 1) + 1e-12)
+        att["cd = ceil(log2 a)"] += a["cd"] == math.ceil(math.log2(h) - 1e-12)
+    attq = Counter()
+    for g, a in compq.items():
+        h = maxab(meta, g)[0]
+        attq["groups"] += 1
+        attq["cdQ = floor(log3 a)+1"] += a["cdq"] == math.floor(math.log(h, 3) + 1e-12) + 1
+    print("\nTightness: " + "; ".join(f"{k}: {v}" for k, v in att.items()) + " | " + "; ".join(f"{k}: {v}" for k, v in attq.items()))
+    eq2 = sorted({maxab(meta, g)[0] for g, a in comp.items() if a["cd"] == math.floor(math.log2(maxab(meta, g)[0] + 1) + 1e-12)})
+    eq3 = sorted({maxab(meta, g)[0] for g, a in compq.items() if a["cdq"] == math.floor(math.log(maxab(meta, g)[0], 3) + 1e-12) + 1})
+    print(f"values of a(G) for which cd = floor(log2(a+1)) is attained by some group: {eq2}")
+    print(f"values of a(G) for which cdQ = floor(log3 a)+1 is attained by some group: {eq3}")
     # the table cd vs a for a-values
     print("\nLargest cd observed for each value of a(G) (complete data only):\n")
     byA = defaultdict(list)
@@ -379,7 +419,99 @@ def section_b2rank(rows, meta, A):
     print(f"B2q holds for {N1 - N0 + 1 - len(badq)} of {N1 - N0 + 1} values; failures: {badq or 'none'}")
 
 
-SECTIONS = ["cd", "conj42", "vanishing", "dihedral", "cyclic", "b2rank", "abelian"]
+def prim_root(p):
+    return next(g for g in range(2, p) if len({pow(g, k, p) for k in range(p - 1)}) == p - 1)
+
+
+def genus_XDelta(p, D):
+    """genus of X_Delta(p) = H*/Gamma_Delta(p), Gamma_1(p) <= Gamma_Delta <= Gamma_0(p), Delta <= F_p^* containing -1
+    (standard formula g = 1 + mu/12 - e2/4 - e3/3 - c/2; mu = (p+1)(p-1)/|Delta|, c = 2(p-1)/|Delta|)"""
+    D = set(D)
+    k = (p - 1) // len(D)
+    mu = Fraction((p + 1) * (p - 1), len(D))
+    c = Fraction(2 * (p - 1), len(D))
+    e2 = e3 = 0
+    if p % 4 == 1 and next(x for x in range(2, p) if (x * x + 1) % p == 0) in D:
+        e2 = 2 * k
+    if p % 3 == 1 and next(x for x in range(2, p) if (x * x + x + 1) % p == 0) in D:
+        e3 = 2 * k
+    return 1 + mu / 12 - Fraction(e2, 4) - Fraction(e3, 3) - c / 2
+
+
+def section_xdelta(rows, meta, A):
+    print("\n## B_2(Z/p)/Delta for subgroups Delta <= F_p^* (the blocks of Frobenius groups C_p x| C_k, AGL(1,p), D_p)\n")
+    print("CONJECTURE XD (numerical): let Delta' = <Delta, -1>.  rank B_2(Z/p)/Delta = g(X_{Delta'}(p)) + [ -1 not in Delta ] * (p-1)/|Delta'| ... "
+          "i.e. the genus of the intermediate modular curve, plus c/2 = (p-1)/|Delta'| when -1 is not in Delta.  "
+          "(Delta = {+-1}: X_1(p), the paper's D_p case; Delta = F_p^*: X_0(p).)\n")
+    print("| p | k=|Delta| | -1 in Delta | rank B_2(Z/p)/Delta | g(X_Delta'(p)) | extra (p-1)/|Delta'| if -1 not in Delta | ok |")
+    print("|---|---|---|---|---|---|---|")
+    tot = good = 0
+    for p in [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61]:
+        g0 = prim_root(p)
+        for k in [d for d in range(1, p) if (p - 1) % d == 0]:
+            D = sorted({pow(g0, ((p - 1) // k) * i, p) for i in range(k)})
+            a = bc52.bn_quotient((p,), 2, {((u,),) for u in D}, budget=10 ** 7)
+            Dpm = sorted(set(D) | {(-u) % p for u in D})
+            gen = genus_XDelta(p, Dpm)
+            neg = (p - 1) in D
+            pred = gen + (0 if neg else Fraction(p - 1, len(Dpm)))
+            tot += 1
+            good += a.free == pred
+            print(f"| {p} | {k} | {'yes' if neg else 'no'} | {a.free} | {gen} | {0 if neg else Fraction(p - 1, len(Dpm))} | {'yes' if a.free == pred else '**NO**'} |")
+    print(f"\nCONJECTURE XD holds in {good} of {tot} cases (primes 5..61, every subgroup Delta).")
+
+
+def section_agl(rows, meta, A):
+    print("\n## BC_2(AGL(1,p)) (not in the paper; Julia REPORT.md: 'no pattern found for BC_2 or BC_3')\n")
+    print("Theorem 5.2: the classes [H,Y] are [C_p, C_p] (acted on by F_p^* = N_G(C_p)/C_p) and [C_d, C_e], d | e | p-1 (d > 1), "
+          "N_G(C_d) = C_{p-1} acting trivially on the characters of C_d.  Hence (consequence of Thm 5.2, checked by the table):\n")
+    print("    BC_2(AGL(1,p)) = B_2(Z/p)/F_p^*  (+)  (+)_{d | p-1, d > 1} B_2(Z/d)^{tau((p-1)/d)}  and  rank = g(X_0(p)) + sum_d tau((p-1)/d) rank B_2(Z/d)  [CONJ XD for the first term].\n")
+    print("| p | rank BC_2(AGL(1,p)) computed | g(X_0(p)) + sum | agree |")
+    print("|---|---|---|---|")
+    def ident(qs):
+        return tuple(tuple(1 if i == j else 0 for i in range(len(qs))) for j in range(len(qs)))
+    for p in [5, 7, 11, 13, 17, 19, 23, 29]:
+        G = bc52.make_group(f"AGL1_{p}")
+        r = bc52.BC52(G).bc(2, budget=10 ** 7)
+        m = p - 1
+        D = list(range(1, p))
+        pred = genus_XDelta(p, D)
+        for d in range(2, m + 1):
+            if m % d == 0:
+                qs = _qs(d)
+                pred += sum(1 for e in range(1, m + 1) if m % e == 0 and e % d == 0) * bc52.bn_quotient(qs, 2, {ident(qs)}, budget=10 ** 7).free
+        print(f"| {p} | {r.total.free} | {pred} | {'yes' if r.total.free == pred else '**NO**'} |")
+
+
+def section_pgroups(rows, meta, A):
+    print("\n## cd and cd_Q for groups of prime-power order and for cyclic groups\n")
+    print("`cd` = largest computed n with BC_n != 0; `?` after a number means the data are NOT complete (some larger n was not reached), "
+          "so the number is only a lower bound.\n")
+    def pp(n):
+        f = factor(n)
+        return len(f) == 1
+    print("| G | order | a(G) | log2 a | cd | cd_Q | log3 a + 1 | complete |")
+    print("|---|---|---|---|---|---|---|---|")
+    items = [(int(meta[g]["order"]), g) for g in A if pp(int(meta[g]["order"])) and int(meta[g]["order"]) > 1]
+    for o, g in sorted(items):
+        a = A[g]
+        h = int(meta[g]["max_abelian_order"])
+        print(f"| {g} | {o} | {h} | {fmt(math.log2(h))} | {a['cd']}{'' if a['complete'] else '?'} | {a['cdq']}{'' if a['complete'] else '?'} | {fmt(math.log(h, 3) + 1)} | {'yes' if a['complete'] else 'no (first missing n=%s)' % a['first_missing']} |")
+    print("\n### cyclic groups C_N: where is BC_n(C_N) non-zero?\n")
+    print("| N | BC_n != 0 for n in | free part != 0 for n in | complete |")
+    print("|---|---|---|---|")
+    for N in range(2, 65):
+        g = f"C{N}"
+        if g not in rows:
+            continue
+        byn = rows[g]
+        nz = [n for n in sorted(byn) if nonzero(byn[n])]
+        fr = [n for n in sorted(byn) if has_free(byn[n])]
+        miss = [n for n in sorted(byn) if byn[n]["status"] != "ok"]
+        print(f"| {N} | {nz} | {fr} | {'yes' if A[g]['complete'] else 'no: n=%s not reached' % miss[:2]} |")
+
+
+SECTIONS = ["cd", "conj42", "vanishing", "dihedral", "cyclic", "b2rank", "xdelta", "agl", "abelian", "pgroups"]
 
 if __name__ == "__main__":
     want = sys.argv[1:] or SECTIONS

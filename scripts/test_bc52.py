@@ -104,8 +104,13 @@ RECORDED = [
     # REPORT.md, "BC_n(F_p^r) as a GL_r-module": spot-checks "independently re-verified" there
     ("C3xC3", 2, "Z^15"), ("C3xC3", 3, "Z^3"), ("C5xC5", 2, "(Z/5)^2 × Z^70"), ("C3xC3xC3", 3, "Z^144"),
 ]
-SLOW = {("He5", 3), ("S6", 2), ("S6", 3), ("D101", 2), ("S3xS3", 3), ("D4xC3", 3), ("C6xC6", 2), ("A5", 9), ("ASL23", 5)}
-SLOW_GROUPS = {"S6"}
+# values in docs/paper_notes/03 section 7 ("calculated by the student's Julia code, not in the paper, not in validation_output.txt")
+RECORDED += [
+    ("PSL28", 2, "(Z/2)^11 × Z/4 × Z/3 × Z"), ("PSL28", 3, "(Z/2)^3 × Z"), ("PSL28", 4, "0"),
+    ("He7", 2, "(Z/2)^50 × Z^342"), ("He7", 3, "(Z/2)^178 × (Z/4)^32 × Z^120"),
+]
+SLOW = {("PSL28", 2), ("PSL28", 3), ("PSL28", 4), ("He7", 2), ("He7", 3), ("He5", 3), ("S6", 2), ("S6", 3), ("D101", 2), ("S3xS3", 3), ("D4xC3", 3), ("C6xC6", 2), ("A5", 9), ("ASL23", 5)}
+SLOW_GROUPS = {"S6", "PSL28", "He7"}
 
 
 def test_recorded(quick):
