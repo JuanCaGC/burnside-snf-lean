@@ -26,6 +26,14 @@ producer is not trusted.  Cache: `<snfCert.cacheDir>/<label>_n<n>_<hash>.{in,cer
 file is compared on every hit, so a hash collision cannot return another matrix' certificate); the cached certificate is
 re-verified by the kernel on every use.  `check` (or `set_option snfCert.offline true`) forbids starting any process.
 
+**Cache publication (task A2).**  The producer never writes into the cache.  It reads a temporary copy of the input and writes
+a temporary certificate (`<base>.<pid>-<time>.{in,cert}.tmp`, unique, in the cache directory); the certificate is parsed and goes
+through the *same* back end as a cache hit (`addBcDecls`: pre-checks and kernel); **only if that succeeds** are the temporary
+files renamed (`IO.FS.rename`, atomic on one file system) to their final names, `.cert` first and `.in` last (`.in` is what
+makes an entry visible).  On any failure the temporaries are deleted and the cache is left exactly as it was.  The producer is
+started in its own process group and killed (SIGTERM, then SIGKILL after a grace period) when it exceeds
+`snfCert.oracleTimeoutSec` (default 600; 0 = no limit).
+
 Options: `snfCert.cacheDir` (default `.lake/snfcert-cache`), `snfCert.oracle` (`auto`|`julia`|`python`), `snfCert.julia` (the
 Julia executable; default `$SNFCERT_JULIA` or `julia`), `snfCert.juliaProject` (default `$SNFCERT_JULIA_PROJECT`, else the
 default environment), `snfCert.python` (default `python3`), `snfCert.scriptsDir` (default `scripts`, then
@@ -63,6 +71,10 @@ register_option snfCert.python : String := {
   defValue := "python3"
   descr := "#bc_auto: Python executable for the fallback producer scripts/snf_py.py"
 }
+register_option snfCert.oracleTimeoutSec : Nat := {
+  defValue := 600
+  descr := "#bc_auto: wall-clock limit in seconds for each SNF producer process (0 = no limit); on expiry the process group is killed and the producer counts as failed"
+}
 register_option snfCert.scriptsDir : String := {
   defValue := "scripts"
   descr := "#bc_auto: directory with julia/snf_oracle.jl and snf_py.py"
@@ -87,17 +99,50 @@ def findScript (dir rel : String) : IO String := do
     if ← p.pathExists then return p.toString
   throw <| IO.userError s!"cannot find the producer script `{rel}` (looked in `{dir}` and `.lake/packages/SNFCert/scripts`); set snfCert.scriptsDir"
 
-/-- Run a producer and return the text of the output file. `env` strips the loader paths for Julia. -/
-def runProducer (cmd : String) (args : Array String) (outPath : System.FilePath) (isJulia : Bool) : IO String := do
+/-- Grace period between SIGTERM and SIGKILL when a producer exceeds its time limit (ms). -/
+def killGraceMs : Nat := 2000
+
+/-- Poll `child` every 25 ms until it exits or `limitMs` (0 = unlimited) elapses; `some code` if it exited. -/
+private def waitUntil {cfg : IO.Process.StdioConfig} (child : IO.Process.Child cfg) (limitMs : Nat) :
+    IO (Option UInt32) := do
+  let t0 ← IO.monoMsNow
+  repeat
+    if let some c ← child.tryWait then return some c
+    if limitMs != 0 && (← IO.monoMsNow) - t0 ≥ limitMs then return none
+    IO.sleep 25
+  return none
+
+/-- Run a producer and return the text of the output file. `env` strips the loader paths for Julia.
+
+The child runs in its own session/process group (`setsid`) so that a time-out kills it *and* whatever it started.  After
+`timeoutSec` seconds (0 = no limit) it receives SIGTERM (`Child.kill`: Lean has no other signal), and if it is still alive
+`killGraceMs` later, SIGKILL for the whole group via the system `kill` command; a time-out is an `IO` error, which `produceCert`
+treats like any other producer failure.  (`IO.Process.output` cannot be used: it blocks until the child ends.) -/
+def runProducer (cmd : String) (args : Array String) (outPath : System.FilePath) (isJulia : Bool)
+    (timeoutSec : Nat := 0) : IO String := do
   let env := if isJulia then #[("DYLD_LIBRARY_PATH", none), ("LD_LIBRARY_PATH", none)] else #[]
   if ← outPath.pathExists then IO.FS.removeFile outPath
-  let out ← try IO.Process.output { cmd, args, env, stdin := .null }
+  let child ← try IO.Process.spawn { cmd, args, env, stdin := .null, stdout := .piped, stderr := .piped, setsid := true }
     catch e => throw <| IO.userError s!"cannot launch `{cmd}`: {e}"
-  if out.exitCode != 0 then
+  -- drain both pipes concurrently (as `IO.Process.output` does), so a chatty child cannot block on a full pipe
+  let outTask ← IO.asTask child.stdout.readToEnd Task.Priority.dedicated
+  let errTask ← IO.asTask child.stderr.readToEnd Task.Priority.dedicated
+  let some code ← waitUntil child (timeoutSec * 1000) | do
+    let pid := child.pid
+    (try child.kill catch _ => pure ())
+    if (← waitUntil child killGraceMs).isNone then
+      -- still alive: SIGKILL to the process group (pgid = pid thanks to `setsid`); best effort
+      (try discard <| IO.Process.output { cmd := "kill", args := #["-KILL", "--", s!"-{pid}"], stdin := .null } catch _ => pure ())
+      discard <| waitUntil child killGraceMs
+    if ← outPath.pathExists then (try IO.FS.removeFile outPath catch _ => pure ())
+    throw <| IO.userError s!"`{cmd}` did not finish within snfCert.oracleTimeoutSec = {timeoutSec} s and was killed"
+  let stdout ← IO.ofExcept outTask.get
+  let stderr ← IO.ofExcept errTask.get
+  if code != 0 then
     let tail (s : String) := String.intercalate "\n" ((s.splitOn "\n").reverse.take 12).reverse
     -- (if the program could not even be executed, the forked child's stdout is a copy of our own pending output: show stderr only)
-    let detail := if out.stderr.trimAscii.isEmpty then tail out.stdout else tail out.stderr
-    throw <| IO.userError s!"`{cmd}` exited with code {out.exitCode}: {detail.trimAscii}"
+    let detail := if stderr.trimAscii.isEmpty then tail stdout else tail stderr
+    throw <| IO.userError s!"`{cmd}` exited with code {code}: {detail.trimAscii}"
   unless ← outPath.pathExists do
     throw <| IO.userError s!"`{cmd}` finished but did not write `{outPath}`"
   IO.FS.readFile outPath
@@ -114,15 +159,16 @@ def produceCert (opts : Options) (inPath outPath : System.FilePath) (label : Str
     let o := snfCert.juliaProject.get opts
     if o != "" then pure o else pure ((← IO.getEnv "SNFCERT_JULIA_PROJECT").getD "")
   let pyCmd := snfCert.python.get opts
+  let timeoutSec := snfCert.oracleTimeoutSec.get opts
   let viaJulia : IO String := do
     let script ← findScript scripts "julia/snf_oracle.jl"
     let args := (if juliaProj != "" then #[s!"--project={juliaProj}"] else #[]) ++
       #[script, inPath.toString, outPath.toString]
-    runProducer juliaCmd args outPath true
+    runProducer juliaCmd args outPath true timeoutSec
   let viaPython : IO String := do
     let script ← findScript scripts "snf_py.py"
     runProducer pyCmd #[script, inPath.toString, outPath.toString, "--from-cert", "--name", label, "--nn", toString n]
-      outPath false
+      outPath false timeoutSec
   -- IO-level `try`: a `try … catch` in `CommandElabM` would replay earlier log messages on the next error
   let attempt (x : IO String) : IO (Except String String) := do
     match ← x.toBaseIO with
@@ -146,6 +192,11 @@ def produceCert (opts : Options) (inPath outPath : System.FilePath) (label : Str
       | .ok s => return ("python", s)
       | .error e2 => throwError "#bc_auto: no SNF producer worked.\nJulia: {e}\nPython: {e2}"
   | other => throwError "#bc_auto: unknown snfCert.oracle `{other}` (expected auto, julia or python)"
+
+/-- Delete the temporary files of a rejected or failed run (never the final cache files). -/
+def discardTmp (tmpIn tmpCert : System.FilePath) : IO Unit := do
+  for p in [tmpIn, tmpCert] do
+    try if ← p.pathExists then IO.FS.removeFile p catch _ => pure ()
 
 /-- `#bc_auto group "g.txt" n 2 [via julia|python] [check] as T`.
 
@@ -186,6 +237,8 @@ syntax (name := bcAutoCmd) "#bc_auto " &"group " str &" n " num (&" via " (&"jul
   let certPath := base.addExtension "cert"
   let mut how := ""
   let mut certText := ""
+  -- temporary files of a cache miss: `some (tmpIn, tmpCert)` until published or discarded (task A2)
+  let mut fresh : Option (System.FilePath × System.FilePath) := none
   let hit ← do
     if (← certPath.pathExists) && (← inPath.pathExists) then pure ((← IO.FS.readFile inPath) == input)
     else pure false
@@ -197,21 +250,38 @@ syntax (name := bcAutoCmd) "#bc_auto " &"group " str &" n " num (&" via " (&"jul
   else
     let t1 ← IO.monoMsNow
     IO.FS.createDirAll dir
-    IO.FS.writeFile inPath input
-    let tmp := base.addExtension "tmp"
-    let (prod, text) ← produceCert opts inPath tmp g.label n
-    IO.FS.writeFile certPath text
-    if (← tmp.pathExists) then IO.FS.removeFile tmp
+    let uniq := s!"{← IO.Process.getPID}-{hex (← IO.monoNanosNow).toUInt64}"
+    let tmpIn := System.FilePath.mk s!"{base}.{uniq}.in.tmp"
+    let tmpCert := System.FilePath.mk s!"{base}.{uniq}.cert.tmp"
+    fresh := some (tmpIn, tmpCert)
+    IO.FS.writeFile tmpIn input
+    let (prod, text) ← try produceCert opts tmpIn tmpCert g.label n
+      catch e => discardTmp tmpIn tmpCert; throw e
     certText := text
     how := s!"cache MISS, produced by {prod} in {(← IO.monoMsNow) - t1} ms → {certPath}"
-  -- 3. parse and verify exactly as `#bc_cert`
+  -- 3. parse and verify exactly as `#bc_cert`; a fresh certificate enters the cache only after this succeeded
   let c ← match parseCert certText none with
     | .ok c => pure c
-    | .error e => throwError "#bc_auto: the certificate ({certPath}) is malformed: {e}"
+    | .error e =>
+      if let some (ti, tc) := fresh then
+        discardTmp ti tc
+        throwError "#bc_auto: the certificate returned by the producer is malformed: {e}\n(#bc_auto: the cache was not modified.)"
+      throwError "#bc_auto: the certificate ({certPath}) is malformed: {e}"
   let who : String := how
   try
     addBcDecls stx id "#bc_auto" g n c false (some (rows, k)) s!"oracle certificate, {who}"
   catch e =>
+    if let some (ti, tc) := fresh then
+      discardTmp ti tc
+      throwError "{e.toMessageData}\n(#bc_auto: the certificate came from {who}; it was not accepted, so it was not stored: the cache was not modified.)"
     throwError "{e.toMessageData}\n(#bc_auto: the certificate came from {who}; it was not accepted. Delete the cache files `{inPath}` and `{certPath}` to regenerate it.)"
+  if let some (ti, tc) := fresh then
+    -- publish: certificate first, `.in` last (the entry is only visible when both exist and `.in` matches)
+    try
+      IO.FS.rename tc certPath
+      IO.FS.rename ti inPath
+    catch ex =>
+      discardTmp ti tc
+      logWarning m!"#bc_auto: the certificate was verified but could not be stored in the cache ({ex.toMessageData}); it will be recomputed next time"
 
 end SNFCert.Lib

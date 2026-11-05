@@ -58,7 +58,7 @@ but **nothing they output is trusted**. What each side contributes:
 | the relation matrix of the model | Lean computes `relationRows` in the interpreter, then the **kernel re-computes it** (`hA`, `hm`, `hk` of `bc_table_sparse`) | no (untrusted evaluation, kernel re-checks) |
 | the SNF `U, V, D, Uinv, Vinv` | Julia/OSCAR or Python, read from the cache or the process | **no**: the kernel checks `U·A = T`, `T·V = D`, `U·Uinv = 1`, `V·Vinv = 1` |
 | `f`, `L` in the statement | read off `D` by the elaborator | no: the kernel checks them against `D` |
-| the cache (`.lake/snfcert-cache`, `tests/golden/cache`) | a file | no: re-verified on every use; the `.in` file is compared byte for byte, a mismatching entry is ignored |
+| the cache (`.lake/snfcert-cache`, `tests/golden/cache`) | a file | no: re-verified on every use; the `.in` file is compared byte for byte, a mismatching entry is ignored. A fresh producer output goes to a temporary file and is renamed into the cache **only after** the same checks (pre-check + kernel) accepted it (task A2; before A2 a rejected certificate was persisted and every later run failed on it until the cache was deleted by hand — an availability bug, never a false theorem) |
 
 The statement of `T` is `Nonempty (BCModel n (FinGroupTable.enum T.table T.isGroup) ≃+ (Fin f → ℤ) × Π i : Fin L.length, ZMod (L.get i))`: the group comes from the
 user's file, `n` from the command; the oracle chooses only `f` and `L`, which the kernel proves to be the invariants of the model. A lying or missing oracle makes the
@@ -66,6 +66,7 @@ command fail (and leaves no declaration); it cannot make a false theorem. Truste
 `bc_table_dense` (`SNFCert/Lib/BCCert.lean`, `REVIEW:` docstrings) and everything in §2. Not covered: that the printed table is the group you meant (read the statement),
 independence of the result from the element order (open gap 2), and the `check` mode guarantee is a property of the command's code (it does not start any process; tested by
 `SNFCert/Lib/TestBCCmd.lean` with a deliberately missing producer), not a sandbox.
+Producers run with a wall-clock limit (`snfCert.oracleTimeoutSec`, default 600 s, 0 = none); on expiry the process group is killed (SIGTERM, then SIGKILL) and the producer counts as failed. This is a robustness measure, not a sandbox: a producer can still read and write anything the user can (`docs/reports/A2_cache_validate.md`).
 The Julia `certify.jl` (Theorem 5.2 matrices) is a *separate* path: its matrix is not the model's matrix and cannot be used with `#bc_cert`.
 
 ## 3c. Target matrix (`#snf_cert … target <term>`, task L6) and strict mode
