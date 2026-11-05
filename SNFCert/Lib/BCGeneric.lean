@@ -127,11 +127,13 @@ theorem bc_of_data_inv {G : Type} [Group G] [DecidableEq G] (E : GroupEnum G) (n
 /-- `ℤ^0 × ℤ/d ≃ ℤ/d` (a single cyclic torsion factor). -/
 def equivZModSingle (d : ℕ) :
     ((Fin 0 → ℤ) × Π i : Fin [d].length, ZMod ([d].get i)) ≃+ ZMod d :=
+  letI : Unique (Fin [d].length) := inferInstanceAs (Unique (Fin 1))
   AddEquiv.uniqueProd.trans (AddEquiv.piUnique (fun i : Fin [d].length => ZMod ([d].get i)))
 
 /-- `ℤ^1 × (no torsion) ≃ ℤ`. -/
 def equivIntRankOne :
     ((Fin 1 → ℤ) × Π i : Fin ([] : List ℕ).length, ZMod (([] : List ℕ).get i)) ≃+ ℤ :=
+  letI : IsEmpty (Fin ([] : List ℕ).length) := inferInstanceAs (IsEmpty (Fin 0))
   AddEquiv.prodUnique.trans (AddEquiv.funUnique (Fin 1) ℤ)
 
 /-- Result with free rank `0` and torsion list `[d]`: `BC_n(G) ≃ ℤ/d`. -/
