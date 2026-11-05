@@ -36,5 +36,6 @@ import SNFCert.Roadmap.LemmaB
 import SNFCert.Roadmap.Thm52Rel
 import SNFCert.Roadmap.Thm52Conj
 import SNFCert.Roadmap.Thm52S3
+import SNFCert.Roadmap.Thm52Decomp
 import SNFCert.Roadmap.Thm52Example
 import SNFCert.Modular.All

@@ -85,6 +85,7 @@ this is the case iff no `c ∈ β` lies in `⟨δ⟩`.
 | `SNFCert/Roadmap/LemmaB.lean` | `hom_pow_of_ker`, **`lemmaB`** (`b|_{ker δ} = 0 ↔ b ∈ ⟨δ⟩`) | L6 |
 | `SNFCert/Roadmap/Thm52Rel.lean` | `theta`, `B2Ctx`, `Rel θ`, `relCore θ`; `rF_mem_V`, `rF_sub_mem_eq`, `B2Ctx.b2_term` (the case analysis), `weisner_sum`; **`Psi_maps_rel`**, **`Phi_maps_rel`**, `map_Psi_relCore`, **`theorem52_core`** | L5, L7, L8, L9 (no (C)) |
 | `SNFCert/Roadmap/Thm52Conj.lean` | `cSub`, `cSubIso`, `cF`, `Sym.conj`, `relC`, `relBC θ`, `mu_cSub`, `rF_conj`, `Psi_conj`, `Phi_conj`; **`theorem52 : FreeSym ⧸ relBC true ≃ₗ[ℤ] FreeSym ⧸ relBC false`**; `relBC_eq_relCore_of_comm` (abelian `G`) | L5/L7/L8/L9 (with (C)) |
+| `SNFCert/Roadmap/Thm52Decomp.lean` | generic `quotient_decomp` / `quotientDecomp` (quotient of `S →₀ ℤ` by a submodule generated fibre-wise ≃ product of fibre quotients); `relBC_false_gen_class`; **`BCprime_decomp`**: `BC′_n(G) ≃ ∏_{[H,Y]} (symbols of class [H,Y]) / (relations of BC′ lying in that class)` | L10 |
 | `SNFCert/Roadmap/Thm52S3.lean` | `rF_bot`, `Psi/Phi_eq_id_of_minimal`, `relCore_true_eq_false_of_minimal`, `S3_minimal`, **`S3_Psi_eq_id`, `S3_Phi_eq_id`, `S3_relCore_eq`** | sanity check |
 | `SNFCert/Roadmap/Thm52Example.lean` | `c2Sym`: an explicit symbol of `SC₁(C₂)` (non-vacuity of `Sym`) | sanity check |
 
@@ -125,7 +126,7 @@ These are the abstract versions of R4 §4 ("`Ψ` is the identity on the 11 symbo
 | id | item | size | difficulty / blocker |
 |---|---|---|---|
 | **Bridge** | `FreeSym ⧸ relBC true ≃ BCModel n E` for concrete `G`: send the model's symbol (value lists mod `D`) to `Sym` via `x ↦ exp(2πi v/D)`; show *every* `Sym G n` is of this form (completeness of `T.subgroups`/`T.chars`, the unproved item 1 of C9's T4) | 400–800 | **hard**: needs the completeness proofs of C9 (subgroups, characters) and that `Sym G n` is finite |
-| L10 | decomposition (5.2): `BC′ ≃ ⨁_{[H,Y]} …` (`Submodule.quotientPi`; generators of `relBC false` fix the class) — only for `θ = false` (the `Θ₂` symbol has `H̄ ≠ H`) | 100–150 | medium |
+| ~~L10~~ | **DONE** (`Thm52Decomp`): decomposition (5.2) of `BC′` along classes `[H,Y]` (only `θ = false`: the `Θ₂` symbol has `H̄ ≠ H`). What is still missing for the *paper's* form is identifying each block `(class [H,Y])/(relations)` with `B_n(H)/(C_{(H,Y)})` — that is L11 | 0 | — |
 | L11 | Lemma 5.1, needs the *operational* `B_n(H)` (R4 E1/E2: `(b,b,…)=(0,b,…)`, `(b,−b,…)=0` for `b ≠ 0`) as a new REVIEW definition | 300 | medium–hard |
 | L12 | Julia's block matrix presents `⊕ B_n(H)/(C_{(H,Y)})` (port of `bc_structure.g` + `bn_quotient`) | 400 | medium; optional |
 | gen | "`β` generates `H^∨`" `⇔` "trivial common kernel" (Pontryagin duality; used as the *definition* of `Sym.gen`) | 100–150 | medium (counting, or `AddChar.doubleDualEquiv` + a quotient character) |
@@ -143,7 +144,7 @@ These are the abstract versions of R4 §4 ("`Ψ` is the identity on the 11 symbo
 ## 5. What I did not do / could not verify
 
 * The *bridge* between the abstract `BC` and `BCModel` (§3), hence nothing here says that the model/Julia's matrices compute `BC_n(G)` for a given group; `theorem52` is a statement about the abstract definition, which is (by construction and by `docs/spec/bc_definition.md`) the paper's, up to the decisions flagged in §1.2 (generation, positions reading of (V), existential witnesses).
-* L10–L12, Corollary 2.2.
+* L11, L12, Corollary 2.2.
 * I did not re-read the paper this session (R4 did); the only paper-derived details used are the ones R4 recorded (§6.1/6.2 of `R4_formal_roadmap.md`). The finding "the paper's case analysis for `Ψ` omits (c),(d)" is mine (DERIVED + now PROVED in Lean as `b2_term`), and is consistent with the Python check.
 * Timings: individual module times were not recorded except `Thm52Sym` ≈ 90 s and `LemmaB` ≈ 115 s on this (loaded, shared) machine including the Mathlib import; the others compiled in a few minutes each. The full `lake build` of the root was **not** re-run on this branch (see the PR description for what was run).
 
@@ -153,7 +154,7 @@ These are the abstract versions of R4 §4 ("`Ψ` is the identity on the 11 symbo
 export PATH="$HOME/.elan/bin:$PATH"
 bash scripts/cloud_bootstrap.sh
 lake build SNFCert.Roadmap.Thm52Sym SNFCert.Roadmap.LemmaB SNFCert.Roadmap.Thm52Rel SNFCert.Roadmap.Thm52Conj \
-           SNFCert.Roadmap.Thm52S3 SNFCert.Roadmap.Thm52Example      # axioms are printed at the end of each file
+           SNFCert.Roadmap.Thm52Decomp SNFCert.Roadmap.Thm52S3 SNFCert.Roadmap.Thm52Example      # axioms are printed at the end of each file
 python3 -I scripts/r4_psi_check.py                                    # the Python evidence (ALL OK)
 grep -n "sorry\|native_decide\|^axiom\|admit" SNFCert/Roadmap/Thm52*.lean SNFCert/Roadmap/LemmaB.lean   # no hit
 ```
