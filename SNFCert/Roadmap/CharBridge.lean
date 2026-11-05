@@ -2,6 +2,7 @@ import Mathlib
 import SNFCert.BC.SymbolFacts
 import SNFCert.BC.Groups
 import SNFCert.Roadmap.LemmaB
+import SNFCert.Roadmap.Pontryagin
 
 namespace SNFCert.Roadmap.CharBridge
 
@@ -739,18 +740,20 @@ theorem toCircle_injective (hL : IsListOf E H Hs) {D : ℕ} (hD : 0 < D) {χ χ'
   have := (zeta_pow_eq_iff hD _ _).mp h1
   rwa [Nat.mod_eq_of_lt (val_lt hD hlt H x), Nat.mod_eq_of_lt (val_lt hD hlt' H x)] at this
 
-/-- A character in R7's encoding has `b 1 = 1` and `b (g ^ n) = b g ^ n` on the subgroup. -/
-theorem IsChr.pow {Hs : Subgroup G} {b : G → Circle} (hb : IsChr Hs b) {g : G} (hg : g ∈ Hs) (n : ℕ) :
+omit [DecidableEq G] in
+/-- A character in R7's encoding has `b (g ^ n) = b g ^ n` on the subgroup. -/
+theorem isChr_pow {Hs : Subgroup G} {b : G → Circle} (hb : IsChr Hs b) {g : G} (hg : g ∈ Hs) (n : ℕ) :
     b (g ^ n) = b g ^ n := by
   have := hb.hom
   have h := map_pow hb.hom ⟨g, hg⟩ n
   simpa using h
 
+omit [DecidableEq G] in
 /-- Restating `exists_zeta_pow` for characters of a subgroup of exponent dividing `D`. -/
-theorem IsChr.exists_zeta {D : ℕ} (hD : 0 < D) {b : G → Circle} (hb : IsChr Hs b) {g : G} (hg : g ∈ Hs)
+theorem isChr_exists_zeta {D : ℕ} (hD : 0 < D) {b : G → Circle} (hb : IsChr Hs b) {g : G} (hg : g ∈ Hs)
     (hgD : g ^ D = 1) : ∃ k < D, b g = zeta D ^ k := by
   apply exists_zeta_pow hD
-  rw [← IsChr.pow hb hg, hgD]
+  rw [← isChr_pow hb hg, hgD]
   have := hb.hom.map_one
   simpa using this
 
@@ -762,7 +765,7 @@ theorem toCircle_surjective (hL : IsListOf E H Hs) {b : G → Circle} (hb : IsCh
   set D := E.tab.exponent with hDdef
   have hD : 0 < D := exponent_pos _
   have hex : ∀ g : G, g ∈ Hs → ∃ k < D, b g = zeta D ^ k :=
-    fun g hg => IsChr.exists_zeta hD hb hg (pow_exponent E g)
+    fun g hg => isChr_exists_zeta hD hb hg (pow_exponent E g)
   let kf : G → ℕ := fun g => if h : g ∈ Hs then (hex g h).choose else 0
   have kf_spec : ∀ g (hg : g ∈ Hs), kf g < D ∧ b g = zeta D ^ kf g := by
     intro g hg
@@ -817,5 +820,86 @@ theorem toCircle_surjective (hL : IsListOf E H Hs) {b : G → Circle} (hb : IsCh
     simp [toCircle, this, hb.1 g hg]
 
 end Bridge
+
+/-! ## 6. Homomorphism form, counting, and the connection with `T.subgroups` -/
+
+section Hom
+
+variable {G : Type} [Group G] [DecidableEq G] {E : GroupEnum G} {H : List ℕ} {Hs : Subgroup G}
+
+open scoped Classical in
+/-- **REVIEW:** the extension by `1` of a homomorphism `f : Hs →* Circle` to a function `G → Circle`
+(R7's encoding `IsChr`). -/
+noncomputable def extHom (Hs : Subgroup G) (f : Hs →* Circle) : G → Circle :=
+  fun g => if h : g ∈ Hs then f ⟨g, h⟩ else 1
+
+omit [DecidableEq G] in
+theorem extHom_isChr (f : Hs →* Circle) : IsChr Hs (extHom Hs f) := by
+  refine ⟨fun g hg => by simp [extHom, hg], fun x hx y hy => ?_⟩
+  have := f.map_mul ⟨x, hx⟩ ⟨y, hy⟩
+  simp only [extHom, hx, hy, Hs.mul_mem hx hy, ↓reduceDIte]
+  exact this
+
+omit [DecidableEq G] in
+theorem extHom_hom (f : Hs →* Circle) : (extHom_isChr f).hom = f := by
+  ext x
+  simp [IsChr.hom_apply, extHom, x.2]
+
+/-- **(c), homomorphism form.**  Every homomorphism `f : Hs →* Circle` is `toCircle` of a model character. -/
+theorem exists_model_char_of_hom (hL : IsListOf E H Hs) (f : Hs →* Circle) :
+    ∃ χ ∈ E.tab.chars E.tab.exponent H, toCircle E E.tab.exponent H χ = extHom Hs f :=
+  toCircle_surjective hL (extHom_isChr f)
+
+/-- The homomorphism `Hs →* Circle` of a model character. -/
+noncomputable def charHom (hL : IsListOf E H Hs) {χ : Chr} (hχ : χ ∈ E.tab.chars E.tab.exponent H) :
+    Hs →* Circle :=
+  (toCircle_isChr_of_mem_chars hL hχ).hom
+
+theorem toCircle_eq_extHom (hL : IsListOf E H Hs) {χ : Chr}
+    (hχ : χ ∈ E.tab.chars E.tab.exponent H) :
+    toCircle E E.tab.exponent H χ = extHom Hs (charHom hL hχ) := by
+  funext g
+  by_cases hg : g ∈ Hs
+  · simp [extHom, hg, charHom]
+  · simp [extHom, hg, (toCircle_isChr_of_mem_chars hL hχ).1 g hg]
+
+/-- **Counting (REVIEW).**  The model's characters are in bijection with `Hom(Hs, Circle)`:
+`(T.chars D H).toFinset` has exactly `Nat.card (Hs →* Circle)` elements.  (Holds for every subgroup, no
+commutativity needed; duplicates in the *list* `T.chars D H` would not matter here.) -/
+theorem card_chars_eq_natCard (hL : IsListOf E H Hs) :
+    (E.tab.chars E.tab.exponent H).toFinset.card = Nat.card (Hs →* Circle) := by
+  classical
+  have hD : 0 < E.tab.exponent := exponent_pos _
+  let Φ : {χ // χ ∈ (E.tab.chars E.tab.exponent H).toFinset} → (Hs →* Circle) :=
+    fun χ => charHom hL (List.mem_toFinset.mp χ.2)
+  have hΦ : Function.Bijective Φ := by
+    constructor
+    · intro χ χ' h
+      apply Subtype.ext
+      refine toCircle_injective hL hD (isHom_of_mem_chars _ _ _ (List.mem_toFinset.mp χ.2))
+        (isHom_of_mem_chars _ _ _ (List.mem_toFinset.mp χ'.2)) ?_
+      rw [toCircle_eq_extHom hL (List.mem_toFinset.mp χ.2), toCircle_eq_extHom hL (List.mem_toFinset.mp χ'.2)]
+      exact congrArg (fun f : Hs →* Circle => extHom Hs f) h
+    · intro f
+      obtain ⟨χ, hχ, hχf⟩ := exists_model_char_of_hom hL f
+      refine ⟨⟨χ, List.mem_toFinset.mpr hχ⟩, ?_⟩
+      apply DFunLike.ext
+      intro x
+      have := congrFun hχf x
+      simp only [Φ, charHom, IsChr.hom_apply, this, extHom, x.2, ↓reduceDIte]
+      
+  rw [← Nat.card_eq_of_bijective Φ hΦ, Nat.card_eq_fintype_card, Fintype.card_coe]
+
+theorem natCard_eq_length (hL : IsListOf E H Hs) : Nat.card Hs = H.length := by
+  have e : Hs ≃ {i // i ∈ H} :=
+    { toFun := fun g => ⟨idx E g, (hL.mem_iff g).mp g.2⟩
+      invFun := fun i => ⟨E.els[i.1]'(hL.lt i.1 i.2),
+        (hL.mem_iff _).mpr (by rw [idx_els E _ (hL.lt _ i.2)]; exact i.2)⟩
+      left_inv := fun g => Subtype.ext (els_idx E g)
+      right_inv := fun i => Subtype.ext (idx_els E i.1 (hL.lt i.1 i.2)) }
+  rw [Nat.card_congr e, Nat.card_congr (Equiv.subtypeEquivRight (q := fun i => i ∈ H.toFinset)
+    (fun i => by simp)), Nat.card_eq_fintype_card, Fintype.card_coe, List.toFinset_card_of_nodup hL.nodup]
+
+end Hom
 
 end SNFCert.Roadmap.CharBridge
