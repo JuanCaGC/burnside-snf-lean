@@ -30,7 +30,10 @@ def declared():
                 continue
             m = DECL.match(line)
             if m:
-                names.add('.'.join(ns + [m.group(2)]))
+                full = '.'.join(ns + [m.group(2)])
+                if '_root_.' in full:          # `theorem _root_.A.B` declares A.B whatever the namespace
+                    full = full.split('_root_.', 1)[1]
+                names.add(full)
     return names
 
 def is_module(name):
