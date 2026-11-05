@@ -216,3 +216,7 @@ No Lean file changed. The paper itself could not be fetched in that session (arX
 
 ## F1 packaging (branch `claude/f1-packaging-8a2de8`)
 Library split in `lakefile.toml`, `TRUST.md`, `scripts/ci.sh`, `scripts/check_layers.py`, `ci/`. Report: `docs/reports/F1_packaging.md`. No Lean file touched.
+## Task L1 (`#snf_cert`, branch `claude/gracious-feynman-fvt7ak`, report `docs/reports/L1_snf_cert_cmd.md`)
+New `SNFCert/Cert/{Parse,Lemmas,Cmd}.lean` (not imported by the root): `#snf_cert "certs/x.txt" [block "S_4"] [dense] as name` reads a certificate text file at elaboration time and adds
+`Nonempty (Coker A ≃+ (Fin f → ℤ) × Π ℤ/Tᵢ)` with `A` from the file, proved by the kernel (sparse checker by default; `dense` = legacy checker). S₆ in 27 s / 2 GB; dense design stops at S₄ (92 s, 9.7 GB). Negative tests: `Cert/TestNegative.lean`.
+AI-written (statements in `Lemmas.lean` and the command's `REVIEW:` docstring need the student's read).
