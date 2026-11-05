@@ -47,6 +47,27 @@ generated `SNFCert/Data/**`, `SNFCert/BC/Stage/**`; the text format of `certs/*.
 is about the matrix of the data files*, not about `BC_n(G)`; that the data matrix is the Theorem 5.2 matrix of `BC_n(G)` comes from Julia
 (`docs/guide/lean/trust_map.md` T-B, T-C). Only for S₃, S₄, C₂×S₃ is it related to the Lean definition, by `Roadmap/Thm52Cross.lean`.
 
+## 3b. The oracle path (`#bc_cert`, `#bc_auto`; task F4)
+
+`#bc_auto group "g.txt" n 2 as T` runs *external programs at elaboration time* (Julia/OSCAR `scripts/julia/snf_oracle.jl`, or `scripts/snf_py.py`),
+but **nothing they output is trusted**. What each side contributes:
+
+| step | who | trusted? |
+|---|---|---|
+| the group (`GROUP 1` file) → `T.table : FinGroupTable` | Lean parser (`SNFCert/Cert/GroupFile.lean`) | no: the table is *printed in the statement* (`#print T.table`); the kernel decides `T.table.IsGroupTab` |
+| the relation matrix of the model | Lean computes `relationRows` in the interpreter, then the **kernel re-computes it** (`hA`, `hm`, `hk` of `bc_table_sparse`) | no (untrusted evaluation, kernel re-checks) |
+| the SNF `U, V, D, Uinv, Vinv` | Julia/OSCAR or Python, read from the cache or the process | **no**: the kernel checks `U·A = T`, `T·V = D`, `U·Uinv = 1`, `V·Vinv = 1` |
+| `f`, `L` in the statement | read off `D` by the elaborator | no: the kernel checks them against `D` |
+| the cache (`.lake/snfcert-cache`, `tests/golden/cache`) | a file | no: re-verified on every use; the `.in` file is compared byte for byte, a mismatching entry is ignored |
+
+The statement of `T` is `Nonempty (BCModel n (FinGroupTable.enum T.table T.isGroup) ≃+ (Fin f → ℤ) × Π i : Fin L.length, ZMod (L.get i))`: the group comes from the
+user's file, `n` from the command; the oracle chooses only `f` and `L`, which the kernel proves to be the invariants of the model. A lying or missing oracle makes the
+command fail (and leaves no declaration); it cannot make a false theorem. Trusted additionally (statements to review): `FinGroupTable.IsGroupTab`, `bc_table_sparse` /
+`bc_table_dense` (`SNFCert/Lib/BCCert.lean`, `REVIEW:` docstrings) and everything in §2. Not covered: that the printed table is the group you meant (read the statement),
+independence of the result from the element order (open gap 2), and the `check` mode guarantee is a property of the command's code (it does not start any process; tested by
+`SNFCert/Lib/TestBCCmd.lean` with a deliberately missing producer), not a sandbox.
+The Julia `certify.jl` (Theorem 5.2 matrices) is a *separate* path: its matrix is not the model's matrix and cannot be used with `#bc_cert`.
+
 ## 4. Open gaps (stated, not closed)
 
 1. **Completeness of the enumeration of subgroups and characters.** `subgroups_spec` and `symbol_spec` only prove that what was found
