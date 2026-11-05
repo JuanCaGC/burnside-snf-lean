@@ -4,6 +4,10 @@ import SNFCert.BC.BC2S3
 import SNFCert.SparseInstances
 import SNFCert.BC.BC2C2S3
 import SNFCert.BC.BC2S4
+import SNFCert.BC.Clean
+import SNFCert.BC.Declarative
+import SNFCert.BC.SideCondition
+import SNFCert.BC.SymbolFacts
 
 /-! Axiom audit: expected `propext, Classical.choice, Quot.sound` only. -/
 #print axioms SNFCert.coker_equiv_pi_zmod
@@ -36,3 +40,20 @@ import SNFCert.BC.BC2S4
 #print axioms SNFCert.BC.BC2_S4
 #print axioms SNFCert.BC.Stage.S4.rows_eq
 #print axioms SNFCert.BC.Stage.S4.symbols_eq
+
+/-! Foundations of the BC model (Task C9). -/
+#print axioms SNFCert.rowLattice_dropTrivialRows
+#print axioms SNFCert.rowSpan_relMatrix
+#print axioms SNFCert.SparseRow.coeff_normalize
+#print axioms SNFCert.BC.BCModel.equivRaw
+#print axioms SNFCert.BC.GTab.lattice_decl
+#print axioms SNFCert.BC.BCModel.equivDecl
+#print axioms SNFCert.BC.mem_charSpan_iff
+#print axioms SNFCert.BC.zmod_graph
+#print axioms SNFCert.BC.side_condition_iff
+#print axioms SNFCert.BC.subgroups_spec
+#print axioms SNFCert.BC.closure_spec
+#print axioms SNFCert.BC.symbol_spec
+#print axioms SNFCert.BC.GroupEnum.isGroupTab
+#print axioms SNFCert.BC.declRelsP_eq
+#print axioms SNFCert.BC.BCModel.equivDeclP
