@@ -196,3 +196,7 @@ docstrings in `SNFCert/Modular/`. New finding: B_3(F_3^2) and B_4(F_3^3) reduce 
 ## Task C6 (branch `claude/jolly-davinci-6qneqx`, report `docs/reports/C6_writeup_draft.md`)
 First LaTeX draft of the write-up: `paper/writeup.tex` (+ `paper/Makefile`, `make -C paper`), 10 pages, 17 `\todo` marks, trust section with two layers
 and the list of what is not proved. AI-written skeleton: the student rewrites it. `scripts/check_tex_names.py` checks that every cited Lean name exists.
+## Task R3 (branch `claude/vibrant-knuth-mfgvrp`, report `docs/reports/R3_explore.md`)
+Pure-Python implementation of Theorem 5.2 (`scripts/bc52.py`, groups in `scripts/bc_groups.py`), validated against `audit_bc_py.py` (52/52 agreements on |G| <= 24) and against
+every value in the Julia repo's `validation_output.txt` that Python can reach; data for ~255 groups in `data/bc_table.csv` (`status = not_reached` means "too big for this code", never zero);
+conjecture tests and numerical patterns (Conjecture 4.2 integral/rational, dihedral formula, rank of `B_2(Z/N)` vs modular curves) are in the report, each labelled COMPUTED / CONJECTURE / READ.

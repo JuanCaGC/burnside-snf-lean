@@ -16,3 +16,4 @@ __pycache__/
 /paper/*.bbl
 /paper/*.blg
 /paper/*.pdf
+/data/.cache/
