@@ -12,7 +12,7 @@ Part 1 of this file (order facts): `lexLt` as a total order on characters, sorte
 namespace SNFCert.Roadmap.SymBridge
 
 open SNFCert.BC SNFCert.Roadmap.CharBridge SNFCert.Roadmap.SubgroupBridge
-open SNFCert.Roadmap.Thm52 (IsChr)
+open SNFCert.Roadmap.Thm52
 
 /-! ## 1. `lexLt` on characters: sorting, deduplication, `msets` -/
 
@@ -391,5 +391,141 @@ theorem go_closed (D : ℕ) (gs : List Chr) (Q : Chr → Prop) (N : ℕ)
       exact ih _ hS'nd hS'Q (by omega) c hc g hg
 
 end Span
+
+section Gen
+
+variable {G : Type} [Group G] [DecidableEq G] {E : GroupEnum G} {H : List ℕ} {Hs : Subgroup G}
+
+theorem finite_of_enum (E : GroupEnum G) : Finite G :=
+  Finite.of_injective (fun g => (⟨idx E g, idx_lt E g⟩ : Fin E.els.length))
+    (fun a b h => idx_inj E (Fin.mk.inj h))
+
+/-- Converse of `comm_of_isAbelian`. -/
+theorem isAbelian_of_comm (hL : IsListOf E H Hs) (hcomm : ∀ x ∈ Hs, ∀ y ∈ Hs, x * y = y * x) :
+    E.tab.isAbelian H = true := by
+  simp only [GTab.isAbelian, List.all_eq_true, beq_iff_eq]
+  intro a ha b hb
+  have hal := hL.lt a ha
+  have hbl := hL.lt b hb
+  have ha' : E.els[a] ∈ Hs := (hL.mem_iff _).mpr (by rw [idx_els E a hal]; exact ha)
+  have hb' : E.els[b] ∈ Hs := (hL.mem_iff _).mpr (by rw [idx_els E b hbl]; exact hb)
+  have h := congrArg (idx E) (hcomm _ ha' _ hb')
+  rw [← idx_mul, ← idx_mul, idx_els E a hal, idx_els E b hbl] at h
+  exact h
+
+theorem inv_mul_of_mul {M : Type*} [Group M] [Finite M] (P : M → Prop) (x : M) (hx : ∀ y, P y → P (x * y)) :
+    ∀ y, P y → P (x⁻¹ * y) := by
+  have hk : ∀ k : ℕ, ∀ y, P y → P (x ^ k * y) := by
+    intro k
+    induction k with
+    | zero => intro y hy; simpa using hy
+    | succ k ih => intro y hy; rw [pow_succ', mul_assoc]; exact hx _ (ih y hy)
+  intro y hy
+  have hm : 0 < orderOf x := orderOf_pos x
+  have : x⁻¹ = x ^ (orderOf x - 1) := by
+    apply inv_eq_of_mul_eq_one_right
+    rw [← pow_succ', Nat.sub_add_cancel hm, pow_orderOf_eq_one]
+  rw [this]
+  exact hk _ y hy
+
+/-- The length of `T.chars D H` for an abelian subgroup: `|H|`. -/
+theorem chars_length (hL : IsListOf E H Hs) (hab : E.tab.isAbelian H = true) :
+    (E.tab.chars E.tab.exponent H).length = H.length := by
+  rw [← card_chars_eq_length hL hab, List.toFinset_card_of_nodup (nodup_of_pairwise_ltc (chars_sorted _ _ _))]
+
+/-- **The generation condition of the model is the generation condition of the paper (R7's `Sym.gen`).**
+Let `H` be the index list of an abelian subgroup `Hs`, `β` a list of model characters of `H`.  Then
+`GTab.generates D H (T.chars D H) β` (the code: every character of `H` is in `charSpan D H β`) holds iff the common
+kernel of the `toCircle` images of `β` in `Hs` is trivial. -/
+theorem generates_iff (hL : IsListOf E H Hs) (hab : E.tab.isAbelian H = true)
+    {β : List Chr} (hβ : ∀ b ∈ β, E.tab.isHom E.tab.exponent H b = true) :
+    GTab.generates E.tab.exponent H (E.tab.chars E.tab.exponent H) β = true ↔
+      ∀ x ∈ Hs, (∀ b ∈ β, tc E H b x = 1) → x = 1 := by
+  have hD : 0 < E.tab.exponent := exponent_pos E.tab
+  have hcomm := comm_of_isAbelian hL hab
+  have := finite_of_enum E
+  let _ : CommGroup Hs := { (inferInstance : Group Hs) with
+    mul_comm := fun a b => Subtype.ext (hcomm a a.2 b b.2) }
+  set D := E.tab.exponent with hDdef
+  have hQ : ∀ c, E.tab.isHom D H c = true → ∀ g ∈ β, E.tab.isHom D H (cadd D c g) = true :=
+    fun c hc g hg => isHom_cadd hD hc (hβ g hg)
+  have hbound : ∀ S : List Chr, S.Nodup → (∀ c ∈ S, E.tab.isHom D H c = true) → S.length ≤ H.length := by
+    intro S hS hQS
+    have hsub : S.toFinset ⊆ (E.tab.chars D H).toFinset := by
+      intro c hc
+      exact List.mem_toFinset.mpr (mem_chars_of_isHom hL (hQS c (List.mem_toFinset.mp hc)))
+    have := Finset.card_le_card hsub
+    rwa [List.toFinset_card_of_nodup hS, card_chars_eq_length hL hab] at this
+  have hfull : ∀ S : List Chr, S.Nodup → (∀ c ∈ S, E.tab.isHom D H c = true) → S.length = H.length →
+      ∀ c, E.tab.isHom D H c = true → c ∈ S := by
+    intro S hS hQS hlen c hc
+    have := subset_of_nodup_length hS (fun c hc => mem_chars_of_isHom hL (hQS c hc))
+      (by rw [chars_length hL hab]; omega) c (mem_chars_of_isHom hL hc)
+    exact this
+  have hclosed : ∀ c ∈ charSpan D H β, ∀ g ∈ β, cadd D c g ∈ charSpan D H β :=
+    go_closed D β _ H.length hQ hbound hfull H.length [czero H] (List.nodup_singleton _)
+      (by simpa using isHom_czero E.tab hD H) (by simp)
+  have hczero : czero H ∈ charSpan D H β := go_sub D β _ _ _ (by simp)
+  have hSh : ∀ c ∈ charSpan D H β, E.tab.isHom D H c = true :=
+    go_pred D β _ hQ _ _ (by simpa using isHom_czero E.tab hD H)
+  have hlen : ∀ c, E.tab.isHom D H c = true → c.length = H.length := fun c hc =>
+    ((isHom_iff _ _ _ _).mp hc).1
+  unfold GTab.generates
+  simp only [List.all_eq_true, List.contains_iff_mem]
+  constructor
+  · intro hall x hx hker
+    by_contra hx1
+    obtain ⟨f, hf⟩ := Pontryagin.exists_hom_circle_ne_one (x := (⟨x, hx⟩ : Hs))
+      (fun h => hx1 (congrArg Subtype.val h))
+    obtain ⟨χ, hχ, hχf⟩ := exists_model_char_of_hom hL f
+    have hP := go_pred D β (fun c => E.tab.isHom D H c = true ∧ tc E H c x = 1)
+      (fun c hc g hg => ⟨isHom_cadd hD hc.1 (hβ g hg), by
+        have h1 : toCircle E D H c x = 1 := hc.2
+        have h2 : toCircle E D H g x = 1 := hker g hg
+        show toCircle E D H (cadd D c g) x = 1
+        rw [toCircle_cadd hD ((hlen _ hc.1).trans (hlen _ (hβ g hg)).symm), Pi.mul_apply, h1, h2, one_mul]⟩) H.length [czero H]
+      (by simpa [toCircle_czero] using isHom_czero E.tab hD H) χ (hall χ hχ)
+    have := congrFun hχf x
+    simp only [extHom, hx, ↓reduceDIte] at this
+    exact hf (this ▸ hP.2)
+  · intro hgen c0 hc0
+    let S0 : Set (Hs →* Circle) := {f | ∃ b ∈ β, ∀ y : Hs, f y = tc E H b y}
+    have hker : ∀ x : Hs, (∀ f ∈ S0, f x = 1) → x = 1 := by
+      intro x hx
+      refine Subtype.ext (hgen x x.2 fun b hb => ?_)
+      have := hx ((toCircle_isChr hL hD (hβ b hb)).hom) ⟨b, hb, fun y => by rw [IsChr.hom_apply]⟩
+      rw [IsChr.hom_apply] at this
+      exact this
+    have htop := (Pontryagin.commonKernel_trivial_iff_closure_eq_top S0).1 hker
+    have hf0 : charHom hL hc0 ∈ Subgroup.closure S0 := by rw [htop]; trivial
+    have key : ∃ c ∈ charSpan D H β, ∀ y : Hs, charHom hL hc0 y = tc E H c y := by
+      have hmul : ∀ x ∈ S0, ∀ y : Hs →* Circle, (∃ c ∈ charSpan D H β, ∀ z : Hs, y z = tc E H c z) →
+          ∃ c ∈ charSpan D H β, ∀ z : Hs, (x * y) z = tc E H c z := by
+        rintro x ⟨b, hb, hxb⟩ y ⟨c, hcS, hyc⟩
+        refine ⟨cadd D c b, hclosed c hcS b hb, fun z => ?_⟩
+        show (x * y) z = toCircle E D H (cadd D c b) z
+        rw [toCircle_cadd hD ((hlen _ (hSh c hcS)).trans (hlen _ (hβ b hb)).symm), Pi.mul_apply,
+          MonoidHom.mul_apply, hxb z, hyc z]
+        exact mul_comm _ _
+      refine Subgroup.closure_induction_left (p := fun f _ => ∃ c ∈ charSpan D H β, ∀ y : Hs, f y = tc E H c y)
+        ?_ ?_ ?_ hf0
+      · exact ⟨czero H, hczero, fun y => by simp [toCircle_czero]⟩
+      · intro x hx y _ hy
+        exact hmul x hx y hy
+      · intro x hx y _ hy
+        exact inv_mul_of_mul (fun f : Hs →* Circle => ∃ c ∈ charSpan D H β, ∀ z : Hs, f z = tc E H c z) x
+          (fun y hy => hmul x hx y hy) y hy
+    obtain ⟨c, hcS, hyc⟩ := key
+    have e : toCircle E D H c0 = toCircle E D H c := by
+      funext g
+      by_cases hg : g ∈ Hs
+      · have := hyc ⟨g, hg⟩
+        simpa [charHom, IsChr.hom_apply] using this
+      · rw [(toCircle_isChr_of_mem_chars hL hc0).1 g hg, (toCircle_isChr hL hD (hSh c hcS)).1 g hg]
+    have := toCircle_injective hL hD (isHom_of_mem_chars _ _ _ hc0) (hSh c hcS) e
+    rw [this]
+    exact hcS
+
+end Gen
 
 end SNFCert.Roadmap.SymBridge
