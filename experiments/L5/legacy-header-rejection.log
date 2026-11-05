@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/juancagc/Final CAFM Lean/scripts/export_snf.py", line 126, in <module>
+    main(args[0], args[1])
+    ~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/juancagc/Final CAFM Lean/scripts/export_snf.py", line 100, in main
+    for title, mats in parse(src):
+                       ~~~~~^^^^^
+  File "/Users/juancagc/Final CAFM Lean/scripts/export_snf.py", line 42, in parse
+    assert re.match(r"\S+ n=\d+;", ln), f"unexpected line {i + 1}: {ln[:60]!r}"
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpected line 1: 'CERT 1'

@@ -1,0 +1,4 @@
+QUERY 1
+group experiments/L5/S3.group
+n 2
+out experiments/L5/S3.cert

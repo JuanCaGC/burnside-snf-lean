@@ -14,5 +14,75 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.35.0"
 
+# ---------------------------------------------------------------------------------------------------
+# Libraries.  One package, several `lean_lib`s defined by MODULE LISTS (no file was moved or renamed:
+# docs/design/decisions.md D-L1).  Layering (checked by `scripts/check_layers.py`):
+#   SNFCertCore < SNFCertPres < SNFCertBC < SNFCertScale ;  SNFCertExamples, SNFCertResearch, SNFCertAudit on top.
+# `SNFCert` (the aggregate, root `SNFCert.lean`) builds exactly what `lake build` built before the split;
+# it stays the only default target.  A downstream package that wants only the core builds `SNFCertCore`
+# (`lake build SNFCertCore`) and never compiles the generated data modules.  See docs/guide/library/README.md.
+# NB: use `A.+` only for directories without an `A.lean` of their own (Lake tried to build `SNFCert.Data` for `Data.*`).
+# Lake allows overlapping libraries; every module below is listed in exactly one of the 6+1 split libs
+# (checked by scripts/check_layers.py).
+
+# P1: matrix + SNF certificate => group.  Depends on Mathlib only.
+[[lean_lib]]
+name = "SNFCertCore"
+roots = ["SNFCert.Core", "SNFCert.Torsion", "SNFCert.Checker"]
+globs = ["SNFCert.Core", "SNFCert.Torsion", "SNFCert.Checker", "SNFCert.Sparse.+",
+  "SNFCert.Cert.Parse", "SNFCert.Cert.Lemmas", "SNFCert.Cert.Cmd"]   # + `#snf_cert` command (task L1)
+
+# Presentations of abelian groups by relation lists.
+[[lean_lib]]
+name = "SNFCertPres"
+roots = ["SNFCert.Presentation", "SNFCert.PresentedLattice"]
+globs = ["SNFCert.Presentation", "SNFCert.PresentedLattice"]
+
+# P2: the definition of BC_n(G) (`BCModel`, REVIEW: statements), groups, staged computation framework.
+# Excludes the generated `BC/Stage/*`, the `BC2*` theorems (Examples), and tools (Dump, AuditC8*).
+[[lean_lib]]
+name = "SNFCertBC"
+roots = ["SNFCert.BC.Group"]
+globs = [
+  "SNFCert.BC.Group", "SNFCert.BC.Char", "SNFCert.BC.Model", "SNFCert.BC.Groups",
+  "SNFCert.BC.GroupsS4C2S3", "SNFCert.BC.Export", "SNFCert.BC.Tests", "SNFCert.BC.Clean",
+  "SNFCert.BC.Declarative", "SNFCert.BC.SideCondition", "SNFCert.BC.SymbolFacts",
+  "SNFCert.BC.RowAgree", "SNFCert.BC.Stage", "SNFCert.BC.StageGen",
+  "SNFCert.Lib.GroupTab", "SNFCert.Lib.BCGeneric",   # group-table input + generic bc_of_check (task L3/L4)
+]
+
+# P3 (future): Theorem 5.2 roadmap (Möbius inversion, cross-check with BCModel, Psi for S3).
+[[lean_lib]]
+name = "SNFCertScale"
+roots = ["SNFCert.Roadmap.Mobius"]
+globs = ["SNFCert.Roadmap.+"]
+
+# Concrete certified examples and generated data (S3, S4, C2xS3, A5, ...): NOT a dependency of the layers above.
+[[lean_lib]]
+name = "SNFCertExamples"
+roots = ["SNFCert.Instances"]
+globs = [
+  "SNFCert.Instances", "SNFCert.InstancesC2S3", "SNFCert.SparseSmall", "SNFCert.SparseInstances",
+  "SNFCert.Data.+", "SNFCert.BC.BC2S3", "SNFCert.BC.BC2C2S3", "SNFCert.BC.BC2S4", "SNFCert.BC.Stage.C2xS3", "SNFCert.BC.Stage.S4", "SNFCert.BC.Stage.S4Parts.+",
+  "SNFCert.Lib.Examples", "SNFCert.Lib.Data.+",
+]
+
+# Research material outside the published surface: modular certificates, phase-0 spikes, tools.
+[[lean_lib]]
+name = "SNFCertResearch"
+roots = ["SNFCert.Modular.All"]
+globs = ["SNFCert.Modular.+", "SNFCert.Spike.+", "SNFCert.Toy", "SNFCert.BC.Dump"]
+
+# Audit gates: `#print axioms`, negative tests, the C8 audit.  Import everything; nothing imports them.
+[[lean_lib]]
+name = "SNFCertAudit"
+roots = ["SNFCert.Axioms"]
+globs = [
+  "SNFCert.Axioms", "SNFCert.NegativeTests", "SNFCert.NegativeTestsC10",
+  "SNFCert.BC.AuditC8", "SNFCert.BC.AuditC8Main",
+  "SNFCert.Cert.TestSmall", "SNFCert.Cert.TestS5", "SNFCert.Cert.TestS6", "SNFCert.Cert.TestNegative", "SNFCert.Lib.GroupTabTests",
+]
+
+# Aggregate: root module `SNFCert.lean` (imports everything that used to be built).
 [[lean_lib]]
 name = "SNFCert"

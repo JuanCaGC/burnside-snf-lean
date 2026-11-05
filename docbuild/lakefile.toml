@@ -1,0 +1,15 @@
+# TEMPLATE, NOT RUN (needs network; see docs/guide/library/README.md "API docs").  Separate Lake project so the
+# root lake-manifest.json is untouched.  Usage:   cd docbuild && lake update doc-gen4 && lake build SNFCert:docs
+name = "docbuild"
+reservoir = false
+version = "0.1.0"
+packagesDir = "../.lake/packages"
+
+[[require]]
+name = "SNFCert"
+path = "../"
+
+[[require]]
+scope = "leanprover"
+name = "doc-gen4"
+rev = "v4.35.0"   # doc-gen4 tags follow the Lean toolchain; UNVERIFIED that this tag exists, check `git ls-remote`

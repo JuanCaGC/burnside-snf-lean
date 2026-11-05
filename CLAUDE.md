@@ -33,8 +33,8 @@ in the paper. Task C2 (see `tasks/`) attacks this gap by defining `BC_n(G)` insi
 ## Build and check
 ```
 bash scripts/cloud_bootstrap.sh          # idempotent: elan + `lake exe cache get` + smoke build
-lake build                               # whole project: ≈ 2 min on a Mac, ≈ 4 min and 7-10 GB RAM on a 4-core cloud box
-                                         # (never run two builds at once there: OOM)
+lake build                               # whole project: ≈ 2 min on a Mac (warm), ≈ 6 min cold and ≈ 4 GB private RAM on a 4-core cloud box (R1/C10)
+                                         # (do not run two builds at once there; the file-backed Mathlib pages inflate peak RSS, see R1)
 lake env lean SNFCert/X.lean             # one file
 python3 scripts/timeit.py 600 SNFCert/X.lean   # one file with a timeout and wall-clock time
 ```

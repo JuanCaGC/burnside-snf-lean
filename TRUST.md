@@ -1,0 +1,76 @@
+# TRUST.md — what you must trust when you use `SNFCert`
+
+Short version: if `lake build` is green, `#print axioms` of a theorem lists only `propext, Classical.choice, Quot.sound`,
+and you accept the **statements** listed in §2, then the theorem is true. Nothing produced by Julia, OSCAR, Python or an
+exporter has to be trusted: bad data makes `decide +kernel` fail, it cannot prove a false statement.
+
+Provenance: almost all proofs were written with AI assistance (Claude) and are logged in `NOTES.md`; the *statements* are the
+student's to review (`CLAUDE.md`, rule 2). Pointers below are `file:line` in the tree at the time of writing (`f690ab6`+);
+`docs/guide/lean/trust_map.md` has the per-theorem version. If code moves, re-check them.
+
+## 1. Trusted (the base of every theorem)
+
+| what | why it is needed | pointer |
+|---|---|---|
+| the Lean 4.35.0 **kernel**, including accelerated `Nat`/`Int` arithmetic and the reduction behind `decide +kernel` | any Lean proof; `decide +kernel` adds **no** axiom (unlike `native_decide`, forbidden here) | `CLAUDE.md` "Hard rules" 1; `docs/guide/lean/trust_map.md` §0 row K |
+| the three standard axioms `propext`, `Classical.choice`, `Quot.sound` | Mathlib | `SNFCert/Axioms.lean:13-70` (audit file); `docs/reports/C10_audit_merged.md` §8 (77 `#print axioms` lines: 73 standard, 4 `[propext]`, none with `sorryAx`/`ofReduceBool`) |
+| **Mathlib** pinned at tag `v4.35.0` meaning what you think (`Matrix`, `Submodule`, quotients, `ZMod`, `Equiv.Perm`, `DihedralGroup`, `Multiplicative`, `IncidenceAlgebra.mu`) | the statements are written with them | `lakefile.toml`, `lake-manifest.json`; `docs/guide/lean/trust_map.md` §0 row M |
+
+## 2. Trusted: the statements (Lean cannot check that a statement says what you mean)
+
+* **Core, P1.** `rowSpan`, `Coker`, `IsDiagRect`, `diagEntry`, `freeRank`, `torsionInvariants` (`SNFCert/Core.lean`), the theorems
+  `coker_equiv_pi_zmod` (`Core.lean:157`) and `coker_equiv_free_prod_torsion` (`Torsion.lean:154`), `Certificate.check` and
+  `Certificate.sound` (`Checker.lean:57`, `:91`). Protected: `CLAUDE.md` rule 2 forbids changing them.
+* **`toMat`** (`Checker.lean:22`): the glue from `List (List ℤ)` literals to Mathlib matrices; and for the sparse checker
+  `SparseMat.toMat` (`Sparse/Defs.lean:42`, `REVIEW:` at `:38`) with `SparseCertificate.sound` (`Sparse/Soundness.lean:375`).
+  Hand-typed dimensions in `S3_group` etc. (`10 7`, `54 32`, `59 42`) are tied to the data by `S*_wf` (`docs/reports/C5_audit.md` F3).
+* **`BCModel` as a reading of the paper.** `BCModel n E` (`SNFCert/BC/Model.lean:148`) is `ℤ^{#symbols}` modulo the relations of
+  Tschinkel–Yang–Zhang (arXiv:2112.12801 §4); every `REVIEW:` docstring in `BC/Group.lean`, `BC/Char.lean`, `BC/Model.lean` is part
+  of the trusted statement (34 `REVIEW` occurrences in `SNFCert/BC/`), as are the declarative forms in `BC/Declarative.lean` and
+  `BC/SymbolFacts.lean:448-465` and the spec `docs/spec/bc_definition.md` §1. **No tool compares them to the paper**; this is a human
+  review item (`docs/reports/C8_bc_audit.md` §8 lists exactly what to read by hand: (C), (V) read for *positions* not values, the
+  indices and signs of β₁,β₂ in (B2), the sign of the `Θ₂` term). Theorems that rest on it: `BC2_S3`, `BC2_C2S3`, `BC2_S4`
+  (`BC/BC2S3.lean:52`, `BC/BC2C2S3.lean:93`, `BC/BC2S4.lean:79`).
+  Evidence (not proof): three independent implementations agree (Lean, Julia/OSCAR oracle, the Python re-implementation
+  `scripts/audit_bc_py.py`) on symbol sets and row lattices in 19 configurations (`docs/reports/C8_bc_audit.md` §3).
+* **`GroupEnum`** (`BC/Group.lean:63`): the link between a Mathlib group and its computed multiplication table; the lists `s3els`,
+  `s4els`, `c2s3els` are complete and duplicate-free (kernel-checked, `BC/Groups.lean:24-25`, `BC/GroupsS4C2S3.lean:39-40,61-62`)
+  and `GroupEnum.tab_spec` (`Group.lean:185`) proves the table is the group's multiplication.
+
+## 3. NOT trusted (producers of data)
+
+`Julia/OSCAR (untrusted) → certs/*.txt → scripts/export_snf*.py (untrusted) → SNFCert/Data/*.lean → kernel`.
+Not trusted: Julia/OSCAR/GAP, `scripts/*.py`, `scripts/*.jl`, `scripts/modcert/*`, the exporters, `BC/StageGen.lean` and the
+generated `SNFCert/Data/**`, `SNFCert/BC/Stage/**`; the text format of `certs/*.txt`. A wrong datum makes the kernel check fail
+(`SNFCert/NegativeTests.lean`; `SNFCert/NegativeTestsC10.lean`: 31 negative tests + `Nodup` checks; four real data mutations were rejected in
+`docs/reports/C10_audit_merged.md` §7). Caveat: for `S3_group`, `S4_group`, `C2S3_group` and the `*_sparse_group` theorems the *statement
+is about the matrix of the data files*, not about `BC_n(G)`; that the data matrix is the Theorem 5.2 matrix of `BC_n(G)` comes from Julia
+(`docs/guide/lean/trust_map.md` T-B, T-C). Only for S₃, S₄, C₂×S₃ is it related to the Lean definition, by `Roadmap/Thm52Cross.lean`.
+
+## 4. Open gaps (stated, not closed)
+
+1. **Completeness of the enumeration of subgroups and characters.** `subgroups_spec` and `symbol_spec` only prove that what was found
+   *is* a subgroup/character, not that nothing is missing (`docs/reports/C9_bc_foundations.md` "honest list";
+   `docs/guide/lean/trust_map.md` T-D item 1).
+2. **Independence of `GroupEnum`'s element order.** Not attempted (`docs/reports/C9_bc_foundations.md` T4, §"T4 — independence of the
+   `GroupEnum` order"); only empirical evidence (`SNFCert/BC/AuditC8.lean`, C8).
+3. **Theorem 5.2 ↔ `BCModel` bridge.** The R7 development (`SNFCert/Roadmap/Thm52*.lean`, `docs/reports/R7_thm52_lean.md`) works with its
+   own model of symbols (characters as functions `G → Circle`), not with `BCModel`; the general bridge needed to certify large groups
+   (A₅, S₅…) against the definition is future work (`docs/reports/R4_formal_roadmap.md`; `docs/design/library.md` §0 P3, F6).
+   `Thm52Cross` and `PsiS3` prove only *abstract* isomorphisms for S₃, S₄, C₂×S₃ (`docs/reports/C10_audit_merged.md` §0 item 5: `thm52_S3_psi_iso`
+   has the same Lean statement as `thm52_S3_iso_BCModel`).
+4. **Smaller known holes in `BCModel`** (`docs/reports/C8_bc_audit.md`): F1 `Θ₂` barely exercised by the oracle table; F2 `colOf` (`Model.lean:81`) maps a
+   non-symbol to column `#symbols`, which `relMatrix` ignores (never triggered; controlled by `rowsInRangeOK` for the concrete groups);
+   F3 (V) is read for positions; `lexLt` being a total order is assumed.
+5. **Modular certificates** (`SNFCert/Modular/*`): format soundness is proved; that `R` is the relation matrix of `B_n(𝔽_p^r)` is validated
+   numerically only, and Norton's criterion is proved but not wired to the data (`docs/reports/C10_audit_merged.md` §0 item 6).
+6. **Scale.** The kernel is the limit; A₅-size groups are not certified against the definition (`docs/design/library.md` §10 item 3).
+
+## 5. Checks you can re-run
+
+```
+bash scripts/ci.sh        # build, forbidden-token grep, axioms gate, Python suites, layer check (see ci/github-actions-ci.yml)
+```
+The axioms gate fails if any audited theorem depends on something other than `propext, Classical.choice, Quot.sound`. The four
+`[propext]`-only declarations (`S4cert_corrupt_check`, `S6cert_corrupt_check`, `Stage.C2xS3.symbols_eq`, `Stage.S4.symbols_eq`) are weaker, hence allowed
+(they are subsets of the standard set).

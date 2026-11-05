@@ -1,0 +1,7 @@
+$ julia --project=/Users/juancagc/Groups/bc scripts/julia/certify.jl experiments/L5/C2xS3.group 2 experiments/L5/C2xS3.cert
+2026/11/04 22:36:18.0923: [13816382]:  WARNING:       mongoc: Falling back to malloc for counters.
+
+C2xS3 n=2; bc Theorem 5.2; A=(59, 42); group=(Z/2)^5 × Z/4
+U*A*V=D: true; integer inverses: true; Smith chain: true
+wrote experiments/L5/C2xS3.cert
+EXIT=0 WALL=26.12s

@@ -1,0 +1,17 @@
+2026/11/04 22:34:43.0725: [13812025]:  WARNING:       mongoc: Falling back to malloc for counters.
+Precompiling packages...
+   3710.5 ms  ✓ Test (serial)
+  1 dependency successfully precompiled in 4 seconds
+Precompiling packages...
+   1665.4 ms  ✓ TestExt (serial)
+  1 dependency successfully precompiled in 2 seconds
+GROUP roundtrip S3 order=6 generators preserved
+GROUP roundtrip S4 order=24 generators preserved
+GROUP roundtrip C2xS3 order=12 generators preserved
+GROUP roundtrip A4 order=12 generators preserved
+GROUP roundtrip D5 order=10 generators preserved
+GROUP roundtrip C3 order=3 generators preserved
+GROUP roundtrip Generated order=6 generators preserved
+table-only S3 order=6 degree=6
+Test Summary: | Pass  Total  Time
+GROUP 1       |   24     24  1.8s

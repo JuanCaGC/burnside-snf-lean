@@ -1,0 +1,12 @@
+order 11232
+classes 24
+dim 66
+chi1 66
+St_deg 27
+norm_chi 2
+norm_St 1
+mult_St_sgn 1
+mult_St_triv_twist 0
+norm_rest 1
+deg_rest 39
+python3 -m scripts.modcert.gl3_check  0.86s user 0.09s system 77% cpu 1.226 total

@@ -1,0 +1,7 @@
+$ julia --project=/Users/juancagc/Groups/bc scripts/julia/certify.jl experiments/L5/S3.group 2 experiments/L5/S3-direct.cert --direct
+2026/11/04 22:36:43.0407: [13817048]:  WARNING:       mongoc: Falling back to malloc for counters.
+
+S3 n=2; bc_direct definition; A=(24, 11); group=Z/2
+U*A*V=D: true; integer inverses: true; Smith chain: true
+wrote experiments/L5/S3-direct.cert
+EXIT=0 WALL=26.92s
