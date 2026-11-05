@@ -3,3 +3,5 @@ SNFCert.Core	9.8	6.53	0
 SNFCert.Torsion	9.4	6.52	0
 SNFCert.Checker	9.0	6.52	0
 SNFCert.Sparse.Defs	8.9	6.53	0
+SNFCert.Sparse.Soundness	10.3	6.56	0
+SNFCert.Sparse.Bridge	9.2	6.51	0
