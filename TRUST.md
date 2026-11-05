@@ -2,7 +2,7 @@
 
 Short version: if `lake build` is green, `#print axioms` of a theorem lists only `propext, Classical.choice, Quot.sound`,
 and you accept the **statements** listed in §2, then the theorem is true. Nothing produced by Julia, OSCAR, Python or an
-exporter has to be trusted: bad data makes `decide +kernel` fail, or at most proves a true statement about a *different* matrix than the one you meant: the kernel certifies the cokernel of the matrix it is given, and that this matrix is the relation matrix of `BC_n(G)` is a separate link (see §3 and the `bc_of_check` hypothesis `hA`).
+exporter has to be trusted: bad data makes `decide +kernel` fail, or at most proves a true statement about a *different* matrix than the one you meant: the kernel certifies the cokernel of the matrix it is given, and that this matrix is the relation matrix of `BC_n(G)` is a separate link (see §3 and the `bc_of_check` hypothesis `hA`). For `#snf_cert` the user can now fix the matrix with `target <term>` (§3c), after which a certificate of another matrix is rejected by the kernel.
 
 Provenance: almost all proofs were written with AI assistance (Claude) and are logged in `NOTES.md`; the *statements* are the
 student's to review (`CLAUDE.md`, rule 2). Pointers below are `file:line` in the tree at the time of writing (`f690ab6`+);
@@ -41,7 +41,7 @@ student's to review (`CLAUDE.md`, rule 2). Pointers below are `file:line` in the
 
 `Julia/OSCAR (untrusted) → certs/*.txt → scripts/export_snf*.py (untrusted) → SNFCert/Data/*.lean → kernel`.
 Not trusted: Julia/OSCAR/GAP, `scripts/*.py`, `scripts/*.jl`, `scripts/modcert/*`, the exporters, `BC/StageGen.lean` and the
-generated `SNFCert/Data/**`, `SNFCert/BC/Stage/**`; the text format of `certs/*.txt`. A wrong datum makes the kernel check fail (for the obligations of the *selected* block; a coherent certificate for a different matrix still gives a true theorem about that other matrix, see §0 and `docs/reports/GPT_audit_library.md` §1)
+generated `SNFCert/Data/**`, `SNFCert/BC/Stage/**`; the text format of `certs/*.txt`. A wrong datum makes the kernel check fail (for the obligations of the *selected* block; a coherent certificate for a different matrix still gives a true theorem about that other matrix when `#snf_cert` is used WITHOUT `target`, see `docs/reports/GPT_audit_library.md` §1; with `#snf_cert … target <term>` (task L6, §3c) the kernel also checks that the file's matrix is the user's)
 (`SNFCert/NegativeTests.lean`; `SNFCert/NegativeTestsC10.lean`: 31 negative tests + `Nodup` checks; four real data mutations were rejected in
 `docs/reports/C10_audit_merged.md` §7). Caveat: for `S3_group`, `S4_group`, `C2S3_group` and the `*_sparse_group` theorems the *statement
 is about the matrix of the data files*, not about `BC_n(G)`; that the data matrix is the Theorem 5.2 matrix of `BC_n(G)` comes from Julia
@@ -67,6 +67,17 @@ command fail (and leaves no declaration); it cannot make a false theorem. Truste
 independence of the result from the element order (open gap 2), and the `check` mode guarantee is a property of the command's code (it does not start any process; tested by
 `SNFCert/Lib/TestBCCmd.lean` with a deliberately missing producer), not a sandbox.
 The Julia `certify.jl` (Theorem 5.2 matrices) is a *separate* path: its matrix is not the model's matrix and cannot be used with `#bc_cert`.
+
+## 3c. Target matrix (`#snf_cert … target <term>`, task L6) and strict mode
+
+Closes the P1 gap «the file decides the matrix». With `target t` (`t : Matrix (Fin m) (Fin n) ℤ`, or a dense `List (List ℤ)` with `WF m n`) the user's term is an *argument* of the
+lemma (`sparse_group_target`, `dense_group_target`, `sparse_group_list`, `dense_group_list`, `SNFCert/Cert/Target.lean`, `REVIEW:` docstrings), the file's `A` is only a witness, and the kernel proves
+`SparseMat.toMat m n A = t` (resp. `toMat m n A = t`) entry by entry plus the exact shape of `A`; the theorem is stated about `t`. The elaborator-side evaluation of `t`
+(`Lean.Kernel.whnf`, only used for the readable message naming the first differing entry) is untrusted and can be switched off (`snfCert.precheck false`); the kernel check is not optional.
+Trusted additionally: that `t` is the matrix you mean (read the statement: `#check` prints it), and `toMat` / `SparseMat.toMat` (§2). Still not covered: that `t` is the relation matrix of any group `BC_n(G)`
+(use `#bc_cert`/`#bc_auto`, where the matrix comes from the model, §3b).
+`strict` additionally makes the kernel check `SmithDiag d` (`d₀ ∣ d₁ ∣ …`, all `≥ 0`) and strengthens the conclusion to `… ∧ List.IsChain (· ∣ ·) T`, so `torsionInvariants` is the canonical list of invariant factors;
+without `strict` it is only *a* list of cyclic factors (audit §1 «diagonalización frente a SNF»). Report: `docs/reports/L6_target_matrix.md`.
 
 ## 4. Open gaps (stated, not closed)
 

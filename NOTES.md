@@ -238,3 +238,7 @@ Glue of L1, L3/L4, L2/L5 into the user-facing commands; report `docs/reports/F4_
 
 ## Task B1 (branch `claude/b1-pontryagin-70b173`, report `docs/reports/B1_pontryagin.md`)
 New `SNFCert/Roadmap/Pontryagin.lean`: for finite commutative `H`, "common kernel of `S` trivial" ⇔ "`⟨S⟩ = Hom(H, Circle)`", and the R7 form `Sym.gen ⇔ β generates H^∨` (`Sym.generates`, `Sym.gen_of_generates`). AI-assisted; `REVIEW:` docstrings on `charSet` and `gen_iff_closure_eq_top`. `Thm52Sym.lean` unchanged.
+
+## L6 — target matrix for `#snf_cert` (branch `claude/l6-target-matrix-dcad9e`)
+`#snf_cert "f" [dense] [strict] target <term> as T`: the user fixes the matrix (a `Matrix (Fin m) (Fin n) ℤ` or a dense `List (List ℤ)`), the file is only the witness and the kernel proves `file matrix = target` entry by entry; plus an optional `strict` mode (Smith divisibility chain in the kernel; conclusion gains `∧ List.IsChain (· ∣ ·) T`). New `SNFCert/Cert/Target.lean` (lemmas, `REVIEW:` docstrings), edits in `Cert/Cmd.lean`, tests `Cert/TestTarget.lean`. Report: `docs/reports/L6_target_matrix.md`; Spanish section in `docs/guide/library/README.md` §7; `TRUST.md` §3c. AI-assisted; statements need the student's read.
+
