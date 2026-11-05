@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Local CI: the same gates as ci/github-actions-ci.yml.  usage: bash scripts/ci.sh
 # Env: CI_SKIP_BUILD=1 skips `lake build` (use only if the tree is already built and you re-run the other gates).
+#      CI_SKIP_DOWNSTREAM=1 skips the experiments/downstream external-consumer build (A4).
 #      CI_SKIP_AXIOMS=1 skips the (slow) re-elaboration of the audit files.
 # One `lake build` at a time on a shared machine.  Exit code 0 iff every gate passes.
 set -u
@@ -48,6 +49,8 @@ gate "forbidden tokens" forbidden
 if [ "${CI_SKIP_AXIOMS:-0}" = 1 ]; then results+=("SKIP  axioms gate"); else gate "axioms gate" axioms; fi
 gate "python suites" pytests
 gate "layer check" python3 scripts/check_layers.py
+# A4: external-consumer test (~40 s warm: two small downstream files, no Mathlib/Examples compilation).  CI_SKIP_DOWNSTREAM=1 skips it.
+if [ "${CI_SKIP_DOWNSTREAM:-0}" = 1 ]; then results+=("SKIP  downstream"); else gate "downstream project" bash experiments/downstream/run.sh; fi
 
 echo; echo "================ CI summary ================"
 printf '%s\n' "${results[@]}"
