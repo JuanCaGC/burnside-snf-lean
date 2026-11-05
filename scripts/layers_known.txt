@@ -1,0 +1,10 @@
+# Known import-direction violations (reported by scripts/check_layers.py, NOT fixed: F1 may not edit .lean files).
+# Format: Importer -> Imported.  Remove a line when the Lean file is changed so the violation disappears.
+# Roadmap (SNFCertScale) cross-checks the Theorem 5.2 matrices against the BCModel theorems that live in
+# SNFCertExamples; fixing it means moving Thm52Cross / PsiS3 to Examples or the BC2*/SparseInstances inputs down.
+SNFCert.Roadmap.PsiS3 -> SNFCert.BC.BC2S3
+SNFCert.Roadmap.PsiS3 -> SNFCert.Data.Sparse.S3
+SNFCert.Roadmap.Thm52Cross -> SNFCert.BC.BC2C2S3
+SNFCert.Roadmap.Thm52Cross -> SNFCert.BC.BC2S3
+SNFCert.Roadmap.Thm52Cross -> SNFCert.BC.BC2S4
+SNFCert.Roadmap.Thm52Cross -> SNFCert.SparseInstances

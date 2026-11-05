@@ -1,16 +1,111 @@
-# SNFCert — Lean 4 verification of Smith normal form certificates for combinatorial Burnside groups
+# SNFCert — Lean 4 verification of Smith-normal-form certificates (and of combinatorial Burnside groups)
 
-Course project (NYU Courant, MATH-GA 2650) by Juan Camilo González C.
+A Lean 4 + Mathlib library, started as a course project (NYU Courant, MATH-GA 2650) by Juan Camilo González C. and now being
+packaged so that other people can depend on it. **Status: pre-release (`v0.0`), API not stable, no license declared yet.**
 
-Lean 4 + Mathlib. For an integer matrix `A` with `U * A * V = D` (`U`, `V` unimodular, `D` diagonal) the project proves
-`ℤⁿ / rowspan A ≅ ℤ^(n−r) × ⨁ ℤ/dᵢ`, a computable certificate checker with its soundness proof, and applies it to
-certificates produced by a Julia/OSCAR implementation of the combinatorial Burnside groups `BC_n(G)` of
-Tschinkel–Yang–Zhang (arXiv:2112.12801): `BC₂(S₃) = ℤ/2`, `BC₂(S₄) = (ℤ/2)³`, `BC₂(C₂×S₃) = (ℤ/2)⁵ × ℤ/4`.
+## What it is
 
-**What is not proved here:** that the matrix `A` is the relation matrix of `BC_n(G)` as defined in the paper.
-See `NOTES.md` (decisions, trust base), `docs/PLAN.md` (plan, in Spanish), `docs/related_work.md`,
-`docs/spec/bc_definition.md` and `docs/reports/`.
+1. **`SNFCertCore`** — for an integer matrix `A` and an *untrusted* certificate `U * A * V = D` (`U`, `V` unimodular, `D` diagonal),
+   the group presented by the rows of `A` is `ℤⁿ / rowspan A ≃ ℤ^(n−r) × ⨁ ℤ/dᵢ`. This is proved in Lean
+   (`coker_equiv_pi_zmod`, `coker_equiv_free_prod_torsion`), together with a computable checker (`Certificate.check`) and its
+   soundness theorem (`Certificate.sound`), plus a sparse variant (`SparseCertificate.sound`) that scales to matrices of a few
+   hundred rows. Unimodularity is certified by an integer right inverse, so nothing about OSCAR/Sage/Magma has to be trusted.
+2. **`SNFCertBC`** — a Lean definition of the *combinatorial Burnside group* `BC_n(G)` of Tschinkel–Yang–Zhang
+   ([arXiv:2112.12801](https://arxiv.org/abs/2112.12801)) for a finite group `G` given by an enumeration (`BCModel`), and computations
+   *from that definition*: `BC₂(S₃) ≅ ℤ/2`, `BC₂(S₄) ≅ (ℤ/2)³`, `BC₂(C₂×S₃) ≅ (ℤ/2)⁵ × ℤ/4`.
+3. **`SNFCertScale` / `SNFCertResearch`** — research material: the Lean development of Theorem 5.2 (Möbius inversion, cross-checks),
+   modular-representation certificates. Not part of the intended public surface.
+
+## What is proved and what is trusted
+
+* **Proved (kernel-checked, no `sorry`, no `native_decide`, axioms `propext, Classical.choice, Quot.sound` only):** the theorems above,
+  the group computations for S₃, S₄, C₂×S₃ (and sparse-certificate versions for A₅, D₅, D₇, S₅, S₆), the equivalence between the
+  computed model and a declarative form of the relations.
+* **Trusted:** the Lean kernel, Mathlib, and the *statements* (definitions of `Coker`, `toMat`, and, for `SNFCertBC`, the `REVIEW:`
+  definitions that read the paper). **Not trusted:** Julia/OSCAR, Python, the exporters, the certificate file format.
+* **Open:** completeness of the subgroup/character enumeration, independence of the enumeration order, the bridge from the
+  Theorem 5.2 matrices to `BCModel` for large groups. **Read [`TRUST.md`](TRUST.md) before relying on any theorem.**
+
+## Use it from another Lean project
+
+`lakefile.toml` of your project (Lean `v4.35.0`; Mathlib is pulled in transitively, pin it to the same tag):
+
+```toml
+[[require]]
+name = "SNFCert"
+git = "https://github.com/OWNER/REPO"   # TODO(student): final repository URL (the repo is not public yet)
+rev = "main"                              # TODO: replace by a release tag once one exists
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+```
+
+Depend on a *part* of the library by importing only its modules; `lake build SNFCertCore` (inside this repo) builds just the core and
+never compiles the generated data files. `import SNFCert` imports everything (several minutes).
+
+## Quick start (10 lines)
+
+Certify the group of `A = diag(2, 3)` — no Julia, no files. Save as `Quick.lean` and run `lake env lean Quick.lean`:
+
+```lean
+import SNFCert.Checker
+open SNFCert
+
+def cert : Certificate 2 2 where
+  A := toMat 2 2 [[2, 0], [0, 3]]
+  U := 1
+  V := 1
+  D := toMat 2 2 [[2, 0], [0, 3]]
+  Uinv := 1
+  Vinv := 1
+
+theorem cert_check : cert.check = true := by decide +kernel
+#check cert.sound cert_check   -- Nonempty (Coker cert.A ≃+ (Fin _ → ℤ) × Π i, ZMod (torsion invariants).get i)
+```
+
+For real matrices, `scripts/export_snf*.py` turn an OSCAR/Sage certificate (`certs/*.txt`) into a generated Lean data file, and the
+kernel checks it (`SNFCert/Instances.lean` shows `S3_group : Nonempty (Coker (toMat 10 7 Data.S3.A) ≃+ ZMod 2)`;
+`SNFCert/BC/BC2S3.lean` shows the same group derived from the definition, `BC2_S3`).
+
+## Layout
+
+| library (`lakefile.toml`) | contents |
+|---|---|
+| `SNFCertCore` | `Core`, `Torsion`, `Checker`, `Sparse/*` — depends only on Mathlib |
+| `SNFCertPres` | `Presentation`, `PresentedLattice` |
+| `SNFCertBC` | `BC/*` (definition of `BC_n(G)`, groups, staged-computation framework) |
+| `SNFCertScale` | `Roadmap/*` (Theorem 5.2 development) |
+| `SNFCertExamples` | `Instances*`, `SparseInstances`, generated `Data/*`, `BC/BC2*`, `BC/Stage/*` |
+| `SNFCertResearch`, `SNFCertAudit` | `Modular/*`, `Spike/*`, `Toy`; `Axioms`, `NegativeTests*`, `BC/AuditC8*` |
+| `SNFCert` | aggregate: `lake build` builds exactly this |
+
+Details: [`docs/guide/library/README.md`](docs/guide/library/README.md).
+
+## Build and check
 
 ```
-lake exe cache get && lake build      # ≈ 2-4 min; Lean v4.35.0, Mathlib v4.35.0
+bash scripts/cloud_bootstrap.sh     # elan + `lake exe cache get` + smoke build (idempotent)
+lake build                          # whole project, ≈ 2 min warm / ≈ 6 min cold on 4 cores, ≈ 4 GB RAM
+lake build SNFCertCore              # only the core
+bash scripts/ci.sh                  # all gates: build, forbidden tokens, axioms gate, Python suites, layer check
 ```
+
+## Documentation
+
+* Guides (Spanish, written for the course): [`docs/guide/lean/`](docs/guide/lean/README.md) (the Lean code and trust map),
+  [`docs/guide/pipeline/`](docs/guide/pipeline/README.md) (Julia → certificate → Lean), [`docs/guide/research/`](docs/guide/research/README.md).
+* Library design and decisions: [`docs/design/library.md`](docs/design/library.md), [`docs/design/decisions.md`](docs/design/decisions.md).
+* Reports of each task and audit: [`docs/reports/`](docs/reports/); plan: `docs/PLAN.md`; decisions log: `NOTES.md`; spec of `BC_n(G)`: `docs/spec/bc_definition.md`.
+* Trust base and open gaps: [`TRUST.md`](TRUST.md).
+
+## AI assistance
+
+Most proofs and tooling were written with AI assistance (Claude) and are logged in `NOTES.md`. The statements are the student's to
+review (`REVIEW:` docstrings); the course rewards understanding and verification, not brute-force autoformalization.
+
+## License
+
+TODO(student): choose and add a license (OSI) — decision D-L4 in `docs/design/decisions.md`. Until a `LICENSE` file exists, no
+permission to reuse is granted.

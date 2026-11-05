@@ -1,0 +1,67 @@
+# Guide to the library structure (`SNFCert` as a Lean package)
+
+Phase F1 of `docs/design/library.md` (§4, §9); provisional decisions in `docs/design/decisions.md` (D-L1: one package, several
+`lean_lib`s defined by **module lists**, no file moved or renamed). Everything here is a *view* over the existing modules; no `.lean`
+file was edited.
+
+## 1. Libraries and where to read about their modules
+
+| `lean_lib` (`lakefile.toml`) | modules | what it gives you | guide (Spanish) |
+|---|---|---|---|
+| `SNFCertCore` | `Core`, `Torsion`, `Checker`, `Sparse/{Defs,Soundness,Bridge}` | Theorem 1 and 2 (`coker_equiv_pi_zmod`, `coker_equiv_free_prod_torsion`), `Certificate`/`check`/`sound`, sparse checker | [a_core](../lean/a_core.md), [b_certificates](../lean/b_certificates.md) |
+| `SNFCertPres` | `Presentation`, `PresentedLattice` | sparse relation rows, presented lattices | [c_bc_definition](../lean/c_bc_definition.md) |
+| `SNFCertBC` | `BC/{Group,Char,Model,Groups,GroupsS4C2S3,Export,Tests,Clean,Declarative,SideCondition,SymbolFacts,RowAgree,Stage,StageGen}` | `GroupEnum`, `BCModel`, declarative form, staging framework | [c_bc_definition](../lean/c_bc_definition.md) |
+| `SNFCertScale` | `Roadmap/*` | Möbius inversion, Theorem 5.2 pieces, cross-checks | [d_roadmap](../lean/d_roadmap.md) |
+| `SNFCertExamples` | `Instances`, `InstancesC2S3`, `SparseSmall`, `SparseInstances`, `Data/*`, `BC/BC2S3`, `BC/BC2C2S3`, `BC/BC2S4`, `BC/Stage/*` | S₃, S₄, C₂×S₃, A₅, … certified; generated data | [b_certificates](../lean/b_certificates.md), [c_bc_definition](../lean/c_bc_definition.md) |
+| `SNFCertResearch` | `Modular/*`, `Spike/*`, `Toy`, `BC/Dump` | modular certificates, phase-0 spikes, dump tool | [e_modular](../lean/e_modular.md), [f_audit_tests_spikes](../lean/f_audit_tests_spikes.md) |
+| `SNFCertAudit` | `Axioms`, `NegativeTests`, `NegativeTestsC10`, `BC/AuditC8`, `BC/AuditC8Main` | axioms audit, negative tests, C8 audit | [f_audit_tests_spikes](../lean/f_audit_tests_spikes.md) |
+| `SNFCert` | root `SNFCert.lean` | **aggregate**: `lake build` (the default target) builds exactly this | [lean/README](../lean/README.md) |
+
+The lists are the single source of truth for `scripts/check_layers.py` (it parses `lakefile.toml`); when you add a module, add it to
+exactly one lib or CI fails ("not in any layer").
+
+## 2. Layering
+
+```
+SNFCertCore  <  SNFCertPres  <  SNFCertBC  <  SNFCertScale
+                                   ^               (Examples, Research, Audit sit on top; Examples/Research/Audit
+                                   |                may import Core/Pres/BC, Audit anything, nothing imports Audit)
+```
+Rule (checked by `python3 scripts/check_layers.py`): a lib may import only libs at or below it (table in the script's docstring).
+Known violations are listed in `scripts/layers_known.txt` and are **reported, not fixed** (F1 may not edit Lean files):
+`Roadmap/PsiS3` and `Roadmap/Thm52Cross` (Scale) import `BC/BC2*`, `Data/Sparse/S3`, `SparseInstances` (Examples). Fix = move those two
+modules to Examples, or lower the BC2* inputs; either is a Lean-level change for a later phase. `--strict` fails on them too.
+
+## 3. Building a part
+
+```
+lake build                 # = lake build SNFCert, the aggregate, same jobs as before the split
+lake build SNFCertCore     # only Core + its imports (Mathlib); no Data/Stage modules
+lake build SNFCertPres     # + Presentation, PresentedLattice
+lake build SNFCertBC       # + BC definition (no generated Stage/Data)
+lake build SNFCertExamples # heavy: S4 staged proof, generated data
+```
+Heavy modules (`BC.Stage.S4*`, `Instances*`, `BC.BC2S4`) must not run in parallel with other builds on a 15–24 GB machine.
+Libraries overlap by design in Lake's eyes (the aggregate `SNFCert` has root `SNFCert`, a prefix of everything); each module is in exactly one split lib.
+
+## 4. Trust and CI
+
+* `TRUST.md` (repo root): what is trusted, what is not, open gaps.
+* `bash scripts/ci.sh`: `lake build`, grep for `sorry|native_decide|axiom|unsafe` in non-Spike sources, axioms gate
+  (`scripts/axioms_gate.py` over `SNFCert/Axioms.lean` + `ci/AxiomsExtra.lean` + the build log), Python suites, layer check.
+* `ci/github-actions-ci.yml`: the same gates as a GitHub Actions workflow. It is a **template** because the current token lacks the
+  `workflow` scope (GitHub rejects pushes that add `.github/workflows/*`); copy it to `.github/workflows/ci.yml` to enable it.
+
+## 5. API docs (doc-gen4)
+
+Not generated yet. The standard recipe (Mathlib's own) is a **separate** Lake project that requires `doc-gen4` and this package, so the root
+`lake-manifest.json` does not change: `docbuild/lakefile.toml` is that template. **Not run** (needs network, and the `doc-gen4` tag matching
+toolchain `v4.35.0` is unverified). To try: `cd docbuild && lake update doc-gen4 && lake build SNFCert:docs`; output in
+`docbuild/.lake/build/doc/`. The `REVIEW:` docstrings become the API pages, which is another reason to keep them accurate. No dependency was
+added to the root package.
+
+## 6. Open points for the student (not decided by agents)
+
+* **D-L4 license / public repository** (README has a `TODO(student): license`; no `LICENSE` file was added).
+* Final repository URL and release tag for the `require` snippet in the README.
+* Whether Roadmap's imports of Examples (§2) should be removed by moving the cross-check theorems.
