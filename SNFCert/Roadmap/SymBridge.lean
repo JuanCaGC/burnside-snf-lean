@@ -528,4 +528,33 @@ theorem generates_iff (hL : IsListOf E H Hs) (hab : E.tab.isAbelian H = true)
 
 end Gen
 
+/-! ## 4. What it means to be a symbol of the model -/
+
+section Mem
+
+theorem mem_ysOf (T : GTab) (H Y : List ℕ) :
+    Y ∈ T.ysOf H ↔ Y ∈ T.subgroups ∧ (∀ x ∈ H, x ∈ Y) ∧ ∀ x ∈ Y, x ∈ T.cent H := by
+  unfold GTab.ysOf subsetB
+  simp [List.mem_filter, List.all_eq_true, List.contains_iff_mem, and_assoc]
+
+/-- **Membership in `T.symbols n`, unfolded.**  `s = (H, Y, β)` is a symbol of the model iff
+`H ∈ T.subgroups`, `H ≠ [1]`, `H` abelian, `Y ∈ ysOf H`, and `β` is a multiset (`msets`) of `r+1 ≤ n` nonzero
+characters of `H` (`nz`) satisfying `generates`. -/
+theorem mem_symbols_iff (T : GTab) (n : ℕ) (s : SNFCert.BC.Sym) :
+    s ∈ T.symbols n ↔ s.H ∈ T.subgroups ∧ (s.H != [T.one]) = true ∧ T.isAbelian s.H = true ∧
+      s.Y ∈ T.ysOf s.H ∧ ∃ r, r < n ∧
+        s.β ∈ msets ((T.chars T.exponent s.H).filter fun c => c != czero s.H) (r + 1) ∧
+        GTab.generates T.exponent s.H (T.chars T.exponent s.H) s.β = true := by
+  obtain ⟨H, Y, β⟩ := s
+  unfold GTab.symbols GTab.symbolsOfH
+  simp only [List.mem_flatMap, List.mem_filter, List.mem_map, List.mem_range, Bool.and_eq_true]
+  constructor
+  · rintro ⟨H', ⟨hH', hab', hne'⟩, r, hr, β', ⟨hβ', hg'⟩, Y', hY', he⟩
+    obtain ⟨rfl, rfl, rfl⟩ : H' = H ∧ Y' = Y ∧ β' = β := by simpa using he
+    exact ⟨hH', hab', hne', hY', r, hr, hβ', hg'⟩
+  · rintro ⟨hH, hab, hne, hY, r, hr, hβ, hg⟩
+    exact ⟨H, ⟨hH, hab, hne⟩, r, hr, β, ⟨hβ, hg⟩, Y, hY, rfl⟩
+
+end Mem
+
 end SNFCert.Roadmap.SymBridge
