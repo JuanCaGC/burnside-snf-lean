@@ -213,3 +213,7 @@ No Lean file changed. The paper itself could not be fetched in that session (arX
   #20 (R8: `Modular/NortonMat`, `NortonChain`, `AuditR8`; Norton applied to concrete matrices for (2,2,2) and (3,2,2)). Full `lake build` green (9127 jobs), axioms standard.
 - C10 findings still open (see report §9): F1 wording of `thm52_S3_psi_iso` (see Layout note above), F2 R6 over-claims (Lean `actionEquiv` never mentions `GL_r(F_p)`; two "PROVED" labels in R6 are COMPUTED/READ),
   F5 `Stage/C2xS3.lean` differs from the generator in two comment lines, F8 `lemma_2_1'` docstring. Hygiene F4 (tracked `.pyc`) fixed in this commit.
+
+## Task L3/L4 (library spikes S3 + S4)
+Branch `claude/adoring-goodall-3xpeqz`; report `docs/reports/L3L4_generic_bc.md`; code in `SNFCert/Lib/` (`GroupTab`, `BCGeneric`, `Examples`, `GroupTabTests`, `Data/BCModelC3`; not imported by the root).
+Cayley-table input with decidable `IsGroupTab` (practical to |G| = 48; 120 runs out of memory) and a generic `bc_of_check`; `BC₂(S₃)` and `BC₂(C₃)` re-derived with no per-group proof file. No existing statement changed.
