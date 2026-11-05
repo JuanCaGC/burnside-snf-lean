@@ -177,10 +177,9 @@ def gen (grp : String) (n : ℕ) (enumName groupImport : String) (T : GTab) (dir
   for i in List.range T.size do
     outP "Base" s!"theorem tab_row{i} : {enumName}.els.map (fun b => {enumName}.els.idxOf ({enumName}.els.getD {i} 1 * b)) = tabL.getD {i} [] := by decide +kernel"
   outP "Base" s!"theorem tab_eq : {enumName}.tab = T :="
-  out s!"  GroupEnum.tab_stage {enumName} (by decide +kernel) (by decide +kernel) (fun i hi => match i, hi with"
-  for i in List.range T.size do
-    out s!"    | {i}, _ => tab_row{i}"
-  out s!"    | i + {T.size}, hi => absurd hi (by have h : T.size = {T.size} := rfl; omega))"
+  out s!"  GroupEnum.tab_stage {enumName} (by decide +kernel) (by decide +kernel)"
+  out s!"    (by rw [show List.range T.size = {fN (List.range T.size)} from by decide +kernel]"
+  out s!"        exact {(List.range T.size).foldr (fun i acc => s!"List.forall_mem_cons.2 ⟨tab_row{i}, {acc}⟩") "List.forall_mem_nil _"})"
   outP "Base" s!"def Pt : ℕ := {Pt}"
   outP "Base" s!"def Pi : ℕ := {Pi}"
   outP "Base" "theorem packOK : PackOK T Pt := by decide +kernel"

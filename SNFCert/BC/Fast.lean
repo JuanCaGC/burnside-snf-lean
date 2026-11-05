@@ -376,7 +376,7 @@ theorem BCModel.nonempty_equiv_of_mem_iff (n : ℕ) {G : Type} [Group G] [Decida
 element); this keeps the kernel's working set to a single row (the one-piece evaluation of `GroupEnum.tab` for `A₅` needs 9 GB). -/
 theorem GroupEnum.tab_stage {G : Type} [Group G] [DecidableEq G] (E : GroupEnum G) {T : GTab}
     (hs : E.els.length = T.size) (hl : T.tab.length = T.size)
-    (h : ∀ i, i < T.size → E.els.map (fun b => E.els.idxOf (E.els.getD i 1 * b)) = T.tab.getD i []) :
+    (h : ∀ i ∈ List.range T.size, E.els.map (fun b => E.els.idxOf (E.els.getD i 1 * b)) = T.tab.getD i []) :
     E.tab = T := by
   apply GTab.ext' hs
   show E.els.map (fun a => E.els.map fun b => E.els.idxOf (a * b)) = T.tab
@@ -385,7 +385,7 @@ theorem GroupEnum.tab_stage {G : Type} [Group G] [DecidableEq G] (E : GroupEnum 
   · intro i h1 h2
     have hi : i < E.els.length := by simpa using h1
     rw [List.getElem_map]
-    have := h i (hs ▸ hi)
+    have := h i (List.mem_range.mpr (hs ▸ hi))
     rw [List.getD_eq_getElem _ _ hi, List.getD_eq_getElem _ _ (by omega)] at this
     exact this
 
