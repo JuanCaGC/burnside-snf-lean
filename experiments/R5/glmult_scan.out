@@ -1,0 +1,17 @@
+p= 3 mod12= 3 | St even total   0 odd total   1 (chars: 1 even, 1 odd) | PS distinct    1 hist {1: 1} | cusp total 0.0
+p= 5 mod12= 5 | St even total   0 odd total   2 (chars: 2 even, 2 odd) | PS distinct    5 hist {1: 4, 2: 1} | cusp total 0.0
+p= 7 mod12= 7 | St even total   0 odd total   3 (chars: 3 even, 3 odd) | PS distinct   12 hist {1: 9, 2: 3} | cusp total 3.0
+p=11 mod12=11 | St even total   5 odd total  10 (chars: 5 even, 5 odd) | PS distinct   35 hist {1: 25, 2: 10} | cusp total 15.0
+p=13 mod12= 1 | St even total   0 odd total   6 (chars: 6 even, 6 odd) | PS distinct   57 hist {1: 42, 2: 9, 3: 6} | cusp total 36.0
+p=17 mod12= 5 | St even total   8 odd total  16 (chars: 8 even, 8 odd) | PS distinct  108 hist {1: 80, 2: 12, 3: 16} | cusp total 80.0
+p=19 mod12= 7 | St even total   9 odd total  18 (chars: 9 even, 9 odd) | PS distinct  144 hist {1: 108, 2: 9, 3: 27} | cusp total 117.0
+p=23 mod12=11 | St even total  22 odd total  33 (chars: 11 even, 11 odd) | PS distinct  231 hist {1: 176, 3: 55} | cusp total 209.0
+p=29 mod12= 5 | St even total  28 odd total  42 (chars: 14 even, 14 odd) | PS distinct  378 hist {1: 238, 2: 49, 3: 42, 4: 49} | cusp total 448.0
+p=31 mod12= 7 | St even total  30 odd total  45 (chars: 15 even, 15 odd) | PS distinct  435 hist {1: 255, 2: 75, 3: 30, 4: 75} | cusp total 555.0
+p=37 mod12= 1 | St even total  36 odd total  54 (chars: 18 even, 18 odd) | PS distinct  630 hist {1: 342, 2: 81, 3: 72, 4: 81, 5: 54} | cusp total 972.0
+p=41 mod12= 5 | St even total  60 odd total  80 (chars: 20 even, 20 odd) | PS distinct  780 hist {1: 400, 2: 90, 3: 100, 4: 90, 5: 100} | cusp total 1320.0
+p=43 mod12= 7 | St even total  63 odd total  84 (chars: 21 even, 21 odd) | PS distinct  861 hist {1: 441, 2: 63, 3: 147, 4: 63, 5: 147} | cusp total 1533.0
+p=47 mod12=11 | St even total  92 odd total 115 (chars: 23 even, 23 odd) | PS distinct 1035 hist {1: 529, 3: 253, 5: 253} | cusp total 2001.0
+p=53 mod12= 5 | St even total 104 odd total 130 (chars: 26 even, 26 odd) | PS distinct 1326 hist {1: 676, 3: 156, 4: 169, 5: 156, 6: 169} | cusp total 2912.0
+p=59 mod12=11 | St even total 145 odd total 174 (chars: 29 even, 29 odd) | PS distinct 1653 hist {1: 841, 4: 406, 6: 406} | cusp total 4031.0
+p=61 mod12= 1 | St even total 120 odd total 150 (chars: 30 even, 30 odd) | PS distinct 1770 hist {1: 900, 3: 60, 4: 225, 5: 210, 6: 225, 7: 150} | cusp total 4500.0

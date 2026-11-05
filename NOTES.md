@@ -200,3 +200,8 @@ and the list of what is not proved. AI-written skeleton: the student rewrites it
 Pure-Python implementation of Theorem 5.2 (`scripts/bc52.py`, groups in `scripts/bc_groups.py`), validated against `audit_bc_py.py` (52/52 agreements on |G| <= 24) and against
 every value in the Julia repo's `validation_output.txt` that Python can reach; data for ~255 groups in `data/bc_table.csv` (`status = not_reached` means "too big for this code", never zero);
 conjecture tests and numerical patterns (Conjecture 4.2 integral/rational, dihedral formula, rank of `B_2(Z/N)` vs modular curves) are in the report, each labelled COMPUTED / CONJECTURE / READ.
+## Task R5 (open problems: formulas, bounds, Problem 6.1)
+Branch `claude/friendly-goodall-viinle`; report `docs/reports/R5_open_problems.md`, scripts and raw outputs in `experiments/R5/` (not imported by the root).
+Proved: `BC_n(D_p) ≅ B_n(ℤ/p)/(−1)`; `B_n((ℤ/2)^r) = 0` for `n > r`; a reduction of the `GL₂(𝔽_p)`-module structure of `B₂(𝔽_p²)` to the cyclic problem.
+Computed/conjectural (clearly labelled in the report): structure of `BC₂(D_p)` (p ≤ 31), rank/torsion formulas for `B₂(𝔽_p²)`, counterexamples to the literal Conjecture 4.2.
+No Lean file changed. The paper itself could not be fetched (arXiv 403); paper statements are from `docs/paper_notes/`.
