@@ -173,3 +173,9 @@ AI-assisted; no `REVIEW:` definition was changed. Build the heavy modules one at
   definition (with `Θ₂`) for C3xC3, C2xC4, C2xC2, C2xC6 (n=2,3), and the values for C3xC3 (ℤ¹⁵, ℤ³) and C2xC4 (ℤ⁶×(ℤ/2)⁷, (ℤ/2)³) are exactly
   those computed by the Lean model in C8. So the sign of `Θ₂` is validated against Theorem 5.2 on groups where it matters.
   Still to be read by the student in the paper: the statement of (4.2) itself.
+
+## Task R1 (branch `claude/dazzling-bell-jx2yh6`, report `docs/reports/R1_lean_perf.md`)
+Measured map of build time/memory and three safe speed-ups, all with unchanged theorem statements and axioms: the legacy dense checks
+`S3/S4/C2S3_check` are now proved from the sparse certificates (`SNFCert/Sparse/Bridge.lean`, `SNFCert/SparseSmall.lean`; 115/177 s -> ~20 s each,
+private memory 5-8 GB -> <2 GB); dense data is exported with `--ctor`; the S4 stage is generated in 6 parts + glue (`scripts/regen_stage.sh S4 2 split`,
+247 -> 136 s wall on 4 cores). A clean default `lake build` now runs inside an 8 GB memory cgroup (235 s). Scaling estimates for A5/S5 are conjectures.
