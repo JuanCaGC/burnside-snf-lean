@@ -193,3 +193,6 @@ files, all re-verified by `python3 -m scripts.modcert.check_all`), Lean in `SNFC
 soundness, Norton's criterion proved over any field, two generated instances; one root import line). AI-assisted; the student
 should read `bn.py` (the model, validated against the Julia REPORT but not proved equal to the paper's B_n) and the `REVIEW:`
 docstrings in `SNFCert/Modular/`. New finding: B_3(F_3^2) and B_4(F_3^3) reduce mod 3 to St (x) det, not St.
+## Task C6 (branch `claude/jolly-davinci-6qneqx`, report `docs/reports/C6_writeup_draft.md`)
+First LaTeX draft of the write-up: `paper/writeup.tex` (+ `paper/Makefile`, `make -C paper`), 10 pages, 17 `\todo` marks, trust section with two layers
+and the list of what is not proved. AI-written skeleton: the student rewrites it. `scripts/check_tex_names.py` checks that every cited Lean name exists.
