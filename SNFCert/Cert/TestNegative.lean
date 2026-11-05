@@ -17,19 +17,25 @@ silently accepted any of them would make this file fail to compile.  Positive co
 -/
 
 set_option linter.style.longLine false
+set_option linter.hashCommand false
 
 /-! ## 0. Positive controls -/
 
 /-- info: #snf_cert: X_ok : 10×7, free rank 0, torsion [2] -/
-#guard_msgs in #snf_cert "SNFCert/Cert/testdata/s3.txt" as X_ok
+#guard_msgs in
+#snf_cert "SNFCert/Cert/testdata/s3.txt" as X_ok
 /-- info: #snf_cert: X_ok_noinv : 10×7, free rank 0, torsion [2] (Uinv/Vinv computed by the elaborator, re-checked by the kernel) -/
-#guard_msgs in #snf_cert "SNFCert/Cert/testdata/s3_noinv.txt" as X_ok_noinv
+#guard_msgs in
+#snf_cert "SNFCert/Cert/testdata/s3_noinv.txt" as X_ok_noinv
 /-- info: #snf_cert: X_ok_dense : 10×7, free rank 0, torsion [2] -/
-#guard_msgs in #snf_cert "SNFCert/Cert/testdata/s3.txt" dense as X_ok_dense
+#guard_msgs in
+#snf_cert "SNFCert/Cert/testdata/s3.txt" dense as X_ok_dense
 /-- info: #snf_cert: X_ok_blk : 10×7, free rank 0, torsion [2] -/
-#guard_msgs in #snf_cert "SNFCert/Cert/testdata/s3_two_blocks.txt" block "S_3b" as X_ok_blk
+#guard_msgs in
+#snf_cert "SNFCert/Cert/testdata/s3_two_blocks.txt" block "S_3b" as X_ok_blk
 /-- info: #snf_cert: X_ok_idx : 10×7, free rank 0, torsion [2] -/
-#guard_msgs in #snf_cert "SNFCert/Cert/testdata/s3_two_blocks.txt" block 0 as X_ok_idx
+#guard_msgs in
+#snf_cert "SNFCert/Cert/testdata/s3_two_blocks.txt" block 0 as X_ok_idx
 
 /-! ## 1. Default options: readable errors before any kernel work -/
 

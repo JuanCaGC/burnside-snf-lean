@@ -144,6 +144,15 @@ private def addCertTheorem (declName : Name) (fn : Name) (type value : Expr) (pr
     CoreM Unit := do
   let env ← getEnv
   let decl := Declaration.thmDecl { name := declName, levelParams := [], type, value }
+  if snfCert.verbose.get (← getOptions) then
+    -- profiling only: time every hypothesis in its own kernel run (doubles the kernel work)
+    let names := hypNames fn
+    for i in [0:props.size] do
+      let t0 ← IO.monoMsNow
+      let t := Declaration.thmDecl { name := declName ++ `_prof, levelParams := [], type := props[i]!, value := proofs[i]! }
+      try withOptions (fun o => o.set `Elab.async false) (addDecl t) catch _ => pure ()
+      setEnv env
+      logInfo m!"#snf_cert:   kernel, {names[i]!}: {(← IO.monoMsNow) - t0} ms"
   try
     withOptions (fun o => o.set `Elab.async false) (addDecl decl)
   catch ex =>
@@ -182,7 +191,7 @@ private def timeIt {α : Type} (verbose : Bool) (label : String) (x : CommandEla
   return r
 
 /-- `#snf_cert "file.txt" [block "title-prefix" | block 3] [dense] as name`. -/
-syntax (name := snfCertCmd) "#snf_cert " str (&"block " (str <|> num))? (&"dense ")? "as " ident : command
+syntax (name := snfCertCmd) "#snf_cert " str (&" block " (str <|> num))? (&" dense")? " as " ident : command
 
 @[command_elab snfCertCmd] def elabSnfCert : CommandElab := fun stx => do
   let some path := stx[1].isStrLit? | throwUnsupportedSyntax

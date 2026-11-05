@@ -15,6 +15,9 @@ the *statement* about the matrix read by the command is accepted, by `exact`, as
 `#print axioms` of every generated theorem: `propext`, `Classical.choice`, `Quot.sound` only.
 -/
 
+set_option linter.style.longLine false
+set_option linter.hashCommand false
+
 open SNFCert SNFCert.Sparse
 
 #snf_cert "certs/snf_certificates.txt" block "S_3" as S3_group
@@ -23,14 +26,21 @@ open SNFCert SNFCert.Sparse
 -- design (a), dense Mathlib matrices in the kernel (S₃ only: S₄ needs 92 s / 10 GB, C₂×S₃ > 13 GB, see the report)
 #snf_cert "certs/snf_certificates.txt" block "S_3" dense as S3_group_dense
 
+-- paths are resolved against the working directory first, then against the directory of this file
+#snf_cert "testdata/s3.txt" as S3_group_relpath
+
 /-- info: 'S3_group' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms S3_group
+#guard_msgs in
+#print axioms S3_group
 /-- info: 'S4_group' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms S4_group
+#guard_msgs in
+#print axioms S4_group
 /-- info: 'C2S3_group' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms C2S3_group
+#guard_msgs in
+#print axioms C2S3_group
 /-- info: 'S3_group_dense' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms S3_group_dense
+#guard_msgs in
+#print axioms S3_group_dense
 
 /-! ## Same matrix as the exporter pipeline (statement-level cross-check) -/
 
