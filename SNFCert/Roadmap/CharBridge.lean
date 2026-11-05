@@ -900,6 +900,75 @@ theorem natCard_eq_length (hL : IsListOf E H Hs) : Nat.card Hs = H.length := by
   rw [Nat.card_congr e, Nat.card_congr (Equiv.subtypeEquivRight (q := fun i => i ∈ H.toFinset)
     (fun i => by simp)), Nat.card_eq_fintype_card, Fintype.card_coe, List.toFinset_card_of_nodup hL.nodup]
 
+theorem comm_of_isAbelian (hL : IsListOf E H Hs) (hab : E.tab.isAbelian H = true) :
+    ∀ x ∈ Hs, ∀ y ∈ Hs, x * y = y * x := by
+  intro x hx y hy
+  have hx' := (hL.mem_iff x).mp hx
+  have hy' := (hL.mem_iff y).mp hy
+  simp only [GTab.isAbelian, List.all_eq_true, beq_iff_eq] at hab
+  have := hab _ hx' _ hy'
+  rw [idx_mul, idx_mul] at this
+  exact idx_inj E this
+
+/-- **Counting, abelian case (REVIEW).**  For an abelian subgroup the model has exactly `|H|` distinct
+characters: `(T.chars D H).toFinset.card = |H|`.  General (no concrete group): it combines the bijection
+`card_chars_eq_natCard` with B1's `|Hom(H, Circle)| = |H|` (Pontryagin duality). -/
+theorem card_chars_eq_length (hL : IsListOf E H Hs) (hab : E.tab.isAbelian H = true) :
+    (E.tab.chars E.tab.exponent H).toFinset.card = H.length := by
+  have hfin : Finite G :=
+    Finite.of_injective (fun g => (⟨idx E g, idx_lt E g⟩ : Fin E.els.length))
+      (fun a b h => idx_inj E (Fin.mk.inj h))
+  let _ : CommGroup Hs := { (inferInstance : Group Hs) with
+    mul_comm := fun a b => Subtype.ext (comm_of_isAbelian hL hab a a.2 b b.2) }
+  rw [card_chars_eq_natCard hL, SNFCert.Roadmap.Pontryagin.natCard_hom_circle (H := Hs),
+    natCard_eq_length hL]
+
 end Hom
+
+/-! ## 7. Connection with `T.subgroups` and the summary theorem -/
+
+section Summary
+
+theorem subgroups_isSubList (T : GTab) (hT : T.IsGroupTab) : ∀ H ∈ T.subgroups, IsSubList T H := by
+  intro H hH
+  obtain ⟨hnd, hlt, hcl⟩ := subgroups_spec T hT H hH
+  unfold GTab.subgroups at hH
+  dsimp only at hH
+  obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hH
+  have hgood := subgroups_go_good T T.cyclicReps (cyclicReps_lt T) T.size [([], [T.one])]
+    (by intro q hq; simp at hq; subst hq; exact ⟨by simp, Or.inl rfl⟩) p hp
+  obtain ⟨hg, h | h⟩ := hgood
+  · refine ⟨hnd, hlt, hcl, ?_⟩
+    rw [h]; simp
+  · refine ⟨hnd, hlt, hcl, ?_⟩
+    rw [h]; exact (closure_spec T hT p.1 hg).2.1
+
+variable {G : Type} [Group G] [DecidableEq G] (E : GroupEnum G)
+
+/-- Every subgroup listed by `T.subgroups` is the list of a Lean subgroup of `G`. -/
+theorem exists_subgroup_of_mem_subgroups {H : List ℕ} (hH : H ∈ E.tab.subgroups) :
+    ∃ Hs : Subgroup G, IsListOf E H Hs :=
+  exists_subgroup_of_isSubList (subgroups_isSubList E.tab E.isGroupTab H hH)
+
+/-- **Summary of the character bridge (REVIEW).**  For every subgroup `H ∈ T.subgroups` of the table of a finite
+group `G` (enumerated by `E`) there is a Lean subgroup `Hs ≤ G` such that, with `D = T.exponent`:
+1. (soundness) every `χ ∈ T.chars D H` gives, via `toCircle`, a character of `Hs` (`IsChr`);
+2. (injectivity) distinct `χ ≠ χ'` in `T.chars D H` give distinct functions;
+3. (completeness) every character `b` of `Hs` (`IsChr Hs b`) is `toCircle χ` for some `χ ∈ T.chars D H`.
+So `toCircle` is a bijection from the model's `H^∨` onto the characters of `Hs`.  Not covered: that *every*
+subgroup of `G` appears in `T.subgroups` (task B4). -/
+theorem chars_bridge {H : List ℕ} (hH : H ∈ E.tab.subgroups) :
+    ∃ Hs : Subgroup G, IsListOf E H Hs ∧
+      (∀ χ ∈ E.tab.chars E.tab.exponent H, IsChr Hs (toCircle E E.tab.exponent H χ)) ∧
+      (∀ χ ∈ E.tab.chars E.tab.exponent H, ∀ χ' ∈ E.tab.chars E.tab.exponent H,
+        toCircle E E.tab.exponent H χ = toCircle E E.tab.exponent H χ' → χ = χ') ∧
+      (∀ b, IsChr Hs b → ∃ χ ∈ E.tab.chars E.tab.exponent H, toCircle E E.tab.exponent H χ = b) := by
+  obtain ⟨Hs, hL⟩ := exists_subgroup_of_mem_subgroups E hH
+  exact ⟨Hs, hL, fun χ hχ => toCircle_isChr_of_mem_chars hL hχ,
+    fun χ hχ χ' hχ' h => toCircle_injective hL (exponent_pos _) (isHom_of_mem_chars _ _ _ hχ)
+      (isHom_of_mem_chars _ _ _ hχ') h,
+    fun b hb => toCircle_surjective hL hb⟩
+
+end Summary
 
 end SNFCert.Roadmap.CharBridge
