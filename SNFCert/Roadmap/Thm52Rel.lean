@@ -65,7 +65,7 @@ inductive Rel (θ : Bool) : FreeSym G n → Prop
 
 /-- The relation lattice (without (C)): `BC_n(G)` is `FreeSym ⧸ relCore true` (plus (C)), `BC′_n(G)` is
 `FreeSym ⧸ relCore false` (plus (C)). -/
-def relCore (θ : Bool) : Submodule ℤ (FreeSym G n) := Submodule.span ℤ {x | Rel θ x}
+noncomputable def relCore (θ : Bool) : Submodule ℤ (FreeSym G n) := Submodule.span ℤ {x | Rel θ x}
 
 theorem Rel.mem {θ : Bool} {x : FreeSym G n} (h : Rel θ x) : x ∈ relCore θ := Submodule.subset_span h
 
@@ -98,7 +98,7 @@ theorem rF_sub_mem_eq {θ : Bool} {s s' : Sym G n} {b : G → Circle} {rest : Mu
   by_cases h : K ≤ s.H ∧ ZF s K
   · have h' : K ≤ s'.H ∧ ZF s' K := ⟨by rw [hH]; exact h.1, hzf.1 h.2⟩
     rw [rF, dif_pos h, rF, dif_pos h']
-    refine (Rel.eq _ _ (res K b) (rest.map (res K)) ?_ hY ?_ ?_).mem
+    refine (Rel.eq (s.restr K h.1 h.2) (s'.restr K h'.1 h'.2) (res K b) (rest.map (res K)) ?_ hY ?_ ?_).mem
     · rfl
     · show s.β.map (res K) = _
       rw [hs]; simp
@@ -256,8 +256,7 @@ theorem b2_term (θ : Bool) (h : B2Ctx s s₁ s₂ b₁ b₂ rest Hb) {K : Subgr
             · intro x hx
               rw [Subgroup.mem_inf, h.hHb] at hx
               have := hx.2.2
-              rw [← res_of_mem hx.1, ← res_of_mem hx.1 (b := b₂)] at this
-              rw [Pi.mul_apply, Pi.inv_apply, this]; simp
+              rw [Pi.mul_apply, Pi.inv_apply, res_of_mem hx.1, res_of_mem hx.1, this]; simp
           rw [hth] at hrel
           simpa using hrel
   · -- (a)
@@ -365,8 +364,7 @@ theorem Phi_rel {x : FreeSym G n} (hx : Rel false x) : Phi x ∈ relCore true :=
           ∑ K ∈ univ.filter (· ≤ s.H), mu ℤ K s.H • rF s (K ⊓ Hb) := by
       rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun K _ => ?_
-      rw [← smul_sub, ← smul_add]
-      congr 1
+      simp only [smul_sub]
       abel
     rw [this, hw, add_zero]
     exact sum_mem fun K hK => Submodule.smul_of_tower_mem _ _ (hE K hK)
