@@ -560,4 +560,262 @@ theorem map_mem_chars {T : GTab} (hT : T.IsGroupTab) {D : ℕ} {H : List ℕ} (h
   simp only [hext]
   simp [List.map_map, Function.comp_def]
 
+/-! ## 4. From the table to the Mathlib group -/
+
+section GroupLayer
+
+variable {G : Type} [Group G] [DecidableEq G] (E : GroupEnum G)
+
+/-- The index of `g` in the enumeration. -/
+def idx (g : G) : ℕ := E.els.idxOf g
+
+theorem idx_lt (g : G) : idx E g < E.els.length := List.idxOf_lt_length_iff.mpr (E.complete g)
+
+theorem els_idx (g : G) : E.els[idx E g]'(idx_lt E g) = g := List.getElem_idxOf _
+
+theorem idx_els (i : ℕ) (hi : i < E.els.length) : idx E E.els[i] = i := E.nodup.idxOf_getElem i hi
+
+theorem idx_inj {a b : G} (h : idx E a = idx E b) : a = b := by
+  rw [← els_idx E a, ← els_idx E b]
+  simp only [h]
+
+theorem idx_mul (a b : G) : E.tab.mul (idx E a) (idx E b) = idx E (a * b) := by
+  obtain ⟨h, h'⟩ := E.tab_spec (idx E a) (idx E b) (idx_lt E a) (idx_lt E b)
+  simp only [els_idx] at h'
+  rw [← h', idx_els E _ h]
+
+theorem idx_one : E.tab.one = idx E 1 := by
+  have hT := E.isGroupTab
+  have h1 := hT.one_mul (idx E 1) (idx_lt E 1)
+  have hone : E.tab.one < E.els.length := hT.one_lt
+  have := idx_mul E E.els[E.tab.one] 1
+  rw [idx_els E _ hone, mul_one] at this
+  rw [h1] at this
+  rw [this, idx_els E _ hone]
+
+theorem tpow_idx (g : G) : ∀ k, tpow E.tab (idx E g) k = idx E (g ^ k) := by
+  intro k
+  induction k with
+  | zero => simp [tpow, idx_one]
+  | succ k ih => rw [tpow, ih, idx_mul, pow_succ]
+
+theorem exists_pow_eq_one (g : G) : ∃ m, 1 ≤ m ∧ m ≤ E.els.length ∧ g ^ m = 1 := by
+  let _ : Fintype G := ⟨E.els.toFinset, by simp [E.complete]⟩
+  have hcard : Fintype.card G = E.els.length := by
+    show E.els.toFinset.card = _
+    exact List.toFinset_card_of_nodup E.nodup
+  refine ⟨orderOf g, orderOf_pos g, ?_, pow_orderOf_eq_one g⟩
+  rw [← hcard]
+  exact orderOf_le_card_univ
+
+/-- In the table of a finite group, `x ^ (order x) = 1` (the fuel `|G|` of `orderAux` suffices). -/
+theorem tpow_order {i : ℕ} (hi : i < E.els.length) : tpow E.tab i (E.tab.order i) = E.tab.one := by
+  obtain ⟨m, h1, h2, h3⟩ := exists_pow_eq_one E E.els[i]
+  refine order_spec E.isGroupTab hi ⟨m, h1, h2, ?_⟩
+  have := tpow_idx E E.els[i] m
+  rw [idx_els E i hi, h3, ← idx_one] at this
+  exact this
+
+/-- `g ^ D = 1` for the exponent `D = T.exponent` of the table. -/
+theorem pow_exponent (g : G) : g ^ E.tab.exponent = 1 := by
+  have hi := idx_lt E g
+  have h := tpow_order E hi
+  rw [tpow_idx, idx_one] at h
+  have hg : g ^ E.tab.order (idx E g) = 1 := idx_inj E h
+  obtain ⟨c, hc⟩ := order_dvd_exponent E.tab (x := idx E g) hi
+  rw [hc, pow_mul, hg, one_pow]
+
+/-- **REVIEW:** `H` (a list of indices) *is* the subgroup `Hs` of `G`: `H` is duplicate free, consists of
+valid indices, and `g ∈ Hs ↔ index of g ∈ H`.  This is the only link between the Lean subgroups `Hs ≤ G`
+(used by `IsChr`, `Sym`) and the index lists of `T.subgroups` (used by the model). -/
+structure IsListOf (H : List ℕ) (Hs : Subgroup G) : Prop where
+  nodup : H.Nodup
+  lt : ∀ x ∈ H, x < E.els.length
+  mem_iff : ∀ g : G, g ∈ Hs ↔ idx E g ∈ H
+
+variable {E}
+
+theorem IsListOf.isSubList {H : List ℕ} {Hs : Subgroup G} (h : IsListOf E H Hs) :
+    IsSubList E.tab H where
+  nodup := h.nodup
+  lt := h.lt
+  mul_mem := by
+    intro a ha b hb
+    have hal : a < E.els.length := h.lt a ha
+    have hbl : b < E.els.length := h.lt b hb
+    have ha' := (h.mem_iff E.els[a]).mpr (by rw [idx_els E a (h.lt a ha)]; exact ha)
+    have hb' := (h.mem_iff E.els[b]).mpr (by rw [idx_els E b (h.lt b hb)]; exact hb)
+    have := (h.mem_iff _).mp (Hs.mul_mem ha' hb')
+    rwa [← idx_mul, idx_els E a (h.lt a ha), idx_els E b (h.lt b hb)] at this
+  one_mem := by
+    rw [idx_one]; exact (h.mem_iff 1).mp Hs.one_mem
+
+/-- Every list satisfying `IsSubList` is the list of a subgroup of `G`. -/
+theorem exists_subgroup_of_isSubList {H : List ℕ} (hH : IsSubList E.tab H) :
+    ∃ Hs : Subgroup G, IsListOf E H Hs := by
+  have hpow : ∀ g : G, idx E g ∈ H → ∀ k : ℕ, idx E (g ^ k) ∈ H := by
+    intro g hg k
+    rw [← tpow_idx]
+    exact tpow_mem hH hg k
+  refine ⟨{ carrier := {g | idx E g ∈ H}
+            mul_mem' := ?_
+            one_mem' := ?_
+            inv_mem' := ?_ }, hH.nodup, hH.lt, fun g => Iff.rfl⟩
+  · intro a b ha hb
+    show idx E (a * b) ∈ H
+    rw [← idx_mul]; exact hH.mul_mem _ ha _ hb
+  · show idx E 1 ∈ H
+    rw [← idx_one]; exact hH.one_mem
+  · intro a ha
+    show idx E a⁻¹ ∈ H
+    obtain ⟨m, h1, -, h3⟩ := exists_pow_eq_one E a
+    have : a⁻¹ = a ^ (m - 1) := by
+      apply inv_eq_of_mul_eq_one_right
+      rw [← pow_succ', Nat.sub_add_cancel h1, h3]
+    rw [this]; exact hpow a ha _
+
+end GroupLayer
+
+/-! ## 5. `toCircle` and the three bridge theorems -/
+
+section Bridge
+
+variable {G : Type} [Group G] [DecidableEq G]
+
+/-- **REVIEW (`toCircle`).**  The function `G → Circle` of a model character.
+`H` is the index list of an abelian subgroup (an element of `T.subgroups`), `D` the exponent of `G`, `χ` a value
+list on `H` (the model's `Chr`).  Then
+`toCircle E D H χ g = exp(2πi · χ(g) / D)` if the index of `g` lies in `H`, and `1` otherwise
+(`ζ_D ^ k` with `ζ_D = Circle.exp (2π / D)`, see `zeta`; `χ(g) = Chr.val H χ (idx g)` is the list entry at the
+position of `g` in `H`).
+
+*Why a function `G → Circle` extended by `1`:* this is exactly the encoding of characters used by R7
+(`IsChr` in `Thm52Sym.lean`: `1` outside the subgroup, multiplicative on it), so `toCircle` composes with
+`Sym`, `res`, `Ψ`, `Φ` without casts; restriction is `Set.mulIndicator`, and equality of characters is function
+equality. -/
+noncomputable def toCircle (E : GroupEnum G) (D : ℕ) (H : List ℕ) (χ : Chr) (g : G) : Circle :=
+  if idx E g ∈ H then zeta D ^ Chr.val H χ (idx E g) else 1
+
+theorem val_lt {D : ℕ} (hD : 0 < D) {χ : Chr} (hχ : ∀ x ∈ χ, x < D) (H : List ℕ) (x : ℕ) :
+    Chr.val H χ x < D := by
+  unfold Chr.val
+  rw [List.getD_eq_getElem?_getD]
+  cases h : χ[posOf x H]? with
+  | none => simpa using hD
+  | some a => exact hχ a (List.mem_of_getElem? h)
+
+variable {E : GroupEnum G} {H : List ℕ} {Hs : Subgroup G}
+
+/-- **(a) Soundness (REVIEW).**  A model character (`isHom = true`; in particular every member of
+`T.chars D H`) is, via `toCircle`, a character of the subgroup `Hs` in R7's sense (`IsChr`): `1` outside `Hs`,
+multiplicative on `Hs`. -/
+theorem toCircle_isChr (hL : IsListOf E H Hs) {D : ℕ} (hD : 0 < D) {χ : Chr}
+    (hχ : E.tab.isHom D H χ = true) : IsChr Hs (toCircle E D H χ) := by
+  obtain ⟨-, -, hhom⟩ := (isHom_iff _ _ _ _).mp hχ
+  refine ⟨fun g hg => ?_, fun x hx y hy => ?_⟩
+  · have : idx E g ∉ H := fun h => hg ((hL.mem_iff g).mpr h)
+    simp [toCircle, this]
+  · have hx' := (hL.mem_iff x).mp hx
+    have hy' := (hL.mem_iff y).mp hy
+    have hxy : idx E (x * y) ∈ H := (hL.mem_iff _).mp (Hs.mul_mem hx hy)
+    simp only [toCircle, hx', hy', hxy, ↓reduceIte]
+    rw [← idx_mul, hhom _ hx' _ hy', zeta_pow_add hD]
+
+theorem toCircle_isChr_of_mem_chars (hL : IsListOf E H Hs) {χ : Chr}
+    (hχ : χ ∈ E.tab.chars E.tab.exponent H) : IsChr Hs (toCircle E E.tab.exponent H χ) :=
+  toCircle_isChr hL (exponent_pos _) (isHom_of_mem_chars _ _ _ hχ)
+
+/-- **(b) Injectivity (REVIEW).**  Two model characters (`isHom`, hence of length `|H|` with entries `< D`)
+with the same `toCircle` are equal as lists. -/
+theorem toCircle_injective (hL : IsListOf E H Hs) {D : ℕ} (hD : 0 < D) {χ χ' : Chr}
+    (hχ : E.tab.isHom D H χ = true) (hχ' : E.tab.isHom D H χ' = true)
+    (h : toCircle E D H χ = toCircle E D H χ') : χ = χ' := by
+  obtain ⟨hl, hlt, -⟩ := (isHom_iff _ _ _ _).mp hχ
+  obtain ⟨hl', hlt', -⟩ := (isHom_iff _ _ _ _).mp hχ'
+  refine chr_ext hL.nodup hl hl' fun x hx => ?_
+  have hxl := hL.lt x hx
+  have h1 := congrFun h E.els[x]
+  simp only [toCircle, idx_els E x hxl, hx, ↓reduceIte] at h1
+  have := (zeta_pow_eq_iff hD _ _).mp h1
+  rwa [Nat.mod_eq_of_lt (val_lt hD hlt H x), Nat.mod_eq_of_lt (val_lt hD hlt' H x)] at this
+
+/-- A character in R7's encoding has `b 1 = 1` and `b (g ^ n) = b g ^ n` on the subgroup. -/
+theorem IsChr.pow {Hs : Subgroup G} {b : G → Circle} (hb : IsChr Hs b) {g : G} (hg : g ∈ Hs) (n : ℕ) :
+    b (g ^ n) = b g ^ n := by
+  have := hb.hom
+  have h := map_pow hb.hom ⟨g, hg⟩ n
+  simpa using h
+
+/-- Restating `exists_zeta_pow` for characters of a subgroup of exponent dividing `D`. -/
+theorem IsChr.exists_zeta {D : ℕ} (hD : 0 < D) {b : G → Circle} (hb : IsChr Hs b) {g : G} (hg : g ∈ Hs)
+    (hgD : g ^ D = 1) : ∃ k < D, b g = zeta D ^ k := by
+  apply exists_zeta_pow hD
+  rw [← IsChr.pow hb hg, hgD]
+  have := hb.hom.map_one
+  simpa using this
+
+/-- **(c) Completeness (REVIEW).**  Every character `b` of the subgroup `Hs` in R7's encoding (`IsChr Hs b`)
+is `toCircle` of a model character in `T.chars T.exponent H`, where `H` is the index list of `Hs`. -/
+theorem toCircle_surjective (hL : IsListOf E H Hs) {b : G → Circle} (hb : IsChr Hs b) :
+    ∃ χ ∈ E.tab.chars E.tab.exponent H, toCircle E E.tab.exponent H χ = b := by
+  classical
+  set D := E.tab.exponent with hDdef
+  have hD : 0 < D := exponent_pos _
+  have hex : ∀ g : G, g ∈ Hs → ∃ k < D, b g = zeta D ^ k :=
+    fun g hg => IsChr.exists_zeta hD hb hg (pow_exponent E g)
+  let kf : G → ℕ := fun g => if h : g ∈ Hs then (hex g h).choose else 0
+  have kf_spec : ∀ g (hg : g ∈ Hs), kf g < D ∧ b g = zeta D ^ kf g := by
+    intro g hg
+    simp only [kf, hg, ↓reduceDIte]
+    exact (hex g hg).choose_spec
+  let v : ℕ → ℕ := fun i => (E.els[i]?).elim 0 kf
+  have v_idx : ∀ g : G, v (idx E g) = kf g := by
+    intro g
+    simp only [v, List.getElem?_eq_getElem (idx_lt E g), els_idx]
+    rfl
+  have hmem : ∀ i (hil : i < E.els.length), i ∈ H → E.els[i] ∈ Hs := by
+    intro i hil hi
+    exact (hL.mem_iff _).mpr (by rw [idx_els E i hil]; exact hi)
+  have hv : ∀ x ∈ H, v x < D := by
+    intro x hx
+    have hxl := hL.lt x hx
+    have := v_idx E.els[x]
+    rw [idx_els E x hxl] at this
+    rw [this]
+    exact (kf_spec _ (hmem x hxl hx)).1
+  have hhom : ∀ a ∈ H, ∀ c ∈ H, v (E.tab.mul a c) = (v a + v c) % D := by
+    intro a ha c hc
+    have hal := hL.lt a ha
+    have hcl := hL.lt c hc
+    have h1 := hmem a hal ha
+    have h2 := hmem c hcl hc
+    have hm := idx_mul E E.els[a] E.els[c]
+    rw [idx_els E a hal, idx_els E c hcl] at hm
+    rw [hm, v_idx]
+    have e1 := v_idx E.els[a]
+    have e2 := v_idx E.els[c]
+    rw [idx_els E a hal] at e1
+    rw [idx_els E c hcl] at e2
+    rw [e1, e2]
+    obtain ⟨l1, s1⟩ := kf_spec _ h1
+    obtain ⟨l2, s2⟩ := kf_spec _ h2
+    obtain ⟨l3, s3⟩ := kf_spec _ (Hs.mul_mem h1 h2)
+    have : zeta D ^ kf (E.els[a] * E.els[c]) = zeta D ^ ((kf E.els[a] + kf E.els[c]) % D) := by
+      rw [← s3, zeta_pow_add hD, ← s1, ← s2]
+      exact hb.2 _ h1 _ h2
+    have := (zeta_pow_eq_iff hD _ _).mp this
+    rwa [Nat.mod_eq_of_lt l3, Nat.mod_mod] at this
+  have hpow : ∀ x ∈ H, tpow E.tab x (E.tab.order x) = E.tab.one :=
+    fun x hx => tpow_order E (hL.lt x hx)
+  refine ⟨H.map v, map_mem_chars E.isGroupTab hL.isSubList v hv hhom hpow, ?_⟩
+  funext g
+  by_cases hg : g ∈ Hs
+  · have hgH := (hL.mem_iff g).mp hg
+    simp only [toCircle, hgH, ↓reduceIte]
+    rw [val_map H v hgH, v_idx, ← (kf_spec g hg).2]
+  · have : idx E g ∉ H := fun h => hg ((hL.mem_iff g).mpr h)
+    simp [toCircle, this, hb.1 g hg]
+
+end Bridge
+
 end SNFCert.Roadmap.CharBridge
