@@ -8,3 +8,4 @@ SNFCert.Roadmap.Thm52Cross -> SNFCert.BC.BC2C2S3
 SNFCert.Roadmap.Thm52Cross -> SNFCert.BC.BC2S3
 SNFCert.Roadmap.Thm52Cross -> SNFCert.BC.BC2S4
 SNFCert.Roadmap.Thm52Cross -> SNFCert.SparseInstances
+SNFCert.Roadmap.BridgeS3 -> SNFCert.BC.BC2S3
