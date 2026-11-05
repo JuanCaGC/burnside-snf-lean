@@ -179,3 +179,9 @@ Measured map of build time/memory and three safe speed-ups, all with unchanged t
 `S3/S4/C2S3_check` are now proved from the sparse certificates (`SNFCert/Sparse/Bridge.lean`, `SNFCert/SparseSmall.lean`; 115/177 s -> ~20 s each,
 private memory 5-8 GB -> <2 GB); dense data is exported with `--ctor`; the S4 stage is generated in 6 parts + glue (`scripts/regen_stage.sh S4 2 split`,
 247 -> 136 s wall on 4 cores). A clean default `lake build` now runs inside an 8 GB memory cgroup (235 s). Scaling estimates for A5/S5 are conjectures.
+
+## Task R4 (branch `claude/gallant-hopper-1ao6lj`, report `docs/reports/R4_formal_roadmap.md`)
+Critical reading of paper §2–§5 (arXiv v1, read directly this time), roadmap L0–L12 for formalising Theorem 5.2, and the first pieces:
+`SNFCert/Roadmap/` — Möbius inversion on finite posets, Weisner/paper Lemma 2.1, `mu_map` (`Mobius.lean`); abstract isomorphism
+`Coker(Thm 5.2 matrix) ≃+ BCModel 2 E` for S₃, S₄, C₂×S₃ (`Thm52Cross.lean`); explicit Ψ-induced isomorphism for S₃, n=2 (`PsiS3.lean`).
+AI-assisted; the Python checks in `scripts/r4_*.py` (Theorem 5.2 content on 17 (G,n), (4.3), Lemma 2.1/Cor 2.2) are evidence, not proofs.
