@@ -40,14 +40,12 @@ import SNFCert.Roadmap.Thm52S3
 import SNFCert.Roadmap.Thm52Decomp
 import SNFCert.Roadmap.Thm52Example
 import SNFCert.Modular.All
-<<<<<<< HEAD
 import SNFCert.BC.Fast
 import SNFCert.BC.GroupA5
 import SNFCert.BC.StageF.S4.Glue
 import SNFCert.BC.StageF.C2xS3.Glue
 import SNFCert.BC.StageF.A5.Glue
 import SNFCert.BC.BC2A5
-=======
 import SNFCert.Cert.Cmd
 import SNFCert.Cert.TestSmall
 import SNFCert.Cert.TestS5
@@ -57,4 +55,3 @@ import SNFCert.Lib.GroupTab
 import SNFCert.Lib.BCGeneric
 import SNFCert.Lib.Examples
 import SNFCert.Lib.GroupTabTests
->>>>>>> ac23ca3b3d734111f9936bd9761587e872546491
