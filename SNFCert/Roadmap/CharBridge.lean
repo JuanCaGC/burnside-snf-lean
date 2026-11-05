@@ -454,4 +454,110 @@ theorem extendVals_eq {T : GTab} (hT : T.IsGroupTab) {D : ℕ} {H : List ℕ} (h
   rw [hp']
   simp only [Option.map_some, this, hp'eq]
 
+/-! ### `valueTuples`, `isHom`, and the membership chain of `chars` -/
+
+theorem valueTuples_fold (T : GTab) (D : ℕ) (v : ℕ → ℕ) :
+    ∀ (gs : List ℕ) (acc : List (List ℕ)) (t : List ℕ), t ∈ acc →
+      (∀ g ∈ gs, v g < D ∧ (T.order g * v g) % D = 0) →
+      t ++ gs.map v ∈ gs.foldl (fun acc g =>
+        acc.flatMap fun t =>
+          ((List.range D).filter fun v => (T.order g * v) % D == 0).map fun v => t ++ [v]) acc := by
+  intro gs
+  induction gs with
+  | nil => intro acc t ht _; simpa using ht
+  | cons g gs ih =>
+    intro acc t ht hg
+    simp only [List.foldl_cons, List.map_cons]
+    have hg' := hg g List.mem_cons_self
+    have := ih (acc.flatMap fun t =>
+        ((List.range D).filter fun v => (T.order g * v) % D == 0).map fun v => t ++ [v])
+      (t ++ [v g]) (by
+        refine List.mem_flatMap.mpr ⟨t, ht, List.mem_map.mpr ⟨v g, ?_, rfl⟩⟩
+        simp only [List.mem_filter, List.mem_range, beq_iff_eq]
+        exact ⟨hg'.1, hg'.2⟩) (fun g' hg'' => hg g' (List.mem_cons_of_mem _ hg''))
+    simpa using this
+
+theorem valueTuples_mem (T : GTab) (D : ℕ) (gs : List ℕ) (v : ℕ → ℕ)
+    (h : ∀ g ∈ gs, v g < D ∧ (T.order g * v g) % D = 0) : gs.map v ∈ T.valueTuples D gs := by
+  have := valueTuples_fold T D v gs [[]] [] (by simp) h
+  simpa [GTab.valueTuples] using this
+
+theorem mem_dedupAdj_of_mem {α : Type} [BEq α] [LawfulBEq α] (l : List α) (x : α) (h : x ∈ l) :
+    x ∈ dedupAdj l := by
+  induction l with
+  | nil => simp at h
+  | cons a t ih =>
+    cases t with
+    | nil => simpa [dedupAdj] using h
+    | cons b t' =>
+      unfold dedupAdj
+      by_cases hab : (a == b) = true
+      · simp only [hab, ↓reduceIte]
+        have hab' : a = b := beq_iff_eq.mp hab
+        subst hab'
+        apply ih
+        simpa using h
+      · simp only [hab, Bool.false_eq_true, ↓reduceIte, List.mem_cons]
+        rcases List.mem_cons.mp h with rfl | h
+        · exact Or.inl rfl
+        · exact Or.inr (ih h)
+
+theorem isHom_iff (T : GTab) (D : ℕ) (H : List ℕ) (χ : Chr) :
+    T.isHom D H χ = true ↔ χ.length = H.length ∧ (∀ x ∈ χ, x < D) ∧
+      ∀ a ∈ H, ∀ b ∈ H, Chr.val H χ (T.mul a b) = (Chr.val H χ a + Chr.val H χ b) % D := by
+  unfold GTab.isHom
+  simp only [Bool.and_eq_true, beq_iff_eq, List.all_eq_true, decide_eq_true_eq, and_assoc]
+
+theorem val_map (H : List ℕ) (v : ℕ → ℕ) {x : ℕ} (hx : x ∈ H) : Chr.val H (H.map v) x = v x := by
+  have hlt : H.idxOf x < H.length := List.idxOf_lt_length_iff.mpr hx
+  simp [Chr.val, posOf, List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_eq_getElem hlt,
+    List.getElem_idxOf hlt]
+
+/-- Two value lists of the right length that agree at every element of the (duplicate-free) list `H`
+are equal. -/
+theorem chr_ext {H : List ℕ} (hH : H.Nodup) {χ χ' : Chr} (hl : χ.length = H.length)
+    (hl' : χ'.length = H.length) (h : ∀ x ∈ H, Chr.val H χ x = Chr.val H χ' x) : χ = χ' := by
+  refine List.ext_getElem (hl.trans hl'.symm) fun i h1 h2 => ?_
+  have hi : i < H.length := hl ▸ h1
+  have := h H[i] (List.getElem_mem hi)
+  simp only [Chr.val, posOf, hH.idxOf_getElem i hi, List.getD_eq_getElem?_getD,
+    List.getElem?_eq_getElem h1, List.getElem?_eq_getElem h2] at this
+  simpa using this
+
+theorem isHom_map {T : GTab} {D : ℕ} {H : List ℕ} (hH : IsSubList T H) (v : ℕ → ℕ)
+    (hv : ∀ x ∈ H, v x < D) (hhom : ∀ a ∈ H, ∀ b ∈ H, v (T.mul a b) = (v a + v b) % D) :
+    T.isHom D H (H.map v) = true := by
+  rw [isHom_iff]
+  refine ⟨by simp, ?_, ?_⟩
+  · intro x hx
+    obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hx
+    exact hv y hy
+  · intro a ha b hb
+    rw [val_map H v (hH.mul_mem a ha b hb), val_map H v ha, val_map H v hb]
+    exact hhom a ha b hb
+
+/-- **Completeness of `T.chars`, table level.**  Let `H` be a subgroup list of a group table, `v` any
+homomorphism `H → ℤ/D` (values `< D`, additive mod `D`) such that `x ^ (order x) = 1` in the table for
+`x ∈ H` (automatic in a finite group, see `order_spec`).  Then the value list `H.map v` belongs to
+`T.chars D H`. -/
+theorem map_mem_chars {T : GTab} (hT : T.IsGroupTab) {D : ℕ} {H : List ℕ} (hH : IsSubList T H)
+    (v : ℕ → ℕ) (hv : ∀ x ∈ H, v x < D) (hhom : ∀ a ∈ H, ∀ b ∈ H, v (T.mul a b) = (v a + v b) % D)
+    (hpow : ∀ x ∈ H, tpow T x (T.order x) = T.one) : H.map v ∈ T.chars D H := by
+  obtain ⟨hgs, hreach⟩ := greedyGens_spec T hT H hH.lt
+  have hvt := valueTuples_mem T D (T.greedyGens H) v (by
+    intro g hg
+    refine ⟨hv g (hgs g hg), ?_⟩
+    have := hom_tpow hT hH v hv hhom (hgs g hg) (T.order g)
+    rw [hpow g (hgs g hg), hom_one hT hH v hv hhom] at this
+    exact this.symm)
+  have hext := extendVals_eq hT hH _ hgs hreach v hv hhom
+  unfold GTab.chars
+  dsimp only
+  apply mem_dedupAdj_of_mem
+  rw [mem_sortBy]
+  refine List.mem_filter.mpr ⟨?_, isHom_map hH v hv hhom⟩
+  refine List.mem_filterMap.mpr ⟨(T.greedyGens H).map v, hvt, ?_⟩
+  simp only [hext]
+  simp [List.map_map, Function.comp_def]
+
 end SNFCert.Roadmap.CharBridge
