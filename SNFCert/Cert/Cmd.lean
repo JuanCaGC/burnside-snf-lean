@@ -190,7 +190,17 @@ private def timeIt {α : Type} (verbose : Bool) (label : String) (x : CommandEla
     logInfo m!"#snf_cert: {label}: {(← IO.monoMsNow) - t0} ms"
   return r
 
-/-- `#snf_cert "file.txt" [block "title-prefix" | block 3] [dense] as name`. -/
+/-- `#snf_cert "file.txt" [block "title-prefix" | block 3] [dense] as name`.
+
+REVIEW: what the command declares.  Let `A` be the `m × n` matrix of the block read from the file (every entry parsed
+from the text; `m`, `n` are the actual numbers of rows/columns, the header having been checked against them), and let
+`d` be the diagonal of the block's `D`, `f` the number of `j < n` with `dⱼ = 0` (`dⱼ := 0` for `j ≥ m`) and `T` the list
+of `|dⱼ|` with `|dⱼ| > 1`, in order.  The command adds
+`theorem name : Nonempty (Coker (SparseMat.toMat m n A') ≃+ (Fin f → ℤ) × Π i : Fin T.length, ZMod (T.get i))`
+where `A'` is the list of the non-zero entries `(column, value)` of every row of `A` (with `dense`: `toMat m n A` for
+the dense list of lists).  `Coker X = ℤⁿ / rowspan X`.  The numbers `f` and `T` are computed here but are *checked by the
+kernel* against `d`; the proof checks `U·A = T`, `T·V = diag d`, `U·Uinv = 1`, `V·Vinv = 1` (sparse) resp.
+`U·A·V = D`, `U·Uinv = 1`, `V·Vinv = 1`, `D` diagonal (dense).  See `SNFCert/Cert/Lemmas.lean`. -/
 syntax (name := snfCertCmd) "#snf_cert " str (&" block " (str <|> num))? (&" dense")? " as " ident : command
 
 @[command_elab snfCertCmd] def elabSnfCert : CommandElab := fun stx => do

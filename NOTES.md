@@ -213,3 +213,7 @@ No Lean file changed. The paper itself could not be fetched in that session (arX
   #20 (R8: `Modular/NortonMat`, `NortonChain`, `AuditR8`; Norton applied to concrete matrices for (2,2,2) and (3,2,2)). Full `lake build` green (9127 jobs), axioms standard.
 - C10 findings still open (see report §9): F1 wording of `thm52_S3_psi_iso` (see Layout note above), F2 R6 over-claims (Lean `actionEquiv` never mentions `GL_r(F_p)`; two "PROVED" labels in R6 are COMPUTED/READ),
   F5 `Stage/C2xS3.lean` differs from the generator in two comment lines, F8 `lemma_2_1'` docstring. Hygiene F4 (tracked `.pyc`) fixed in this commit.
+## Task L1 (`#snf_cert`, branch `claude/gracious-feynman-fvt7ak`, report `docs/reports/L1_snf_cert_cmd.md`)
+New `SNFCert/Cert/{Parse,Lemmas,Cmd}.lean` (not imported by the root): `#snf_cert "certs/x.txt" [block "S_4"] [dense] as name` reads a certificate text file at elaboration time and adds
+`Nonempty (Coker A ≃+ (Fin f → ℤ) × Π ℤ/Tᵢ)` with `A` from the file, proved by the kernel (sparse checker by default; `dense` = legacy checker). S₆ in 27 s / 2 GB; dense design stops at S₄ (92 s, 9.7 GB). Negative tests: `Cert/TestNegative.lean`.
+AI-written (statements in `Lemmas.lean` and the command's `REVIEW:` docstring need the student's read).
