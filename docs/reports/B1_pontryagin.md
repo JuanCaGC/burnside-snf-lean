@@ -38,3 +38,7 @@ annihilator-cardinality lemmas; Mathlib has none for this.)
   instantiated with `Sym.generates` (B2). The ZMod 4 example is for the generic form, not through `charSet`.
 * Build notes: the example's first version hung (`norm_num`/`decide` on the `chiNeg` witness); replaced by explicit `rw` chain. The worktree had no
   `.lake`; I cloned `.lake/packages` and `config` from the main checkout with `cp -Rc` (APFS copy-on-write) to build.
+
+## CI (`bash scripts/ci.sh`)
+* Before merging master (b30d52f, L6): lake build 1812 s (machine loaded by other sessions), forbidden tokens, axioms gate (146 declarations, all standard axioms), python suites, layer check: **ALL GATES PASSED**.
+* After merging master into the branch (merge commit 0881066; only `NOTES.md` conflicted, both sections kept): lake build 50 s (incremental), forbidden tokens, axioms gate 7 s, python suites 15 s, layer check: **ALL GATES PASSED**.
