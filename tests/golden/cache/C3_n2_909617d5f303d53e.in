@@ -1,0 +1,6 @@
+C3 n=2; relation matrix of the Lean model BCModel (input for an SNF producer)
+A (4 x 5)
+-1 0 1 0 0
+0 0 0 1 0
+0 0 -1 1 -1
+0 -1 0 0 1

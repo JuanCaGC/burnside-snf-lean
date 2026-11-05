@@ -49,3 +49,7 @@ import SNFCert.Lib.GroupTab
 import SNFCert.Lib.BCGeneric
 import SNFCert.Lib.Examples
 import SNFCert.Lib.GroupTabTests
+import SNFCert.Cert.GroupFile
+import SNFCert.Lib.BCCert
+import SNFCert.Lib.BCAuto
+import SNFCert.Lib.TestBCCmd

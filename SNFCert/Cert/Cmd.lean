@@ -51,12 +51,12 @@ register_option snfCert.verbose : Bool := {
 Integers are `Int.ofNat k` / `Int.negSucc k` with *raw* numerals (`-1` literals cost ≈ 0.1 s of typeclass
 inference each, Task C1); equal integers share one `Expr` (pointer sharing makes the kernel's caches effective). -/
 
-private def natT : Expr := mkConst ``Nat
-private def intT : Expr := mkConst ``Int
+def natT : Expr := mkConst ``Nat
+def intT : Expr := mkConst ``Int
 
-private abbrev IntTbl := IO.Ref (Std.HashMap Int Expr)
+abbrev IntTbl := IO.Ref (Std.HashMap Int Expr)
 
-private def intE (tbl : IntTbl) (v : Int) : IO Expr := do
+def intE (tbl : IntTbl) (v : Int) : IO Expr := do
   if let some e := (← tbl.get)[v]? then return e
   let e := match v with
     | .ofNat k => mkApp (mkConst ``Int.ofNat) (mkRawNatLit k)
@@ -64,41 +64,41 @@ private def intE (tbl : IntTbl) (v : Int) : IO Expr := do
   tbl.modify (·.insert v e)
   return e
 
-private def listE (lvl : Level) (ty : Expr) (xs : Array Expr) : Expr :=
+def listE (lvl : Level) (ty : Expr) (xs : Array Expr) : Expr :=
   xs.foldr (fun x acc => mkApp3 (mkConst ``List.cons [lvl]) ty x acc) (mkApp (mkConst ``List.nil [lvl]) ty)
 
-private def denseE (tbl : IntTbl) (M : DMat) : IO Expr := do
+def denseE (tbl : IntTbl) (M : DMat) : IO Expr := do
   let rows ← M.mapM fun row => do return listE 0 intT (← row.mapM (intE tbl))
   return listE 0 (mkApp (mkConst ``List [0]) intT) rows
 
-private def sparseTy : Expr := mkApp (mkConst ``List [0]) (mkApp2 (mkConst ``Prod [0, 0]) natT intT)
+def sparseTy : Expr := mkApp (mkConst ``List [0]) (mkApp2 (mkConst ``Prod [0, 0]) natT intT)
 
-private def sparseE (tbl : IntTbl) (M : SMatA) : IO Expr := do
+def sparseE (tbl : IntTbl) (M : SMatA) : IO Expr := do
   let rows ← M.mapM fun row => do
     let ps ← row.mapM fun (j, v) => do
       return mkApp4 (mkConst ``Prod.mk [0, 0]) natT intT (mkRawNatLit j) (← intE tbl v)
     return listE 0 (mkApp2 (mkConst ``Prod [0, 0]) natT intT) ps
   return listE 0 sparseTy rows
 
-private def intListE (tbl : IntTbl) (xs : Array Int) : IO Expr := do
+def intListE (tbl : IntTbl) (xs : Array Int) : IO Expr := do
   return listE 0 intT (← xs.mapM (intE tbl))
 
-private def natListE (xs : List Nat) : Expr := listE 0 natT (xs.toArray.map mkNatLit)
+def natListE (xs : List Nat) : Expr := listE 0 natT (xs.toArray.map mkNatLit)
 
 /-- `of_decide_eq_true (Eq.refl true) : p`, the proof term of `decide +kernel`. -/
-private def kernelDecide (p : Expr) : MetaM Expr := do
+def kernelDecide (p : Expr) : MetaM Expr := do
   let inst ← synthInstance (mkApp (mkConst ``Decidable) p)
   return mkApp3 (mkConst ``of_decide_eq_true) p inst
     (mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool) (mkConst ``Bool.true))
 
 /-! ## Pre-check (untrusted, elaborator side): readable errors before any kernel work -/
 
-private def fmtDiff : Option (Nat × Nat × Int × Int) → String
+def fmtDiff : Option (Nat × Nat × Int × Int) → String
   | some (i, j, a, b) => s!" (first difference at entry ({i},{j}): left side has {a}, right side has {b})"
   | none => ""
 
 /-- Returns `T = U·A` as a sparse matrix, or an error message naming the failed identity. -/
-private def precheck (c : Data) (d : Array Int) (sA sU sV sUi sVi : SMatA) : Except String SMatA := do
+def precheck (c : Data) (d : Array Int) (sA sU sV sUi sVi : SMatA) : Except String SMatA := do
   let sT := smul sU sA c.n
   let sTV := smul sT sV c.n
   let sD := diagSparse c.m d
@@ -114,7 +114,7 @@ private def precheck (c : Data) (d : Array Int) (sA sU sV sUi sVi : SMatA) : Exc
 
 /-- Apply `fn` to `args`, then prove every remaining hypothesis (`h₁ … hₖ`, in order) by kernel `decide`.
 Returns the proof term and the hypotheses' statements (for diagnostics). -/
-private def applyDecide (fn : Name) (args : Array Expr) (nhyps : Nat) :
+def applyDecide (fn : Name) (args : Array Expr) (nhyps : Nat) :
     MetaM (Expr × Array Expr × Array Expr) := do
   let mut cur := mkAppN (mkConst fn) args
   let mut props := #[]
@@ -128,7 +128,7 @@ private def applyDecide (fn : Name) (args : Array Expr) (nhyps : Nat) :
     cur := mkApp cur pf
   return (cur, props, proofs)
 
-private def hypNames : Name → Array String
+def hypNames : Name → Array String
   | `SNFCert.Cert.sparse_group =>
     #["shape/well-formedness of the sparse data", "U·A = T", "T·V = D", "U·Uinv = 1", "V·Vinv = 1",
       "free rank f of the statement equals the number of zero diagonal entries of D",
@@ -140,7 +140,7 @@ private def hypNames : Name → Array String
 
 /-- Add `theorem declName : type := value` with the kernel; on failure the environment is restored and
 the failing hypothesis is located by re-checking each one separately. -/
-private def addCertTheorem (declName : Name) (fn : Name) (type value : Expr) (props : Array Expr) (proofs : Array Expr) :
+def addCertTheorem (declName : Name) (fn : Name) (type value : Expr) (props : Array Expr) (proofs : Array Expr) :
     CoreM Unit := do
   let env ← getEnv
   let decl := Declaration.thmDecl { name := declName, levelParams := [], type, value }
@@ -174,7 +174,7 @@ private def addCertTheorem (declName : Name) (fn : Name) (type value : Expr) (pr
     throwError "#snf_cert: {if which == "" then "the kernel rejected the generated proof" else which} (kernel: {msg1})"
 
 /-- Read `path` (relative to the working directory, else to the directory of the current Lean file). -/
-private def readCert (path : String) : CommandElabM String := do
+def readCert (path : String) : CommandElabM String := do
   let p : System.FilePath := path
   if ← p.pathExists then return ← IO.FS.readFile p
   let here : System.FilePath := (← getFileName)
@@ -183,7 +183,7 @@ private def readCert (path : String) : CommandElabM String := do
     if ← q.pathExists then return ← IO.FS.readFile q
   throwError "#snf_cert: cannot read the certificate file `{path}` (looked in the working directory and next to the Lean file)"
 
-private def timeIt {α : Type} (verbose : Bool) (label : String) (x : CommandElabM α) : CommandElabM α := do
+def timeIt {α : Type} (verbose : Bool) (label : String) (x : CommandElabM α) : CommandElabM α := do
   let t0 ← IO.monoMsNow
   let r ← x
   if verbose then

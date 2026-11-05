@@ -30,7 +30,7 @@ rev = "v4.35.0"
 name = "SNFCertCore"
 roots = ["SNFCert.Core", "SNFCert.Torsion", "SNFCert.Checker"]
 globs = ["SNFCert.Core", "SNFCert.Torsion", "SNFCert.Checker", "SNFCert.Sparse.+",
-  "SNFCert.Cert.Parse", "SNFCert.Cert.Lemmas", "SNFCert.Cert.Cmd"]   # + `#snf_cert` command (task L1)
+  "SNFCert.Cert.Parse", "SNFCert.Cert.Lemmas", "SNFCert.Cert.Cmd", "SNFCert.Cert.GroupFile"]   # + `#snf_cert` command (task L1)
 
 # Presentations of abelian groups by relation lists.
 [[lean_lib]]
@@ -48,7 +48,7 @@ globs = [
   "SNFCert.BC.GroupsS4C2S3", "SNFCert.BC.Export", "SNFCert.BC.Tests", "SNFCert.BC.Clean",
   "SNFCert.BC.Declarative", "SNFCert.BC.SideCondition", "SNFCert.BC.SymbolFacts",
   "SNFCert.BC.RowAgree", "SNFCert.BC.Stage", "SNFCert.BC.StageGen",
-  "SNFCert.Lib.GroupTab", "SNFCert.Lib.BCGeneric",   # group-table input + generic bc_of_check (task L3/L4)
+  "SNFCert.Lib.GroupTab", "SNFCert.Lib.BCGeneric", "SNFCert.Lib.BCCert", "SNFCert.Lib.BCAuto",   # group-table input + generic bc_of_check (task L3/L4)
 ]
 
 # P3 (future): Theorem 5.2 roadmap (Möbius inversion, cross-check with BCModel, Psi for S3).
@@ -81,6 +81,7 @@ globs = [
   "SNFCert.Axioms", "SNFCert.NegativeTests", "SNFCert.NegativeTestsC10",
   "SNFCert.BC.AuditC8", "SNFCert.BC.AuditC8Main",
   "SNFCert.Cert.TestSmall", "SNFCert.Cert.TestS5", "SNFCert.Cert.TestS6", "SNFCert.Cert.TestNegative", "SNFCert.Lib.GroupTabTests",
+  "SNFCert.Lib.TestBCCmd",
 ]
 
 # Aggregate: root module `SNFCert.lean` (imports everything that used to be built).
