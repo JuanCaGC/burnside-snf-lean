@@ -102,6 +102,21 @@ def gen (grp : String) (n : ℕ) (enumName groupImport : String) (T : GTab) (dir
   -- plan of the parts
   let rounds : List (ℕ × List GTab.GSub × List GTab.GSub) := [(1, S0, S1), (2, S1, S2), (3, S2, S3)]
   let subEntries : List (ℕ × ℕ) := rounds.flatMap fun (r, prev, _) => (List.range prev.length).map fun i => (r, i)
+  -- the sorting step of each joinStep round, cut into pieces of `pieceSize` elements (each piece = one small theorem)
+  let pieceSize := 150
+  let lt : GTab.GSub → GTab.GSub → Bool := fun a b => lexLt a.2 b.2
+  let stepData : List (ℕ × List (List GTab.GSub) × List (List GTab.GSub)) := rounds.map fun (r, prev, _) =>
+    let lr := prev ++ (prev.map (T.newOf reps)).flatten
+    let pcs := chunksOf pieceSize lr
+    -- accs[k] = insertion of piece k and all later pieces into []
+    let accs := (pcs.zip (List.range pcs.length)).foldr (fun (pc, _) (acc : List GTab.GSub × List (List GTab.GSub)) =>
+      let a' := pc.foldr (insertBy lt) acc.1
+      (a', a' :: acc.2)) (([] : List GTab.GSub), ([] : List (List GTab.GSub))) |>.2
+    (r, pcs, accs)
+  let stepEntries : List (ℕ × ℕ) := stepData.flatMap fun (r, pcs, _) => (List.range pcs.length).map fun k => (r, k)
+  let stepPer := 3
+  let stepParts := chunksOf stepPer stepEntries
+  let nStepP := stepParts.length
   let subPer := 12
   let subParts := chunksOf subPer subEntries
   let nSubP := subParts.length
@@ -112,13 +127,16 @@ def gen (grp : String) (n : ℕ) (enumName groupImport : String) (T : GTab) (dir
   let covParts := chunksOf covPer (List.range ng)
   let nCov := covParts.length
   let allSubP := (List.range nSubP).map fun i => s!"{pre}.SubP{i}"
+  let allStepP := (List.range nStepP).map fun i => s!"{pre}.StepP{i}"
   let allB := (List.range nB).map fun i => s!"{pre}.B{i}"
   let allCov := (List.range nCov).map fun i => s!"{pre}.CovP{i}"
   let importsOf (p : String) : List String :=
     if p == "Base" then ["SNFCert.BC.Fast", groupImport]
     else if p == "SubLits" then [s!"{pre}.Base"]
     else if p.startsWith "SubP" then [s!"{pre}.SubLits"]
-    else if p == "SubStep" then [s!"{pre}.SubLits"] ++ allSubP
+    else if p == "StepLits" then [s!"{pre}.Base"]
+    else if p.startsWith "StepP" then [s!"{pre}.StepLits"]
+    else if p == "SubStep" then [s!"{pre}.SubLits", s!"{pre}.StepLits"] ++ allSubP ++ allStepP
     else if p == "SymLits" then [s!"{pre}.Base"]
     else if p == "SymThm" then [s!"{pre}.SubStep", s!"{pre}.SymLits"]
     else if p.startsWith "B" then [s!"{pre}.SymLits"]
@@ -126,7 +144,8 @@ def gen (grp : String) (n : ℕ) (enumName groupImport : String) (T : GTab) (dir
     else if p == "CoverLits" then [s!"{pre}.Chunks"]
     else if p.startsWith "CovP" then [s!"{pre}.CoverLits"]
     else [s!"{pre}.SymThm", s!"{pre}.Chunks"] ++ allCov
-  let parts := ["Base", "SubLits"] ++ (List.range nSubP).map (s!"SubP{·}") ++ ["SubStep", "SymLits", "SymThm"] ++
+  let parts := ["Base", "SubLits", "StepLits"] ++ (List.range nSubP).map (s!"SubP{·}") ++
+    (List.range nStepP).map (s!"StepP{·}") ++ ["SubStep", "SymLits", "SymThm"] ++
     (List.range nB).map (s!"B{·}") ++ ["Chunks", "CoverLits"] ++ (List.range nCov).map (s!"CovP{·}") ++ ["Glue"]
   let cur ← IO.mkRef "Base"
   let hs ← IO.mkRef ([] : List (String × IO.FS.Handle))
@@ -155,8 +174,13 @@ def gen (grp : String) (n : ℕ) (enumName groupImport : String) (T : GTab) (dir
   -- Base
   outP "Base" s!"def tabL : List (List ℕ) :=\n  {fNN T.tab}"
   outP "Base" s!"def T : GTab := ⟨{T.size}, tabL⟩"
+  for i in List.range T.size do
+    outP "Base" s!"theorem tab_row{i} : {enumName}.els.map (fun b => {enumName}.els.idxOf ({enumName}.els.getD {i} 1 * b)) = tabL.getD {i} [] := by decide +kernel"
   outP "Base" s!"theorem tab_eq : {enumName}.tab = T :="
-  out s!"  GTab.ext' (by decide +kernel) (by decide +kernel)"
+  out s!"  GroupEnum.tab_stage {enumName} (by decide +kernel) (by decide +kernel) (fun i hi => match i, hi with"
+  for i in List.range T.size do
+    out s!"    | {i}, _ => tab_row{i}"
+  out s!"    | i + {T.size}, hi => absurd hi (by have h : T.size = {T.size} := rfl; omega))"
   outP "Base" s!"def Pt : ℕ := {Pt}"
   outP "Base" s!"def Pi : ℕ := {Pi}"
   outP "Base" "theorem packOK : PackOK T Pt := by decide +kernel"
@@ -185,17 +209,37 @@ def gen (grp : String) (n : ℕ) (enumName groupImport : String) (T : GTab) (dir
       else
         outP s!"SubP{pi}" s!"theorem nw{r}_{i}_eq : GTab.newOf T reps G{q}_{i} = nw{r}_{i} :="
         out s!"  (GTab.newOfB_eq packOK one_eq reps _).symm.trans (by decide +kernel : T.newOfB Pt {T.one} reps G{q}_{i} = nw{r}_{i})"
+  -- StepLits / StepP: the sorting step, piece by piece
+  for (r, pcs, accs) in stepData do
+    for (pc, k) in pcs.zip (List.range pcs.length) do
+      outP "StepLits" s!"def P{r}_{k} : List GTab.GSub :=\n  {fGSub pc}"
+      outP "StepLits" s!"def A{r}_{k} : List GTab.GSub :=\n  {fGSub (accs.getD k [])}"
+  for (entries, pi) in stepParts.zip (List.range nStepP) do
+    for (r, k) in entries do
+      let m := (stepData.find? (·.1 == r)).map (·.2.1.length) |>.getD 0
+      let nxt := if k + 1 == m then "[]" else s!"A{r}_{k+1}"
+      outP s!"StepP{pi}" s!"theorem ins{r}_{k} : insAll P{r}_{k} {nxt} = A{r}_{k} := by decide +kernel"
   -- SubStep
   for (r, prev, _) in rounds do
     let q := r - 1
+    let m := (stepData.find? (·.1 == r)).map (·.2.1.length) |>.getD 0
     outP "SubStep" s!"theorem nws{r}_eq : List.Forall₂ (fun p c => GTab.newOf T reps p = c) S{q} nws{r} :="
     out s!"  {consChain s!"nw{r}_" "_eq" prev.length}"
+    let nested := (List.range m).foldr (fun k acc => if acc == "" then s!"P{r}_{k}" else s!"P{r}_{k} ++ ({acc})") ""
+    outP "SubStep" s!"theorem split{r} : S{q} ++ nws{r}.flatten = {nested} := by decide +kernel"
+    let rws := ", ".intercalate ((List.replicate (m - 1) "insAll_append") ++ ((List.range m).reverse.map fun k => s!"ins{r}_{k}"))
     if r < 3 then
+      outP "SubStep" s!"theorem fin{r} : GTab.joinFinish (S{q} ++ nws{r}.flatten) = S{r} := by"
+      out s!"  rw [split{r}, joinFinish_eq_insAll, {rws}]"
+      out s!"  decide +kernel"
       outP "SubStep" s!"theorem step{r} : T.joinStep reps S{q} = S{r} :="
-      out s!"  GTab.joinStep_stage nws{r}_eq (by decide +kernel)"
+      out s!"  GTab.joinStep_stage nws{r}_eq fin{r}"
     else
+      outP "SubStep" s!"theorem fin{r} : ((GTab.joinFinish (S{q} ++ nws{r}.flatten)).length == S{q}.length) = true := by"
+      out s!"  rw [split{r}, joinFinish_eq_insAll, {rws}]"
+      out s!"  decide +kernel"
       outP "SubStep" s!"theorem step{r} : ((T.joinStep reps S{q}).length == S{q}.length) = true :="
-      out s!"  GTab.joinStep_length_stage nws{r}_eq (by decide +kernel)"
+      out s!"  GTab.joinStep_length_stage nws{r}_eq fin{r}"
   outP "SubStep" s!"theorem subgroups_eq : T.subgroups = subsL :="
   out s!"  GTab.subgroups_stage (f := {T.size - 3}) (by decide +kernel) reps_eq step1 step2 step3 (by decide +kernel) (by decide +kernel) |>.trans (by decide +kernel)"
   -- Sym literals

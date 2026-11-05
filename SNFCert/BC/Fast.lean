@@ -370,4 +370,38 @@ theorem BCModel.nonempty_equiv_of_mem_iff (n : ℕ) {G : Type} [Group G] [Decida
   obtain ⟨e⟩ := e
   exact ⟨(PresentedGroup.equivOfMemIff _ (fun r => (h r).symm)).trans e⟩
 
+/-! ## Staging the table of a Mathlib group row by row -/
+
+/-- **`E.tab = T` row by row.**  The hypothesis `h` is one small kernel computation per row (`E.els.getD i 1` is the `i`-th
+element); this keeps the kernel's working set to a single row (the one-piece evaluation of `GroupEnum.tab` for `A₅` needs 9 GB). -/
+theorem GroupEnum.tab_stage {G : Type} [Group G] [DecidableEq G] (E : GroupEnum G) {T : GTab}
+    (hs : E.els.length = T.size) (hl : T.tab.length = T.size)
+    (h : ∀ i, i < T.size → E.els.map (fun b => E.els.idxOf (E.els.getD i 1 * b)) = T.tab.getD i []) :
+    E.tab = T := by
+  apply GTab.ext' hs
+  show E.els.map (fun a => E.els.map fun b => E.els.idxOf (a * b)) = T.tab
+  apply List.ext_getElem
+  · simp [hs, hl]
+  · intro i h1 h2
+    have hi : i < E.els.length := by simpa using h1
+    rw [List.getElem_map]
+    have := h i (hs ▸ hi)
+    rw [List.getD_eq_getElem _ _ hi, List.getD_eq_getElem _ _ (by omega)] at this
+    exact this
+
+/-! ## Staging the sorting step of `joinStep`
+
+`joinFinish l` inserts the elements of `l` one by one (from the right) into a sorted list: quadratic.  We cut `l` into consecutive
+pieces and check each piece's insertion into the previous accumulator as a separate small theorem (`insAll`). -/
+
+/-- Insert all elements of `l` into the sorted accumulator `acc` (the fold of `joinStep`, from a given start). -/
+def insAll (l : List GTab.GSub) (acc : List GTab.GSub) : List GTab.GSub :=
+  l.foldr (fun p acc => insertBy (fun a b => lexLt a.2 b.2) p acc) acc
+
+theorem joinFinish_eq_insAll (l : List GTab.GSub) :
+    GTab.joinFinish l = GTab.joinStep.dedup (insAll l []) := rfl
+
+theorem insAll_append (a b acc : List GTab.GSub) : insAll (a ++ b) acc = insAll a (insAll b acc) := by
+  simp [insAll, List.foldr_append]
+
 end SNFCert.BC
