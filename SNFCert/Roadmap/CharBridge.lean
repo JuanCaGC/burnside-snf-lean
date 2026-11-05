@@ -235,4 +235,223 @@ theorem greedyGens_spec (T : GTab) (hT : T.IsGroupTab) (H : List ℕ) (hH : ∀ 
   rw [greedyGens_eq]
   exact ⟨b1, fun h hh => (b2 h).mp (b4 h hh)⟩
 
+/-! ### `extendVals` -/
+
+/-- One breadth-first round of `extendVals.go` (verbatim). -/
+def stepA (T : GTab) (D : ℕ) (gv : List (ℕ × ℕ)) (asg : List (ℕ × ℕ)) : List (ℕ × ℕ) :=
+  (asg.flatMap fun p => gv.map fun q => (T.mul p.1 q.1, (p.2 + q.2) % D)).foldl
+    (fun acc p => if acc.any (fun a => a.1 == p.1) then acc else acc ++ [p]) asg
+
+theorem go_succ (T : GTab) (D : ℕ) (gv : List (ℕ × ℕ)) (f : ℕ) (asg : List (ℕ × ℕ)) :
+    GTab.extendVals.go T D gv (f + 1) asg = GTab.extendVals.go T D gv f (stepA T D gv asg) := rfl
+
+theorem go_zero (T : GTab) (D : ℕ) (gv : List (ℕ × ℕ)) (asg : List (ℕ × ℕ)) :
+    GTab.extendVals.go T D gv 0 asg = asg := rfl
+
+theorem dedup_fold (L : List (ℕ × ℕ)) : ∀ acc : List (ℕ × ℕ),
+    ∃ extra, L.foldl (fun acc p => if acc.any (fun a => a.1 == p.1) then acc else acc ++ [p]) acc
+        = acc ++ extra ∧ (∀ e ∈ extra, e ∈ L) ∧ (∀ q ∈ L, ∃ p ∈ acc ++ extra, p.1 = q.1) ∧
+      ((acc.map Prod.fst).Nodup → ((acc ++ extra).map Prod.fst).Nodup) := by
+  induction L with
+  | nil => intro acc; exact ⟨[], by simp⟩
+  | cons q t ih =>
+    intro acc
+    simp only [List.foldl_cons]
+    by_cases hc : (acc.any (fun a => a.1 == q.1)) = true
+    · simp only [hc, ↓reduceIte]
+      obtain ⟨extra, h1, h2, h3, h4⟩ := ih acc
+      refine ⟨extra, h1, fun e he => List.mem_cons_of_mem _ (h2 e he), ?_, h4⟩
+      intro q' hq'
+      rcases List.mem_cons.mp hq' with rfl | hq'
+      · obtain ⟨a, ha, haq⟩ := List.any_eq_true.mp hc
+        exact ⟨a, List.mem_append_left _ ha, by simpa using haq⟩
+      · exact h3 q' hq'
+    · simp only [hc, Bool.false_eq_true, ↓reduceIte]
+      obtain ⟨extra, h1, h2, h3, h4⟩ := ih (acc ++ [q])
+      refine ⟨q :: extra, by simpa using h1, ?_, ?_, ?_⟩
+      · intro e he
+        rcases List.mem_cons.mp he with rfl | he
+        · exact List.mem_cons_self
+        · exact List.mem_cons_of_mem _ (h2 e he)
+      · intro q' hq'
+        rcases List.mem_cons.mp hq' with rfl | hq'
+        · exact ⟨q', by simp, rfl⟩
+        · obtain ⟨p, hp, hpq⟩ := h3 q' hq'
+          exact ⟨p, by simpa using hp, hpq⟩
+      · intro hnd
+        have hfresh : q.1 ∉ acc.map Prod.fst := by
+          intro hm
+          obtain ⟨a, ha, haq⟩ := List.mem_map.mp hm
+          apply hc
+          exact List.any_eq_true.mpr ⟨a, ha, by simpa using haq⟩
+        have := h4 (by
+          rw [List.map_append, List.nodup_append]
+          refine ⟨hnd, by simp, ?_⟩
+          intro a ha b hb
+          simp at hb; subst hb
+          intro hab; subst hab; exact hfresh ha)
+        simpa using this
+
+/-- Structure of one round: it only appends, keeps first components duplicate-free, and every
+product `x · g` already has its first component present afterwards. -/
+theorem stepA_decomp (T : GTab) (D : ℕ) (gv asg : List (ℕ × ℕ)) :
+    ∃ extra, stepA T D gv asg = asg ++ extra ∧
+      (∀ e ∈ extra, ∃ x ∈ asg, ∃ q ∈ gv, e = (T.mul x.1 q.1, (x.2 + q.2) % D)) ∧
+      (∀ p ∈ asg, ∀ q ∈ gv, ∃ p' ∈ asg ++ extra, p'.1 = T.mul p.1 q.1) ∧
+      ((asg.map Prod.fst).Nodup → ((asg ++ extra).map Prod.fst).Nodup) := by
+  obtain ⟨extra, h1, h2, h3, h4⟩ := dedup_fold
+    (asg.flatMap fun p => gv.map fun q => (T.mul p.1 q.1, (p.2 + q.2) % D)) asg
+  refine ⟨extra, h1, ?_, ?_, h4⟩
+  · intro e he
+    obtain ⟨x, hx, hm⟩ := List.mem_flatMap.mp (h2 e he)
+    obtain ⟨q, hq, rfl⟩ := List.mem_map.mp hm
+    exact ⟨x, hx, q, hq, rfl⟩
+  · intro p hp q hq
+    exact h3 _ (List.mem_flatMap.mpr ⟨p, hp, List.mem_map.mpr ⟨q, hq, rfl⟩⟩)
+
+theorem go_fix (T : GTab) (D : ℕ) (gv : List (ℕ × ℕ)) (asg : List (ℕ × ℕ))
+    (h : stepA T D gv asg = asg) : ∀ f, GTab.extendVals.go T D gv f asg = asg := by
+  intro f
+  induction f with
+  | zero => rfl
+  | succ f ih => rw [go_succ, h]; exact ih
+
+/-- The invariant of the assignment during `extendVals`: first components are distinct, lie in `H`, and
+the value of `x` is `v x`. -/
+def AsgInv (H : List ℕ) (v : ℕ → ℕ) (asg : List (ℕ × ℕ)) : Prop :=
+  (asg.map Prod.fst).Nodup ∧ ∀ p ∈ asg, p.1 ∈ H ∧ p.2 = v p.1
+
+theorem stepA_inv {T : GTab} {D : ℕ} {H : List ℕ} (hH : IsSubList T H) (v : ℕ → ℕ)
+    (hhom : ∀ a ∈ H, ∀ b ∈ H, v (T.mul a b) = (v a + v b) % D)
+    {gv : List (ℕ × ℕ)} (hgv : ∀ q ∈ gv, q.1 ∈ H ∧ q.2 = v q.1) {asg : List (ℕ × ℕ)}
+    (hI : AsgInv H v asg) : AsgInv H v (stepA T D gv asg) := by
+  obtain ⟨extra, h1, h2, -, h4⟩ := stepA_decomp T D gv asg
+  rw [h1]
+  refine ⟨h4 hI.1, ?_⟩
+  intro p hp
+  rcases List.mem_append.mp hp with hp | hp
+  · exact hI.2 p hp
+  · obtain ⟨x, hx, q, hq, rfl⟩ := h2 p hp
+    obtain ⟨hx1, hx2⟩ := hI.2 x hx
+    obtain ⟨hq1, hq2⟩ := hgv q hq
+    refine ⟨hH.mul_mem _ hx1 _ hq1, ?_⟩
+    simp only
+    rw [hhom _ hx1 _ hq1, hx2, hq2]
+
+theorem go_inv {T : GTab} {D : ℕ} {H : List ℕ} (hH : IsSubList T H) (v : ℕ → ℕ)
+    (hhom : ∀ a ∈ H, ∀ b ∈ H, v (T.mul a b) = (v a + v b) % D)
+    {gv : List (ℕ × ℕ)} (hgv : ∀ q ∈ gv, q.1 ∈ H ∧ q.2 = v q.1) :
+    ∀ (f : ℕ) (asg : List (ℕ × ℕ)), AsgInv H v asg → AsgInv H v (GTab.extendVals.go T D gv f asg) := by
+  intro f
+  induction f with
+  | zero => intro asg h; exact h
+  | succ f ih => intro asg h; rw [go_succ]; exact ih _ (stepA_inv hH v hhom hgv h)
+
+theorem go_closed {T : GTab} {D : ℕ} {H : List ℕ} (hH : IsSubList T H) (v : ℕ → ℕ)
+    (hhom : ∀ a ∈ H, ∀ b ∈ H, v (T.mul a b) = (v a + v b) % D)
+    {gv : List (ℕ × ℕ)} (hgv : ∀ q ∈ gv, q.1 ∈ H ∧ q.2 = v q.1) :
+    ∀ (f : ℕ) (asg : List (ℕ × ℕ)), AsgInv H v asg → H.length ≤ asg.length + f →
+      (∀ p ∈ asg, p ∈ GTab.extendVals.go T D gv f asg) ∧
+      ∀ p ∈ GTab.extendVals.go T D gv f asg, ∀ q ∈ gv,
+        ∃ p' ∈ GTab.extendVals.go T D gv f asg, p'.1 = T.mul p.1 q.1 := by
+  intro f
+  induction f with
+  | zero =>
+    intro asg hI hlen
+    refine ⟨fun p hp => hp, ?_⟩
+    intro p hp q hq
+    rw [go_zero] at hp ⊢
+    have hsub : ∀ x ∈ asg.map Prod.fst, x ∈ H := by
+      intro x hx
+      obtain ⟨p', hp', rfl⟩ := List.mem_map.mp hx
+      exact (hI.2 p' hp').1
+    have hle : (asg.map Prod.fst).length ≤ H.length := (List.Nodup.subperm hI.1 hsub).length_le
+    have hall := subset_of_length_eq hI.1 hH.nodup hsub (by simp at hle ⊢; omega)
+    have hm : T.mul p.1 q.1 ∈ H := hH.mul_mem _ (hI.2 p hp).1 _ (hgv q hq).1
+    obtain ⟨p', hp', hp'1⟩ := List.mem_map.mp (hall _ hm)
+    exact ⟨p', hp', hp'1⟩
+  | succ f ih =>
+    intro asg hI hlen
+    rw [go_succ]
+    obtain ⟨extra, h1, -, h3, h4⟩ := stepA_decomp T D gv asg
+    by_cases hl : extra = []
+    · have hfix : stepA T D gv asg = asg := by rw [h1, hl]; simp
+      rw [hfix, go_fix T D gv asg hfix]
+      refine ⟨fun p hp => hp, ?_⟩
+      intro p hp q hq
+      obtain ⟨p', hp', e⟩ := h3 p hp q hq
+      rw [hl] at hp'
+      exact ⟨p', by simpa using hp', e⟩
+    · have hpos : 0 < extra.length := List.length_pos_iff.mpr hl
+      obtain ⟨c1, c2⟩ := ih (stepA T D gv asg) (stepA_inv hH v hhom hgv hI)
+        (by rw [h1]; simp only [List.length_append]; omega)
+      refine ⟨fun p hp => c1 p (by rw [h1]; exact List.mem_append_left _ hp), c2⟩
+
+theorem mem_zip_map_self (gs : List ℕ) (v : ℕ → ℕ) :
+    ∀ q ∈ gs.zip (gs.map v), ∃ g ∈ gs, q = (g, v g) := by
+  induction gs with
+  | nil => simp
+  | cons g t ih =>
+    intro q hq
+    simp only [List.map_cons, List.zip_cons_cons, List.mem_cons] at hq
+    rcases hq with rfl | hq
+    · exact ⟨g, List.mem_cons_self, rfl⟩
+    · obtain ⟨g', hg', rfl⟩ := ih q hq
+      exact ⟨g', List.mem_cons_of_mem _ hg', rfl⟩
+
+theorem mem_zip_map_self' (gs : List ℕ) (v : ℕ → ℕ) : ∀ g ∈ gs, (g, v g) ∈ gs.zip (gs.map v) := by
+  induction gs with
+  | nil => simp
+  | cons g t ih =>
+    intro g' hg'
+    simp only [List.map_cons, List.zip_cons_cons, List.mem_cons]
+    rcases List.mem_cons.mp hg' with rfl | hg'
+    · exact Or.inl rfl
+    · exact Or.inr (ih g' hg')
+
+/-- **`extendVals` computes the values of a homomorphism.**  If `v` is a homomorphism on the subgroup
+`H` (values `< D`, additive mod `D`), the generators `gs` generate `H` (every `h ∈ H` is `Reach`able),
+then extending `g ↦ v g` breadth-first returns exactly `v` on every element of `H`. -/
+theorem extendVals_eq {T : GTab} (hT : T.IsGroupTab) {D : ℕ} {H : List ℕ} (hH : IsSubList T H)
+    (gs : List ℕ) (hgs : ∀ g ∈ gs, g ∈ H) (hreach : ∀ h ∈ H, T.Reach gs h) (v : ℕ → ℕ)
+    (hv : ∀ x ∈ H, v x < D) (hhom : ∀ a ∈ H, ∀ b ∈ H, v (T.mul a b) = (v a + v b) % D) :
+    T.extendVals D gs (gs.map v) H = H.map fun h => some (v h) := by
+  have hgv : ∀ q ∈ gs.zip (gs.map v), q.1 ∈ H ∧ q.2 = v q.1 := by
+    intro q hq
+    obtain ⟨g, hg, rfl⟩ := mem_zip_map_self gs v q hq
+    exact ⟨hgs g hg, rfl⟩
+  have hI0 : AsgInv H v [(T.one, 0)] := by
+    refine ⟨by simp, ?_⟩
+    intro p hp
+    simp at hp; subst hp
+    exact ⟨hH.one_mem, (hom_one hT hH v hv hhom).symm⟩
+  have hInv := go_inv hH v hhom hgv H.length _ hI0
+  obtain ⟨hmem, hclosed⟩ := go_closed hH v hhom hgv H.length _ hI0 (by simp)
+  have hcover : ∀ x, T.Reach gs x → ∃ p ∈ GTab.extendVals.go T D (gs.zip (gs.map v)) H.length [(T.one, 0)],
+      p.1 = x := by
+    intro x hx
+    induction hx with
+    | one => exact ⟨(T.one, 0), hmem _ (by simp), rfl⟩
+    | step _ hg ih =>
+      obtain ⟨p, hp, rfl⟩ := ih
+      obtain ⟨p', hp', e⟩ := hclosed p hp _ (mem_zip_map_self' gs v _ hg)
+      exact ⟨p', hp', e⟩
+  unfold GTab.extendVals
+  apply List.map_congr_left
+  intro h hh
+  obtain ⟨p, hp, hph⟩ := hcover h (hreach h hh)
+  have hfind : ∃ p', (GTab.extendVals.go T D (gs.zip (gs.map v)) H.length [(T.one, 0)]).find?
+      (fun p => p.1 == h) = some p' := by
+    cases hf : (GTab.extendVals.go T D (gs.zip (gs.map v)) H.length [(T.one, 0)]).find? (fun p => p.1 == h) with
+    | some p' => exact ⟨p', rfl⟩
+    | none =>
+      rw [List.find?_eq_none] at hf
+      exact absurd (by simpa using hph) (by simpa using hf p hp)
+  obtain ⟨p', hp'⟩ := hfind
+  have hp'mem := List.mem_of_find?_eq_some hp'
+  have hp'eq : p'.1 = h := by simpa using List.find?_some hp'
+  have := (hInv.2 p' hp'mem).2
+  rw [hp']
+  simp only [Option.map_some, this, hp'eq]
+
 end SNFCert.Roadmap.CharBridge
