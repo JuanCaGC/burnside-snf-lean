@@ -5,6 +5,8 @@ import SNFCert.SparseInstances
 import SNFCert.BC.BC2C2S3
 import SNFCert.BC.BC2S4
 import SNFCert.BC.BC2A5
+import SNFCert.BC.StageF.S4.Glue
+import SNFCert.BC.StageF.C2xS3.Glue
 import SNFCert.BC.Clean
 import SNFCert.BC.Declarative
 import SNFCert.BC.SideCondition

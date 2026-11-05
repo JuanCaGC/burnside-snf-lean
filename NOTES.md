@@ -227,3 +227,8 @@ Cayley-table input with decidable `IsGroupTab` (practical to |G| = 48; 120 runs 
 
 ## F4 — `#bc_cert` / `#bc_auto` (branch `claude/f4-bc-cert-auto-c901f0`)
 Glue of L1, L3/L4, L2/L5 into the user-facing commands; report `docs/reports/F4_bc_cert_auto.md`, tutorial `docs/guide/library/tutorial_U2.md`. AI-assisted; statements marked `REVIEW:` in `SNFCert/Lib/BCCert.lean`.
+
+## Merge of 2026-11-05 (F4 PR #25, R9 PR #24)
+* F4 (`#bc_cert`, `#bc_auto`, `Cert/GroupFile`, `Lib/BCCert`, `Lib/BCAuto`, tutorial U2) and R9 (`BC/Fast`, `StageF/{S4,C2xS3,A5}`, `BC/BC2A5`: `BC₂(A₅) ≅ (ℤ/2)³` from the definition) merged into `master` without textual conflicts.
+* Integration fixes made at merge time (AI-assisted, to be reviewed): R9 modules assigned to libs in `lakefile.toml` (`Fast` → BC; `GroupA5`, `BC2A5`, `StageF.*` → Examples; `StageGenF` tool → Research); `SNFCert/Axioms.lean` now imports the S4/C2xS3 `Glue` modules (R9 omitted it, so the axioms gate failed); the 15 tracked `StageF/C2xS3old/*` A/B copies were untracked (they are gitignored and regenerable).
+* NOT checked at merge: R9's memory target (~6 GB) is not met (see `docs/reports/R9_a5_fast.md`); the full build passed here (9211 jobs), `bash scripts/ci.sh` all 5 gates pass.
