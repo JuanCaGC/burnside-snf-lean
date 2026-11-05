@@ -174,12 +174,10 @@ def gen (grp : String) (n : ℕ) (enumName groupImport : String) (T : GTab) (dir
   -- Base
   outP "Base" s!"def tabL : List (List ℕ) :=\n  {fNN T.tab}"
   outP "Base" s!"def T : GTab := ⟨{T.size}, tabL⟩"
-  for i in List.range T.size do
-    outP "Base" s!"theorem tab_row{i} : {enumName}.els.map (fun b => {enumName}.els.idxOf ({enumName}.els.getD {i} 1 * b)) = tabL.getD {i} [] := by decide +kernel"
+  -- NOTE: `GroupEnum.tab_stage` (row-by-row `tab_eq`, Fast.lean) lowers the kernel memory of this step, but assembling its 60
+  -- hypotheses was measured to take > 10 CPU-minutes in the elaborator for A5 (not understood), so the one-piece form is emitted.
   outP "Base" s!"theorem tab_eq : {enumName}.tab = T :="
-  out s!"  GroupEnum.tab_stage {enumName} (by decide +kernel) (by decide +kernel)"
-  out s!"    (by rw [show List.range T.size = {fN (List.range T.size)} from by decide +kernel]"
-  out s!"        exact {(List.range T.size).foldr (fun i acc => s!"List.forall_mem_cons.2 ⟨tab_row{i}, {acc}⟩") "List.forall_mem_nil _"})"
+  out s!"  GTab.ext' (by decide +kernel) (by decide +kernel)"
   outP "Base" s!"def Pt : ℕ := {Pt}"
   outP "Base" s!"def Pi : ℕ := {Pi}"
   outP "Base" "theorem packOK : PackOK T Pt := by decide +kernel"

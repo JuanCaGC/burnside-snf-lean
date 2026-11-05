@@ -1,0 +1,23 @@
+module	wall_s	cpu_s	maxrss_GB	rc
+SNFCert.BC.StageF.S4.Base	10.4	14.2	5.61	0
+SNFCert.BC.StageF.S4.SymLits	5.4	9.1	5.61	0
+SNFCert.BC.StageF.S4.B0	8.2	12.0	5.61	0
+SNFCert.BC.StageF.S4.B1	9.5	13.3	5.61	0
+SNFCert.BC.StageF.S4.B2	9.3	13.1	5.61	0
+SNFCert.BC.StageF.S4.B3	7.4	10.8	5.61	0
+SNFCert.BC.StageF.S4.Chunks	5.1	8.0	5.61	0
+SNFCert.BC.StageF.S4.CoverLits	6.9	10.7	5.61	0
+SNFCert.BC.StageF.S4.CovP0	6.4	9.4	5.65	0
+SNFCert.BC.StageF.S4.CovP1	6.2	9.1	5.71	0
+SNFCert.BC.StageF.S4.SubLits	7.1	11.1	5.71	0
+SNFCert.BC.StageF.S4.StepLits	12.6	17.6	5.80	0
+SNFCert.BC.StageF.S4.SubP0	6.1	9.1	5.80	0
+SNFCert.BC.StageF.S4.SubP1	6.0	9.1	5.80	0
+SNFCert.BC.StageF.S4.SubP2	6.3	9.3	5.80	0
+SNFCert.BC.StageF.S4.SubP3	6.2	9.2	5.80	0
+SNFCert.BC.StageF.S4.StepP0	5.8	8.8	5.80	0
+SNFCert.BC.StageF.S4.StepP1	7.7	10.5	5.88	0
+SNFCert.BC.StageF.S4.SubStep	5.2	8.1	5.88	0
+SNFCert.BC.StageF.S4.SymThm	6.4	10.2	5.88	0
+SNFCert.BC.StageF.S4.Glue	4.9	7.9	5.88	0
+TOTAL	149.0	220.5
