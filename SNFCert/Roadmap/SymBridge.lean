@@ -3,10 +3,23 @@ import SNFCert.Roadmap.SubgroupBridge
 import SNFCert.Roadmap.Pontryagin
 
 /-!
-# B6a — the symbols of the model are the symbols of the paper (R7), for an arbitrary enumerated group
+# B6a — the symbols of the model are the symbols of the paper (R7), for an arbitrary enumerated group (part 1)
 
-Part 1 of this file (order facts): `lexLt` as a total order on characters, sortedness of `sortBy lexLt`,
-`dedupAdj`, `T.chars` and the characterisation of `msets`.
+Goal of B6a (see `SymBridge2.lean` for the main theorem `symbolsEquiv`): for every `E : GroupEnum G` and `n`, the list
+`E.tab.symbols n` of the executable model (`SNFCert/BC/Model.lean`) is in bijection with R7's abstract symbols
+`Thm52.Sym G n` (`SNFCert/Roadmap/Thm52Sym.lean`).  This file holds the ingredients; everything is PROVED, `#print axioms`
+at the end lists only `propext`, `Classical.choice`, `Quot.sound`.
+
+1. **Order facts** (`LeC`, `LtC`, `sortBy_sorted`, `sortBy_perm`, `pairwise_dedupAdj`, `chars_sorted`): `lexLt` is a total
+   order on characters, `T.chars` is strictly sorted, so a *multiset* of characters has exactly one sorted list.
+   `mem_msets_iff`: for strictly sorted `L`, `msets L r` = the non-decreasing lists of length `r` with entries in `L`.
+2. **Algebra of `toCircle`** (`toCircle_cadd`, `isHom_cadd`, `isHom_czero`, `mem_chars_of_isHom`, `chrOf`): the model's
+   `cadd` is the pointwise product of Circle-valued characters; `chrOf` is a left inverse of `toCircle` on `T.chars`.
+3. **The generation condition** (`go_closed`, `generates_iff`): the model's `GTab.generates` (every character lies in
+   `charSpan D H β`) is equivalent to R7's `Sym.gen` (trivial common kernel).  Uses the fixpoint analysis of the `charSpan`
+   iteration (it stabilises within `|H|` rounds because `|H^∨| = |H|`, B3 + B1) and Pontryagin duality (B1).
+4. **Unfolding membership** (`mem_symbols_iff`): `s ∈ T.symbols n` iff `H ∈ subgroups`, `H ≠ [1]`, `H` abelian,
+   `Y ∈ ysOf H`, `β ∈ msets nz (r+1)` for some `r < n`, `generates`.
 -/
 
 namespace SNFCert.Roadmap.SymBridge
@@ -558,3 +571,7 @@ theorem mem_symbols_iff (T : GTab) (n : ℕ) (s : SNFCert.BC.Sym) :
 end Mem
 
 end SNFCert.Roadmap.SymBridge
+
+#print axioms SNFCert.Roadmap.SymBridge.generates_iff
+#print axioms SNFCert.Roadmap.SymBridge.mem_msets_iff
+#print axioms SNFCert.Roadmap.SymBridge.mem_symbols_iff
