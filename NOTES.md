@@ -59,7 +59,7 @@ BC_2(C2 x S3) certificate DONE (see below). Not done: `freeRank_eq_sub_rank` (lo
   by Claude (Sonnet 5.5) under the author's specification; to be reviewed/understood by the author
   before it is cited as their work.
 
-## Layout (all Lean files are imported by `SNFCert.lean`, except Toy/Spike)
+## Layout (most Lean files are imported by `SNFCert.lean`; not imported: Toy, Spike, `BC/AuditC8Main`, `BC/Dump`, `BC/StageGen`, `Modular/Data/P2R3N3L2`; C10 F6)
 | file | content |
 |---|---|
 | `SNFCert/Core.lean` | `rowSpan`, `Coker`, `IsDiagRect`, `diagEntry`, `freeRank`, `torsionInvariants`; row-span lemmas; **Theorem 1** `cokerEquivPiZMod` / `coker_equiv_pi_zmod` |
@@ -183,7 +183,7 @@ private memory 5-8 GB -> <2 GB); dense data is exported with `--ctor`; the S4 st
 ## Task R4 (branch `claude/gallant-hopper-1ao6lj`, report `docs/reports/R4_formal_roadmap.md`)
 Critical reading of paper §2–§5 (arXiv v1, read directly this time), roadmap L0–L12 for formalising Theorem 5.2, and the first pieces:
 `SNFCert/Roadmap/` — Möbius inversion on finite posets, Weisner/paper Lemma 2.1, `mu_map` (`Mobius.lean`); abstract isomorphism
-`Coker(Thm 5.2 matrix) ≃+ BCModel 2 E` for S₃, S₄, C₂×S₃ (`Thm52Cross.lean`); explicit Ψ-induced isomorphism for S₃, n=2 (`PsiS3.lean`).
+`Coker(Thm 5.2 matrix) ≃+ BCModel 2 E` for S₃, S₄, C₂×S₃ (`Thm52Cross.lean`); explicit isomorphism for S₃, n=2 given by a certified matrix `Q` (`PsiS3.lean`; C10 F1: the Lean statement of `thm52_S3_psi_iso` is the same as that of `thm52_S3_iso_BCModel`; that `Q` *is* Ψ followed by class-representative is read from the structure, not proved; for S₃ Ψ = id).
 AI-assisted; the Python checks in `scripts/r4_*.py` (Theorem 5.2 content on 17 (G,n), (4.3), Lemma 2.1/Cor 2.2) are evidence, not proofs.
 
 ## Task R6 (modular-representation certificates, prototype)
@@ -204,4 +204,12 @@ conjecture tests and numerical patterns (Conjecture 4.2 integral/rational, dihed
 Branch `claude/friendly-goodall-viinle`; report `docs/reports/R5_open_problems.md`, scripts and raw outputs in `experiments/R5/` (not imported by the root).
 Proved: `BC_n(D_p) ≅ B_n(ℤ/p)/(−1)`; `B_n((ℤ/2)^r) = 0` for `n > r`; a reduction of the `GL₂(𝔽_p)`-module structure of `B₂(𝔽_p²)` to the cyclic problem.
 Computed/conjectural (clearly labelled in the report): structure of `BC₂(D_p)` (p ≤ 31), rank/torsion formulas for `B₂(𝔽_p²)`, counterexamples to the literal Conjecture 4.2.
-No Lean file changed. The paper itself could not be fetched (arXiv 403); paper statements are from `docs/paper_notes/`.
+No Lean file changed. The paper itself could not be fetched in that session (arXiv 403 then; later sessions R4, R6, C10 fetched it with HTTP 200 after arxiv.org was allowlisted); paper statements there are from `docs/paper_notes/`.
+
+
+## Merge of 2026-11-05 (guides, C10, R7, R8) and corrections from the C10 audit
+- Merged: PRs #15–#17 (guides `docs/guide/{research,lean,pipeline}/`), #18 (C10 audit, `docs/reports/C10_audit_merged.md`, `SNFCert/NegativeTestsC10.lean`),
+  #19 (R7: `Roadmap/Thm52*` — `theorem52 : BC_n(G) ≃ BC'_n(G)` for the *abstract* definition with `Circle`-valued characters; NOT yet connected to the computable `BCModel`),
+  #20 (R8: `Modular/NortonMat`, `NortonChain`, `AuditR8`; Norton applied to concrete matrices for (2,2,2) and (3,2,2)). Full `lake build` green (9127 jobs), axioms standard.
+- C10 findings still open (see report §9): F1 wording of `thm52_S3_psi_iso` (see Layout note above), F2 R6 over-claims (Lean `actionEquiv` never mentions `GL_r(F_p)`; two "PROVED" labels in R6 are COMPUTED/READ),
+  F5 `Stage/C2xS3.lean` differs from the generator in two comment lines, F8 `lemma_2_1'` docstring. Hygiene F4 (tracked `.pyc`) fixed in this commit.

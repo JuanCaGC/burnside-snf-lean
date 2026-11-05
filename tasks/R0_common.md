@@ -11,7 +11,7 @@
   student's notes in `docs/paper_notes/` (paraphrases of the paper with provenance labels; they may contain errors) plus the public Julia
   repo's `bc/REPORT.md`, `bc/validation_output.txt`. Say in your report which source you used for each claim.
 * **The Lean project.** Do not change statements of existing theorems or the meaning of `REVIEW:` definitions. Never run two Lean builds at
-  once (the cloud machine has 15 GB and the heavy modules need 8–12 GB: `SNFCert.Instances`, `SNFCert.InstancesC2S3`, `SNFCert.BC.Stage.S4`).
+  once (the cloud machine has 15 GB and the heavy modules need ≈ 4–8 GB private memory (R1/C10 measured; peak RSS reports 8–12 GB because of shared Mathlib pages): `SNFCert.Instances`, `SNFCert.InstancesC2S3`, `SNFCert.BC.Stage.S4`).
   New Lean files must keep `lake build` green with no `sorry` / `native_decide` and standard axioms; scratch work that cannot meet that goes
   under `experiments/<task>/` (not imported by the root).
 * **Other sessions** run in parallel on other branches (C6 write-up, C9 BC foundations, R1–R5). Stay inside your own files; the only shared
