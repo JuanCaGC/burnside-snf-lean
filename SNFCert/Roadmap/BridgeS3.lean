@@ -506,4 +506,109 @@ set_option synthInstance.maxHeartbeats 400000 in
 /-- Every row of the model's matrix is a (V), (4.1), (4.2) or (C) vector. -/
 theorem rows_cases : ∀ i : Fin 26, kindV i ∨ kindE i ∨ kindB i ∨ kindC i := by decide +kernel
 
+
+/-! ## Row span of the model's matrix -/
+
+theorem Arow_mem_rowSpan (i : Fin 26) : Arow i ∈ rowSpan A :=
+  ⟨Pi.single i 1, by ext j; simp [Matrix.vecMulLinear_apply, Matrix.vecMul, dotProduct, Pi.single_apply, Arow]⟩
+
+theorem inRows_mem {v : Fin 11 → ℤ} (h : inRows v) : v ∈ rowSpan A := by
+  obtain ⟨i, rfl⟩ := h
+  exact Arow_mem_rowSpan i
+
+theorem rowSpan_le {N : Submodule ℤ (Fin 11 → ℤ)} (h : ∀ i, Arow i ∈ N) : rowSpan A ≤ N := by
+  rintro _ ⟨y, rfl⟩
+  have : y ᵥ* A = ∑ i, y i • Arow i := by
+    ext j; simp [Matrix.vecMul, dotProduct, Finset.sum_apply, Arow]
+  rw [Matrix.vecMulLinear_apply, this]
+  exact N.sum_mem fun i _ => N.smul_mem _ (h i)
+
+/-! ## From the model's relation vectors to abstract relations (`⊇`) -/
+
+noncomputable instance : Fintype (Subgroup S3) := Fintype.ofFinite _
+
+theorem φ_β_pair (j : Fin 11) (c c' : Fin 5) (h : mm j = {c, c'}) :
+    (φ j).β = ch c ::ₘ ch c' ::ₘ 0 := by
+  rw [φ_β, h]; simp
+
+theorem φ_β_single (j : Fin 11) (c : Fin 5) (h : mm j = {c}) : (φ j).β = ch c ::ₘ 0 := by
+  rw [φ_β, h]; simp
+
+theorem hh_of_mem (j : Fin 11) (c : Fin 5) (hc : c ∈ mm j) : hh j = cH c := (mm_hh' j c hc).symm
+
+theorem ψ_ix (s : ASym) {m : Multiset (Fin 5)} (h : mm (ψ s) = m) : ψ s = ix m :=
+  (ψ_eq_ix s).trans (congrArg ix h)
+
+theorem bwd_V {c c' : Fin 5} (h : okV c c') :
+    ∃ y ∈ (relBC true : Submodule ℤ (FreeSym S3 2)), fe y = vV c c' := by
+  obtain ⟨⟨j, hj⟩, hp⟩ := h
+  refine ⟨Finsupp.single (φ j) 1, Submodule.mem_sup_left
+    (Rel.V (φ j) (ch c) (ch c') 0 (φ_β_pair j c c' hj) (ch_mul_eq_one.2 hp)).mem, ?_⟩
+  rw [fe_single, ψ_φ, vV, ← hj, ix_mm]; rfl
+
+theorem bwd_E {c : Fin 5} (h : okE c) :
+    ∃ y ∈ (relBC true : Submodule ℤ (FreeSym S3 2)), fe y = vE c := by
+  obtain ⟨⟨j, hj⟩, ⟨j', hj'⟩⟩ := h
+  have hH : Hk (hh j') = Hk (hh j) := by
+    rw [hh_of_mem j c (by rw [hj]; simp), hh_of_mem j' c (by rw [hj']; simp)]
+  refine ⟨Finsupp.single (φ j) 1 - Finsupp.single (φ j') 1, Submodule.mem_sup_left
+    (Rel.eq (φ j) (φ j') (ch c) 0 hH hH (φ_β_pair j c c hj) (φ_β_single j' c hj')).mem, ?_⟩
+  rw [map_sub, fe_single, fe_single, ψ_φ, ψ_φ, vE, ← hj, ← hj', ix_mm, ix_mm]; rfl
+
+theorem bwd_B {c1 c2 : Fin 5} (h : okB c1 c2) :
+    ∃ y ∈ (relBC true : Submodule ℤ (FreeSym S3 2)), fe y = vB c1 c2 := by
+  obtain ⟨⟨j, hj⟩, hne, hs1, hs2, ⟨j1, hj1⟩, ⟨j2, hj2⟩⟩ := h
+  have m1 : c1 ∈ mm j := by rw [hj]; simp
+  have m2 : c2 ∈ mm j := by rw [hj]; simp
+  have hcH : cH c1 = cH c2 := (hh_of_mem j c1 m1).symm.trans (hh_of_mem j c2 m2)
+  have hctx : B2Ctx (φ j) (φ j1) (φ j2) (ch c1) (ch c2) 0 ⊥ :=
+    { hne := fun e => hne (ch_inj e)
+      hs := φ_β_pair j c1 c2 hj
+      hH₁ := by
+        show Hk (hh j1) = Hk (hh j)
+        rw [hh_of_mem j1 c2 (by rw [hj1]; simp), hh_of_mem j c2 m2]
+      hY₁ := by
+        show Hk (hh j1) = Hk (hh j)
+        rw [hh_of_mem j1 c2 (by rw [hj1]; simp), hh_of_mem j c2 m2]
+      hs₁ := by rw [φ_β, hj1, ← ch_sub.2 hs1]; simp
+      hH₂ := by
+        show Hk (hh j2) = Hk (hh j)
+        rw [hh_of_mem j2 c1 (by rw [hj2]; simp), hh_of_mem j c1 m1]
+      hY₂ := by
+        show Hk (hh j2) = Hk (hh j)
+        rw [hh_of_mem j2 c1 (by rw [hj2]; simp), hh_of_mem j c1 m1]
+      hs₂ := by rw [φ_β, hj2, ← ch_sub.2 hs2]; simp
+      hHb := by
+        intro x
+        rw [Subgroup.mem_bot]
+        constructor
+        · rintro rfl
+          exact ⟨one_mem _, by simp [ch_apply, val_one]⟩
+        · rintro ⟨hx, hxe⟩
+          refine same_H_one c1 c2 hne hcH x ?_ ((ζ_pow_eq_iff _ _).1 hxe)
+          have : idx x ∈ Hidx (hh j) := hx
+          rwa [hh_of_mem j c1 m1] at this }
+  have hrel := Rel.b2 (θ := true) hctx
+  rw [theta_true_eq_zero_of_minimal hctx (S3_minimal _), sub_zero] at hrel
+  refine ⟨_, Submodule.mem_sup_left hrel.mem, ?_⟩
+  rw [map_sub, map_sub, fe_single, fe_single, fe_single, ψ_φ, ψ_φ, ψ_φ, vB, ← hj, ← hj1, ← hj2,
+    ix_mm, ix_mm, ix_mm]; rfl
+
+theorem bwd_C {j : Fin 11} {g : S3} (h : okC j g) :
+    ∃ y ∈ (relBC true : Submodule ℤ (FreeSym S3 2)), fe y = vC j g := by
+  obtain ⟨j', hj'⟩ := h
+  have hconj : (φ j).conj g = φ j' := by
+    obtain ⟨c, hc⟩ := Multiset.card_pos_iff_exists_mem.1 (Nat.lt_of_succ_le (card_mm j).1)
+    have hH : cSub g (Hk (hh j)) = Hk (hh j') := by
+      have hc' : cact g c ∈ mm j' := by rw [hj']; exact Multiset.mem_map_of_mem _ hc
+      rw [hh_of_mem j c hc, hh_of_mem j' _ hc']
+      ext x; rw [mem_cSub, mem_Hk, mem_Hk]; exact cSub_Hk g c x
+    refine Thm52.Sym.ext hH hH ?_
+    show ((mm j).map ch).map (cF g) = (mm j').map ch
+    rw [hj', Multiset.map_map, Multiset.map_map]
+    exact Multiset.map_congr rfl fun c _ => cF_ch g c
+  refine ⟨Finsupp.single (φ j) 1 - Finsupp.single ((φ j).conj g) 1,
+    Submodule.mem_sup_right (relC_mem g (φ j)), ?_⟩
+  rw [map_sub, fe_single, fe_single, hconj, ψ_φ, ψ_φ, vC, ← hj', ix_mm]; rfl
+
 end SNFCert.Roadmap.BridgeS3
