@@ -69,3 +69,39 @@ added to the root package.
 ## 6. Using the library: `#bc_cert` / `#bc_auto`
 
 Tutorial (Spanish): [tutorial_U2.md](tutorial_U2.md) — from a group table to a kernel-checked `BC_n(G) ≃ ℤ^f × Π ℤ/dᵢ`; the new modules live in `SNFCertCore` (`Cert/GroupFile`) and `SNFCertBC` (`Lib/BCCert`, `Lib/BCAuto`); tests `Lib/TestBCCmd` are in `SNFCertAudit`.
+
+## 7. Matriz objetivo: `#snf_cert … target <término>` (tarea L6)
+
+**Problema.** `#snf_cert "archivo" as T` demuestra un teorema sobre *la matriz que lee del archivo*. Si un productor no confiable
+sustituye todo el certificado por el certificado coherente de otra matriz, el comando demuestra un teorema verdadero… sobre esa otra
+matriz (auditoría independiente, `docs/reports/GPT_audit_library.md` §1). Con `target` **tú** fijas la matriz y el archivo sólo
+aporta el testigo (el mismo patrón que `#bc_cert`: la tabla del usuario fija el modelo, el oráculo sólo propone `U, V, D`).
+
+```lean
+import SNFCert.Cert.Cmd
+open SNFCert
+
+def R : Matrix (Fin 2) (Fin 3) ℤ := !![2, -6, -2; 0, 6, 0]
+
+#snf_cert "SNFCert/Cert/testdata/target_rect.txt" target R as R_group
+-- R_group : Nonempty (Coker R ≃+ (Fin 1 → ℤ) × Π i : Fin [2, 6].length, ZMod ([2, 6].get i))
+#snf_cert "SNFCert/Cert/testdata/target_rect.txt" dense target [[2, -6, -2], [0, 6, 0]] as R_group'   -- lista densa
+#snf_cert "certs/snf_certificates.txt" block "S_3" target (SparseMat.toMat 10 7 miListaDispersa) as S3_group   -- datos dispersos: `SparseMat.toMat m n filas`
+```
+
+* El término es una `Matrix (Fin m) (Fin n) ℤ` (el enunciado habla de `Coker t`) o una `List (List ℤ)` con exactamente `m` filas de `n`
+  entradas (el enunciado habla de `Coker (toMat m n t)`; `m`, `n` son la forma de tu lista, no un relleno con ceros). Si usas
+  `!![…]` o una lista literal escribe el tipo cuando haga falta (`(!![…] : Matrix (Fin 2) (Fin 3) ℤ)`).
+* El **kernel** demuestra `matriz del archivo = tu matriz` entrada por entrada (`decide +kernel`; sin `native_decide`, sin axiomas
+  nuevos) y las formas de `A` (exactamente `m × n`). El teorema final no contiene el `A` del archivo.
+* Con el prechequeo por defecto, un certificado de otra matriz da un mensaje que nombra la primera entrada distinta:
+  `…the certificate is not for the target matrix: first differing entry (0,2): the certificate's A has 0, the target has -2`
+  (o las dimensiones). Con `set_option snfCert.precheck false` rechaza el kernel (`the kernel rejected the check `the matrix of the
+  certificate file equals the TARGET matrix …``) y no queda ninguna declaración. Pruebas: `SNFCert/Cert/TestTarget.lean`.
+* **Modo estricto** `… strict …` (con o sin `target`): además el kernel exige que la diagonal sea de Smith (`d₀ ∣ d₁ ∣ …`, todos `≥ 0`,
+  ceros al final) y el enunciado pasa a ser `Nonempty (…) ∧ List.IsChain (· ∣ ·) T`: `T` es entonces la lista canónica de factores
+  invariantes. Sin `strict` (por defecto) `torsionInvariants` es una lista de factores cíclicos válida pero no necesariamente canónica
+  (p. ej. `diag(2,3)`; el modo por defecto la acepta, `strict` la rechaza).
+* Qué **no** hace: no demuestra que tu matriz sea la matriz de relaciones de `BC_n(G)`; para eso está `#bc_cert`/`#bc_auto`, donde la
+  matriz sale del modelo. `target` sólo cierra el hueco «el archivo decide la matriz».
+
