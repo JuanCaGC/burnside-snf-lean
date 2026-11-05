@@ -50,7 +50,9 @@ All data files are *valid* certificates; only the target is different. MEASURED:
 
 ## 3. Cost (MEASURED)
 
-See §5 (filled from the runs listed there).
+MEASURED, S₄ (54×32, sparse design, `certs/snf_certificates.txt` block `S_4`, target `SparseMat.toMat 54 32 Data.Sparse.S4.A`, `snfCert.verbose true`, shared machine under load 7–38):
+per-hypothesis kernel times in the profiling run: target equality 1515 ms, shape 72 ms, U·A = T 178 ms, T·V = D 66 ms, U·Uinv = 1 187 ms; elaborator-side (pre-check incl. evaluating the target with `Kernel.whnf`, term construction) 2.9 s versus 13 ms without `target`.
+So the target check itself is cheap (≈ 1.5 s kernel + ≈ 3 s elaborator at 54×32). The wall-clock of the whole file was 84 s (and 301 s for a file with the plain and the target command, run while the machine was heavily loaded); I did NOT separate import time, the profiling pass (`verbose` doubles kernel work) and the final `addDecl`, so I make no claim about the end-to-end overhead beyond the figures above. Dense design and S₆ with `target`: not measured.
 
 ## 4. Not done / limits (NOT DONE)
 
@@ -65,4 +67,4 @@ See §5 (filled from the runs listed there).
 
 ## 5. Gate results
 
-See the end of this file (filled in after `bash scripts/ci.sh`).
+MEASURED, `bash scripts/ci.sh` on this branch (commit before the docs, machine heavily loaded by other jobs): PASS lake build (4711 s, wall clock under load, includes building the whole tree from the cloned Mathlib cache), PASS forbidden tokens, PASS axioms gate (81 s), PASS python suites (23 s), PASS layer check (6 known violations, 0 new); `CI: ALL GATES PASSED`.
