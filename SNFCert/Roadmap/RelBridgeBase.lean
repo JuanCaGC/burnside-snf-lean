@@ -109,6 +109,18 @@ theorem conj_els (E : GroupEnum G) (γ : G) {x : ℕ} (hx : x < E.els.length) :
 
 end Table
 
+section SymbolFacts
+
+variable {G : Type} [Group G] [DecidableEq G]
+
+/-- Every character occurring in a model symbol is a member of `T.chars D H`. -/
+theorem symbol_chars {E : GroupEnum G} {n : ℕ} {s : SNFCert.BC.Sym} (hs : s ∈ E.tab.symbols n) :
+    ∀ b ∈ s.β, b ∈ E.tab.chars E.tab.exponent s.H := by
+  obtain ⟨-, -, -, -, r, -, hβ, -⟩ := (mem_symbols_iff _ _ _).mp hs
+  exact fun b hb => (nz_props (mem_msets _ _ _ hβ b hb)).1
+
+end SymbolFacts
+
 /-! ## 3. `isHom` from `toCircle` -/
 
 section IsHomOfTc
@@ -180,3 +192,8 @@ theorem transport {H' Y' : List ℕ} {l : List Chr} {t' : Thm52.Sym G n}
 end Transport
 
 end SNFCert.Roadmap.RelBridge
+
+#print axioms SNFCert.Roadmap.RelBridge.transport
+#print axioms SNFCert.Roadmap.RelBridge.isHom_of_tc
+#print axioms SNFCert.Roadmap.RelBridge.sortNat_pairwise_lt
+#print axioms SNFCert.Roadmap.RelBridge.inv_idx

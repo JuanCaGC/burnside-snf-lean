@@ -46,6 +46,9 @@ import SNFCert.Roadmap.Thm52S3
 import SNFCert.Roadmap.Thm52Decomp
 import SNFCert.Roadmap.Thm52Example
 import SNFCert.Roadmap.BridgeS3
+import SNFCert.Roadmap.RelBridgeBase
+import SNFCert.Roadmap.RelBridgeC
+import SNFCert.Roadmap.RelBridgeTheta
 import SNFCert.Modular.All
 import SNFCert.BC.Fast
 import SNFCert.BC.GroupA5

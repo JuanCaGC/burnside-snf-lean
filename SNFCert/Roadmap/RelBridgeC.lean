@@ -89,12 +89,13 @@ theorem tc_conjChr (hL : IsListOf E H Hs) (γ : G) (b : Chr) :
   simp only [cF_apply, tc, toCircle]
   by_cases hx : idx E x ∈ E.tab.conjSub (idx E γ) H
   · have hx2 := hmem.mp hx
-    rw [if_pos hx, if_pos hx2]
+    simp only [hx, hx2, ↓reduceIte]
     unfold GTab.conjChr
     rw [CharBridge.val_map _ _ hx, inv_idx, conj_idx]
     congr 3
     group
-  · rw [if_neg hx, if_neg (fun h => hx (hmem.mpr h))]
+  · have hx2 : idx E (γ⁻¹ * x * γ) ∉ H := fun h => hx (hmem.mpr h)
+    simp only [hx, hx2, ↓reduceIte]
 
 /-- `conjChr` of a model character of `H` is a model character of the conjugate subgroup. -/
 theorem isHom_conjChr (hL : IsListOf E H Hs) (γ : G) {b : Chr}
@@ -109,12 +110,6 @@ theorem isHom_conjChr (hL : IsListOf E H Hs) (γ : G) {b : Chr}
     unfold tc at this
     rw [this]
     exact isChr_cF (toCircle_isChr hL hD hb) γ
-
-/-- Every character occurring in a model symbol is a member of `T.chars D H`. -/
-theorem symbol_chars {s : SNFCert.BC.Sym} (hs : s ∈ E.tab.symbols n) :
-    ∀ b ∈ s.β, b ∈ E.tab.chars E.tab.exponent s.H := by
-  obtain ⟨-, -, -, -, r, -, hβ, -⟩ := (mem_symbols_iff _ _ _).mp hs
-  exact fun b hb => (nz_props (mem_msets _ _ _ hβ b hb)).1
 
 /-- **Relation (C), one generator, symbol level.**  If the model symbol `s` corresponds to the abstract symbol `t`, then
 for the element `γ ∈ G` (the model's `g = idx γ`) the conjugated model symbol `(gHg⁻¹, gYg⁻¹, β^g)` — exactly the
