@@ -34,6 +34,7 @@ import SNFCert.Roadmap.PresentedIso
 import SNFCert.Roadmap.PsiS3
 import SNFCert.Roadmap.Thm52Sym
 import SNFCert.Roadmap.LemmaB
+import SNFCert.Roadmap.Pontryagin
 import SNFCert.Roadmap.Thm52Rel
 import SNFCert.Roadmap.Thm52Conj
 import SNFCert.Roadmap.Thm52S3
