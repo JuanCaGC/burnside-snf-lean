@@ -98,6 +98,9 @@ def R : Matrix (Fin 2) (Fin 3) ℤ := !![2, -6, -2; 0, 6, 0]
   `…the certificate is not for the target matrix: first differing entry (0,2): the certificate's A has 0, the target has -2`
   (o las dimensiones). Con `set_option snfCert.precheck false` rechaza el kernel (`the kernel rejected the check `the matrix of the
   certificate file equals the TARGET matrix …``) y no queda ninguna declaración. Pruebas: `SNFCert/Cert/TestTarget.lean`.
+* **Archivos con varios bloques (A5).** `block "S_4"` valida **solo** ese bloque; el comando avisa con un `info` de los bloques que no
+  validó. Se aceptan matrices `0 x n` y `m x 0`; `+2`, `−` Unicode y NBSP se rechazan; el título del bloque no es una premisa
+  (`docs/spec/formats.md` «Política de formato»; pruebas `SNFCert/Cert/TestEdge.lean`).
 * **Modo estricto** `… strict …` (con o sin `target`): además el kernel exige que la diagonal sea de Smith (`d₀ ∣ d₁ ∣ …`, todos `≥ 0`,
   ceros al final) y el enunciado pasa a ser `Nonempty (…) ∧ List.IsChain (· ∣ ·) T`: `T` es entonces la lista canónica de factores
   invariantes. Sin `strict` (por defecto) `torsionInvariants` es una lista de factores cíclicos válida pero no necesariamente canónica

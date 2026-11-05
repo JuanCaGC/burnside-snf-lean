@@ -67,7 +67,7 @@ theorem cert_check : cert.check = true := by decide +kernel
 
 For real matrices, `scripts/export_snf*.py` turn an OSCAR/Sage certificate (`certs/*.txt`) into a generated Lean data file, and the
 kernel checks it (`SNFCert/Instances.lean` shows `S3_group : Nonempty (Coker (toMat 10 7 Data.S3.A) ≃+ ZMod 2)`;
-`SNFCert/BC/BC2S3.lean` shows the same group derived from the definition, `BC2_S3`).
+`SNFCert/BC/BC2S3.lean` shows the same group derived from the executable model `BCModel`, `BC2_S3` (the model is a reading of the paper, not yet proved complete: see `TRUST.md` §4)).
 
 ## Layout
 
