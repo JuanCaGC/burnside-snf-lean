@@ -650,4 +650,140 @@ theorem subgroups_complete (Hs : Subgroup G) : ∃ H ∈ E.tab.subgroups, IsList
 
 end GroupLayer
 
+/-! ## 8. Uniqueness: `T.subgroups` lists every subgroup exactly once -/
+
+theorem go_goodS {T : GTab} (hT : T.IsGroupTab) {reps : List ℕ} (hreps : ∀ c ∈ reps, c < T.size) :
+    ∀ (f : ℕ) (S : List GTab.GSub), GoodS T reps S → GoodS T reps (GTab.subgroups.go T reps f S) := by
+  intro f
+  induction f with
+  | zero => intro S hS; exact hS
+  | succ f ih =>
+    intro S hS
+    show GoodS T reps (let S' := T.joinStep reps S
+      if S'.length == S.length then S else GTab.subgroups.go T reps f S')
+    dsimp only
+    split_ifs
+    · exact hS
+    · exact ih _ (goodS_joinStep hT hreps hS)
+
+/-- The enumeration has no repeated entry. -/
+theorem subgroups_nodup (T : GTab) (hT : T.IsGroupTab) : T.subgroups.Nodup := by
+  have h := go_goodS hT (cyclicReps_lt T) T.size [([], [T.one])] (goodS_init T _)
+  exact h.2
+
+theorem closure_go_sorted (T : GTab) (gens : List ℕ) :
+    ∀ (f : ℕ) (S : List ℕ), S.Pairwise (· < ·) → (GTab.closure.go T gens f S).Pairwise (· < ·) := by
+  intro f
+  induction f with
+  | zero => intro S h; exact h
+  | succ f ih =>
+    intro S h
+    show (let S' := T.elems.filter fun y =>
+        S.contains y || S.any fun x => gens.any fun g => T.mul x g == y
+      if S'.length == S.length then S else GTab.closure.go T gens f S').Pairwise (· < ·)
+    dsimp only
+    split_ifs
+    · exact h
+    · exact ih _ (List.Pairwise.filter _ List.pairwise_lt_range)
+
+theorem closure_sorted (T : GTab) (gens : List ℕ) : (T.closure gens).Pairwise (· < ·) :=
+  closure_go_sorted T gens _ _ (by simp)
+
+/-- Every listed subgroup is a strictly increasing list of indices. -/
+theorem subgroups_sorted (T : GTab) : ∀ H ∈ T.subgroups, H.Pairwise (· < ·) := by
+  intro H hH
+  unfold GTab.subgroups at hH
+  dsimp only at hH
+  obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hH
+  have hgood := subgroups_go_good T T.cyclicReps (cyclicReps_lt T) T.size [([], [T.one])]
+    (by intro q hq; simp at hq; subst hq; exact ⟨by simp, Or.inl rfl⟩) p hp
+  obtain ⟨-, h | h⟩ := hgood
+  · rw [h]; simp
+  · rw [h]; exact closure_sorted T p.1
+
+section Unique
+
+variable {G : Type} [Group G] [DecidableEq G] {E : GroupEnum G}
+
+/-- `IsListOf` determines the Lean subgroup. -/
+theorem listOf_subgroup_unique {H : List ℕ} {Hs Hs' : Subgroup G} (h : IsListOf E H Hs)
+    (h' : IsListOf E H Hs') : Hs = Hs' := by
+  ext g
+  rw [h.mem_iff, h'.mem_iff]
+
+/-- `IsListOf` determines a *sorted* list. -/
+theorem listOf_list_unique {H H' : List ℕ} {Hs : Subgroup G} (h : IsListOf E H Hs)
+    (h' : IsListOf E H' Hs) (hs : H.Pairwise (· < ·)) (hs' : H'.Pairwise (· < ·)) : H = H' := by
+  have hmem : ∀ x, x ∈ H ↔ x ∈ H' := by
+    intro x
+    constructor
+    · intro hx
+      have hxl := h.lt x hx
+      have : E.els[x] ∈ Hs := (h.mem_iff _).mpr (by rw [idx_els E x hxl]; exact hx)
+      have := (h'.mem_iff _).mp this
+      rwa [idx_els E x hxl] at this
+    · intro hx
+      have hxl := h'.lt x hx
+      have : E.els[x] ∈ Hs := (h'.mem_iff _).mpr (by rw [idx_els E x hxl]; exact hx)
+      have := (h.mem_iff _).mp this
+      rwa [idx_els E x hxl] at this
+  have hperm : H.Perm H' := (List.perm_ext_iff_of_nodup h.nodup h'.nodup).mpr hmem
+  exact List.Perm.eq_of_pairwise (fun a b _ _ hab hba => by omega) hs hs' hperm
+
+/-- **`T.subgroups` is exactly the set of (sorted index lists of) the subgroups of `G`.**
+`H ∈ T.subgroups` iff `H` is a strictly increasing list that is the list of a Lean subgroup. -/
+theorem mem_subgroups_iff {H : List ℕ} :
+    H ∈ E.tab.subgroups ↔ H.Pairwise (· < ·) ∧ ∃ Hs : Subgroup G, IsListOf E H Hs := by
+  constructor
+  · intro hH
+    exact ⟨subgroups_sorted E.tab H hH, exists_subgroup_of_mem_subgroups E hH⟩
+  · rintro ⟨hs, Hs, hL⟩
+    obtain ⟨H', hH', hL'⟩ := subgroups_complete E Hs
+    rw [listOf_list_unique hL hL' hs (subgroups_sorted E.tab H' hH')]
+    exact hH'
+
+/-- **The number of subgroups of `G` is the length of `T.subgroups`.** -/
+theorem natCard_subgroup_eq_length : Nat.card (Subgroup G) = E.tab.subgroups.length := by
+  classical
+  let f : Subgroup G → {H // H ∈ E.tab.subgroups} :=
+    fun Hs => ⟨(subgroups_complete E Hs).choose, (subgroups_complete E Hs).choose_spec.1⟩
+  have hf : ∀ Hs, IsListOf E (f Hs).1 Hs := fun Hs => (subgroups_complete E Hs).choose_spec.2
+  have hinj : Function.Injective f := by
+    intro a b hab
+    have h1 := hf a
+    have h2 := hf b
+    rw [hab] at h1
+    exact listOf_subgroup_unique h1 h2
+  have hsurj : Function.Surjective f := by
+    rintro ⟨H, hH⟩
+    obtain ⟨Hs, hL⟩ := exists_subgroup_of_mem_subgroups E hH
+    refine ⟨Hs, Subtype.ext ?_⟩
+    exact listOf_list_unique (hf Hs) hL (subgroups_sorted _ _ (f Hs).2)
+      (subgroups_sorted _ _ hH)
+  have hbij : Function.Bijective f := ⟨hinj, hsurj⟩
+  rw [Nat.card_congr (Equiv.ofBijective f hbij)]
+  have : Nat.card {H // H ∈ E.tab.subgroups} = E.tab.subgroups.toFinset.card := by
+    rw [← Nat.card_eq_finsetCard]
+    exact Nat.card_congr (Equiv.subtypeEquivRight (by simp))
+  rw [this, List.toFinset_card_of_nodup (subgroups_nodup _ E.isGroupTab)]
+
+end Unique
+
+/-! ## 9. Kernel-checked instances (the known numbers of subgroups) -/
+
+theorem natCard_subgroup_S3 : Nat.card (Subgroup (Equiv.Perm (Fin 3))) = 6 := by
+  rw [natCard_subgroup_eq_length (E := s3E)]
+  decide +kernel
+
+theorem natCard_subgroup_C3 : Nat.card (Subgroup (Multiplicative (ZMod 3))) = 2 := by
+  rw [natCard_subgroup_eq_length (E := c3E)]
+  decide +kernel
+
 end SNFCert.Roadmap.SubgroupBridge
+
+#print axioms SNFCert.Roadmap.SubgroupBridge.subgroups_cover
+#print axioms SNFCert.Roadmap.SubgroupBridge.subgroups_complete
+#print axioms SNFCert.Roadmap.SubgroupBridge.mem_subgroups_iff
+#print axioms SNFCert.Roadmap.SubgroupBridge.natCard_subgroup_eq_length
+#print axioms SNFCert.Roadmap.SubgroupBridge.natCard_subgroup_S3
+#print axioms SNFCert.Roadmap.SubgroupBridge.natCard_subgroup_C3
