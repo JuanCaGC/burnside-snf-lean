@@ -223,8 +223,8 @@ theorem B2_core {s : SNFCert.BC.Sym} {t : Thm52.Sym G n} (hs : s ∈ E.tab.symbo
     rcases List.mem_cons.mp this with rfl | this
     · exact mem_chars_of_isHom h.1 hδ
     · rcases List.mem_cons.mp this with rfl | this
-      · exact (symbol_chars hs _ hbj).1
-      · exact (symbol_chars hs _ (hsub _ this)).1
+      · exact (symbol_chars_nz hs _ hbj).1
+      · exact (symbol_chars_nz hs _ (hsub _ this)).1
   have hm1 := mem_symbols_of_fields hs h hctx.hH₁ (sortBy_perm lexLt _) (sortBy_sorted _) hlc1 hβ1
   have hr1 : Rel E n (b2s1 E.tab.exponent s i j) t₁ := by
     rw [hs1]
@@ -238,10 +238,10 @@ theorem B2_core {s : SNFCert.BC.Sym} {t : Thm52.Sym G n} (hs : s ∈ E.tab.symbo
     intro c hc
     have := (hset2 (csub E.tab.exponent s.β[j] s.β[i])).subset hc
     rcases List.mem_cons.mp this with rfl | this
-    · exact (symbol_chars hs _ hbi).1
+    · exact (symbol_chars_nz hs _ hbi).1
     · rcases List.mem_cons.mp this with rfl | this
       · exact mem_chars_of_isHom h.1 hδ'
-      · exact (symbol_chars hs _ (hsub _ this)).1
+      · exact (symbol_chars_nz hs _ (hsub _ this)).1
   have hm2 := mem_symbols_of_fields hs h hctx.hH₂ (sortBy_perm lexLt _) (sortBy_sorted _) hlc2 hβ2
   have hr2 : Rel E n (b2s2 E.tab.exponent s i j) t₂ := by
     rw [hs2]
@@ -382,7 +382,7 @@ theorem eq_core {s : SNFCert.BC.Sym} {t : Thm52.Sym G n} (hs : s ∈ E.tab.symbo
     exact (Multiset.coe_eq_coe.mpr (herase.map (tc E s.H))).symm
   have hm : ({ s with β := eraseAt s.β j } : SNFCert.BC.Sym) ∈ E.tab.symbols n :=
     mem_symbols_of_fields hs h hH (List.Perm.refl _) ((symbol_sorted hs).sublist (eraseAt_sublist _ _))
-      (fun c hc => (symbol_chars hs c (hsub c hc)).1) hβe
+      (fun c hc => (symbol_chars_nz hs c (hsub c hc)).1) hβe
   have hr : Rel E n ({ s with β := eraseAt s.β j } : SNFCert.BC.Sym) t' :=
     rel_of_fields h rfl rfl hH hY hβe
   exact ⟨R, t', hR, hm, hr, hH, hY, hβt, hβ', colEquiv_row2 hs hm h hr⟩

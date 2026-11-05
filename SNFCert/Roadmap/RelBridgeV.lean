@@ -141,14 +141,14 @@ section V
 variable {G : Type} [Group G] [DecidableEq G] {E : GroupEnum G} {n : ℕ}
 
 /-- The entries of a model symbol's `β` are nonzero members of `T.chars D H`. -/
-theorem symbol_chars {s : SNFCert.BC.Sym} (hs : s ∈ E.tab.symbols n) :
+theorem symbol_chars_nz {s : SNFCert.BC.Sym} (hs : s ∈ E.tab.symbols n) :
     ∀ b ∈ s.β, b ∈ E.tab.chars E.tab.exponent s.H ∧ b ≠ czero s.H := by
   obtain ⟨-, -, -, -, r, -, hβ, -⟩ := (mem_symbols_iff _ _ _).mp hs
   exact fun b hb => nz_props (mem_msets _ _ _ hβ b hb)
 
 theorem symbol_isHom {s : SNFCert.BC.Sym} (hs : s ∈ E.tab.symbols n) {b : Chr} (hb : b ∈ s.β) :
     E.tab.isHom E.tab.exponent s.H b = true ∧ b.length = s.H.length := by
-  have h := isHom_of_mem_chars _ _ _ (symbol_chars hs b hb).1
+  have h := isHom_of_mem_chars _ _ _ (symbol_chars_nz hs b hb).1
   exact ⟨h, ((isHom_iff _ _ _ _).mp h).1⟩
 
 /-- `cadd` of two entries of `β` is the trivial character iff the product of the Circle-valued characters is `1`. -/
