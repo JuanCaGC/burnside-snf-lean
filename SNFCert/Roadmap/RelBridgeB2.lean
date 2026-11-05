@@ -45,7 +45,7 @@ theorem zeta_neg_pow {D : ℕ} (hD : 0 < D) (v : ℕ) : zeta D ^ ((D - v % D) % 
   rw [← zeta_pow_mod hD v, ← pow_add, Nat.sub_add_cancel (Nat.mod_lt _ hD).le]
   exact hz
 
-/-- `toCircle` turns `cneg` into inversion. -/
+/-- **REVIEW:** `toCircle` turns `cneg` into inversion. -/
 theorem toCircle_cneg {D : ℕ} (hD : 0 < D) (E : GroupEnum G) (H : List ℕ) (b : Chr) :
     toCircle E D H (cneg D b) = (toCircle E D H b)⁻¹ := by
   funext g
@@ -53,7 +53,7 @@ theorem toCircle_cneg {D : ℕ} (hD : 0 < D) (E : GroupEnum G) (H : List ℕ) (b
   · simp only [toCircle, h, ite_true, Pi.inv_apply, val_cneg hD, zeta_neg_pow hD]
   · simp [toCircle, h]
 
-/-- `toCircle` turns `csub a b` into `a * b⁻¹` (for characters of the same length). -/
+/-- **REVIEW:** `toCircle` turns `csub a b` into `a * b⁻¹` (for characters of the same length). -/
 theorem toCircle_csub {D : ℕ} (hD : 0 < D) {a b : Chr} (hl : a.length = b.length) (E : GroupEnum G) (H : List ℕ) :
     toCircle E D H (csub D a b) = toCircle E D H a * (toCircle E D H b)⁻¹ := by
   unfold csub
@@ -142,7 +142,7 @@ def symWithβ (t : Thm52.Sym G n) (β : Multiset (G → Circle)) (h1 : ∀ b ∈
     (h5 : ∀ x ∈ t.H, (∀ b ∈ β, b x = 1) → x = 1) : Thm52.Sym G n :=
   ⟨t.H, t.Y, t.hHY, t.hY, β, h1, h2, h3, h4, h5⟩
 
-/-- **(4.2), abstract side.**  If `t.β = b₁ ::ₘ b₂ ::ₘ rest` with `b₁ ≠ b₂` then `t₁ = (b₁b₂⁻¹, b₂, rest)`,
+/-- **REVIEW (4.2), abstract side.**  If `t.β = b₁ ::ₘ b₂ ::ₘ rest` with `b₁ ≠ b₂` then `t₁ = (b₁b₂⁻¹, b₂, rest)`,
 `t₂ = (b₁, b₂b₁⁻¹, rest)` are symbols and `H̄ = {b₁ = b₂}` is a subgroup, i.e. `B2Ctx t t₁ t₂ b₁ b₂ rest H̄` holds. -/
 theorem exists_B2Ctx (t : Thm52.Sym G n) {b₁ b₂ : G → Circle} {rest : Multiset (G → Circle)}
     (hs : t.β = b₁ ::ₘ b₂ ::ₘ rest) (hne : b₁ ≠ b₂) :
@@ -205,7 +205,7 @@ theorem exists_B2Ctx (t : Thm52.Sym G n) {b₁ b₂ : G → Circle} {rest : Mult
         · exact hk b (by simp [hb])))
   exact ⟨t₁, t₂, eqSub t.H b₁ b₂ c₁ c₂, ⟨hne, hs, rfl, rfl, rfl, rfl, rfl, rfl, fun x => Iff.rfl⟩⟩
 
-/-- **(4.1), abstract side.**  If `t.β = b ::ₘ b ::ₘ rest` then `t' = (H, Y, b ::ₘ rest)` is a symbol. -/
+/-- **REVIEW (4.1), abstract side.**  If `t.β = b ::ₘ b ::ₘ rest` then `t' = (H, Y, b ::ₘ rest)` is a symbol. -/
 theorem exists_eqSym (t : Thm52.Sym G n) {b : G → Circle} {rest : Multiset (G → Circle)}
     (hs : t.β = b ::ₘ b ::ₘ rest) :
     ∃ t' : Thm52.Sym G n, t'.H = t.H ∧ t'.Y = t.Y ∧ t'.β = b ::ₘ rest := by

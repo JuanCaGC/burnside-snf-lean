@@ -26,11 +26,11 @@ open SNFCert SNFCert.BC SNFCert.Roadmap.CharBridge SNFCert.Roadmap.SymBridge SNF
 
 /-! ## 1. The rows of `relB2` -/
 
-/-- The symbol `s1 = (H, Y, sort(β[i ↦ bi − bj]))` of (B2). -/
+/-- **REVIEW:** the symbol `s1 = (H, Y, sort(β[i ↦ bi − bj]))` of (B2) (copy of `s1` in `relB2`, with `getD`). -/
 def b2s1 (D : ℕ) (s : SNFCert.BC.Sym) (i j : ℕ) : SNFCert.BC.Sym :=
   { s with β := sortBy lexLt (setAt s.β i (csub D (s.β.getD i []) (s.β.getD j []))) }
 
-/-- The symbol `s2 = (H, Y, sort(β[j ↦ bj − bi]))` of (B2). -/
+/-- **REVIEW:** the symbol `s2 = (H, Y, sort(β[j ↦ bj − bi]))` of (B2) (copy of `s2` in `relB2`). -/
 def b2s2 (D : ℕ) (s : SNFCert.BC.Sym) (i j : ℕ) : SNFCert.BC.Sym :=
   { s with β := sortBy lexLt (setAt s.β j (csub D (s.β.getD j []) (s.β.getD i []))) }
 
@@ -48,7 +48,7 @@ def b2base (D : ℕ) (syms : List SNFCert.BC.Sym) (s : SNFCert.BC.Sym) (i j : �
 def b2eqrow (syms : List SNFCert.BC.Sym) (s : SNFCert.BC.Sym) (j : ℕ) : SparseRow :=
   [(GTab.colOf syms s, 1), (GTab.colOf syms { s with β := eraseAt s.β j }, -1)]
 
-/-- **Exact description of `relB2`.**  A row belongs to `relB2 D syms s` iff for some positions `i < j`:
+/-- **REVIEW — exact description of `relB2`.**  A row belongs to `relB2 D syms s` iff for some positions `i < j`:
 equal entries and the (4.1) row; or different entries and (if some `b_k ∈ ⟨δ⟩`) the base row, resp. (otherwise) the base row followed by
 the `Θ₂` term `−s3`. -/
 theorem mem_relB2 {D : ℕ} {syms : List SNFCert.BC.Sym} {s : SNFCert.BC.Sym} {row : SparseRow} :
@@ -251,7 +251,7 @@ theorem B2_core {s : SNFCert.BC.Sym} {t : Thm52.Sym G n} (hs : s ∈ E.tab.symbo
   · rw [hs2]; exact hm2
   · exact colEquiv_row3 hs (by rw [hs1]; exact hm1) (by rw [hs2]; exact hm2) h hr1 hr2
 
-/-- **(B2) without `Θ₂`, model → abstract.**  Every base row `s − s1 − s2` of the model (positions `i < j`, different entries) is
+/-- **REVIEW (B2) without `Θ₂`, model → abstract.**  Every base row `s − s1 − s2` of the model (positions `i < j`, different entries) is
 `colEquiv (t − t₁ − t₂)` where `B2Ctx t t₁ t₂ b₁ b₂ rest H̄` is an instance of R7's relation (4.2); consequently
 `t − t₁ − t₂ − Θ₂(t, b₁b₂⁻¹, H̄)` is an abstract relation generator (`Rel.b2`) for both `θ = true` (`BC`) and `θ = false` (`BC′`). -/
 theorem B2_model_to_abs {s : SNFCert.BC.Sym} {t : Thm52.Sym G n} (hs : s ∈ E.tab.symbols n) (h : Rel E n s t)
@@ -267,7 +267,7 @@ theorem B2_model_to_abs {s : SNFCert.BC.Sym} {t : Thm52.Sym G n} (hs : s ∈ E.t
   obtain ⟨R, t₁, t₂, Hb, -, hm1, hm2, hr1, hr2, hctx, hrow⟩ := B2_core hs h hij hj hne
   exact ⟨t₁, t₂, Hb, _, _, _, hm1, hm2, hr1, hr2, hctx, fun θ => Thm52.Rel.b2 hctx, hrow⟩
 
-/-- **(B2) without `Θ₂`, abstract → model.**  Every instance `B2Ctx t' t₁' t₂' b₁ b₂ rest H̄` of (4.2) arises from a model base row:
+/-- **REVIEW (B2) without `Θ₂`, abstract → model.**  Every instance `B2Ctx t' t₁' t₂' b₁ b₂ rest H̄` of (4.2) arises from a model base row:
 for the model symbol `s` corresponding to `t'` there are positions `i < j` (different entries) such that `s1`, `s2` are model
 symbols corresponding to `t₁'`, `t₂'` (or to `t₂'`, `t₁'`: the base row is symmetric) and the base row is
 `colEquiv (t' − t₁' − t₂')`. -/
@@ -387,7 +387,7 @@ theorem eq_core {s : SNFCert.BC.Sym} {t : Thm52.Sym G n} (hs : s ∈ E.tab.symbo
     rel_of_fields h rfl rfl hH hY hβe
   exact ⟨R, t', hR, hm, hr, hH, hY, hβt, hβ', colEquiv_row2 hs hm h hr⟩
 
-/-- **(4.1), model → abstract.**  Every row `s − (s ∖ {b_j})` of the model (equal entries) is `colEquiv (t − t')` for an instance
+/-- **REVIEW (4.1), model → abstract.**  Every row `s − (s ∖ {b_j})` of the model (equal entries) is `colEquiv (t − t')` for an instance
 `Rel.eq` of R7's relation (4.1) (valid for both `θ`). -/
 theorem eq_model_to_abs {s : SNFCert.BC.Sym} {t : Thm52.Sym G n} (hs : s ∈ E.tab.symbols n) (h : Rel E n s t)
     {i j : ℕ} (hij : i < j) (hj : j < s.β.length) (heq : s.β.getD i [] = s.β.getD j []) :
@@ -399,7 +399,7 @@ theorem eq_model_to_abs {s : SNFCert.BC.Sym} {t : Thm52.Sym G n} (hs : s ∈ E.t
   obtain ⟨R, t', -, hm, hr, hH, hY, hβt, hβ', hrow⟩ := eq_core hs h hij hj heq
   exact ⟨t', hm, hr, fun θ => Thm52.Rel.eq t t' _ _ hH hY hβt hβ', hrow⟩
 
-/-- **(4.1), abstract → model.**  Every instance `Rel.eq t t' b rest` of (4.1) is `colEquiv` of a model row `s − (s ∖ {b_j})`
+/-- **REVIEW (4.1), abstract → model.**  Every instance `Rel.eq t t' b rest` of (4.1) is `colEquiv` of a model row `s − (s ∖ {b_j})`
 (positions `i < j` of equal entries of the model symbol `s` corresponding to `t`). -/
 theorem eq_abs_to_model {t t' : Thm52.Sym G n} {b : G → Circle} {rest : Multiset (G → Circle)}
     (hH : t'.H = t.H) (hY : t'.Y = t.Y) (hs : t.β = b ::ₘ b ::ₘ rest) (hs' : t'.β = b ::ₘ rest) :

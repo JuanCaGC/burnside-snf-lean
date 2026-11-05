@@ -200,7 +200,7 @@ theorem relV_of_not_vanish {D : ℕ} {syms : List SNFCert.BC.Sym} {s : SNFCert.B
   dsimp only [GTab.relV]
   rw [if_neg (fun h => hv ((vanishes_iff D s).mp h))]
 
-/-- **(V), exact form.**  For the model symbol `s` corresponding to the abstract `t`: the model produces the row `(H,Y,β) = 0`
+/-- **REVIEW (V), exact form.**  For the model symbol `s` corresponding to the abstract `t`: the model produces the row `(H,Y,β) = 0`
 (`relV` is nonempty) **iff** the abstract multiset `t.β` has two members whose product is the trivial character. -/
 theorem relV_ne_nil_iff {s : SNFCert.BC.Sym} {t : Thm52.Sym G n} (hs : s ∈ E.tab.symbols n) (h : Rel E n s t) :
     GTab.relV E.tab.exponent (E.tab.symbols n) s ≠ [] ↔
@@ -232,7 +232,7 @@ theorem relV_ne_nil_iff {s : SNFCert.BC.Sym} {t : Thm52.Sym G n} (hs : s ∈ E.t
       rw [(cadd_eq_czero_iff hs h ha'β haβ)]
       rw [ha, ha', mul_comm]; exact hb
 
-/-- **(V), model → abstract.**  Every row of `relV` is `colEquiv` of an abstract (V) generator `single t 1`. -/
+/-- **REVIEW (V), model → abstract.**  Every row of `relV` is `colEquiv` of an abstract (V) generator `single t 1`. -/
 theorem V_model_to_abs {s : SNFCert.BC.Sym} {t : Thm52.Sym G n} (hs : s ∈ E.tab.symbols n) (h : Rel E n s t)
     {row : SparseRow} (hrow : row ∈ GTab.relV E.tab.exponent (E.tab.symbols n) s) :
     Thm52.Rel true (Finsupp.single t 1 : FreeSym G n) ∧
@@ -249,7 +249,7 @@ theorem V_model_to_abs {s : SNFCert.BC.Sym} {t : Thm52.Sym G n} (hs : s ∈ E.ta
   rw [hrow']
   exact colEquiv_row1 hs h
 
-/-- **(V), abstract → model.**  Every abstract (V) generator `single t 1` (`t.β = b ::ₘ b' ::ₘ rest`, `b * b' = 1`) is
+/-- **REVIEW (V), abstract → model.**  Every abstract (V) generator `single t 1` (`t.β = b ::ₘ b' ::ₘ rest`, `b * b' = 1`) is
 `colEquiv` of the row `[(col s, 1)]` that the model produces for the corresponding model symbol `s`. -/
 theorem V_abs_to_model {t : Thm52.Sym G n} {b b' : G → Circle} {rest : Multiset (G → Circle)}
     (hs : t.β = b ::ₘ b' ::ₘ rest) (hb : b * b' = 1) :

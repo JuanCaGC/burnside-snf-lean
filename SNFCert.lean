@@ -40,6 +40,10 @@ import SNFCert.Roadmap.SubgroupBridge
 import SNFCert.Roadmap.SymBridge
 import SNFCert.Roadmap.SymBridge2
 import SNFCert.Roadmap.SymBridgeS3
+import SNFCert.Roadmap.RelBridge
+import SNFCert.Roadmap.RelBridgeV
+import SNFCert.Roadmap.RelBridgeB2
+import SNFCert.Roadmap.RelBridgeB2b
 import SNFCert.Roadmap.Thm52Rel
 import SNFCert.Roadmap.Thm52Conj
 import SNFCert.Roadmap.Thm52S3
