@@ -60,7 +60,8 @@ Qué hace (en este orden):
 2. **calcula en Lean la matriz de relaciones del modelo** (`GTab.relationRows`, 26×11 para S₃) — *no* la de `bc_direct` de Julia (24×11) ni la del
    Teorema 5.2 (10×7): el teorema es sobre `BCModel`, y su matriz es esta;
 3. busca en la caché (`.lake/snfcert-cache/`, clave = texto de la matriz) o ejecuta un productor SNF: `scripts/julia/snf_oracle.jl` (OSCAR
-   `snf_with_transform`) y, si falla, `scripts/snf_py.py`;
+   `snf_with_transform`) y, si falla, `scripts/snf_py.py`. El productor escribe en **archivos temporales** del directorio de caché; el certificado solo
+   se mueve (`rename`, atómico) a su nombre definitivo **después** de que el paso 4 lo haya aceptado (ver «Caché» abajo);
 4. el **kernel** comprueba: axiomas de grupo de la tabla; que `A` es igual a `denseRows (relationRows n)` calculado por el propio modelo; `U·A = T`,
    `T·V = D`, `U·Uinv = 1`, `V·Vinv = 1`; y que el rango libre y la lista de torsión del enunciado salen de `D`.
 
@@ -74,6 +75,7 @@ Opciones (todas `set_option snfCert.… ` o variables de entorno):
 | `snfCert.oracle` / `via julia`/`via python` | `auto` (Julia y, si falla, Python con aviso) | productor |
 | `snfCert.julia`, `snfCert.juliaProject`, `snfCert.python` | `$SNFCERT_JULIA` o `julia`; `$SNFCERT_JULIA_PROJECT`; `python3` | ejecutables |
 | `snfCert.cacheDir` | `.lake/snfcert-cache` | caché |
+| `snfCert.oracleTimeoutSec` | `600` | tiempo máximo (s) de cada proceso productor; `0` = sin límite. Al vencer se mata el grupo de procesos (SIGTERM y, tras 2 s, SIGKILL) y el productor cuenta como fallido (en modo `auto` se prueba Python) |
 | `check` / `snfCert.offline` | no | **nunca lanza un programa externo**: solo caché (para CI) |
 | `snfCert.precheck`, `snfCert.precheck.model` | `true` | comprobaciones de elaborador para dar errores legibles (con `false` solo juzga el kernel) |
 | `snfCert.verbose` | `false` | tiempos de cada fase |
@@ -89,6 +91,11 @@ set_option snfCert.cacheDir "tests/golden/cache"
 ```
 La caché se versiona (`tests/golden/cache/`: `<etiqueta>_n<n>_<hash>.in` = la matriz de entrada, comparada byte a byte en cada acierto, y `.cert`).
 El certificado cacheado se vuelve a verificar con el kernel cada vez.
+
+**Caché (A2).** Un certificado recién producido *no* entra en la caché hasta que pasa las mismas comprobaciones que un acierto de caché (lectura, pre-chequeo y kernel).
+Si falla —un productor malicioso o con un error—, se borran los temporales (`<etiqueta>_n<n>_<hash>.<pid>-<tiempo>.{in,cert}.tmp`), una entrada válida anterior queda intacta y el
+error termina con «the cache was not modified». Antes de A2 el certificado malo se guardaba primero, y cada uso posterior daba `cache HIT` y fallaba hasta borrar la caché a mano.
+Si un acierto de caché falla (archivo editado a mano), el mensaje sigue pidiendo borrar `.in` y `.cert`. Pruebas: `SNFCert/Lib/TestBCAutoCache.lean` (productores falsos en `tests/golden/fake_oracle/`).
 
 ## 3. Camino B — tu propio certificado: `#bc_cert`
 
@@ -116,6 +123,8 @@ es otra matriz (ver `docs/guide/pipeline`); sigue siendo válido con `#snf_cert`
 | archivos truncados, versión desconocida (`CERT 2`, `GROUP 2`), bloques desordenados | error con número de línea |
 | `check` sin certificado en la caché | error; **no lanza ningún proceso** |
 | productor ausente | error (o aviso + Python en modo `auto`) |
+| productor malicioso o con certificado inválido | error y «the cache was not modified»: la caché no cambia (probado) |
+| productor colgado | error «did not finish within snfCert.oracleTimeoutSec» tras el límite; el proceso (y sus hijos) se matan; sin temporales (probado) |
 
 En todos los casos fallidos **no queda ninguna declaración** (ni `X.table`).
 
