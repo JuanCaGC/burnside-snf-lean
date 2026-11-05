@@ -37,6 +37,9 @@ import SNFCert.Roadmap.LemmaB
 import SNFCert.Roadmap.Pontryagin
 import SNFCert.Roadmap.CharBridge
 import SNFCert.Roadmap.SubgroupBridge
+import SNFCert.Roadmap.SymBridge
+import SNFCert.Roadmap.SymBridge2
+import SNFCert.Roadmap.SymBridgeS3
 import SNFCert.Roadmap.Thm52Rel
 import SNFCert.Roadmap.Thm52Conj
 import SNFCert.Roadmap.Thm52S3
