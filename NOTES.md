@@ -253,3 +253,6 @@ New `SNFCert/Roadmap/CharBridge.lean`: `toCircle` (model character → `G → Ci
 
 ## Task D2 — write-up and guide update (branch `claude/d2-writeup-50955e`, report `docs/reports/D2_writeup_update.md`)
 Documentation only (AI-written, nothing compiled: no TeX, no Lean run). `paper/writeup.tex` brought to master `9d5124f` (commands `#snf_cert … target/strict`, `#bc_cert`, `#bc_auto`; `BC2_A5`; R7/B1/B2/B3; audits; rewritten list of what is not proved), `make -C paper check` + `scripts/check_tex_syntax.py` as a TeX-less sanity check, guide files `results_table.md`, `progress_check_outline.md`, `open_questions.md` updated, new `docs/guide/research/defensa_preguntas.md`. Statements that depend on unmerged work (B4, the A5 trust table) are listed in the report §3.
+## A5 — format edge cases and guarantees table (branch `claude/a5-format-edge-466d54`)
+`TRUST.md` §3d (table of what each command guarantees), `docs/spec/formats.md` «Política de formato», `SNFCert/Cert/TestEdge.lean`;
+Parse now accepts `0×n`/`m×0`; the command lists unvalidated blocks. AI-written (Claude); report `docs/reports/A5_format_edge.md`.

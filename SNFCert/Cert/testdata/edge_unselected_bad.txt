@@ -1,0 +1,38 @@
+Good n=2; first
+A (2 x 2)
+2 0
+0 3
+U (2 x 2)
+1 0
+0 1
+V (2 x 2)
+1 0
+0 1
+D (2 x 2)
+2 0
+0 3
+Uinv (2 x 2)
+1 0
+0 1
+Vinv (2 x 2)
+1 0
+0 1
+Bad n=2; corrupted second block
+A (2 x 2)
+2 0
+0 3
+U (2 x 2)
+1 0
+0 1
+V (2 x 2)
+1 0
+0 1
+D (2 x 2)
+2 0
+0 5
+Uinv (2 x 2)
+1 0
+0 1
+Vinv (2 x 2)
+1 0
+0 1
