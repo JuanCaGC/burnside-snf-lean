@@ -2,6 +2,9 @@ import SNFCert.NegativeTests
 import SNFCert.Instances
 import SNFCert.InstancesC2S3
 import SNFCert.Modular.All
+import SNFCert.BC.Stage.S4
+import SNFCert.BC.Stage.C2xS3
+import SNFCert.BC.BC2S3
 
 /-!
 # Negative tests for the code merged on 2026-11-04/05 (task C10)
@@ -132,6 +135,16 @@ theorem SB_corrupt : ¬ ((A0)ᵀ * T = T * bumpM SB0 0 0) := by decide +kernel
 theorem A_corrupt : ¬ ((bumpM A0 0 0)ᵀ * T = T * SB0) := by decide +kernel
 
 end P3
+
+/-! ## 4. A convention of C9 made checkable: the symbol lists have no repetitions
+
+`BC.genVec syms s` (C9, `Declarative.lean`) is the basis vector at the FIRST occurrence of `s` in `syms`; C9 notes that "`syms`
+has no repetition" is not proved in general.  For the three groups whose model is evaluated in the kernel it IS checkable, and
+here it is checked (so for these groups the column named by a symbol is unique). -/
+
+theorem S3_symbols_nodup : (BC.s3E.tab.symbols 2).Nodup := by decide +kernel
+theorem S4_symbols_nodup : BC.Stage.S4.symsAll.Nodup := by decide +kernel
+theorem C2S3_symbols_nodup : BC.Stage.C2xS3.symsAll.Nodup := by decide +kernel
 
 end NegativeTestsC10
 end SNFCert
