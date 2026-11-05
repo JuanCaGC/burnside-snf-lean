@@ -54,7 +54,7 @@ Dado `Rk` (la reducción mod `ℓ` de `R`) y matrices `Q (n×d)`, `S (d×n)`, `Z
 
 ## `SNFCert/Modular/Data/*` (GENERADOS por `scripts/modcert/export_lean.py`) y `Audit.lean`
 
-* `P2R2N2L2.lean` (123 líneas): `B_2(𝔽_2²)`, 3 símbolos, 3 relaciones `R = !![1,-1,-1; -1,1,-1; -1,-1,1]` (`:19`), `M⊗𝔽₂` de dimensión 2. Teoremas: `certA0`, `certA0'`, `certA1`, `certA1'` (`:27-43`), `red_RQ/red_SQ/red_ker` (`:61-63`), `T_inv` (`:74`), `chain0/tri0/chain1/tri1` (`:92,93,108,109`), `dims` (`:112`), `invariant0/1`.
+* `P2R2N2L2.lean` (123 líneas): `B_2(𝔽_2²)`, 3 símbolos, 3 relaciones `R = !![1,-1,-1; -1,1,-1; -1,-1,1]` (`:19`), `M⊗𝔽₂` de dimensión 2. Declaraciones: `certA0`, `certA0'`, `certA1`, `certA1'` (`:27-43`), `noncomputable def aut0`/`aut1 : Coker R ≃ₗ[ℤ] Coker R` (`:32`, `:46`; en `P3R2N2L3.lean` además `aut2`, `:60`), construidos con `actionEquiv`, `red_RQ/red_SQ/red_ker` (`:61-63`), `T_inv` (`:74`), `chain0/tri0/chain1/tri1` (`:92,93,108,109`), `dims` (`:112`), `invariant0/1`.
 * `P3R2N2L3.lean` (157): `p=3, r=2, n=2, ℓ=3`, `R` 24×24 (`:19`), `M⊗𝔽₃` de dimensión 7 con `blk = [0,0,1,1,2,2,2]` (cadena de 3 bloques), `dims : finrank (chainSub T blk 3) = 7` (`:142`).
 * `P2R3N3L2.lean` (115): `p=2, r=3, n=3`, `R` 84×28, `M⊗𝔽₂` de dimensión 8. **⚠ NO está importado por `Modular/All.lean` ni por la raíz** (`grep` de `P2R3N3L2` fuera del propio archivo: sin resultados), de modo que `lake build` **no lo compila**. `NO VERIFICADO` si compila.
 * `Audit.lean` (19): `#print axioms` de `actionEquiv`, `certA_of_perm`, `chainSub_invariant`, `finrank_chainSub_top`, `reductionEquiv_equivariant`, de las instancias y de `norton`, `norton_adjoin`, `stable_of_mem_adjoin`.

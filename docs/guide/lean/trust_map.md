@@ -85,7 +85,8 @@ La frase clave del proyecto (`CLAUDE.md`): `Julia/OSCAR (no confiable) → certs
 
 * **Desde el código fuente** (`SNFCert/Axioms.lean`, 59 líneas): el archivo solo imprime axiomas; no declara ninguno. `grep -rn "native_decide\|sorry"` en `SNFCert/` solo encuentra `Spike/Experiments/TestListsS4native.lean` (no está en el build).
 * **Listado de R1** (`docs/reports/R1_data/axioms_after_step6.txt`): todos los teoremas núcleo/dispersos/`BC2_*` listan `[propext, Classical.choice, Quot.sound]`; los cuatro con `[propext]` solo son `S4cert_corrupt_check`, `S6cert_corrupt_check`, `Stage.C2xS3.symbols_eq`, `Stage.S4.symbols_eq`.
-* **Lo que recompilé yo** se resume en la sección "Verificación realizada" del [README](README.md); lo no recompilado (en particular `BC2_S4`, `BC2_C2S3`, `Stage/S4`, `Axioms`) queda `NO VERIFICADO` por mí, atribuido a R1/C7.
+* **Lo que recompilé yo** (ver "Verificación realizada" en el [README](README.md)): `#print axioms` con salida `[propext, Classical.choice, Quot.sound]` para `coker_equiv_pi_zmod`, `coker_equiv_free_prod_torsion`, `Certificate.sound`, `S3_group`, `S4_group`, `C2S3_group`, `SparseCertificate.sound`, `S3/S4/C2xS3_sparse_group`, `BC2_S3`, `thm52_S3_psi_iso`, `side_condition_iff`, `mem_charSpan_iff`, `subgroups_spec`, `BCModel.equivRaw/equivDecl/equivDeclP`, `rowLattice_dropTrivialRows`, `NegativeTests.mutA_rejected`, y (de los `#print` del propio build) 7 teoremas de `Roadmap/Mobius` y los 13 de `Modular/Audit`.
+* **NO VERIFICADO por mí** (no recompilé `Stage/S4*`, `BC2S4`, `BC2C2S3`, `Thm52Cross`, `SparseInstances`, `Axioms`): los axiomas de `BC2_S4`, `BC2_C2S3`, `X_sparse_group` para A₅…S₆ y `thm52_{S4,C2S3}_iso_BCModel`; se atribuyen al listado de R1 (`axioms_after_step6.txt`) y a C7.
 
 ## 4. Preguntas rápidas de confianza
 * *¿Puede un `Data/*.lean` incorrecto producir un teorema falso?* No: el kernel falla (`decide +kernel` no cierra) — ver `NegativeTests` y `SparseInstances.lean:215-242`.

@@ -48,7 +48,7 @@ No hay docstrings `REVIEW:` en `Core.lean`, pero **los enunciados son tuyos** (C
 * que `diagEntry` rellena con `0` cuando `n > m` (generadores libres) — el test `c02` de `NegativeTests` lo ejercita.
 
 ### Qué NO debe creer un lector
-* Que `Coker A` sea `BC_n(G)`: este archivo no dice nada de eso (lo declara `Core.lean:16-17`).
+* Que `Coker A` sea `BC_n(G)`: este archivo no dice nada de eso (lo declara `Core.lean:13-15`).
 * Que `torsionInvariants` sean los **factores invariantes** de Smith: lo son solo si `D` cumple la cadena de divisibilidad
   (p. ej. `diag(2,3)` da `[2,3]`, no `[6]`); `check` **no** exige la cadena (hallazgo C5-F5, `docs/reports/C5_audit.md`). `checkSmith` sí la comprueba.
 
