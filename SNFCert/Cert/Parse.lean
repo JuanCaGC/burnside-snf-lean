@@ -124,6 +124,10 @@ def parseBlocks (s : String) : Except String (Array Block) := do
       if isTitle ln then
         blocks := blocks.push { title := ln.trimAscii.toString, line := i + 1, mats := #[] }
         i := i + 1
+      else if ln.trimAscii.isEmpty then
+        throw s!"line {i+1}: unexpected blank line (blank lines are not allowed between or inside blocks)"
+      else if (parseRow ln).isSome then
+        throw s!"line {i+1}: unexpected row of integers `{ln.take 40}…` after a complete matrix (a header says fewer rows than the file has?)"
       else
         throw s!"line {i+1}: unexpected line (neither a title `<name> n=<k>; …` nor a matrix header `A (m x n)`): `{ln.take 60}`"
   return blocks

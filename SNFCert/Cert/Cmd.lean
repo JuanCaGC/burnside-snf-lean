@@ -161,7 +161,8 @@ private def addCertTheorem (declName : Name) (fn : Name) (type value : Expr) (pr
         which := s!"the kernel rejected the check `{names[i]!}`"
         break
     let msg ← ex.toMessageData.toString
-    throwError "#snf_cert: {if which == "" then "the kernel rejected the generated proof" else which}\n(kernel message: {msg.take 300})"
+    let msg1 := (msg.splitOn "\n").headD ""
+    throwError "#snf_cert: {if which == "" then "the kernel rejected the generated proof" else which} (kernel: {msg1})"
 
 /-- Read `path` (relative to the working directory, else to the directory of the current Lean file). -/
 private def readCert (path : String) : CommandElabM String := do
@@ -171,8 +172,7 @@ private def readCert (path : String) : CommandElabM String := do
   if let some dir := here.parent then
     let q := dir / p
     if ← q.pathExists then return ← IO.FS.readFile q
-  let fname ← getFileName
-  throwError "#snf_cert: cannot read the certificate file `{path}` (looked in the working directory{if fname == "" then "" else s!" and next to {fname}"})"
+  throwError "#snf_cert: cannot read the certificate file `{path}` (looked in the working directory and next to the Lean file)"
 
 private def timeIt {α : Type} (verbose : Bool) (label : String) (x : CommandElabM α) : CommandElabM α := do
   let t0 ← IO.monoMsNow
@@ -204,14 +204,20 @@ syntax (name := snfCertCmd) "#snf_cert " str (&"block " (str <|> num))? (&"dense
   let pre := snfCert.precheck.get opts
   -- 1. read and parse (untrusted)
   let text ← timeIt verbose "read file" (readCert path)
+  let t0 ← IO.monoMsNow
   let c ← match parseCert text sel with
     | .ok c => pure c
     | .error e => throwError "#snf_cert: {path}: {e}"
+  if verbose then logInfo m!"#snf_cert: parse: {(← IO.monoMsNow) - t0} ms"
+  let t1 ← IO.monoMsNow
   -- 2. diagonal and invariants (untrusted; the kernel re-checks them)
   let d ← match c.diag with
     | .ok d => pure d
     | .error (i, j, v) =>
-      if pre then throwError "#snf_cert: the certificate is not valid: D is not diagonal (entry ({i},{j}) = {v})"
+      -- the sparse checker only ever sees the diagonal of `D`, so an off-diagonal entry would be silently ignored:
+      -- always an error there.  The dense checker has `IsDiagRect` in the kernel; with `precheck false` let it judge.
+      if pre || !dense then
+        throwError "#snf_cert: {path}: the certificate is not valid: D is not diagonal (entry ({i},{j}) = {v})"
       else
         -- let the kernel judge: take the diagonal anyway
         pure ((Array.range (min c.m c.n)).map fun i => (c.D[i]!)[i]!)
@@ -260,6 +266,7 @@ syntax (name := snfCertCmd) "#snf_cert " str (&"block " (str <|> num))? (&"dense
       let fn := ``sparse_group
       let (value, props, proofs) ← applyDecide fn #[mE, nE, fE, TE, AE, UE, VE, UiE, ViE, TmE, dE] 7
       return (← inferType value, value, props, proofs, fn)
+  if verbose then logInfo m!"#snf_cert: pre-check, term construction, instances: {(← IO.monoMsNow) - t1} ms"
   -- 4. the kernel checks it
   timeIt verbose "kernel" <| liftCoreM <| addCertTheorem declName fn type value props proofs
   -- bookkeeping: docstring, ranges, hover
