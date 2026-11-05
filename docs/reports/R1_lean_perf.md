@@ -127,7 +127,7 @@ Mutation tests (`SNFCert/NegativeTests.lean`) still build, and `lake build` is g
 Findings: (i) the typeclass search was the main cost of elaboration (42 → 10 s), as C1 said; (ii) **the `.ilean` (language-server reference index) costs ≈ 15 s on a 200 KB literal file**, proportional to the number of constant references: the "all constructors" variant has 640 KB of `.ilean`, the adopted one 15 KB; (iii) linters are *not* the problem (`weak.linter.mathlibStandardSet` on: 11.7 s vs 12.5 s off); (iv) `noncomputable section` around the data does not help (33.9 s vs 32.5 s in `lake build`).
 Result in the build (`lake build <Module>`): `Data.Snf` **36.7 → 18.5 s**, `Data.C2S3` **55.7 → 22.4 s** (22.2/25.8 s in an earlier run). Everything downstream still builds; axioms unchanged.
 
-Not applied (measured, small gain): the same trick on the *sparse* data (`Int.ofNat k` → numerals): `Data/Sparse/S6` 36.5 → 30.9 s, `BCModelS4` 21.6 → 20.2 s; the stage generator `fInt` is the same story (see the open item about `Lits` in §7).
+Not applied (measured, small gain): the same trick on the *sparse* data (`Int.ofNat k` → numerals): `Data/Sparse/S6` 36.5 → 30.9 s, `BCModelS4` 21.6 → 20.2 s; the stage generator `fInt` (`Int.ofNat` everywhere) was tested on the `Lits` module of the split stage: 61.6 s → 57.1 s (−7 %), also not applied (§4.3, §7).
 
 ---
 
@@ -183,7 +183,7 @@ Observations (all MEASURED unless marked):
 **Checks (all done):** the multiset of `theorem …` lines of the 7 files equals that of the old single file (246 = 246, `diff` of the sorted lines is empty); the sorted `def` lines have the same md5; `lake build` green; `#print axioms` listing identical (`axioms_after_step6.txt` = `axioms_after_step3.txt`); `bash scripts/run_symbol_tests.sh` → 5 × OK; `bash scripts/check_cokernels.sh` → 8 × OK (S₄ `(ℤ/2)³`, C₂×S₃ `(ℤ/2)⁵×ℤ/4`, …). The model functions were not touched, but both scripts were re-run as asked.
 
 **MEASURED:** `python3 scripts/memprof.py 1500 lake build SNFCert.BC.Stage.S4` → **136.4 s wall, 283 s CPU, 3.76 GB private** (single file: 247.4 s, 247 s CPU).
-Caveats: (a) the critical path is now `Lits` → `B` (≈ 20 + 64 s of kernel + import floors); (b) CPU goes *up* by ≈ 36 s (six extra Mathlib imports); (c) `Lits` alone is expensive (see §7, open item): in the post-restart sequential run it took 85 s on a machine that was ≈ 1.2× slower than before.
+Caveats: (a) the critical path is now `Lits` → `B` (≈ 20 + 64 s of kernel + import floors); (b) CPU goes *up* by ≈ 36 s (six extra Mathlib imports); (c) `Lits` alone is expensive: **MEASURED** standalone (`lean --root=/ … Lits.lean`, same options as lake): 25.0 s with no output files, 25.8 s with `-o`, 26.3 s with `-o -c`, **61.8 s with `-o -i`** — i.e. ≈ 36 s of its 62 s is writing the `.ilean`, and the cost is linear in the number of literal entries (the first half of the file: 14.9 s → 35.3 s). Writing `Int.ofNat k` as numerals changes it only to 57.1 s (`.ilean` 759 KB → 480 KB). In the post-restart sequential run `Lits` took 85 s on a machine that was ≈ 1.2× slower.
 
 ---
 
@@ -248,8 +248,8 @@ Therefore no `lakefile` change was needed to "mark" heavy modules; I did not tou
 
 ## 7. What I did not do / could not verify
 * **No baseline parallel `lake build`** (it OOM-kills per C7; I did not want to provoke it); baseline numbers are sequential sums. The only parallel numbers are *after* my changes.
-* **Post-restart noise.** The container restarted twice during the last hour. The sequential "after" profile (`build_profile_after*.tsv`) therefore mixes a faster pre-restart state (first 20 modules) with a slower, cold-page-cache state (`BC.Group` = 638 s is a restart artifact; the other modules after it are ≈ 1.2× slower than the same modules before). I use it only for individual modules in §2–§3 where both runs are quoted; the totals of §6 come from single uninterrupted runs. A clean sequential "after" total was not obtained.
-* **Open item: `Lits`.** In the split stage the `Lits` module (all literal `def`s; elaboration is cheap, the cost is compilation + `.olean/.ilean/.c` output of 428 big defs with `Int.ofNat` everywhere) is the serial prefix of the critical path: 85 s in the slower post-restart state. §3 suggests the numeral/`Int.negSucc` emission in `StageGen.fInt` would help it a lot (the dense data went 51 → 21 s), but I **did not test it** and did not change `fInt`.
+* **Post-restart noise.** The container restarted twice during the last hour. The sequential "after" profile (`build_profile_after*.tsv`) therefore mixes a faster pre-restart state (first 20 modules) with a slower, cold-page-cache state (`BC.Group` = 638 s and `NegativeTests` = 552.8 s are cold-page-cache artifacts of a restart — `NegativeTests` re-measured warm: 9.1 s and 9.5 s, `lake env lean SNFCert/NegativeTests.lean`; the other modules after the restart are ≈ 1.2× slower than the same modules before). I use it only for individual modules in §2–§3 where both runs are quoted; the totals of §6 come from single uninterrupted runs. A clean sequential "after" total was not obtained.
+* **Open item: `Lits` is the serial prefix of the S₄ critical path** (≈ 62 s standalone, 36 s of it `.ilean`; §4.3). My first guess — that the `Int.ofNat` emission was to blame, as for the dense data — was **tested and is mostly wrong** (−7 %), so `fInt` was left alone. A possible, **untested** remedy: split `Lits` along its three independent segments (subgroup/character/symbol literals ≈ 1 000 lines | chunk literals `c_j` ≈ 2 800 lines | accumulators `grp_g`/`acc_g` ≈ 3 700 lines) and put the last into part `C`; my estimate of the critical path is then ≈ 110 s instead of 136 s (CONJECTURE; ≈ −20 %).
 * **Tree table, hash dedup, precomputed `inv`**: evaluated or reasoned, not integrated. `experiments/R1/*.lean` are scratch benchmarks (not imported by the root; they contain `#eval` and no proofs).
 * **Scaling table** is a power-law fit through two data points (C₂×S₃, S₄) plus operation counts from my Python re-implementation (whose dedup comparison count uses its own symbol order and ignores (V)/(B2) rows): good for orders of magnitude, not for a schedule. The actual A₅ run (`GroupEnum` for `alternatingGroup (Fin 5)`, kernel reduction of the Mathlib `Perm` table, …) was **not attempted**.
 * The sparse data / stage literals still use `Int.ofNat` (measured small gain, §3).
@@ -264,7 +264,7 @@ Therefore no `lakefile` change was needed to "mark" heavy modules; I did not tou
 | 3 | ctor emission for dense data | **done** | −44 s sequential (`.ilean` finding) | none |
 | 4 | hash/sort dedup + equality proof | open | 3.1× on S₄ now; removes the quadratic term for A₅+ | medium (proof) |
 | 5 | tree table + precomputed `one`/`inv` | open | 2.0× on the biggest block; more at larger \|G\| | medium (touches `GTab` or needs `W` variants) |
-| 6 | `Lits` emission / more parts | open (untested) | up to ≈ 50–60 s off the critical path (CONJECTURE) | low |
+| 6 | split `Lits` into 3 literal modules | open (untested) | critical path ≈ 136 → 110 s (CONJECTURE); numeral emission alone: −7 % (measured) | low |
 | 7 | finer theorems | open | O1: ×1.2–2 (CONJECTURE) | low |
 | 8 | numerals in sparse data / stage literals | skipped | 5–15 % of those modules | none |
 
