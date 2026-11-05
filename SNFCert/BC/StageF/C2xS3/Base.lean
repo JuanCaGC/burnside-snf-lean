@@ -13,33 +13,8 @@ set_option maxRecDepth 100000
 def tabL : List (List ℕ) :=
   [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], [1, 0, 10, 11, 9, 8, 7, 6, 5, 4, 2, 3], [2, 3, 0, 1, 10, 11, 9, 8, 7, 6, 4, 5], [3, 2, 4, 5, 6, 7, 8, 9, 11, 10, 0, 1], [4, 5, 3, 2, 0, 1, 10, 11, 9, 8, 6, 7], [5, 4, 6, 7, 8, 9, 11, 10, 1, 0, 3, 2], [6, 7, 5, 4, 3, 2, 0, 1, 10, 11, 8, 9], [7, 6, 8, 9, 11, 10, 1, 0, 2, 3, 5, 4], [8, 9, 7, 6, 5, 4, 3, 2, 0, 1, 11, 10], [9, 8, 11, 10, 1, 0, 2, 3, 4, 5, 7, 6], [10, 11, 1, 0, 2, 3, 4, 5, 6, 7, 9, 8], [11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]]
 def T : GTab := ⟨12, tabL⟩
-theorem tab_row0 : c2s3E.els.map (fun b => c2s3E.els.idxOf (c2s3E.els.getD 0 1 * b)) = tabL.getD 0 [] := by decide +kernel
-theorem tab_row1 : c2s3E.els.map (fun b => c2s3E.els.idxOf (c2s3E.els.getD 1 1 * b)) = tabL.getD 1 [] := by decide +kernel
-theorem tab_row2 : c2s3E.els.map (fun b => c2s3E.els.idxOf (c2s3E.els.getD 2 1 * b)) = tabL.getD 2 [] := by decide +kernel
-theorem tab_row3 : c2s3E.els.map (fun b => c2s3E.els.idxOf (c2s3E.els.getD 3 1 * b)) = tabL.getD 3 [] := by decide +kernel
-theorem tab_row4 : c2s3E.els.map (fun b => c2s3E.els.idxOf (c2s3E.els.getD 4 1 * b)) = tabL.getD 4 [] := by decide +kernel
-theorem tab_row5 : c2s3E.els.map (fun b => c2s3E.els.idxOf (c2s3E.els.getD 5 1 * b)) = tabL.getD 5 [] := by decide +kernel
-theorem tab_row6 : c2s3E.els.map (fun b => c2s3E.els.idxOf (c2s3E.els.getD 6 1 * b)) = tabL.getD 6 [] := by decide +kernel
-theorem tab_row7 : c2s3E.els.map (fun b => c2s3E.els.idxOf (c2s3E.els.getD 7 1 * b)) = tabL.getD 7 [] := by decide +kernel
-theorem tab_row8 : c2s3E.els.map (fun b => c2s3E.els.idxOf (c2s3E.els.getD 8 1 * b)) = tabL.getD 8 [] := by decide +kernel
-theorem tab_row9 : c2s3E.els.map (fun b => c2s3E.els.idxOf (c2s3E.els.getD 9 1 * b)) = tabL.getD 9 [] := by decide +kernel
-theorem tab_row10 : c2s3E.els.map (fun b => c2s3E.els.idxOf (c2s3E.els.getD 10 1 * b)) = tabL.getD 10 [] := by decide +kernel
-theorem tab_row11 : c2s3E.els.map (fun b => c2s3E.els.idxOf (c2s3E.els.getD 11 1 * b)) = tabL.getD 11 [] := by decide +kernel
 theorem tab_eq : c2s3E.tab = T :=
-  GroupEnum.tab_stage c2s3E (by decide +kernel) (by decide +kernel) (fun i hi => match i, hi with
-    | 0, _ => tab_row0
-    | 1, _ => tab_row1
-    | 2, _ => tab_row2
-    | 3, _ => tab_row3
-    | 4, _ => tab_row4
-    | 5, _ => tab_row5
-    | 6, _ => tab_row6
-    | 7, _ => tab_row7
-    | 8, _ => tab_row8
-    | 9, _ => tab_row9
-    | 10, _ => tab_row10
-    | 11, _ => tab_row11
-    | i + 12, hi => absurd hi (by have h : T.size = 12 := rfl; omega))
+  GTab.ext' (by decide +kernel) (by decide +kernel)
 def Pt : ℕ := 940750903388651587420721152351423326597443975093044739821190194078877176708106183757514981794508988952519449901468780182233170100680838072860002170332983172039270198465201351734875477441016398286059181645686833875527218473209729080154917481156179746989226972146040401724016791011318951307072782822871664921837733122128465677194969450497048832
 def Pi : ℕ := 3407985645406108502477373696
 theorem packOK : PackOK T Pt := by decide +kernel
