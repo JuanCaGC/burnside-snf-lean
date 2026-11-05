@@ -4,12 +4,35 @@ import SNFCert.BC.Groups
 import SNFCert.Roadmap.LemmaB
 import SNFCert.Roadmap.Pontryagin
 
+/-!
+# B3 — the character bridge: model characters (`ℤ/D`-valued lists) ↔ homomorphisms `H → Circle`
+
+The executable model (`SNFCert/BC/Char.lean`) stores a character of an abelian subgroup `H` (a sorted index list)
+as the list of its values in `ℕ` mod `D`, `D = T.exponent`, and enumerates them with `T.chars D H`.  The paper and R7's
+abstract proof of Theorem 5.2 (`Thm52Sym.lean`) use `G → Circle` extended by `1` (`IsChr`).  This file proves the
+dictionary, **for the table `E.tab` of an arbitrary enumerated finite group** `E : GroupEnum G`:
+
+* `toCircle E D H χ : G → Circle`  (`exp(2πi χ(g)/D)` on `H`, `1` off `H`);
+* (a) `toCircle_isChr`        : an `isHom` list gives an `IsChr` function;
+* (b) `toCircle_injective`    : `toCircle χ = toCircle χ'` ⇒ `χ = χ'` (for `isHom` lists, in particular `chars`);
+* (c) `toCircle_surjective`   : every `IsChr Hs b` is `toCircle χ` for some `χ ∈ T.chars T.exponent H`
+  (**completeness of `T.chars`**, via `map_mem_chars`: it analyses `greedyGens`, `valueTuples`, `extendVals`);
+* `card_chars_eq_length`      : `abelian H` ⇒ `#(T.chars D H) = |H|` as a *set* (via B1's `|Hom(H,Circle)| = |H|`);
+* `chars_bridge`              : (a)(b)(c) for every `H ∈ T.subgroups` (the Lean subgroup `Hs` is produced);
+* `s3_chars_count`, `c3_chars_count`: kernel-checked instances.
+
+`IsListOf E H Hs` is the REVIEW'd link between an index list `H` and a Lean subgroup `Hs`.  What is *not* here:
+that every subgroup of `G` occurs in `T.subgroups` (task B4).  All statements are PROVED (axioms at the end).
+-/
+
 namespace SNFCert.Roadmap.CharBridge
 
 open SNFCert.BC SNFCert.Roadmap.Thm52
 
 /-! ## 1. The root of unity `ζ_D` in `Circle` -/
 
+/-- **REVIEW:** `ζ_D = exp(2πi / D) ∈ Circle`.  A model value `k` (an element of `ℤ/D`) stands for `ζ_D ^ k`
+(= `exp(2πi k / D)`); this is the identification `ℤ/D ≅ μ_D` fixed by the choice of this generator. -/
 noncomputable def zeta (D : ℕ) : Circle := Circle.exp (2 * Real.pi / D)
 
 theorem coe_zeta (D : ℕ) : (zeta D : ℂ) = Complex.exp (2 * Real.pi * Complex.I / D) := by
@@ -971,4 +994,86 @@ theorem chars_bridge {H : List ℕ} (hH : H ∈ E.tab.subgroups) :
 
 end Summary
 
+/-! ## 8. Concrete kernel-checked instances: `C₃` and `S₃` -/
+
+section Concrete
+
+variable {G : Type} [Group G] [DecidableEq G] {E : GroupEnum G} {H : List ℕ} {Hs : Subgroup G}
+
+/-- If the list `T.chars D H` has no repetition (a kernel-checkable property), its length is the number of
+homomorphisms `Hs →* Circle`. -/
+theorem length_chars_eq_natCard (hL : IsListOf E H Hs)
+    (hnd : (E.tab.chars E.tab.exponent H).Nodup) :
+    (E.tab.chars E.tab.exponent H).length = Nat.card (Hs →* Circle) := by
+  rw [← card_chars_eq_natCard hL, List.toFinset_card_of_nodup hnd]
+
+end Concrete
+
+/-- Kernel-checkable: for every *abelian* subgroup `H` of the table, `T.chars` has no repetition and exactly
+`|H|` entries. -/
+def charsCountNodupOK (T : GTab) : Bool :=
+  (T.subgroups.filter T.isAbelian).all fun H =>
+    decide ((T.chars T.exponent H).Nodup) && (T.chars T.exponent H).length == H.length
+
+theorem charsCountNodupOK_spec {G : Type} [Group G] [DecidableEq G] (E : GroupEnum G)
+    (h : charsCountNodupOK E.tab = true) {H : List ℕ} (hH : H ∈ E.tab.subgroups)
+    (hab : E.tab.isAbelian H = true) :
+    (E.tab.chars E.tab.exponent H).Nodup ∧ (E.tab.chars E.tab.exponent H).length = H.length := by
+  unfold charsCountNodupOK at h
+  rw [List.all_eq_true] at h
+  have := h H (List.mem_filter.mpr ⟨hH, hab⟩)
+  simpa [Bool.and_eq_true] using this
+
+/-- **Sanity check for any group whose table passes `charsCountNodupOK`** (a `decide +kernel` fact): for each
+abelian `H ∈ T.subgroups` there is a Lean subgroup `Hs` with `|T.chars D H| = |H| = Nat.card (Hs →* Circle)`
+(the last equality is B1's Pontryagin count, proved in general). -/
+theorem chars_count_of_check {G : Type} [Group G] [DecidableEq G] (E : GroupEnum G)
+    (h : charsCountNodupOK E.tab = true) {H : List ℕ} (hH : H ∈ E.tab.subgroups)
+    (hab : E.tab.isAbelian H = true) :
+    ∃ Hs : Subgroup G, IsListOf E H Hs ∧
+      (E.tab.chars E.tab.exponent H).length = Nat.card (Hs →* Circle) ∧
+      Nat.card (Hs →* Circle) = H.length := by
+  obtain ⟨Hs, hL⟩ := exists_subgroup_of_mem_subgroups E hH
+  obtain ⟨hnd, hlen⟩ := charsCountNodupOK_spec E h hH hab
+  refine ⟨Hs, hL, length_chars_eq_natCard hL hnd, ?_⟩
+  rw [← length_chars_eq_natCard hL hnd, hlen]
+
+theorem c3_charsCountNodup : charsCountNodupOK c3E.tab = true := by decide +kernel
+theorem s3_charsCountNodup : charsCountNodupOK s3E.tab = true := by decide +kernel
+
+/-- (Redundant with `charsCountNodupOK`, but shows the actual numbers.)  The abelian subgroups of `S₃`
+(trivial, three of order 2, one of order 3) and the numbers of their model characters. -/
+theorem s3_chars_sizes :
+    (s3E.tab.subgroups.filter s3E.tab.isAbelian).map
+        (fun H => (H.length, (s3E.tab.chars s3E.tab.exponent H).length))
+      = [(1, 1), (2, 2), (2, 2), (3, 3), (2, 2)] := by decide +kernel
+
+theorem c3_chars_sizes :
+    (c3E.tab.subgroups.filter c3E.tab.isAbelian).map
+        (fun H => (H.length, (c3E.tab.chars c3E.tab.exponent H).length))
+      = [(1, 1), (3, 3)] := by decide +kernel
+
+/-- `S₃`, end to end: every abelian subgroup of `S₃` in the model has a Lean subgroup `Hs` with
+`#model characters = |H| = Nat.card (Hs →* Circle)`. -/
+theorem s3_chars_count {H : List ℕ} (hH : H ∈ s3E.tab.subgroups) (hab : s3E.tab.isAbelian H = true) :
+    ∃ Hs : Subgroup (Equiv.Perm (Fin 3)), IsListOf s3E H Hs ∧
+      (s3E.tab.chars s3E.tab.exponent H).length = Nat.card (Hs →* Circle) ∧
+      Nat.card (Hs →* Circle) = H.length :=
+  chars_count_of_check s3E s3_charsCountNodup hH hab
+
+theorem c3_chars_count {H : List ℕ} (hH : H ∈ c3E.tab.subgroups) (hab : c3E.tab.isAbelian H = true) :
+    ∃ Hs : Subgroup (Multiplicative (ZMod 3)), IsListOf c3E H Hs ∧
+      (c3E.tab.chars c3E.tab.exponent H).length = Nat.card (Hs →* Circle) ∧
+      Nat.card (Hs →* Circle) = H.length :=
+  chars_count_of_check c3E c3_charsCountNodup hH hab
+
 end SNFCert.Roadmap.CharBridge
+
+#print axioms SNFCert.Roadmap.CharBridge.map_mem_chars
+#print axioms SNFCert.Roadmap.CharBridge.toCircle_isChr
+#print axioms SNFCert.Roadmap.CharBridge.toCircle_injective
+#print axioms SNFCert.Roadmap.CharBridge.toCircle_surjective
+#print axioms SNFCert.Roadmap.CharBridge.chars_bridge
+#print axioms SNFCert.Roadmap.CharBridge.card_chars_eq_length
+#print axioms SNFCert.Roadmap.CharBridge.s3_chars_count
+#print axioms SNFCert.Roadmap.CharBridge.c3_chars_count
