@@ -225,6 +225,83 @@ noncomputable def symbolsEquiv (E : GroupEnum G) (n : ℕ) :
 
 end Dict
 
+/-! ## 5. The list of symbols has no repeated entry; cardinality -/
+
+section Nodup
+
+variable {G : Type} [Group G] [DecidableEq G]
+
+theorem nodup_flatMap_key {α β κ : Type} (l : List α) (f : α → List β) (k : β → κ) (key : α → κ)
+    (hl : l.Nodup) (hf : ∀ x ∈ l, (f x).Nodup) (hk : ∀ x ∈ l, ∀ y ∈ f x, k y = key x)
+    (hinj : ∀ x ∈ l, ∀ x' ∈ l, key x = key x' → x = x') : (l.flatMap f).Nodup := by
+  rw [List.nodup_flatMap]
+  refine ⟨hf, hl.imp_of_mem ?_⟩
+  intro a b ha hb hab y hya hyb
+  exact hab (hinj a ha b hb ((hk a ha y hya).symm.trans (hk b hb y hyb)))
+
+theorem nodup_msets {α : Type} (r : ℕ) : ∀ L : List α, L.Nodup → (msets L r).Nodup := by
+  induction r with
+  | zero => intro L _; simp [msets_zero]
+  | succ r ihr =>
+    intro L
+    induction L with
+    | nil => intro _; simp [msets_nil_succ]
+    | cons a L ihL =>
+      intro hL
+      rw [List.nodup_cons] at hL
+      rw [msets_cons_succ, List.nodup_append]
+      refine ⟨(ihr (a :: L) (List.nodup_cons.mpr hL)).map (List.cons_injective), ihL hL.2, ?_⟩
+      intro x hx y hy hxy
+      obtain ⟨β', -, rfl⟩ := List.mem_map.mp hx
+      rw [← hxy] at hy
+      exact hL.1 (mem_msets L (r + 1) _ hy a List.mem_cons_self)
+
+/-- **`T.symbols n` has no repeated entry** (for the table of a group; uses B4's `subgroups_nodup`). -/
+theorem symbols_nodup (E : GroupEnum G) (n : ℕ) : (E.tab.symbols n).Nodup := by
+  have hsub := subgroups_nodup E.tab E.isGroupTab
+  unfold GTab.symbols
+  dsimp only
+  refine nodup_flatMap_key _ _ (fun y : SNFCert.BC.Sym => y.H) id (hsub.filter _) ?_ ?_ ?_
+  · intro H hH
+    unfold GTab.symbolsOfH
+    dsimp only
+    refine nodup_flatMap_key _ _ (fun y : SNFCert.BC.Sym => y.β.length) (fun r => r + 1)
+      List.nodup_range ?_ ?_ ?_
+    · intro r hr
+      have hnz : ((E.tab.chars E.tab.exponent H).filter fun c => c != czero H).Nodup :=
+        ((nodup_of_pairwise_ltc (chars_sorted _ _ _)).filter _)
+      refine nodup_flatMap_key _ _ (fun y : SNFCert.BC.Sym => y.β) id
+        ((nodup_msets _ _ hnz).filter _) ?_ ?_ ?_
+      · intro β _
+        refine List.Nodup.map (fun a b h => ?_) (hsub.filter _)
+        simpa using h
+      · intro β _ y hy
+        simp only [List.mem_map] at hy
+        obtain ⟨Y, -, rfl⟩ := hy
+        rfl
+      · intro β _ β' _ h; exact h
+    · intro r hr y hy
+      simp only [List.mem_flatMap, List.mem_filter, List.mem_map] at hy
+      obtain ⟨β, ⟨hβ, -⟩, Y, -, rfl⟩ := hy
+      exact ((mem_msets_iff _ _ (nz_sorted _ _ _) _).mp hβ).1
+    · intro r _ r' _ h; omega
+  · intro H _ y hy
+    simp only [GTab.symbolsOfH, List.mem_flatMap, List.mem_filter, List.mem_map] at hy
+    obtain ⟨r, -, β, -, Y, -, rfl⟩ := hy
+    rfl
+  · intro H _ H' _ h; exact h
+
+/-- **Cardinality corollary.**  The number of symbols of the model is the number of abstract symbols. -/
+theorem card_symbols (E : GroupEnum G) (n : ℕ) : (E.tab.symbols n).length = Nat.card (Thm52.Sym G n) := by
+  classical
+  rw [← Nat.card_congr (symbolsEquiv E n)]
+  rw [Nat.card_congr (Equiv.subtypeEquivRight (q := fun s => s ∈ (E.tab.symbols n).toFinset) (by simp)),
+    Nat.card_eq_fintype_card, Fintype.card_coe, List.toFinset_card_of_nodup (symbols_nodup E n)]
+
+end Nodup
+
 end SNFCert.Roadmap.SymBridge
 
 #print axioms SNFCert.Roadmap.SymBridge.symbolsEquiv
+#print axioms SNFCert.Roadmap.SymBridge.symbols_nodup
+#print axioms SNFCert.Roadmap.SymBridge.card_symbols
