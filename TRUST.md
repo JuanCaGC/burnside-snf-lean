@@ -105,12 +105,15 @@ use it (`docs/reports/F4_bc_cert_auto.md`, READ); (iv) `maxHeartbeats 0` in gene
 1. **Completeness of the enumeration of subgroups and characters.** `subgroups_spec` and `symbol_spec` only prove that what was found
    *is* a subgroup/character, not that nothing is missing (`docs/reports/C9_bc_foundations.md` "honest list";
    `docs/guide/lean/trust_map.md` T-D item 1).
-2. **Independence of `GroupEnum`'s element order.** Not attempted (`docs/reports/C9_bc_foundations.md` T4, §"T4 — independence of the
+2. **Independence of `GroupEnum`'s element order.** As an abstract isomorphism of groups this now follows from the general bridge (`BCModel_enum_independent`, B6c: two enumerations of the same Lean group present isomorphic groups); independence of the matrices/certificates is not claimed. Before B6c: not attempted (`docs/reports/C9_bc_foundations.md` T4, §"T4 — independence of the
    `GroupEnum` order"); only empirical evidence (`SNFCert/BC/AuditC8.lean`, C8).
-3. **Theorem 5.2 ↔ `BCModel` bridge.** The R7 development (`SNFCert/Roadmap/Thm52*.lean`, `docs/reports/R7_thm52_lean.md`) works with its
-   own model of symbols (characters as functions `G → Circle`), not with `BCModel`; the general bridge to the abstract Theorem 5.2 (needed to certify large groups without computing the model) is future work (A₅ is now done by direct computation, R9) (`docs/reports/R4_formal_roadmap.md`; `docs/design/library.md` §0 P3, F6).
-   `Thm52Cross` and `PsiS3` prove only *abstract* isomorphisms for S₃, S₄, C₂×S₃ (`docs/reports/C10_audit_merged.md` §0 item 5: `thm52_S3_psi_iso`
-   has the same Lean statement as `thm52_S3_iso_BCModel`).
+3. **Theorem 5.2 ↔ `BCModel` bridge — proved in general (B6c), with the caveats below.** For **every** `E : GroupEnum G` and every `n`,
+   `bridge_general : Nonempty ((FreeSym G n ⧸ relBC true) ≃+ BCModel n E)` (`SNFCert/Roadmap/BridgeGeneral.lean`; `docs/reports/B6c_assembly.md`): R7's abstract `BC_n(G)`
+   (symbols with Mathlib subgroups and Circle-valued characters; relations (C), (V), (4.1), (4.2) with `Θ₂`) is isomorphic to the executable model, and with R7's `theorem52`
+   `bridge_general_prime : Nonempty (BCModel n E ≃+ (FreeSym G n ⧸ relBC false))`. The chain is B3 (characters) + B4 (subgroups) + B6a (symbols) + B6b-1/B6b-2 (relations) + B6c (assembly).
+   **Still not covered:** (a) whether R7's formalisation of the paper (`Thm52Sym/Rel/Conj.lean`, `REVIEW:` docstrings) reads the paper correctly; (b) `theorem52` is R7's own theorem; (c) the theorem is about the Lean type `G` of the `GroupEnum`
+   (for groups read from external files the intended group is not checked); (d) `n = 0` is true but is not a statement about the paper (spec: `n ≥ 1`); (e) the exported certificates (`Data/*.lean`, `*_group` instances) are tied to the model by their own per-group
+   checks, not by `bridge_general`; (f) the older note that `Thm52Cross`/`PsiS3` prove only abstract isomorphisms for S₃, S₄, C₂×S₃ is now superseded for the link model ↔ abstract: any model isomorphism transfers to the abstract group (`abstract_of_model`).
 4. **Smaller known holes in `BCModel`** (`docs/reports/C8_bc_audit.md`): F1 `Θ₂` barely exercised by the oracle table; F2 `colOf` (`Model.lean:81`) maps a
    non-symbol to column `#symbols`, which `relMatrix` ignores (never triggered; controlled by `rowsInRangeOK` for the concrete groups);
    F3 (V) is read for positions; `lexLt` being a total order is assumed.

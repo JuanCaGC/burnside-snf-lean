@@ -23,8 +23,9 @@ packaged so that other people can depend on it. **Status: pre-release (`v0.0`), 
   computed model and a declarative form of the relations.
 * **Trusted:** the Lean kernel, Mathlib, and the *statements* (definitions of `Coker`, `toMat`, and, for `SNFCertBC`, the `REVIEW:`
   definitions that read the paper). **Not trusted:** Julia/OSCAR, Python, the exporters, the certificate file format.
-* **Open:** completeness of the subgroup/character enumeration, independence of the enumeration order, the bridge from the
-  Theorem 5.2 matrices to `BCModel` for large groups. **Read [`TRUST.md`](TRUST.md) before relying on any theorem.**
+* **Proved since B3–B6c:** completeness of the subgroup/character enumerations, and the general bridge between the paper's abstract `BC_n(G)` (R7) and `BCModel n E` for every `GroupEnum` (`Roadmap/BridgeGeneral.lean`; hence also independence of the enumeration order as an abstract isomorphism).
+* **Open:** that R7's formalisation of the paper is faithful (student review), and the bridge from the
+  Theorem 5.2 *matrices* of large groups to `BCModel` (the abstract side is now connected). **Read [`TRUST.md`](TRUST.md) before relying on any theorem.**
 
 ## Use it from another Lean project
 
