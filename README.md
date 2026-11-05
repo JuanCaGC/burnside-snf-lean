@@ -12,14 +12,14 @@ packaged so that other people can depend on it. **Status: pre-release (`v0.0`), 
    hundred rows. Unimodularity is certified by an integer right inverse, so nothing about OSCAR/Sage/Magma has to be trusted.
 2. **`SNFCertBC`** — a Lean definition of the *combinatorial Burnside group* `BC_n(G)` of Tschinkel–Yang–Zhang
    ([arXiv:2112.12801](https://arxiv.org/abs/2112.12801)) for a finite group `G` given by an enumeration (`BCModel`), and computations
-   *from that definition*: `BC₂(S₃) ≅ ℤ/2`, `BC₂(S₄) ≅ (ℤ/2)³`, `BC₂(C₂×S₃) ≅ (ℤ/2)⁵ × ℤ/4`.
+   *from that definition*: `BC₂(S₃) ≅ ℤ/2`, `BC₂(S₄) ≅ (ℤ/2)³`, `BC₂(C₂×S₃) ≅ (ℤ/2)⁵ × ℤ/4`, and (R9) `BC₂(A₅) ≅ (ℤ/2)³` for `BCModel` (the executable model, not yet tied to the paper's abstract definition; see `TRUST.md`).
 3. **`SNFCertScale` / `SNFCertResearch`** — research material: the Lean development of Theorem 5.2 (Möbius inversion, cross-checks),
    modular-representation certificates. Not part of the intended public surface.
 
 ## What is proved and what is trusted
 
 * **Proved (kernel-checked, no `sorry`, no `native_decide`, axioms `propext, Classical.choice, Quot.sound` only):** the theorems above,
-  the group computations for S₃, S₄, C₂×S₃ (and sparse-certificate versions for A₅, D₅, D₇, S₅, S₆), the equivalence between the
+  the group computations for S₃, S₄, C₂×S₃, A₅ from the model (and sparse-certificate cokernel results for D₅, D₇, S₅, S₆, where the link from the matrix to `BC_n(G)` is NOT proved), the equivalence between the
   computed model and a declarative form of the relations.
 * **Trusted:** the Lean kernel, Mathlib, and the *statements* (definitions of `Coker`, `toMat`, and, for `SNFCertBC`, the `REVIEW:`
   definitions that read the paper). **Not trusted:** Julia/OSCAR, Python, the exporters, the certificate file format.

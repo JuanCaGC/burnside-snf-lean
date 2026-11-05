@@ -2,7 +2,7 @@
 
 Escrito el 5 nov 2026 por Claude (asistido por IA; las decisiones marcadas **[TÚ]** son de la estudiante).
 Etiquetas: **HECHO** (existe en el repo, con ruta), **MEDIDO** (un comando que corrí), **LEÍDO** (de una fuente nombrada),
-**PROPUESTA** (diseño, no existe), **NO VERIFICADO**. Nada de lo que está en §5–§8 existe todavía.
+**PROPUESTA** (diseño, no existe), **NO VERIFICADO**. (Estado al escribir el diseño, 2026-11-04. A 2026-11-05 ya existen `#snf_cert`, `GTab/IsGroupTab`, `bc_of_check`, `#bc_cert` y `#bc_auto`; ver `docs/reports/F4_bc_cert_auto.md`. El resto sigue como propuesta.)
 
 ---------------------------------------------------------------------------------------------------------------------------------
 

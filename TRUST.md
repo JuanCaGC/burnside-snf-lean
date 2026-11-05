@@ -41,7 +41,7 @@ student's to review (`CLAUDE.md`, rule 2). Pointers below are `file:line` in the
 
 `Julia/OSCAR (untrusted) → certs/*.txt → scripts/export_snf*.py (untrusted) → SNFCert/Data/*.lean → kernel`.
 Not trusted: Julia/OSCAR/GAP, `scripts/*.py`, `scripts/*.jl`, `scripts/modcert/*`, the exporters, `BC/StageGen.lean` and the
-generated `SNFCert/Data/**`, `SNFCert/BC/Stage/**`; the text format of `certs/*.txt`. A wrong datum makes the kernel check fail
+generated `SNFCert/Data/**`, `SNFCert/BC/Stage/**`; the text format of `certs/*.txt`. A wrong datum makes the kernel check fail (for the obligations of the *selected* block; a coherent certificate for a different matrix still gives a true theorem about that other matrix, see §0 and `docs/reports/GPT_audit_library.md` §1)
 (`SNFCert/NegativeTests.lean`; `SNFCert/NegativeTestsC10.lean`: 31 negative tests + `Nodup` checks; four real data mutations were rejected in
 `docs/reports/C10_audit_merged.md` §7). Caveat: for `S3_group`, `S4_group`, `C2S3_group` and the `*_sparse_group` theorems the *statement
 is about the matrix of the data files*, not about `BC_n(G)`; that the data matrix is the Theorem 5.2 matrix of `BC_n(G)` comes from Julia
@@ -76,8 +76,7 @@ The Julia `certify.jl` (Theorem 5.2 matrices) is a *separate* path: its matrix i
 2. **Independence of `GroupEnum`'s element order.** Not attempted (`docs/reports/C9_bc_foundations.md` T4, §"T4 — independence of the
    `GroupEnum` order"); only empirical evidence (`SNFCert/BC/AuditC8.lean`, C8).
 3. **Theorem 5.2 ↔ `BCModel` bridge.** The R7 development (`SNFCert/Roadmap/Thm52*.lean`, `docs/reports/R7_thm52_lean.md`) works with its
-   own model of symbols (characters as functions `G → Circle`), not with `BCModel`; the general bridge needed to certify large groups
-   (A₅, S₅…) against the definition is future work (`docs/reports/R4_formal_roadmap.md`; `docs/design/library.md` §0 P3, F6).
+   own model of symbols (characters as functions `G → Circle`), not with `BCModel`; the general bridge to the abstract Theorem 5.2 (needed to certify large groups without computing the model) is future work (A₅ is now done by direct computation, R9) (`docs/reports/R4_formal_roadmap.md`; `docs/design/library.md` §0 P3, F6).
    `Thm52Cross` and `PsiS3` prove only *abstract* isomorphisms for S₃, S₄, C₂×S₃ (`docs/reports/C10_audit_merged.md` §0 item 5: `thm52_S3_psi_iso`
    has the same Lean statement as `thm52_S3_iso_BCModel`).
 4. **Smaller known holes in `BCModel`** (`docs/reports/C8_bc_audit.md`): F1 `Θ₂` barely exercised by the oracle table; F2 `colOf` (`Model.lean:81`) maps a
@@ -85,7 +84,7 @@ The Julia `certify.jl` (Theorem 5.2 matrices) is a *separate* path: its matrix i
    F3 (V) is read for positions; `lexLt` being a total order is assumed.
 5. **Modular certificates** (`SNFCert/Modular/*`): format soundness is proved; that `R` is the relation matrix of `B_n(𝔽_p^r)` is validated
    numerically only, and Norton's criterion is proved (R6) and, since R8, stated for explicit matrices (`Modular/NortonMat`, `NortonChain`) and kernel-checked on the small instances `(2,2,2)` and `(3,2,2)` (`docs/reports/R8_modular_next.md` §0 items 1–3); the match of `R` with `B_n(𝔽_p^r)` itself is still validated numerically only, and larger instances (e.g. `(3,2,3)`) are not done.
-6. **Scale.** The kernel is the limit; A₅-size groups are not certified against the definition (`docs/design/library.md` §10 item 3).
+6. **Scale.** The kernel is the limit. Since R9, `BC₂(A₅) ≅ (ℤ/2)³` is proved for `BCModel 2 a5E` (`SNFCert/BC/BC2A5.lean`), i.e. from the *executable model*, so it inherits gaps 1–4 above; the generic `#bc_cert` path stops at group order ≈ 12 (`docs/reports/F4_bc_cert_auto.md`). S₅ and larger are not done.
 
 ## 5. Checks you can re-run
 
