@@ -29,7 +29,7 @@ La columna **mi comprobación** remite a las verificaciones V1–V15 de la secci
 
 | id | enunciado | estado | dónde | cómo se comprobó | mi comprobación |
 |---|---|---|---|---|---|
-| RT-A1 | Teorema 1: `U A V = D`, `U,V` unimodulares ⇒ `Coker A ≃+ Π j, ZMod |dⱼ|` | PROVED-Lean | `SNFCert/Core.lean:157` `coker_equiv_pi_zmod` | `lake build` (NOTES "Status"); C5 §1 auditó que el enunciado dice lo que dice | V14 (existe, sin sorry) |
+| RT-A1 | Teorema 1: `U A V = D`, `U,V` unimodulares ⇒ `Coker A ≃+ Π j, ZMod \|dⱼ\|` | PROVED-Lean | `SNFCert/Core.lean:157` `coker_equiv_pi_zmod` | `lake build` (NOTES "Status"); C5 §1 auditó que el enunciado dice lo que dice | V14 (existe, sin sorry) |
 | RT-A2 | Teorema 2: `Coker A ≃+ ℤ^{freeRank} × Π ZMod (torsionInvariants)` | PROVED-Lean | `SNFCert/Torsion.lean:154` `coker_equiv_free_prod_torsion` | ídem; C5 §1: `torsionInvariants` son invariantes solo si hay cadena de divisibilidad | V14 |
 | RT-A3 | `Certificate.check = true ⇒ Nonempty (Coker A ≃+ …)` (inversas por un lado ⇒ unimodular) | PROVED-Lean | `SNFCert/Checker.lean:57,91` | C5: `check_eq_true_iff` en `NegativeTests.lean:58`; casos sintéticos con `m≠n`, matriz cero, etc. | V14 |
 | RT-A4 | Checker disperso `SparseCertificate.sound` (misma conclusión; `T=U·A`) | PROVED-Lean | `SNFCert/Sparse/Soundness.lean`; informe C1 §3 | C1: 6 tests negativos (`*_corrupt_check = false`) | V14 |
@@ -69,13 +69,13 @@ Nota (incidente documentado en `NOTES.md`): una primera corrida de "C₂×S₃" 
 | RT-C5 | Python independiente (C8, escrito solo desde la spec): mismos símbolos y **mismo retículo HNF** de relaciones que Lean en 19 configuraciones; cokernels de los 8 renglones de la spec | COMPUTED | `scripts/audit_bc_py.py`, C8 §3 | Hermite normal form | V7 (los 8 renglones) |
 | RT-C6 | C9-T1: normalizar/borrar filas no cambia el retículo: `rowLattice_dropTrivialRows`, `BCModel.equivRaw` | PROVED-Lean | `SNFCert/PresentedLattice.lean:184`, `SNFCert/BC/Clean.lean:41` | build (C9) | V14 |
 | RT-C7 | C9-T2: el retículo de relaciones es el generado por relaciones *declarativas* cuantificadas: `lattice_decl`, `BCModel.equivDecl` | PROVED-Lean | `SNFCert/BC/Declarative.lean:363,374` | build (C9) | V14 |
-| RT-C8 | C9-T3: condición lateral de (B2) ("`b_k ∈ ⟨δ⟩`" ⇔ "`β|_{ker δ}` tiene un cero") para todo grupo dado por `GroupEnum`: `side_condition_iff`, `equivDeclP` | PROVED-Lean | `SNFCert/BC/SymbolFacts.lean:423,491`; `SideCondition.lean:436` | build (C9) | V14 |
+| RT-C8 | C9-T3: condición lateral de (B2) ("`b_k ∈ ⟨δ⟩`" ⇔ "`β\|_{ker δ}` tiene un cero") para todo grupo dado por `GroupEnum`: `side_condition_iff`, `equivDeclP` | PROVED-Lean | `SNFCert/BC/SymbolFacts.lean:423,491`; `SideCondition.lean:436` | build (C9) | V14 |
 | RT-C9 | **NO probado**: completitud de `subgroups` y `chars`; que la lista de símbolos sea la correcta; independencia del orden de `GroupEnum` (T4); lectura spec = paper | abierto | C7 "What is still NOT proved", C9 T4 | — | V1 cubre solo la parte "(4.2)/(V)/(O)/(C) del paper = REVIEW" |
 | RT-C10 | Tres rutas coinciden: la matriz Teorema 5.2 de Julia y `BCModel` presentan grupos isomorfos (S₃, S₄, C₂×S₃) | PROVED-Lean (como grupos abstractos, no vía Ψ) | `SNFCert/Roadmap/Thm52Cross.lean:41,48,55`; R4 §1 | build (R4) | V14 |
 | RT-C11 | Isomorfismo explícito Ψ-inducido `Coker(10×7 Teo. 5.2) ≃+ BCModel 2 s3E` | PROVED-Lean | `SNFCert/Roadmap/PsiS3.lean:63`; R4 §4 | build (R4) | V14 |
 | RT-C12 | Möbius sobre posets finitos: `phi_psi`, `psi_phi`; Weisner = Lema 2.1: `weisner_inf`, `lemma_2_1`, `lemma_2_1'`; `mu_map` | PROVED-Lean | `SNFCert/Roadmap/Mobius.lean:76,88,164,189,199,218` | build (R4) | V14; V1 (enunciado del Lema 2.1 del paper) |
 | RT-C13 | Teorema 5.2 (contenido): `Ψ∘Φ=Φ∘Ψ=Id`, `Ψ(R_BC)⊆R_BC′`, `Φ(R_BC′)⊆R_BC` como retículos, 17 pares `(G,n)`; con controles negativos (Θ₂ errónea falla) | COMPUTED | `scripts/r4_psi_check.py`; R4 §5.1 | Python | — |
-| RT-C14 | Teorema 5.2 ⇔ definición directa en 63/63 casos `(G,n)`, `|G| ≤ 24`, 37 grupos más allá de la spec | COMPUTED | `scripts/test_bc52.py`, R3 §3(c) | dos programas independientes | V2 (185 checks, 0 fallos) |
+| RT-C14 | Teorema 5.2 ⇔ definición directa en 63/63 casos `(G,n)`, `\|G\| ≤ 24`, 37 grupos más allá de la spec | COMPUTED | `scripts/test_bc52.py`, R3 §3(c) | dos programas independientes | V2 (185 checks, 0 fallos) |
 | RT-C15 | El signo de Θ₂ está validado contra Teorema 5.2 en C₃×C₃, C₂×C₄, C₂×C₂, C₂×C₆ (n=2,3) | COMPUTED en Julia, **sin log en el repo** | `scripts/theta_check.jl`; NOTES.md | — | **NO VERIFICADO** (Julia no disponible; C6 nota que no hay log). Cubierto parcialmente por RT-C13 y por el hallazgo F1 del informe C8 (Python) |
 
 ## D. Valores de `BC_n(G)`: reproducción del paper y valores nuevos
@@ -95,7 +95,7 @@ Todos COMPUTED por `scripts/bc52.py` (Teorema 5.2, Python puro), validado con 18
 | RT-D9 | He₅ | BC₂=ℤ¹²⁴, BC₃=(ℤ/2)³⁶×ℤ³⁶ | §6.2 | sí | V5 |
 | RT-D10 | C₂×S₃ | (ℤ/2)⁵×ℤ/4 | §6.5 | sí | V3, V9 |
 | RT-D11 | D_p, p=5,7,11,13 | `ℤ^{(p−5)(p−7)/24} × (ℤ/2)^{(p−3)/2} × ℤ/((p²−1)/12)` | fórmula §6.2 | sí | V6 |
-| RT-D12 | Valores **solo en las notas/Julia** (no en el paper): BC₂(S₉), BC₄(S₈)=(ℤ/2)²³, A₈, PSL₂(𝔽₈), M₁₁ | READ (notas `06`, `REPORT.md` de Julia) | no están | — | **NO VERIFICADO** (`bc52.py` no llega a |G|≥5040; R3 §2). PSL₂(𝔽₈) y He₇ sí los reproduce R3 (notas `03` §7) |
+| RT-D12 | Valores **solo en las notas/Julia** (no en el paper): BC₂(S₉), BC₄(S₈)=(ℤ/2)²³, A₈, PSL₂(𝔽₈), M₁₁ | READ (notas `06`, `REPORT.md` de Julia) | no están | — | **NO VERIFICADO** (`bc52.py` no llega a \|G\|≥5040; R3 §2). PSL₂(𝔽₈) y He₇ sí los reproduce R3 (notas `03` §7) |
 | RT-D13 | Datos nuevos: `data/bc_table.csv` con 256 nombres de grupo (n=1,2 todos; n=3: 239; n=4: 155; n=5: 97). `not_reached` = "no llegué", **nunca** cero | COMPUTED | R3 §4 | `bc52.py` | V10 (usé el CSV) |
 | RT-D14 | Nuevos de R3: `BC₄(He₅)=(ℤ/2)¹²`; `BC₄(C_N)≠0` para N∈{16,20,22,24,…,30} y `=0` para 17,18,19,21,23 | COMPUTED | R3 §9 | — | — |
 
@@ -106,10 +106,10 @@ Todos COMPUTED por `scripts/bc52.py` (Teorema 5.2, Python puro), validado con 18
 | RT-E1 | `BC_n(D_p) ≅ B_n(ℤ/p)/(−1)` para `n≥2`, `p` impar primo (dado Teorema 5.2 + Lema 5.1) | PROVED-papel | R5 §3.1 Teo. 1 | prueba: subgrupos abelianos de `D_p`, `B_n(ℤ/2)=0`, acción de `±1`. Chequeo `audit_bc_py.py coker D5 2` | consistente con V6 (D₅: (ℤ/2)²) |
 | RT-E2 | `B_n((ℤ/2)^r) = 0` para `n>r` ⇒ `cd((ℤ/2)^r) ≤ r`; solo (D),(V),(B) | PROVED-papel | R5 §4 Teo. 2 | inducción sobre el menor subconjunto de suma cero | V12 (r=2: B₃=0; r=3: B₄=0; y B_r≠0) |
 | RT-E3 | `2·z_u = 0` en `BC₂(D_p)`; funcionales impares `φ_h`: `rank B₂(ℤ/p) ≥ rank Q + (p−1)/2` | PROVED-papel | R5 §3.2 Lemas 3.2, 3.3 | prueba corta | — |
-| RT-E4 | `rank BC₁(G) = Σ_{g≠1} #{H′ ≥ ⟨g⟩}` (G abeliano); `B₁(H)=ℤ^{φ(|H|)}` si H cíclico, `0` si no | PROVED-papel (+ COMPUTED en 116 grupos) | R3 §8 | prueba corta + CSV | — |
+| RT-E4 | `rank BC₁(G) = Σ_{g≠1} #{H′ ≥ ⟨g⟩}` (G abeliano); `B₁(H)=ℤ^{φ(\|H\|)}` si H cíclico, `0` si no | PROVED-papel (+ COMPUTED en 116 grupos) | R3 §8 | prueba corta + CSV | — |
 | RT-E5 | Reducción para `r=n=2` del problema del módulo `GL₂(𝔽_p)`: multiplicidad de `I(χ₁,χ₂)` = `dim S(χ,ε)`; `S(χ,+1) ≅ Hom(B₂(ℤ/p),ℂ)^χ`; `B₂(𝔽_p²)_U ≅ M_ord^{(p−1)/2}` | PROVED-papel (+ consistencia COMPUTED en p=5,7,11,13) | R5 §6.3, §6.5b Teo. 6.3, Props. 6.4, 6.6, 6.7 | Peter–Weyl y Borel dan lo mismo para 21+55+78+10 pares | — |
 | RT-E6 | Dihedral: la fórmula del paper se sigue de S1–S5 (condicional) | PROVED-papel (condicional) | R5 §3.5 Prop. 3.4 | S1–S5 se cumplen p=5…29 (COMPUTED) | — |
-| RT-E7 | Lema B (`b|_{ker δ}=0 ⇔ b∈⟨δ⟩`) por dualidad de Pontryagin; versión abstracta | argumento en R4 E5; **no** en Lean (L6 pendiente); sí en Lean para el modelo (RT-C8) | R4 §6.2 | — | — |
+| RT-E7 | Lema B (`b\|_{ker δ}=0 ⇔ b∈⟨δ⟩`) por dualidad de Pontryagin; versión abstracta | argumento en R4 E5; **no** en Lean (L6 pendiente); sí en Lean para el modelo (RT-C8) | R4 §6.2 | — | — |
 | RT-E8 | En `B_n(𝔽_p^n)` los generadores son las bases no ordenadas; sistema cuadrado para `n=2` | PROVED-papel | R5 §6.2 | — | — |
 
 ## F. Fórmulas y conjeturas numéricas (matemática "abierta")
@@ -123,7 +123,7 @@ Todos COMPUTED por `scripts/bc52.py` (Teorema 5.2, Python puro), validado con 18
 | RT-F5 | `rank B₃(ℤ/p) = g(X₁(p))` para 11≤p≤47 **salvo p=43** (rango 58 = g+1, comprobado de tres formas); R5: 5≤p≤37 | CONJECTURE / observación | R3 §6.6; R5 §7 | — | — |
 | RT-F6 | `B₄(ℤ/p) ≠ 0` para p=29 (ℤ/2), 37 (ℤ/2), 41 ((ℤ/2)³), 43 (ℤ); `=0` para 7…23, 31, 47. Refuta "β(ℤ/p)=3 ∀p≥7" | COMPUTED | R5 §4, §5.2b | Smith exactos | — |
 | RT-F7 | Conjetura 4.2 **literal entera** falla en 8 nombres de grupo = 7 tipos de isomorfía (C₃, S₃, C₇, D₇, C₇⋊C₃, AGL(1,7), PSL₂(7)), todos con `a(G)∈{3,7}`; ninguna violación de `⌈log₂ a⌉` ni de `⌊log₂(a+1)⌋` en 256 grupos | COMPUTED | R3 §5; R5 §5 | CSV | **V10: reproducido exactamente** (8 nombres, 0 y 0) |
-| RT-F8 | Cota racional `cd_ℚ ≤ log₃|H|+1`: sin violaciones; justa en `ℤ/3, ℤ/9, ℤ/27, (ℤ/3)², (ℤ/3)³, ℤ/3×ℤ/9` (cotas inferiores para 27) | COMPUTED (+ lecturas) | R5 §5.3 C-2; R3 §5 | — | — |
+| RT-F8 | Cota racional `cd_ℚ ≤ log₃\|H\|+1`: sin violaciones; justa en `ℤ/3, ℤ/9, ℤ/27, (ℤ/3)², (ℤ/3)³, ℤ/3×ℤ/9` (cotas inferiores para 27) | COMPUTED (+ lecturas) | R5 §5.3 C-2; R3 §5 | — | — |
 | RT-F9 | `rank B₂(𝔽_p²) = (p−1)(p³+6p²−p+6)/24`, torsión `(ℤ/(p(p²−1)/24))^{(p−1)/2}`; p=3…37 (31, 37 *predichos antes de calcular*) | COMPUTED → CONJECTURE (p≥41) | R5 §6.4 | `fp2.py` | V13 (p=3,5,7: rangos 7,46,159; torsión ℤ/5², ℤ/14³) |
 | RT-F10 | `mult(St⊗χ en B₂(𝔽_p²)⊗ℂ) = g(X₀(p)) + [χ impar]` para 3≤p≤61; resuelve la pregunta abierta del informe de Julia en p=19 | COMPUTED | R5 §6.3 Cor. 6.5, `glmult_scan.out` | dos rutas (Peter–Weyl y Borel) coinciden | — |
 | RT-F11 | `B₃(𝔽₃³)⊗ℂ ≅ (St⊗sgn∘det) ⊕ π₃₉` (66 = 27 + 39) | COMPUTED | R5 §6.5 | `glident.py 3 3` | — |
@@ -141,7 +141,7 @@ Todos COMPUTED por `scripts/bc52.py` (Teorema 5.2, Python puro), validado con 18
 | RT-G5 | `B_n(𝔽₂^n)⊗𝔽₂ ≅ St₂` para `n=2,3,4` (iso explícito + órbita de `U`) | COMPUTED (certificado verificado en Python) | R6 §4.3 | `check_all` | **V8** |
 | RT-G6 | `B₃(𝔽₃²)⊗𝔽₃ ≅ St⊗det` y `B₄(𝔽₃³)⊗𝔽₃ ≅ St⊗det`, no `≅ St` | COMPUTED (certificado + traza) | R6 §0.5, §4.3 | `certSt_p3_*`, `trace_distinguish` | **V8** (certificados); traza no re-ejecutada |
 | RT-G7 | `B₂(𝔽₃²)⊗ℂ ≅ (St⊗sgn∘det) ⊕ Ind_B^G(1⊗sgn)`, grados 3+4, sobre los 48 elementos | COMPUTED (aritmética racional exacta) | R6 §4.4 | `python3 -m scripts.modcert.chars` | **V15**: con la torsión por `sgn` `χ_M = ψ₁+ψ₂` en todo `G` y `⟨χ_M,χ_M⟩=2`; sin torsión falla (control negativo) |
-| RT-G8 | Tabla de evidencia: `B_n(𝔽_p^r)⊗𝔽_p` es U-libre (⇒ proyectivo) justo en los casos tipo Steinberg `(2,r,r)`, `(3,2,3)`, `(3,3,4)`; para p=5,7 la dimensión no es divisible por `|G|_p` | COMPUTED; "proyectivo ⇔ U-libre" es teoría estándar no releída | R6 §6 | `evidence_table.txt` | — |
+| RT-G8 | Tabla de evidencia: `B_n(𝔽_p^r)⊗𝔽_p` es U-libre (⇒ proyectivo) justo en los casos tipo Steinberg `(2,r,r)`, `(3,2,3)`, `(3,3,4)`; para p=5,7 la dimensión no es divisible por `\|G\|_p` | COMPUTED; "proyectivo ⇔ U-libre" es teoría estándar no releída | R6 §6 | `evidence_table.txt` | — |
 | RT-G9 | Q1: `B_{r+p−2}(𝔽_p^r)⊗𝔽_p ≅ St⊗det^{p−2}` para p∈{2,3}; **falla para p=5** | CONJECTURE | R6 §6 | datos p=2 (r=2,3,4), p=3 (r=2,3) | — |
 | RT-G10 | Lo que Lean **no** prueba aquí: que `R` de Python sea la matriz de `B_n(𝔽_p^r)` (T1/T4); que los factores sean irreducibles en Lean (Norton no está enchufado a una matriz); que los generadores generen `GL_r(𝔽_p)`; que `B_n(𝔽₂^n)` sea elemental abeliano (T7, solo medido) | abierto | R6 §1, §7 | — | — |
 
@@ -164,7 +164,7 @@ Hechas el 2026-11-05 en este contenedor, sin tocar ficheros de scripts/Lean/NOTE
 
 | V | qué | comando / método | resultado |
 |---|---|---|---|
-| V1 | Leer el PDF del paper contra los informes | `curl -sSL https://arxiv.org/pdf/2112.12801` → 19 páginas → `pdftotext -layout` (el `abs` también responde 200). Leí §2, §3, §4, §5, §6 | Confirmado: texto de la Conjetura 4.2 ("subgrupo abeliano **maximal**", `cd ≤ log₂|H|`, `cd_ℚ ≤ log₃|H|+1`); (4.1), (4.2) con **`+Θ₂`** a la derecha, mismo `Y`, condición "algún `bᵢ ∈ ⟨b₁−b₂⟩`"; (V) = "`b₁+b₂=0` para algunos caracteres de β"; (B) de §3 "para todo β"; `BC₂(S₃)=ℤ/2, BC₂(C₃)=ℤ` (p.8); tablas §6.2–§6.5; Problema 6.1 = **estructura de anillo** |
+| V1 | Leer el PDF del paper contra los informes | `curl -sSL https://arxiv.org/pdf/2112.12801` → 19 páginas → `pdftotext -layout` (el `abs` también responde 200). Leí §2, §3, §4, §5, §6 | Confirmado: texto de la Conjetura 4.2 ("subgrupo abeliano **maximal**", `cd ≤ log₂\|H\|`, `cd_ℚ ≤ log₃\|H\|+1`); (4.1), (4.2) con **`+Θ₂`** a la derecha, mismo `Y`, condición "algún `bᵢ ∈ ⟨b₁−b₂⟩`"; (V) = "`b₁+b₂=0` para algunos caracteres de β"; (B) de §3 "para todo β"; `BC₂(S₃)=ℤ/2, BC₂(C₃)=ℤ` (p.8); tablas §6.2–§6.5; Problema 6.1 = **estructura de anillo** |
 | V2 | Suite de `bc52.py` | `python3 -B -I scripts/test_bc52.py --all` | `185 checks, 0 failures, 21s` |
 | V3 | `bc52.py` en grupos chicos | `python3 -B scripts/bc52.py S3 2 3` (y S4, C2xS3, D5, A5) | ℤ/2; (ℤ/2)³; (ℤ/2)⁵×ℤ/4; (ℤ/2)²; (ℤ/2)³; todos con `BC₃=0` |
 | V4 | `bc52.py` en grupos del §6.3–6.4 del paper | `bc52.py S5 2 3`, `S6 2 3`, `A6 2 3 4`, `PSL27 2 3 4`, `ASL23 2 3 4` | S₅ (ℤ/2)⁶×ℤ/4; S₆ n=2,3 = (ℤ/2)³¹×(ℤ/4)³×ℤ/8, (ℤ/2)⁵×ℤ/4; A₆ (ℤ/2)⁷×ℤ/4×ℤ, ℤ/2×ℤ, 0; PSL₂(7) (ℤ/2)³×ℤ, ℤ/2, 0; ASL₂(3) (ℤ/2)⁷×ℤ¹³, ℤ/2×ℤ, 0 — **todos iguales a la tabla impresa** |
@@ -177,7 +177,7 @@ Hechas el 2026-11-05 en este contenedor, sin tocar ficheros de scripts/Lean/NOTE
 | V11 | `B₂(ℤ/p)` | `python3 -B experiments/R5/bn.py p 2`, p=5,7,11,13 | ℤ²; ℤ³×ℤ/2; ℤ⁶×ℤ/5; ℤ⁸×ℤ/7 = rango `(p²+23)/24` y torsión `(p²−1)/24` |
 | V12 | `B_n((ℤ/2)^r)` | `python3 -B experiments/R5/babel.py 2,2 3` y `2,2,2 4` | B₃((ℤ/2)²)=0, B₂=(ℤ/2)²; B₄((ℤ/2)³)=0, B₃=(ℤ/2)⁸ — coherente con RT-E2 y con la conjetura Steinberg |
 | V13 | `B₂(𝔽_p²)` | `python3 -B experiments/R5/fp2.py 3 5 7` | ℤ⁷; ℤ⁴⁶×(ℤ/5)²; ℤ¹⁵⁹×(ℤ/14)³ = `(p−1)(p³+6p²−p+6)/24` y `(ℤ/(p(p²−1)/24))^{(p−1)/2}` |
-| V14 | Lean: existencia y higiene (sin compilar) | `grep -n` de cada declaración citada; `grep -rnE '\b(native_decide|sorry)\b|^axiom '` sobre `SNFCert/` sin `Spike/`, `Toy.lean` | las ≈30 declaraciones/líneas citadas en las tablas A, B, C y G existen con ese nombre y fichero (comprobé cada `Fichero.lean:NN` citado y los nombres de `SparseInstances`, `NegativeTests`, `Sparse/Bridge`); 0 coincidencias de `sorry`/`native_decide`/`axiom ` |
+| V14 | Lean: existencia y higiene (sin compilar) | `grep -n` de cada declaración citada; `grep -rnE '\b(native_decide\|sorry)\b\|^axiom '` sobre `SNFCert/` sin `Spike/`, `Toy.lean` | las ≈30 declaraciones/líneas citadas en las tablas A, B, C y G existen con ese nombre y fichero (comprobé cada `Fichero.lean:NN` citado y los nombres de `SparseInstances`, `NegativeTests`, `Sparse/Bridge`); 0 coincidencias de `sorry`/`native_decide`/`axiom ` |
 | V15 | Certificado de caracteres p=3 | `python3 -B -m scripts.modcert.chars` | con `α=sign`: `χ_M = ψ₁+ψ₂` en los 48 elementos, `⟨ψ₁,ψ₁⟩=⟨ψ₂,ψ₂⟩=1`, `⟨ψ₁,ψ₂⟩=0`, `⟨χ_M,χ_M⟩=2`; con `α=trivial` falla (control negativo) |
 
 **No verifiqué** (sigue en "—" o NO VERIFICADO): `lake build` y `#print axioms` (no hay Lean aquí); los tiempos de CPU/memoria (C1, C7, R1 son medidas de otras sesiones);
