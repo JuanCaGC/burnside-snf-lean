@@ -1,0 +1,26 @@
+# TEMPLATE.  GitHub rejects pushes that create files under .github/workflows without the `workflow` token scope,
+# so this lives in ci/.  To enable CI: copy it to .github/workflows/ci.yml (with a token/UI that has that scope).
+# It runs exactly the gates of `bash scripts/ci.sh`.
+name: ci
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest   # 4 cores / 16 GB; a cold `lake build` takes ~6 min and ~4 GB private RAM (CLAUDE.md, R1/C10)
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan + Mathlib cache
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake exe cache get
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'   # scripts/check_layers.py needs tomllib (>= 3.11)
+      - name: All gates (build, forbidden tokens, axioms gate, Python suites, layer check)
+        run: bash scripts/ci.sh

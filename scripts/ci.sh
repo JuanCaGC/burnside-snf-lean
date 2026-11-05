@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Local CI: the same gates as ci/github-actions-ci.yml.  usage: bash scripts/ci.sh
+# Env: CI_SKIP_BUILD=1 skips `lake build` (use only if the tree is already built and you re-run the other gates).
+#      CI_SKIP_AXIOMS=1 skips the (slow) re-elaboration of the audit files.
+# One `lake build` at a time on a shared machine.  Exit code 0 iff every gate passes.
+set -u
+cd "$(dirname "$0")/.."
+export PATH="$HOME/.elan/bin:$PATH"
+LOG="${TMPDIR:-/tmp}/snfcert_ci_$$"; mkdir -p "$LOG"
+fail=0; results=()
+gate() {  # gate NAME CMD...
+  local name="$1"; shift
+  local t0; t0=$(date +%s)
+  echo "=== [$name] $*"
+  if "$@"; then results+=("PASS  $name ($(( $(date +%s) - t0 ))s)")
+  else results+=("FAIL  $name ($(( $(date +%s) - t0 ))s)"); fail=1; fi
+}
+
+build() { lake build 2>&1 | tee "$LOG/build.log" | tail -5; [ "${PIPESTATUS[0]}" -eq 0 ]; }
+forbidden() {
+  # code, not docstrings/comments: `sorry`, `native_decide`, `axiom` / `unsafe` declarations.  Spike/ is excluded
+  # (it contains the deliberate native_decide experiment, and is not imported by SNFCert.lean).
+  local hits
+  hits=$(grep -rnE --include='*.lean' '(^|[^A-Za-z_.-])(sorry|native_decide)\b|^[[:space:]]*(private[[:space:]]+|protected[[:space:]]+)?(axiom|unsafe)\b' \
+         SNFCert SNFCert.lean ci 2>/dev/null | grep -v '^SNFCert/Spike/' \
+         | grep -vE ':[0-9]+:[[:space:]]*(--|/-|\*)' || true)
+  if [ -n "$hits" ]; then echo "$hits"; return 1; fi
+  echo "no sorry / native_decide / axiom / unsafe in non-Spike Lean sources"
+}
+axioms() {
+  : > "$LOG/axioms.txt"
+  lake env lean SNFCert/Axioms.lean >> "$LOG/axioms.txt" 2>&1 || { tail -20 "$LOG/axioms.txt"; return 1; }
+  lake env lean ci/AxiomsExtra.lean >> "$LOG/axioms.txt" 2>&1 || { tail -20 "$LOG/axioms.txt"; return 1; }
+  # also every `#print axioms` that the build itself printed (only present when modules were compiled in this run)
+  [ -f "$LOG/build.log" ] && grep -E "axioms" "$LOG/build.log" >> "$LOG/axioms.txt"
+  python3 scripts/axioms_gate.py --min 50 "$LOG/axioms.txt"
+}
+pytests() {
+  python3 scripts/test_bc52.py --all > "$LOG/bc52.log" 2>&1 || { tail -20 "$LOG/bc52.log"; return 1; }
+  tail -3 "$LOG/bc52.log"
+  python3 -m unittest scripts.modcert.tests.test_cert_a scripts.modcert.tests.test_cert_b_st_chars \
+          scripts.modcert.tests.test_validate_bn 2>&1 | tail -4
+  [ "${PIPESTATUS[0]}" -eq 0 ]
+}
+
+if [ "${CI_SKIP_BUILD:-0}" = 1 ]; then results+=("SKIP  lake build"); else gate "lake build" build; fi
+gate "forbidden tokens" forbidden
+if [ "${CI_SKIP_AXIOMS:-0}" = 1 ]; then results+=("SKIP  axioms gate"); else gate "axioms gate" axioms; fi
+gate "python suites" pytests
+gate "layer check" python3 scripts/check_layers.py
+
+echo; echo "================ CI summary ================"
+printf '%s\n' "${results[@]}"
+[ "$fail" -eq 0 ] && echo "CI: ALL GATES PASSED" || echo "CI: FAILED"
+exit "$fail"
