@@ -6,6 +6,7 @@ import SNFCert.Modular.Norton
 import SNFCert.Modular.Data.P2R2N2L2
 import SNFCert.Modular.Data.P3R2N2L3
 import SNFCert.Modular.NortonMat
+import SNFCert.Modular.NortonChain
 import SNFCert.Modular.Data.IrrP2R2N2L2
 import SNFCert.Modular.Data.IrrP3R2N2L3
 import SNFCert.Modular.Audit
