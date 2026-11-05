@@ -2,6 +2,7 @@ import Mathlib
 import SNFCert.Roadmap.Thm52Conj
 import SNFCert.Roadmap.Thm52S3
 import SNFCert.BC.BC2S3
+import SNFCert.Roadmap.Pontryagin
 
 /-!
 # B2 — the S₃ bridge: abstract `BC₂(S₃)` (paper definition, R7) versus the executable model `BCModel 2 s3E`
@@ -510,7 +511,7 @@ theorem rows_cases : ∀ i : Fin 26, kindV i ∨ kindE i ∨ kindB i ∨ kindC i
 /-! ## Row span of the model's matrix -/
 
 theorem Arow_mem_rowSpan (i : Fin 26) : Arow i ∈ rowSpan A :=
-  ⟨Pi.single i 1, by ext j; simp [Matrix.vecMulLinear_apply, Matrix.vecMul, dotProduct, Pi.single_apply, Arow]⟩
+  ⟨Pi.single i 1, by ext j; simp [Matrix.vecMul, dotProduct, Pi.single_apply, Arow]⟩
 
 theorem inRows_mem {v : Fin 11 → ℤ} (h : inRows v) : v ∈ rowSpan A := by
   obtain ⟨i, rfl⟩ := h
@@ -611,4 +612,165 @@ theorem bwd_C {j : Fin 11} {g : S3} (h : okC j g) :
     Submodule.mem_sup_right (relC_mem g (φ j)), ?_⟩
   rw [map_sub, fe_single, fe_single, hconj, ψ_φ, ψ_φ, vC, ← hj', ix_mm]; rfl
 
+
+/-! ## From abstract relations to rows of the model's matrix (`⊆`) -/
+
+theorem fwd_V (s : ASym) {b b' : S3 → Circle} {rest : Multiset (S3 → Circle)}
+    (hs : s.β = b ::ₘ b' ::ₘ rest) (hb : b * b' = 1) :
+    (Pi.single (ψ s) (1 : ℤ) : Fin 11 → ℤ) ∈ rowSpan A := by
+  obtain ⟨c, c', h1, rfl, rfl⟩ := fwd_two s hs
+  have hok : okV c c' := ⟨⟨_, h1⟩, ch_mul_eq_one.1 hb⟩
+  rw [ψ_ix s h1]
+  exact inRows_mem (inRows_V c c' hok)
+
+theorem fwd_E (s s' : ASym) {b : S3 → Circle} {rest : Multiset (S3 → Circle)}
+    (hs : s.β = b ::ₘ b ::ₘ rest) (hs' : s'.β = b ::ₘ rest) :
+    (Pi.single (ψ s) (1 : ℤ) - Pi.single (ψ s') (1 : ℤ) : Fin 11 → ℤ) ∈ rowSpan A := by
+  have hr := rest_zero s hs
+  subst hr
+  obtain ⟨c, c', h1, rfl, h3⟩ := fwd_two s hs
+  obtain ⟨c'', h2, h4⟩ := fwd_one s' hs'
+  have e1 : c' = c := ch_inj h3
+  have e2 : c'' = c := ch_inj h4
+  rw [e1] at h1
+  rw [e2] at h2
+  have hok : okE c := ⟨⟨_, h1⟩, ⟨_, h2⟩⟩
+  rw [ψ_ix s h1, ψ_ix s' h2]
+  exact inRows_mem (inRows_E c hok)
+
+theorem fwd_B {s s₁ s₂ : ASym} {b₁ b₂ : S3 → Circle} {rest : Multiset (S3 → Circle)} {Hb : Subgroup S3}
+    (h : B2Ctx s s₁ s₂ b₁ b₂ rest Hb) :
+    (Pi.single (ψ s) (1 : ℤ) - Pi.single (ψ s₁) (1 : ℤ) - Pi.single (ψ s₂) (1 : ℤ) : Fin 11 → ℤ) ∈
+      rowSpan A := by
+  have hr := rest_zero s h.hs
+  subst hr
+  obtain ⟨c1, c2, h1, rfl, rfl⟩ := fwd_two s h.hs
+  obtain ⟨x, y, h2, hx, hy⟩ := fwd_two s₁ h.hs₁
+  obtain ⟨x', y', h3, hx', hy'⟩ := fwd_two s₂ h.hs₂
+  have ey : y = c2 := ch_inj hy
+  have ex' : x' = c1 := ch_inj hx'
+  subst ey ex'
+  have e1 : csub x' y = x := csub_spec _ _ _ (ch_sub.1 hx)
+  have e2 : csub y x' = y' := csub_spec _ _ _ (ch_sub.1 hy')
+  subst e1 e2
+  have hne : x' ≠ y := fun e => h.hne (by rw [e])
+  have hok : okB x' y := ⟨⟨_, h1⟩, hne, ch_sub.1 hx, ch_sub.1 hy', ⟨_, h2⟩, ⟨_, h3⟩⟩
+  rw [ψ_ix s h1, ψ_ix s₁ h2, ψ_ix s₂ h3]
+  exact inRows_mem (inRows_B x' y hok)
+
+theorem fwd_C (s : ASym) (g : S3) :
+    (Pi.single (ψ s) (1 : ℤ) - Pi.single (ψ (s.conj g)) (1 : ℤ) : Fin 11 → ℤ) ∈ rowSpan A := by
+  have h : mm (ψ (s.conj g)) = (mm (ψ s)).map (cact g) := by
+    refine Multiset.map_injective ch_inj ?_
+    rw [← β_eq, Multiset.map_map]
+    show s.β.map (cF g) = _
+    rw [β_eq s, Multiset.map_map]
+    exact Multiset.map_congr rfl fun c _ => cF_ch g c
+  have hok : okC (ψ s) g := ⟨_, h⟩
+  rw [ψ_ix (s.conj g) h]
+  rcases inRows_C (ψ s) g hok with h0 | hr
+  · have : (Pi.single (ψ s) (1 : ℤ) - Pi.single (ix ((mm (ψ s)).map (cact g))) (1 : ℤ) : Fin 11 → ℤ) = 0 := h0
+    rw [this]; exact zero_mem _
+  · exact inRows_mem hr
+
+/-! ## The two submodules agree, and the bridge theorem -/
+
+/-- **REVIEW (main statement of the bridge).**  Under the identification `fe` of `SC₂(S₃)` with `ℤ¹¹`
+(column `j` = abstract symbol `φ j`), the abstract relation lattice of `BC₂(S₃)` — relations (C), (V), (4.1), (4.2)
+with `Θ₂`, exactly R7's `relBC true` — is the row span of the relation matrix of the model `BCModel 2 s3E`. -/
+theorem map_relBC_eq : (relBC true : Submodule ℤ (FreeSym S3 2)).map fe.toLinearMap = rowSpan A := by
+  apply le_antisymm
+  · rw [relBC, Submodule.map_sup, sup_le_iff]
+    constructor
+    · rw [relCore, Submodule.map_span, Submodule.span_le]
+      rintro _ ⟨x, hx, rfl⟩
+      have hx : Rel true x := hx
+      rw [LinearEquiv.coe_coe]
+      cases hx with
+      | V s b b' rest hs hb => rw [fe_single]; exact fwd_V s hs hb
+      | eq s s' b rest hH hY hs hs' => rw [map_sub, fe_single, fe_single]; exact fwd_E s s' hs hs'
+      | b2 h =>
+        rw [theta_true_eq_zero_of_minimal h (S3_minimal _), sub_zero, map_sub, map_sub, fe_single,
+          fe_single, fe_single]
+        exact fwd_B h
+    · rw [relC, Submodule.map_span, Submodule.span_le]
+      rintro _ ⟨x, ⟨g, s, rfl⟩, rfl⟩
+      rw [LinearEquiv.coe_coe, map_sub, fe_single, fe_single]
+      exact fwd_C s g
+  · refine rowSpan_le fun i => ?_
+    rcases rows_cases i with ⟨c, c', hok, he⟩ | ⟨c, hok, he⟩ | ⟨c1, c2, hok, he⟩ | ⟨j, g, hok, he⟩
+    · obtain ⟨y, hy, hfy⟩ := bwd_V hok
+      exact ⟨y, hy, hfy.trans he.symm⟩
+    · obtain ⟨y, hy, hfy⟩ := bwd_E hok
+      exact ⟨y, hy, hfy.trans he.symm⟩
+    · obtain ⟨y, hy, hfy⟩ := bwd_B hok
+      exact ⟨y, hy, hfy.trans he.symm⟩
+    · obtain ⟨y, hy, hfy⟩ := bwd_C hok
+      exact ⟨y, hy, hfy.trans he.symm⟩
+
+/-- The abstract `BC₂(S₃) = SC₂(S₃)/(C,V,B2)` is isomorphic to `Coker A`, `A` the model's relation matrix. -/
+noncomputable def abstractEquiv :
+    (FreeSym S3 2 ⧸ (relBC true : Submodule ℤ (FreeSym S3 2))) ≃ₗ[ℤ] Coker A :=
+  Submodule.Quotient.equiv _ _ fe map_relBC_eq
+
+theorem presented_congr {rows : List SparseRow} {m n m' n' : ℕ} (hm : m' = m) (hn : n' = n) :
+    Nonempty (PresentedGroup m n rows ≃+ PresentedGroup m' n' rows) := by
+  subst hm hn; exact ⟨AddEquiv.refl _⟩
+
+/-- **Stage 1 (bridge for `S₃`, `n = 2`).**  The abstract `BC₂(S₃)` (symbols `(H,Y,β)` with `H` a Mathlib subgroup and `β` a
+multiset of Circle-valued characters; relations (C), (V), (4.1), (4.2) with `Θ₂`) is isomorphic, as an abelian group, to
+the executable model `BCModel 2 s3E`.  The isomorphism sends the class of the abstract symbol `φ j` to the `j`-th
+generator of the model. -/
+theorem bridge_S3 :
+    Nonempty ((FreeSym S3 2 ⧸ (relBC true : Submodule ℤ (FreeSym S3 2))) ≃+ BC.BCModel 2 BC.s3E) := by
+  have h1 : Nonempty ((FreeSym S3 2 ⧸ (relBC true : Submodule ℤ (FreeSym S3 2))) ≃+
+      Coker (relMatrix 26 11 BC.S3rows)) := by
+    rw [← A_eq]
+    exact ⟨abstractEquiv.toAddEquiv⟩
+  obtain ⟨e1⟩ := h1
+  obtain ⟨e2⟩ := presented_congr (rows := BC.S3rows) BC.S3_shape.1 BC.S3_shape.2
+  exact ⟨e1.trans e2⟩
+
+/-! ## Stage 2: composition with `BC2_S3` and R7's `theorem52`; sanity ties with the model -/
+
+/-- **REVIEW (Stage 2).**  The abstract `BC₂(S₃)` is `ℤ/2` (bridge + the kernel-computed Smith form of the model). -/
+theorem BC2_S3_abstract :
+    Nonempty ((FreeSym S3 2 ⧸ (relBC true : Submodule ℤ (FreeSym S3 2))) ≃+ ZMod 2) := by
+  obtain ⟨e⟩ := bridge_S3
+  obtain ⟨e'⟩ := BC.BC2_S3
+  exact ⟨e.trans e'⟩
+
+/-- For `S₃` the relations of `BC` and `BC′` coincide literally (R7's `S3_relCore_eq`; (C) is common). -/
+theorem relBC_true_eq_false : (relBC true : Submodule ℤ (FreeSym S3 2)) = relBC false := by
+  rw [relBC, relBC, S3_relCore_eq]
+
+/-- **REVIEW (Stage 2).**  `BC′₂(S₃) ≅ ℤ/2`, obtained through R7's Theorem 5.2 (`theorem52 : BC ≃ BC′`). -/
+theorem BCprime2_S3_abstract :
+    Nonempty ((FreeSym S3 2 ⧸ (relBC false : Submodule ℤ (FreeSym S3 2))) ≃+ ZMod 2) := by
+  obtain ⟨e⟩ := BC2_S3_abstract
+  exact ⟨theorem52.symm.toAddEquiv.trans e⟩
+
+/-- The 11 symbols satisfy the paper's literal "`β` generates `H^∨`" (B1's `Sym.generates`). -/
+theorem φ_generates (j : Fin 11) :
+    Subgroup.closure (Pontryagin.charSet (φ j).H (φ j).β (φ j).isChr) = ⊤ := (φ j).generates
+
+/-- The model's symbol of column `j`, rebuilt from the abstract dictionary. -/
+def encode (j : Fin 11) : BC.Sym := ⟨Hidx (hh j), Hidx (hh j), (mmL j).map chrTab⟩
+
+/-- **The dictionary is the model's:** the model's list `symbols 2` of `BCModel 2 s3E` is `encode 0, …, encode 10`
+(`H`, `Y` index lists and the sorted lists of value tables of `β`). -/
+theorem symbols_tie : (BC.s3E.tab.symbols 2 == (List.finRange 11).map encode) = true := by decide +kernel
+
+/-- The five value tables are characters of the corresponding `Hidx` for the model's own `isHom` (exponent `6`). -/
+theorem chrTab_isHom : BC.s3E.tab.exponent = 6 ∧
+    ∀ c : Fin 5, BC.s3E.tab.isHom 6 (Hidx (cH c)) (chrTab c) = true := by decide +kernel
+
+theorem Hidx_mem_subgroups : ∀ h : Fin 4, (Hidx h ∈ BC.s3E.tab.subgroups) := by decide +kernel
+
+
 end SNFCert.Roadmap.BridgeS3
+
+#print axioms SNFCert.Roadmap.BridgeS3.bridge_S3
+#print axioms SNFCert.Roadmap.BridgeS3.BC2_S3_abstract
+#print axioms SNFCert.Roadmap.BridgeS3.BCprime2_S3_abstract
+#print axioms SNFCert.Roadmap.BridgeS3.symbols_tie
