@@ -83,7 +83,7 @@ globs = [
   "SNFCert.Axioms", "SNFCert.NegativeTests", "SNFCert.NegativeTestsC10",
   "SNFCert.BC.AuditC8", "SNFCert.BC.AuditC8Main",
   "SNFCert.Cert.TestSmall", "SNFCert.Cert.TestS5", "SNFCert.Cert.TestS6", "SNFCert.Cert.TestNegative", "SNFCert.Cert.TestTarget", "SNFCert.Lib.GroupTabTests",
-  "SNFCert.Lib.TestBCCmd",
+  "SNFCert.Lib.TestBCCmd", "SNFCert.Lib.TestBCAutoCache",
 ]
 
 # Aggregate: root module `SNFCert.lean` (imports everything that used to be built).
