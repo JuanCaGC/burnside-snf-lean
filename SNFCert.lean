@@ -76,3 +76,6 @@ import SNFCert.Cert.GroupFile
 import SNFCert.Lib.BCCert
 import SNFCert.Lib.BCAuto
 import SNFCert.Lib.TestBCCmd
+import SNFCert.Roadmap.RelBridgeOrd
+import SNFCert.Roadmap.RelBridgeAssembly
+import SNFCert.Roadmap.BridgeGeneral
