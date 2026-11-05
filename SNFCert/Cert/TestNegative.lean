@@ -30,10 +30,18 @@ set_option linter.hashCommand false
 /-- info: #snf_cert: X_ok_dense : 10×7, free rank 0, torsion [2] -/
 #guard_msgs in
 #snf_cert "SNFCert/Cert/testdata/s3.txt" dense as X_ok_dense
-/-- info: #snf_cert: X_ok_blk : 10×7, free rank 0, torsion [2] -/
+/--
+info: #snf_cert: SNFCert/Cert/testdata/s3_two_blocks.txt: validated only the selected block `S_3b n=2; copy`; NOT validated (never checked): [`S_3 n=2; all 2 [H,Y] blocks`]
+---
+info: #snf_cert: X_ok_blk : 10×7, free rank 0, torsion [2]
+-/
 #guard_msgs in
 #snf_cert "SNFCert/Cert/testdata/s3_two_blocks.txt" block "S_3b" as X_ok_blk
-/-- info: #snf_cert: X_ok_idx : 10×7, free rank 0, torsion [2] -/
+/--
+info: #snf_cert: SNFCert/Cert/testdata/s3_two_blocks.txt: validated only the selected block `S_3 n=2; all 2 [H,Y] blocks`; NOT validated (never checked): [`S_3b n=2; copy`]
+---
+info: #snf_cert: X_ok_idx : 10×7, free rank 0, torsion [2]
+-/
 #guard_msgs in
 #snf_cert "SNFCert/Cert/testdata/s3_two_blocks.txt" block 0 as X_ok_idx
 

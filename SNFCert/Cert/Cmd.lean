@@ -308,7 +308,8 @@ differs.  The kernel repeats the comparison in the proof (`hM`). -/
 def checkTarget (c : Data) (t : Target) : Except String Unit := do
   let some rows := t.entries | return ()
   let m := rows.size
-  let n := (rows.getD 0 #[]).size
+  -- a `0 × n` matrix target has no rows to read `n` from: use the numeral in its type (elaborator side only)
+  let n := if rows.isEmpty then (t.nE.nat?).getD 0 else rows[0]!.size
   if t.isList then
     for h : i in [0:rows.size] do
       if rows[i].size != n then
@@ -365,9 +366,11 @@ syntax (name := snfCertCmd) "#snf_cert " str (&" block " (str <|> num))? (&" den
   -- 1. read and parse (untrusted)
   let text ← timeIt verbose "read file" (readCert path)
   let t0 ← IO.monoMsNow
-  let c ← match parseCert text sel with
-    | .ok c => pure c
+  let (c, unselected) ← match parseCertInfo text sel with
+    | .ok r => pure r
     | .error e => throwError "#snf_cert: {path}: {e}"
+  if !unselected.isEmpty then
+    logInfo m!"#snf_cert: {path}: validated only the selected block `{c.title}`; NOT validated (never checked): {unselected.toList.map (s!"`{·}`")}"
   if verbose then logInfo m!"#snf_cert: parse: {(← IO.monoMsNow) - t0} ms"
   let t1 ← IO.monoMsNow
   -- 2. diagonal and invariants (untrusted; the kernel re-checks them)

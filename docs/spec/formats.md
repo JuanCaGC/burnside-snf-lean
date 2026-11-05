@@ -90,6 +90,7 @@ A y D: m×n; U y Uinv: m×m; V y Vinv: n×n. Aquí n es el número de columnas,
 **no** el parámetro BC del título. Dimensiones no negativas; cero columnas implica
 filas vacías. La implementación Python heredada no admite dimensiones vacías:
 el test lo señala como error explícito, aunque el transporte Julia sí las conserva.
+El lector Lean (`Cert/Parse.lean`) **sí** las admite desde A5 (ver «Política de formato» abajo).
 
 Obligaciones del certificado: U*A*V=D, U*Uinv=I, V*Vinv=I, D diagonal,
 valores diagonales no nulos antes de los ceros, divisibilidad de valores absolutos
@@ -114,6 +115,36 @@ Los seis bloques y el título pasan intactos. Los archivos históricos sin cabec
 son el formato legacy, no `cert v1`. `test_roundtrip.jl` verifica los BigInt y ejecuta
 este adaptador para cada certificado. No afirma haber compilado el `.lean` generado.
 El título nuevo declara el método; los archivos históricos pueden omitir inversas.
+
+## Política de formato del lector Lean (`#snf_cert`, A5)
+
+Estado: **HECHO y fijado con `#guard_msgs`** en `SNFCert/Cert/TestEdge.lean` (datos: `SNFCert/Cert/testdata/edge_*.txt`,
+generados por `scripts/cert_make_edge.py`). Es un lector no confiable (ver `TRUST.md` §3): una decisión de formato nunca
+puede producir un teorema falso, solo un mensaje de error o un teorema sobre otra matriz.
+
+1. **Bloques no seleccionados (formato heredado, varios bloques).** Política única: *semántica de selección*. Solo el
+   bloque seleccionado (`block "prefijo"` o `block k`) se valida (formas, `U·A·V = D`, inversas). Los demás bloques se
+   leen **sintácticamente** (si un bloque no seleccionado está mal formado el archivo entero falla en `parseBlocks`),
+   pero sus matrices **no se comprueban**. Desde A5 el comando emite un mensaje `info` que lista los títulos de los
+   bloques no validados: `validated only the selected block `…`; NOT validated (never checked): […]`. No se añade ningún
+   modo de fallo nuevo. Una política más estricta (validar todos) se descartó: cambiaría qué archivos se aceptan
+   (archivos históricos con un bloque defectuoso dejarían de leerse) y haría pagar el precheck de bloques que el usuario no pidió (coste no medido). `#bc_cert`/`#bc_auto` exigen
+   exactamente un bloque (`parseCert … none`) y `CERT 1` también, así que ahí no hay bloques sin validar.
+2. **Dimensiones cero.** `A (0 x n)` y `A (m x 0)` se **aceptan** (antes: «dimensions must be positive»). Una matriz sin
+   filas presenta ℤⁿ (rango libre n); sin columnas presenta el grupo trivial; `0 x 0` también. Las dimensiones salen de las
+   cabeceras (`Block.dims`), no de la primera fila. Una matriz `m x 0` se escribe con `m` líneas vacías (cuenta como `m`
+   filas de 0 enteros) y `0 x n` sin líneas. Comprobado (MEDIDO): ambos diseños (disperso y `dense`), `strict`, y
+   `target (0 : Matrix (Fin 0) (Fin 2) ℤ)`; no hizo falta tocar `Cert/Lemmas`, el verificador disperso ni
+   `Certificate.sound`. Límite: un `target` dado como `List (List ℤ)` no puede expresar `0 x n` (su forma se lee de la
+   lista); usar `Matrix`. No verificado: el exportador Python `export_snf.py` (sigue sin admitirlas, por L2/L5).
+3. **Enteros.** Se aceptan: signo `-`, `-0`, ceros a la izquierda (`0002`), enteros de 101 dígitos (precisión arbitraria,
+   ambos diseños). Se rechazan: `+2`, el signo menos Unicode U+2212, y el espacio no separable U+00A0 como separador
+   (no es espacio en blanco ASCII; el token `2\u00a00` no es entero). Separadores: espacio o tabulador; finales de línea
+   LF o CRLF; el final de archivo sin salto de línea es válido; las líneas en blanco intermedias son error.
+4. **El título no es una premisa.** Un bloque cuyo título dice `S_999 n=999; …` se acepta y el teorema habla de la matriz
+   que contiene, no de «S_999». El título solo sirve para seleccionar el bloque y para el docstring; el `n=` del título no
+   se compara con nada (el `n` de `CERT 1` es el parámetro BC, no el número de columnas). Quien quiera fijar la matriz
+   debe usar `target` (`TRUST.md` §3c); quien quiera fijar el grupo, `#bc_cert`/`#bc_auto`.
 
 ## query v1
 

@@ -9,7 +9,7 @@ numbers to compare. Labels: **MEASURED** (a command I ran), **PROVED** (Lean bui
 
 ## 0. Summary
 1. **PROVED + MEASURED — `BC.BC2_A5 : Nonempty (BCModel 2 a5E ≃+ (Fin 3 → ZMod 2))`** builds (`lake build SNFCert.BC.BC2A5`, axioms `propext, Classical.choice, Quot.sound`):
-   `BC_2(A₅) ≅ (ℤ/2)³` **from the definition** (`BCModel` = relations (C),(V),(B2) of the paper, for Mathlib's `alternatingGroup (Fin 5)`), via a sparse SNF
+   `BC_2(A₅) ≅ (ℤ/2)³` **from the executable model** (`BCModel` = relations (C),(V),(B2) of the paper as read by the student; it inherits the open gaps of `TRUST.md` §4 items 1–4; wording corrected in A5, was «from the definition»; for Mathlib's `alternatingGroup (Fin 5)`), via a sparse SNF
    certificate of the model's own 2939×209 matrix (not Julia's reduced 45×26 one). This agrees with `certs/a5_n2.txt` (which says `(ℤ/2)³`).
 2. **MEASURED** — the whole A₅ staged evaluation (26 modules in the first version, `StageF/A5`) costs **791 CPU-s in total, of which ≈ 580 CPU-s are above the 8 s/module import floor**
    (708 s wall, sequential, on the loaded machine). R1's extrapolation for the old functions was **1–1.5 h** of *kernel* time (CONJECTURE, power-law fit);

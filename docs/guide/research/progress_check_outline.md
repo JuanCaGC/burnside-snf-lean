@@ -3,6 +3,7 @@
 Principio: **solo se afirma lo que está probado en Lean (y compilado por ti), o computado con el comando a la mano, y se dice cuál de las dos es.**
 Cada viñeta lleva el id de `results_table.md` (`RT-A1`, `RT-B3`, …) o de `open_questions.md` (`OQ-A1`, …) para que puedas abrir la fuente si te preguntan.
 Todo lo "PROVED-Lean" depende de que corras tú `lake build` antes (ver §0): yo no pude en esta sesión.
+**Actualización D2 (5 nov 2026, `master` `9d5124f`):** diapositivas y demo reordenadas para incluir L6, A2, F4, R9/A5, R7, B1, B2, B3 y la auditoría GPT. No se corrió Lean ni LaTeX al editar; los nombres de Lean se comprobaron con `grep` (V16 de `results_table.md`).
 
 Qué lleva IA (regla del curso y de `CLAUDE.md`): **todas** las pruebas en Lean, los exportadores, los modelos y estos guiones los escribió IA a partir de tus enunciados;
 tú respondes por los *enunciados* y debes poder explicar cada paso. Dilo tú primero, no esperes a que te lo pregunten.
@@ -21,27 +22,32 @@ tú respondes por los *enunciados* y debes poder explicar cada paso. Dilo tú pr
 
 ---
 
-## 1. Charla de 10 minutos (9 diapositivas + 1 de reserva)
+## 1. Charla de 10 minutos (9 diapositivas + 1 opcional + 1 de reserva)
 
-Suma de los tiempos de la tabla ≈ 9.5 min; las diapositivas 8–9 son "recortables" si vas justo; preguntas fuera del reloj.
+Suma de los tiempos de la tabla ≈ 9:45 con la opcional (9:15 sin ella); las diapositivas 8–9 (y la opcional) son "recortables" si vas justo; preguntas fuera del reloj.
+Cambios respecto a la versión del 5 nov: el verificador y los comandos van juntos (4); la antigua 5 se acorta; A₅, F4 y C9 entran en 6; la teoría abstracta (R7/B1/B3/B2) es la 7 nueva; las auditorías se juntan en la 8; lo modular baja a opcional.
 
 | # | min | contenido | qué estado de las afirmaciones | si preguntan |
 |---|---|---|---|---|
-| 1 | 0:45 | **Problema.** Grupo de Burnside combinatorial `BC_n(G)` [PDF §4]: generadores = símbolos `(H,Y,β)`, relaciones (C),(V),(B2). Ejemplo en la pizarra: `G=S₃`, `n=2`: 11 símbolos → matriz de relaciones 26×11 en Lean (10×7 en la ruta del Teorema 5.2) → `BC₂(S₃)=ℤ/2` | definiciones = [PDF]; los 11 símbolos = oráculo de Julia y Lean (RT-C4, V7) | `docs/paper_notes/08_ejemplo_paso_a_paso.md` (ejemplo completo a mano) |
-| 2 | 0:45 | **Idea**: un grupo abeliano finitamente presentado es el cokernel de una matriz entera; la forma normal de Smith lo lee. **"Julia busca, Lean certifica"**: el SNF lo calcula software no confiable; Lean solo comprueba `U·A·V=D` y que `U`,`V` son unimodulares | arquitectura = `CLAUDE.md`, `NOTES.md` | ¿por qué no calcular SNF en Lean? → verificar es mucho más barato que calcular; Mathlib solo tiene SNF existencial (`docs/related_work.md` §2) |
-| 3 | 1:30 | **Teoremas 1 y 2 en Lean**: `U A V = D` con `U,V` unimodulares ⇒ `ℤⁿ/rowspan A ≃ Π ℤ/\|dⱼ\|` ⇒ `ℤ^{libre} × Π ℤ/dᵢ`. Esquema en 5 pasos (`NOTES.md` "Proof sketches"): (a) P unimodular no cambia el rowspan, (b) `rowSpan(B·Q)` = imagen, (c) `x↦xV` automorfismo, (d) rowspan de diagonal = producto de `(dⱼ)`, (e) `quotientPi` + `Int.quotientSpanEquivZMod`. **Detalle importante**: unimodular se certifica con `U·Uinv=1`, no con `det` | RT-A1, RT-A2: PROVED-Lean. C5 auditó que el enunciado dice lo que dice (RT-A1) | ¿por qué inversas por un lado? `det U · det Uinv = 1`. ¿rectangular y de rango deficiente? `diagEntry` rellena con 0 ⇒ generador libre; `NegativeTests` lo prueba (RT-A5) |
-| 4 | 1:00 | **El verificador**: `Certificate.check` y `Certificate.sound`; versión **dispersa** (`T=U·A`, listas de pares) | RT-A3, RT-A4: PROVED-Lean. Tiempos de C1: S₄ 0.4 s, S₆ (591×259) 11.6 s vs denso ≈34 s / inviable (RT-A7, MEASURED en el contenedor, **re-mídelos tú**). Pruebas negativas: un dato corrompido ⇒ `check = false` (RT-A5) | ¿por qué `decide +kernel` y no `native_decide`? → regla 1 de `CLAUDE.md`: `native_decide` añade un axioma |
-| 5 | 1:15 | **Resultados con certificados reales** (tabla RT-B1 a RT-B8: S₃, S₄, C₂×S₃, A₅, D₅, D₇, S₅, S₆ → los grupos) y comparación con el paper: coinciden en S₃…S₆, A₅ (RT-D2 a RT-D5, V3–V4). **Qué NO dice**: son teoremas sobre *la matriz*; que esa matriz sea `BC_n(G)` es la capa 2 | PROVED-Lean (enunciados sobre `toMat … A`); valores del paper [PDF], re-calculados por mí con `bc52.py` (V3–V5) y con un chequeo propio de los certificados (V9) | el incidente S₆-en-vez-de-C₂×S₃ (`NOTES.md`): Julia lo detectó por aserción; Lean no podía |
-| 6 | 1:45 | **Cerrar el hueco: `BC_n(G)` dentro de Lean.** `BCModel n E` definido por `symbols`, `relC`, `relV`, `relB2` (con Θ₂) sobre un grupo de Mathlib; **teoremas `BC2_S3`, `BC2_C2S3`, `BC2_S4` desde la definición** (RT-C1 a RT-C3). Cómo: cómputo por etapas en el kernel + certificado disperso. C9: la limpieza de filas no cambia el retículo, relaciones declarativas, condición lateral de (B2) para todo grupo (RT-C6 a RT-C8) | PROVED-Lean. Lo que sigue siendo *código a leer*: la lista de símbolos (subgrupos, `Y`, caracteres) y la correspondencia spec = paper (RT-C9) | ¿cómo sabes que tu definición es la del paper? → leída contra [PDF §4] línea por línea (V1; R4 §6.3), incluido el signo `+Θ₂`; test diferencial contra el oráculo de Julia (V7) y tres implementaciones (Julia, Python, Lean) que coinciden |
-| 7 | 1:00 | **Evidencia independiente** (no es prueba): auditorías C5 y C8 (sin bug de soundness; sin desacuerdo entre implementaciones; debilidad conocida: Θ₂ casi invisible en los cokernels de la tabla), 185 tests de `bc52.py` (V2), 63/63 acuerdos Teorema 5.2 ⇔ definición directa (RT-C14) | COMPUTED | hallazgo F1 del informe C8: `OQ-A4` |
-| 8 | 0:45 | **Qué falta (honesto)** — ver §2.1: Teorema 5.2 solo parcialmente formalizado (Möbius/Weisner y casos S₃, S₄, C₂×S₃: RT-C10 a RT-C12); A₅/S₅/S₆ solo para la matriz de Julia; completitud de la enumeración de subgrupos; (4.3) | – | `open_questions.md` §A |
-| 9 | 0:45 (opcional) | **Matemática alrededor**: la fórmula de `BC₂(D_p)` del paper está confirmada para 5≤p≤113 pero **no probada**; la Conjetura 4.2 *tal como está impresa* falla para `C₃`, `S₃` con los propios valores del paper [PDF p.8] (V10); `B_n((ℤ/2)^r)=0` para `n>r` probado a mano (RT-E2). **Dirección modular**: certificados de que `B_2(𝔽₂²), B_3(𝔽₂³), B_4(𝔽₂⁴)` son Steinberg mod 2 y `B_3(𝔽₃²), B_4(𝔽₃³) ≅ St⊗det` mod 3 (RT-G5, RT-G6, V8) | RT-F1, RT-F7, RT-E2: COMPUTED / PROVED-papel; RT-G*: COMPUTED (certificados Python; el criterio de Norton sí es teorema en Lean, RT-G4) | no afirmar nada sobre `p≥5` más allá de "falla Q1" (RT-G9) |
-| (R) | – | Diapositiva de reserva: `hex` (C3): existe una biblioteca SNF no publicada con el mismo diseño; compila con nuestra toolchain y acepta nuestros certificados; la usamos solo como contraste | MEASURED (RT-H5) | `docs/related_work.md` |
+| 1 | 0:45 | **Problema.** Grupo de Burnside combinatorial `BC_n(G)` [PDF §4]: generadores = símbolos `(H,Y,β)`, relaciones (C),(V),(B2). Ejemplo en la pizarra: `G=S₃`, `n=2`: 11 símbolos → matriz de relaciones **26×11 en Lean** (24×11 en `bc_direct` de Julia, 10×7 en la ruta del Teorema 5.2: tres matrices distintas, el mismo grupo) → `BC₂(S₃)=ℤ/2` | definiciones = [PDF]; los 11 símbolos = oráculo de Julia y Lean (RT-C4, V7) | `docs/paper_notes/08_ejemplo_paso_a_paso.md`; defensa P6 |
+| 2 | 0:30 | **Idea y arquitectura.** Un grupo abeliano finitamente presentado es el cokernel de una matriz entera; la forma normal de Smith lo lee. **"Julia busca, Lean certifica"**: el SNF lo calcula software no confiable; Lean solo comprueba `U·A·V=D` y `U·Uinv=1`, `V·Vinv=1` | arquitectura = `CLAUDE.md`, `TRUST.md` | ¿por qué no calcular SNF en Lean? → verificar es mucho más barato; Mathlib solo tiene SNF existencial (`docs/related_work.md` §2) |
+| 3 | 1:15 | **Teoremas 1 y 2 en Lean**: `U A V = D` con `U,V` unimodulares ⇒ `ℤⁿ/rowspan A ≃ Π ℤ/\|dⱼ\|` ⇒ `ℤ^{libre} × Π ℤ/dᵢ`. Esquema en 5 pasos (`NOTES.md` "Proof sketches"): (a) P unimodular no cambia el rowspan, (b) `rowSpan(B·Q)` = imagen, (c) `x↦xV` automorfismo, (d) rowspan de diagonal = producto de `(dⱼ)`, (e) `quotientPi` + `Int.quotientSpanEquivZMod`. **Detalle importante**: unimodular se certifica con `U·Uinv=1`, no con `det` | RT-A1, RT-A2: PROVED-Lean. C5 auditó que el enunciado dice lo que dice | ¿por qué inversas por un lado? `det U · det Uinv = 1`. ¿rectangular y de rango deficiente? `diagEntry` rellena con 0 ⇒ generador libre; `NegativeTests` lo prueba (RT-A5) |
+| 4 | 1:15 | **El verificador y los comandos.** `Certificate.check`/`sound`; versión **dispersa** (`T=U·A`): S₆ 591×259 en 11.6 s. Comando `#snf_cert "f" as T`; **L6**: `#snf_cert "f" target M as T` hace que el teorema hable de **tu** matriz `M` (el kernel prueba `A_archivo = M`; un certificado válido de *otra* matriz se rechaza), y `strict` añade la cadena de divisibilidad (`SmithDiag`) | RT-A3, RT-A4, **RT-A10, RT-A11**: PROVED-Lean (enunciados) + tests `#guard_msgs`. Tiempos de C1 (RT-A7) y de L6 (S₄ con `target` ≈1.5 s kernel + ≈3 s elaborador) MEASURED en máquinas cargadas, **re-mídelos tú** | ¿por qué `decide +kernel` y no `native_decide`? → regla 1 de `CLAUDE.md`. ¿y si el productor miente? → la auditoría GPT encontró justo este hueco (la matriz la decidía el archivo) y L6 lo cierra; defensa P4–P5 |
+| 5 | 0:45 | **Certificados reales** (tabla RT-B1 a RT-B8: S₃…S₆) y comparación con el paper (RT-D2 a RT-D5). **Qué NO dice**: son teoremas sobre *la matriz*; que esa matriz sea `BC_n(G)` es la capa 2. Una frase del incidente S₆-en-vez-de-C₂×S₃ (Julia lo detectó por aserción; Lean no podía) | PROVED-Lean (enunciados sobre `toMat … A`); valores del paper [PDF], recalculados con `bc52.py` (V3–V5) y `verify_certs.py` (V9) | `NOTES.md` (el incidente) |
+| 6 | 1:45 | **Cerrar el hueco: `BC_n(G)` dentro de Lean.** `BCModel n E` definido por `symbols`, `relC`, `relV`, `relB2` (con Θ₂) sobre un grupo de Mathlib; **`BC2_S3`, `BC2_C2S3`, `BC2_S4` y ahora `BC2_A5` desde la definición** (RT-C1 a RT-C3, **RT-C16**; A₅ con la matriz propia 2939×209, no la 45×26 de Julia). Cómo: cómputo por etapas en el kernel + certificado disperso; R9 lo acelera con definiciones nuevas *probadas iguales* (el conjunto de filas, no la lista: `rows_mem`). C9: limpiar filas, forma declarativa y condición lateral de (B2) son teoremas (RT-C6 a RT-C8). **Comandos**: `#bc_cert`/`#bc_auto` (F4): el grupo viene de un archivo, el kernel *recalcula* `relationRows`, Julia/Python solo dan `U,V,D`; A2: caché validada | PROVED-Lean (RT-C1–C3, RT-C16: según informes, build parcial en R9; RT-C17 F4). Lo que sigue siendo *código a leer*: lista de símbolos y spec = paper (RT-C9). A₅: 791 CPU-s en 26 módulos (R9, MEASURED en máquina cargada) | ¿cómo sabes que tu definición es la del paper? → leída contra [PDF §4] (V1; auditoría GPT también), Θ₂ incluido; tests diferenciales (oráculo, Python independiente). ¿escala? → límite genérico de `#bc_cert` orden ≈12–16 (RT-C17); A₅ por etapas |
+| 7 | 1:30 | **Teoría abstracta, S₃ de punta a punta.** R7: Teorema 5.2 (primera mitad) para la definición *abstracta* (subgrupos de Mathlib, caracteres a `Circle`): `Ψ∘Φ=id`, `Lema B`, `theorem52`. B1: "β genera `H^∨`" ⇔ núcleo común trivial (Pontryagin). B3: los caracteres del modelo (`ℤ/D`) son *todos* los caracteres del grupo (`toCircle_surjective`). B2: `bridge_S3 : FreeSym S₃ 2 ⧸ relBC ≃+ BCModel 2 s3E` ⇒ `BC2_S3_abstract` = ℤ/2 | RT-I1 a RT-I4: PROVED-Lean según informes (cada uno compiló su archivo; yo comprobé que los nombres existen). **No** hay puente general (B6) ni B4 | Alcance de B2: solo S₃, `n=2`, enumeración `s3E`; Θ₂=0 por minimalidad, falso en general. Defensa P9 |
+| 8 | 0:45 | **Evidencia independiente y auditorías** (no es prueba): C5, C8 (Python independiente, 19 configuraciones; hallazgo F1: Θ₂ casi invisible), C10, y la **auditoría GPT/Codex** (otra IA): ningún camino a un enunciado falso en los verificadores; hallazgos: matriz decidida por el archivo (→L6), caché envenenada (→A2), `n=0` (`BC₀=ℤ` en el paper, `BCModel 0 E` trivial), `IsGroupTab` no es "un grupo con nombre". 185 tests de `bc52.py` (V2), 63/63 acuerdos Teorema 5.2 ⇔ definición directa (RT-C14) | COMPUTED / AUDIT (RT-H1, RT-H2, **RT-H7**); la auditoría GPT usa sus propias etiquetas y no la re-verificamos | `OQ-A4`; informe `GPT_audit_library.md` |
+| 9 | 0:45 | **Qué falta (honesto)** — ver §2.1: completitud de la enumeración de subgrupos (B4: **en curso, no está en `master`**) y de `chars` como lista; independencia del orden (B5); puente general (B6); L11/L12 (Lema 5.1, bloques de Julia); `n=0`; que la tabla del grupo sea el grupo con nombre; D₅, D₇, S₅, S₆ solo para la matriz de Julia | – | `open_questions.md` §A; `TRUST.md` §4 |
+| 10 | 0:30 (opcional) | **Matemática alrededor y dirección modular.** Fórmula de `BC₂(D_p)` confirmada 5≤p≤113 pero **no probada**; Conjetura 4.2 *tal como está impresa* falla para `C₃`, `S₃` con los valores del propio paper (V10). **Modular**: Norton en Lean sobre matrices (R8: `norton_mat`, instancias `(2,2,2)` y `(3,2,2)` en el kernel, RT-G11) y certificados Python de que `B_n` es Steinberg mod 2/3 (RT-G5, RT-G6) | RT-F1, RT-F7: COMPUTED; RT-G11: PROVED-Lean (instancias pequeñas) + COMPUTED; RT-G5–G6: COMPUTED | no afirmar nada sobre `p≥5` más allá de "falla Q1" (RT-G9) |
+| (R) | – | Reserva: `hex` (C3): biblioteca SNF no publicada con el mismo diseño; compila con nuestra toolchain y acepta nuestros certificados; solo contraste | MEASURED (RT-H5) | `docs/related_work.md` |
 
 ### 1.1 Lo que NO debes decir (y por qué)
 
-* "Lean verifica `BC_n(G)` para S₅/S₆/A₅." **No**: A5…S6 son solo teoremas sobre la matriz del Teorema 5.2 (RT-B4 a RT-B8). Desde la definición solo S₃, S₄, C₂×S₃ (RT-C1 a RT-C3).
-* "Teorema 5.2 está formalizado." **No**: se formalizó Möbius/Weisner, y se prueba la isomorfía *como grupos abstractos* para tres grupos (RT-C10 a RT-C12); L3–L12 (≈1500–2000 líneas, estimación de R4) faltan.
+* "Lean verifica `BC_n(G)` para S₅/S₆." **No**: D₅, D₇, S₅, S₆ son solo teoremas sobre la matriz del Teorema 5.2 (RT-B5 a RT-B8). Desde la definición: S₃, S₄, C₂×S₃ y **A₅** (RT-C1 a RT-C3, RT-C16). Y "desde la definición" significa `BCModel` (el modelo ejecutable), que hereda los huecos de completitud/orden (RT-C9, RT-I5).
+* "Teorema 5.2 está formalizado." **Matiz**: la *primera mitad* (`BC ≃ BC′`) está en Lean para la **definición abstracta** (`theorem52`, RT-I1). Falta el Lema 5.1 (`B_n(H)`, L11), la matriz de bloques de Julia (L12) y el puente general abstracto → modelo (B6). Solo para S₃, `n=2` hay puente completo (B2). Decir "Teorema 5.2 ⇒ las matrices de Julia presentan `BC_n(G)`" **no** está probado.
+* "Los caracteres/subgrupos del modelo son completos." Caracteres de un subgrupo dado: **sí** (B3). Que *todo subgrupo* esté en `T.subgroups`: **no** (B4 no está en `master`; si se fusiona antes del 25 nov, cambia esta línea y RT-I5).
+* "`#snf_cert` prueba un teorema sobre tu matriz." Solo **con `target`** (L6). Sin `target` es la matriz del archivo.
+* "`BC_0`": fuera de alcance (`n≥1`); el modelo da el grupo trivial donde el paper tiene `ℤ`.
 * "La fórmula de `D_p` está probada / se refuta la Conjetura 4.2." **No**: la primera está reducida a S1–S5 (`OQ-B1`); la segunda: la lectura literal entera es falsa con valores que el propio paper imprime; la versión corregida es una conjetura nuestra (`OQ-B4`).
 * "Los axiomas son estándar" **sin haber corrido tú `#print axioms`**.
 * Cualquier tiempo de otra máquina como si fuera tuyo. C1/C7/R1 midieron en un contenedor de 4 núcleos, ≈3× más lento que tu Mac (C1 §2).
@@ -62,20 +68,22 @@ Suma de los tiempos de la tabla ≈ 9.5 min; las diapositivas 8–9 son "recorta
 | ¿Escala? | Disperso: S₆ en 12 s. Desde la definición: S₄ ≈ minutos con etapas; A₅ ≈ 1–1.5 h *estimado* (CONJETURA de R1); S₅ ≈ un día *estimado* | RT-A7, RT-A8, RT-H6 |
 | ¿Por qué BC₂(S₃)=ℤ/2 y no ℤ? | Ver el cálculo a mano en `docs/paper_notes/08_ejemplo_paso_a_paso.md`; la matriz 26×11 de Lean tiene cokernel ℤ/2 (informe C2; V7 lo recalcula en Python) | RT-C1 |
 | ¿Cuál es la contribución tuya? | Enunciados y revisión (`OQ-A1`), decisiones D1–D5, selección de los grupos y el análisis de confianza; Julia (`JuanCaGC/combinatorial-burnside-groups`) y las notas `docs/paper_notes/` son tuyos (con IA, etiquetado) | – |
+| ¿Qué demostró la auditoría GPT? | Ningún camino a un enunciado falso en los verificadores; hallazgos de significado (la matriz la decide el archivo → L6; cadena de Smith → `strict`; caché envenenada → A2; `n=0`). Es otra IA con sus propias etiquetas; no la re-verificamos | `GPT_audit_library.md`; RT-H7 |
+| ¿Qué es lo que cierra el puente S₃? | `bridge_S3`: los dos retículos de relaciones (abstracto y modelo) coinciden, 11 símbolos ↔ 11 columnas; solo S₃, `n=2` | RT-I4; B2 |
 | ¿Y la teoría de representaciones? | Exploración con certificados Python (+ Norton en Lean); resultados COMPUTED; pregunta abierta Q1 | `open_questions.md` §C |
 
 ---
 
 ## 2. Write-up final de 3 páginas (9 dic)
 
-Los borradores existentes: `paper/writeup.tex` (C6: 10 págs., en inglés; **cortar, no añadir**) y `docs/reports/*`. El texto debe ser tuyo; abajo, la estructura y qué entra.
+Los borradores existentes: `paper/writeup.tex` (C6, actualizado por D2 a `master` `9d5124f`: ≈600 líneas de LaTeX, 24 `\todo`, **sin compilar** por falta de TeX; en inglés; **cortar, no añadir**: hoy supera las 10 páginas) y `docs/reports/*`. Para 3 páginas la prioridad es: §1 problema, §2 teoremas, §3 trust (capas 1–2–3 en una tabla) y la lista corta de lo no probado. El texto debe ser tuyo; abajo, la estructura y qué entra.
 
 | § | páginas | contenido | de dónde | qué NO poner |
 |---|---|---|---|---|
 | Título + resumen | 0.15 | 3 frases: qué se verificó (cokernel + definición), con qué (Lean/Mathlib, certificados), qué queda abierto | – | "primera verificación formal de…" (no verificado) |
 | 1 Problema | 0.4 | `BC_n(G)` [PDF §4] con (C),(V),(B2); ejemplo `BC₂(S₃)=ℤ/2`; por qué SNF; "Julia busca, Lean certifica" (diagrama de 4 cajas) | glosario §1–§2; `NOTES.md` | la geometría birracional más allá de una frase |
 | 2 Teorema y verificador | 0.7 | Enunciados de Teoremas 1–2 y `Certificate.sound`; esquema en 5 pasos; por qué inversas por un lado; verificador disperso y una tabla de 3–4 tiempos (indicar máquina) | RT-A1 a RT-A4, RT-A7 | detalles de rendimiento (R1) |
-| 3 Certificados y cierre del hueco | 0.9 | Tabla de RT-B1 a RT-B8 (una línea cada uno); `BCModel`, lista de definiciones `REVIEW:`; teoremas `BC2_S3/S4/C2S3`; pruebas diferenciales (oráculo, Python independiente); el incidente S₆ como motivación | RT-B, RT-C1 a RT-C8 | los 17 `\todo`, la tabla de etapas |
+| 3 Certificados y cierre del hueco | 0.9 | Tabla de RT-B1 a RT-B8 (una línea cada uno); `BCModel`, lista de definiciones `REVIEW:`; teoremas `BC2_S3/S4/C2S3/A5`; comandos con `target` (una línea); puente S₃ (B2, una frase); pruebas diferenciales (oráculo, Python independiente); el incidente S₆ como motivación | RT-B, RT-C1 a RT-C8 | los 17 `\todo`, la tabla de etapas |
 | 4 Confianza y límites | 0.5 | Dos capas (cokernel/certificado ✔; definición = paper: leída, no demostrable); lista corta de lo no probado (ver §2.1); papel de la IA | `docs/reports/C5`, `C7` "NOT proved", `C8` §8 | listas de 11 ítems: comprimir a 5 |
 | 5 Contexto y trabajo futuro | 0.25 | `hex`, Isabelle, CoqEAL en 3 líneas; futuro: Teorema 5.2 en Lean (L3–L12), dirección modular | `related_work.md`; R4 §7; R6 | resultados de R3/R5 salvo 1 frase |
 | Referencias | 0.1 | paper (arXiv:2112.12801), Mathlib, `hex`, Divasón–Thiemann (verificar la cita) | – | referencias "de memoria" sin comprobar (C6 las marca con `\todo`) |
@@ -84,9 +92,9 @@ Control: ≈ 3 páginas; si sobra espacio, la prioridad para añadir es la prueb
 
 ### 2.1 Declaración de límites (borrador en inglés, para el §4 del write-up; edítala)
 
-> *What is proved.* For each certificate in Table X, Lean checks `U A V = D`, `U Uinv = 1`, `V Vinv = 1` and `D` diagonal, and from this derives `Coker(A) ≅ ℤ^f × ⨁ ℤ/dᵢ` (Theorems 1–2, `Certificate.sound`). For `G ∈ {S₃, S₄, C₂×S₃}` and `n = 2`, `BC₂(G)` is the group `BCModel 2 E` defined in Lean from relations (C), (V), (B2), and its isomorphism type is proved in the kernel.
+> *What is proved.* For each certificate in Table X, Lean checks `U A V = D`, `U Uinv = 1`, `V Vinv = 1` and `D` diagonal, and from this derives `Coker(A) ≅ ℤ^f × ⨁ ℤ/dᵢ` (Theorems 1–2, `Certificate.sound`). For `G ∈ {S₃, S₄, C₂×S₃, A₅}` and `n = 2`, `BC₂(G)` is the group `BCModel 2 E` defined in Lean from relations (C), (V), (B2), and its isomorphism type is proved in the kernel.
 >
-> *What is not proved.* (i) That `BCModel` is the group of the paper: the definition was read against §4 of arXiv:2112.12801 and tested against two independent implementations, but this is a human check. (ii) That the enumeration of subgroups and characters in the model is complete, and that the model does not depend on the order of the element list; both are validated against GAP-derived data and by an independent Python implementation, but not proved. (iii) That the matrices for A₅, D₅, D₇, S₅, S₆ present `BC₂(G)`: this requires Theorem 5.2 of the paper, which is only partly formalised (Möbius inversion, Weisner's lemma, and the cases S₃, S₄, C₂×S₃). (iv) Relation (4.3) of the paper (vanishing under partial sums) is not imposed in the model; it was observed not to change the relation lattice in the 25 cases tested.
+> *What is not proved.* (i) That `BCModel` is the group of the paper: the definition was read against §4 of arXiv:2112.12801 and tested against two independent implementations, but this is a human check. (ii) That the enumeration of subgroups and characters in the model is complete, and that the model does not depend on the order of the element list; both are validated against GAP-derived data and by an independent Python implementation, but not proved. (iii) That the matrices for A₅, D₅, D₇, S₅, S₆ present `BC₂(G)`: this requires Theorem 5.2 of the paper, which is only partly formalised (Möbius inversion, Weisner's lemma, and the cases S₃, S₄, C₂×S₃). (iv) For arbitrary `G`, that the abstract definition (Mathlib subgroups, `Circle`-valued characters, for which Theorem 5.2 is proved in Lean) equals `BCModel`: this is proved for `S₃`, `n = 2` only, and the completeness of the subgroup enumeration is open. (v) Degree `n = 0`: the model gives the trivial group while the paper has `BC₀(G) = ℤ`; all results are for `n ≥ 1`. (vi) Relation (4.3) of the paper (vanishing under partial sums) is not imposed in the model; it was observed not to change the relation lattice in the 25 cases tested.
 >
 > *Assistance.* The Lean proofs, exporters, scripts and first drafts of this document were produced by an AI assistant (Claude) from statements written and reviewed by the author; each statement is listed in Appendix X with the date it was reviewed.
 
@@ -97,12 +105,17 @@ Control: ≈ 3 páginas; si sobra espacio, la prioridad para añadir es la prueb
 ## 3. Demostraciones en vivo (opcionales; todas deterministas, ninguna necesita red)
 
 Elige una y cronométrala en tu máquina antes. Tiempos entre paréntesis = los que midieron otras sesiones o yo en este contenedor (V*); **no los cites como tuyos**.
+**D2 no pudo correr ninguno de los comandos de Lean** (la tarea prohibía correr Lean); las líneas con `lake` están copiadas de los archivos de prueba que ya viven en el repositorio (`SNFCert/Cert/TestTarget.lean`, `SNFCert/Lib/TestBCCmd.lean`, `docs/guide/library/tutorial_U2.md`) y de los informes; compruébalas el 18 nov.
 
 ```bash
 # (a) el teorema y la auditoría de axiomas (Lean; requiere `lake exe cache get` y `lake build` previos)
 lake env lean SNFCert/Axioms.lean                      # lista #print axioms de todos los teoremas
 # (b) BC_2(S_3) = Z/2 desde la definición (Lean, ≈ 20 s en el contenedor de C2)
 lake env lean SNFCert/BC/BC2S3.lean
+# (b') el puente S3 abstracto -> modelo (B2): imprime los axiomas de bridge_S3 al final (informe B2: ≈14 s CPU en máquina cargada)
+lake env lean SNFCert/Roadmap/BridgeS3.lean
+# (b'') BC_2(A5) desde la definición (R9: `lake build SNFCert.BC.BC2A5` ≈ 45 s con las etapas ya construidas; las etapas cuestan ≈ 800 CPU-s, no las reconstruyas en vivo)
+lake build SNFCert.BC.BC2A5
 # (c) valores del paper en Python (sin Lean; < 1 s cada uno, V3–V5)
 python3 -B scripts/bc52.py S6 2 3                      # (Z/2)^31 x (Z/4)^3 x Z/8 ; (Z/2)^5 x Z/4
 # (d) un certificado re-chequeado con enteros de Python y SNF propio (sin Lean; < 1 s, V9)
@@ -111,4 +124,28 @@ python3 -B -I docs/guide/research/verify_certs.py certs/s6_n2.txt
 python3 -B -I scripts/test_bc52.py --all
 ```
 
-Si solo puedes mostrar una cosa en Lean: (b) más `#print axioms SNFCert.BC.BC2_S3` (la última línea de `BC2S3.lean` ya lo imprime).
+**Los dos comandos nuevos, en vivo** (son las pruebas del repositorio; los mensajes `info:` salen pegados en los `#guard_msgs` de esos archivos, así que sabes qué esperar):
+
+```bash
+# (f) #snf_cert con `target` (L6): el teorema habla de TU matriz. Archivo de prueba: SNFCert/Cert/TestTarget.lean (≈ 6 s según L6)
+lake env lean SNFCert/Cert/TestTarget.lean
+# la línea clave del archivo (positiva) y su gemela negativa (certificado válido de otra matriz, rechazado con la primera entrada distinta):
+#   #snf_cert "SNFCert/Cert/testdata/s3.txt" target (SparseMat.toMat 10 7 Data.Sparse.S3.A) as S3_t
+#   -> info: #snf_cert: S3_t : 10×7, free rank 0, torsion [2] (matrix checked against the target)
+# (g) #bc_cert y #bc_auto (F4): el grupo viene de un archivo, el kernel recalcula la matriz del modelo. Archivo de prueba: SNFCert/Lib/TestBCCmd.lean (≈ 11 s en `lake build` según F4)
+lake env lean SNFCert/Lib/TestBCCmd.lean
+#   #bc_cert group "tests/golden/S3.group" n 2 cert "tests/golden/S3.cert" as S3_cert
+#   -> info: #bc_cert: S3_cert : BC_2(S3) ≃+ ℤ^0 × Π ℤ/dᵢ with d = [2]; A is 26×11 (certificate `tests/golden/S3.cert`, …)
+#   #bc_auto group "tests/golden/S3.group" n 2 check as S3_auto      # `check`: no arranca ningún proceso, usa la caché de tests/golden/cache
+# (h) un archivo propio de 6 líneas para mostrar en pantalla (créalo fuera de SNFCert/, p. ej. demo.lean; NO lo corrí):
+#     import SNFCert.Cert.Cmd
+#     import SNFCert.Data.Sparse.S3
+#     open SNFCert SNFCert.Sparse
+#     #snf_cert "SNFCert/Cert/testdata/s3.txt" target (SparseMat.toMat 10 7 Data.Sparse.S3.A) as S3_t
+#     #check S3_t        -- el enunciado: Nonempty (Coker (SparseMat.toMat 10 7 …) ≃+ …)
+#     #print axioms S3_t -- propext, Classical.choice, Quot.sound
+lake env lean demo.lean
+```
+
+Si solo puedes mostrar una cosa en Lean: (b) más `#print axioms SNFCert.BC.BC2_S3` (la última línea de `BC2S3.lean` ya lo imprime); si quieres mostrar L6: (f) con el caso negativo (cambia una entrada del `target` y enseña el mensaje).
+Orden recomendado de la demo de 5 minutos de `next_steps.md` (D3): (f) → (g) → (b'').
