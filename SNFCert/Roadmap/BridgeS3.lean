@@ -348,4 +348,112 @@ theorem φ_surj : Function.Surjective φ := sym_eq_phi
 /-- **The dictionary.**  Columns of the model `≃` abstract symbols of `S₃` at `n = 2`. -/
 noncomputable def φeq : Fin 11 ≃ ASym := Equiv.ofBijective φ ⟨φ_inj, φ_surj⟩
 
+
+/-! ## Free side: `FreeSym ≃ ℤ¹¹` and the combinatorial relation vectors -/
+
+noncomputable def ψ : ASym → Fin 11 := φeq.symm
+
+theorem φ_ψ (s : ASym) : φ (ψ s) = s := φeq.apply_symm_apply s
+theorem ψ_φ (j : Fin 11) : ψ (φ j) = j := φeq.symm_apply_apply j
+
+theorem β_eq (s : ASym) : s.β = (mm (ψ s)).map ch := by
+  conv_lhs => rw [← φ_ψ s]
+  rfl
+
+/-- **REVIEW:** `SC₂(S₃) = ℤ^{ASym}` identified with `ℤ¹¹` (column `j` ↔ the symbol `φ j`). -/
+noncomputable def fe : FreeSym S3 2 ≃ₗ[ℤ] (Fin 11 → ℤ) :=
+  (Finsupp.domLCongr φeq.symm).trans (Finsupp.linearEquivFunOnFinite ℤ ℤ (Fin 11))
+
+theorem fe_single (s : ASym) (a : ℤ) : fe (Finsupp.single s a) = Pi.single (ψ s) a := by
+  simp [fe, ψ]
+
+/-- Basis vector `e_j` of `ℤ¹¹`. -/
+def e (j : Fin 11) : Fin 11 → ℤ := Pi.single j 1
+
+/-- Column of a multiset of characters (inverse of `mm`, default `0`). -/
+def ix (m : Multiset (Fin 5)) : Fin 11 := ((List.finRange 11).find? fun j => decide (mm j = m)).getD 0
+
+theorem ix_mm : ∀ j, ix (mm j) = j := by decide +kernel
+
+theorem ψ_eq_ix (s : ASym) : ψ s = ix (mm (ψ s)) := (ix_mm _).symm
+
+/-! ### Computable character arithmetic -/
+
+abbrev csubOK (c1 c2 c3 : Fin 5) : Prop := ∀ x : S3, (val c1 x + 5 * val c2 x) % 6 = val c3 x % 6
+
+/-- `c1 - c2` among the model's characters (default `0` if it is not one). -/
+def csub (c1 c2 : Fin 5) : Fin 5 := ((List.finRange 5).find? fun c3 => decide (csubOK c1 c2 c3)).getD 0
+
+theorem csub_spec : ∀ c1 c2 c3 : Fin 5, csubOK c1 c2 c3 → csub c1 c2 = c3 := by decide +kernel
+
+/-- Action of `g ∈ S₃` on the model's characters, `b^g (x) = b (g⁻¹ x g)`. -/
+def cact (g : S3) (c : Fin 5) : Fin 5 :=
+  ((List.finRange 5).find? fun c' => decide (∀ x : S3, val c (g⁻¹ * x * g) % 6 = val c' x % 6)).getD 0
+
+theorem cact_spec : ∀ (g : S3) (c : Fin 5) (x : S3), val c (g⁻¹ * x * g) % 6 = val (cact g c) x % 6 := by
+  decide +kernel
+
+theorem cF_ch (g : S3) (c : Fin 5) : cF g (ch c) = ch (cact g c) := by
+  funext x
+  rw [cF_apply, ch_apply, ch_apply, ζ_pow_eq_iff]
+  exact cact_spec g c x
+
+theorem ch_mul_eq_one {c c' : Fin 5} : ch c * ch c' = 1 ↔ ∀ x : S3, (val c x + val c' x) % 6 = 0 := by
+  rw [ch, ch, lift_mul, ← lift_zero, lift_eq_iff]
+
+theorem ch_sub {c1 c2 c3 : Fin 5} : ch c3 = ch c1 * (ch c2)⁻¹ ↔ csubOK c1 c2 c3 := by
+  rw [ch, ch, ch, lift_inv, lift_mul, lift_eq_iff]
+  exact ⟨fun h x => (h x).symm, fun h x => (h x).symm⟩
+
+theorem val_one : ∀ c : Fin 5, val c 1 = 0 := by decide +kernel
+
+theorem same_H_one : ∀ c1 c2 : Fin 5, c1 ≠ c2 → cH c1 = cH c2 → ∀ x : S3, idx x ∈ Hidx (cH c1) →
+    val c1 x % 6 = val c2 x % 6 → x = 1 := by decide +kernel
+
+theorem cSub_Hk : ∀ (g : S3) (c : Fin 5) (x : S3),
+    (idx (g⁻¹ * x * g) ∈ Hidx (cH c)) ↔ idx x ∈ Hidx (cH (cact g c)) := by decide +kernel
+
+/-! ### Multiset lemmas -/
+
+theorem map_eq_pair {α β : Type*} (f : α → β) (m : Multiset α) {b b' : β} (h : m.map f = {b, b'}) :
+    ∃ c c', m = {c, c'} ∧ f c = b ∧ f c' = b' := by
+  have hc : Multiset.card m = 2 := by simpa using congrArg Multiset.card h
+  obtain ⟨x, y, rfl⟩ := Multiset.card_eq_two.1 hc
+  have h' : f x ::ₘ {f y} = b ::ₘ {b'} := by simpa using h
+  rcases Multiset.cons_eq_cons.1 h' with ⟨h1, h2⟩ | ⟨h1, cs, h2, h3⟩
+  · exact ⟨x, y, rfl, h1, Multiset.singleton_inj.1 h2⟩
+  · have hcs : cs = 0 := by
+      have := congrArg Multiset.card h2
+      simpa using this
+    subst hcs
+    have e1 : f y = b := Multiset.singleton_inj.1 (by simpa using h2)
+    have e2 : b' = f x := Multiset.singleton_inj.1 (by simpa using h3)
+    exact ⟨y, x, Multiset.pair_comm x y, e1, e2.symm⟩
+
+theorem map_eq_single {α β : Type*} (f : α → β) (m : Multiset α) {b : β} (h : m.map f = {b}) :
+    ∃ c, m = {c} ∧ f c = b := Multiset.map_eq_singleton.1 h
+
+/-- If `β = b₁ ::ₘ b₂ ::ₘ rest` has at most `2` elements then `rest = 0`. -/
+theorem rest_zero (s : ASym) {b b' : S3 → Circle} {rest : Multiset (S3 → Circle)}
+    (hs : s.β = b ::ₘ b' ::ₘ rest) : rest = 0 := by
+  have h := s.card_le
+  rw [hs] at h
+  simp only [Multiset.card_cons] at h
+  exact Multiset.card_eq_zero.1 (by omega)
+
+theorem fwd_two (s : ASym) {b b' : S3 → Circle} {rest : Multiset (S3 → Circle)}
+    (hs : s.β = b ::ₘ b' ::ₘ rest) :
+    ∃ c c', mm (ψ s) = {c, c'} ∧ ch c = b ∧ ch c' = b' := by
+  have hr := rest_zero s hs
+  subst hr
+  have h : (mm (ψ s)).map ch = {b, b'} := by
+    rw [← β_eq, hs]; simp
+  exact map_eq_pair ch _ h
+
+theorem fwd_one (s : ASym) {b : S3 → Circle} (hs : s.β = b ::ₘ 0) :
+    ∃ c, mm (ψ s) = {c} ∧ ch c = b := by
+  have h : (mm (ψ s)).map ch = {b} := by
+    rw [← β_eq, hs]; simp
+  exact map_eq_single ch _ h
+
 end SNFCert.Roadmap.BridgeS3
