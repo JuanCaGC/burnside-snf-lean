@@ -1,0 +1,156 @@
+# Formatos de intercambio v1 — propuesta L2/L5
+
+REVIEW: formatos de transporte no confiables, pendientes de revisión por el estudiante.
+La cabecera solicitada aquí es `CERT 1`, no el boceto `SNFCERT 1` de library.md §6.
+No se añade sintaxis dispersa ni `T` en este spike. No se cambia ningún parser existente.
+UTF-8, fin de línea LF; enteros decimales, separados por un espacio; sin comentarios
+ni líneas vacías salvo una fila de longitud cero expresamente requerida.
+
+## group v1
+
+```
+GROUP 1
+order 2
+table
+0 1
+1 0
+permutations 2
+1 2
+2 1
+generators 1
+1
+label C2
+```
+
+`order k` exige k ≥ 1. Después de `table` siguen exactamente k filas de k
+índices entre 0 y k−1. La entrada (i,j) es i*j; la identidad tiene índice 0.
+La tabla debe ser asociativa, tener identidad e inversos. El lector Julia comprueba
+identidad, asociatividad y que cada fila es una permutación; para un monoide finito
+esto implica que es un grupo. Es una comprobación no confiable, de coste O(k³).
+
+Las secciones opcionales son, en orden canónico:
+
+- `permutations d`, d ≥ 1, seguida de k listas de imágenes de longitud d, con
+  valores **1-based**. La fila i etiqueta al elemento i−1. Deben ser distintas y
+  respetar la tabla. Convención OSCAR/GAP: acción a la derecha, primero a, luego b;
+  `images[a*b][x] = images[b][images[a][x]]`.
+- `generators q`, q ≥ 0, seguida de UNA línea con q índices **0-based** de
+  elementos, en el orden elegido. Deben generar todo el grupo. No son datos
+  matemáticos adicionales: conservan las decisiones computacionales del productor
+  (las relaciones (C) de `bc_direct` usan generadores, por lo que importan al
+  comparar el número exacto de filas). La línea es vacía si q=0.
+- `label NAME`, identificador `[A-Za-z][A-Za-z0-9_]*`, solo para títulos; default `G`.
+
+Sin permutaciones se reconstruye la representación regular derecha:
+`rho(g)[x+1] = table[x,g]+1`, de grado k. Una tabla es, por tanto, suficiente.
+Sin generadores se usan todos los elementos. Esta elección puede cambiar el
+orden de subgrupos, símbolos, filas y matrices unimodulares; no se promete igualdad
+literal con una representación original. Las permutaciones no sustituyen la tabla:
+el lector comprueba la compatibilidad. No se intenta reconocer S3 por su etiqueta.
+
+`export_group.jl SPEC OUT` acepta `S<k>`, `A<k>`, `C<k>`, `D<p>` (orden **2p**),
+`C2xS3` y `gens:2,1,3;2,3,1` (generadores como listas de imágenes de igual grado).
+Citar el argumento con `;` en el shell. La enumeración de elementos se ordena por
+listas de imágenes, con identidad primero. No se lee ningún dato del repositorio;
+se carga únicamente el helper de código `group_io.jl` y OSCAR.
+
+BurnsideC necesita un grupo GAP/OSCAR para calcular subgrupos, centralizadores,
+normalizadores y coordenadas de caracteres. `bc_structure(G)` construye `BCStruct`;
+`bc(st,n)` usa Theorem 5.2. `bc_direct(G,n)` recibe el grupo directamente.
+No hay que incluir tablas de subgrupos o caracteres en el archivo de entrada.
+
+## cert v1
+
+```
+CERT 1
+C2 n=2; bc Theorem 5.2
+A (2 x 1)
+1
+-1
+U (2 x 2)
+1 0
+1 1
+V (1 x 1)
+1
+D (2 x 1)
+1
+0
+Uinv (2 x 2)
+1 0
+-1 1
+Vinv (1 x 1)
+1
+```
+
+Un archivo contiene un único certificado. Después de la cabecera viene un título
+que cumple `\S+ n=\d+;.*`, y exactamente los seis bloques, en el orden mostrado.
+Cada cabecera es literalmente `NAME (r x c)`, igual a `certs/a5_n2.txt`.
+Cada bloque tiene r filas de c enteros de precisión arbitraria. Dimensiones:
+A y D: m×n; U y Uinv: m×m; V y Vinv: n×n. Aquí n es el número de columnas,
+**no** el parámetro BC del título. Dimensiones no negativas; cero columnas implica
+filas vacías. La implementación Python heredada no admite dimensiones vacías:
+el test lo señala como error explícito, aunque el transporte Julia sí las conserva.
+
+Obligaciones del certificado: U*A*V=D, U*Uinv=I, V*Vinv=I, D diagonal,
+valores diagonales no nulos antes de los ceros, divisibilidad de valores absolutos
+sucesivos. El signo de la diagonal no se normaliza para conservar la salida histórica.
+Nada de esto demuestra que A sea la matriz de relaciones de BC_n(G).
+
+`certify.jl GROUPFILE N OUT` usa **bc / Theorem 5.2** por defecto. `--direct`
+como cuarto argumento usa una copia de `bc_direct` que expone las filas, con
+(C),(V),(B2) y Θ₂; además llama al original para comparar dimensiones y grupo.
+La copia está en `direct_presentation.jl`: solo cambia nombre y retorno final.
+El directorio de la implementación se obtiene de `SNFCERT_BC_DIR`, default
+`$HOME/Groups/bc`. No se escribe allí. Cambiar esta variable no cambia automáticamente
+el proyecto Julia: seleccionar también `--project=...`.
+
+### Compatibilidad exacta y límite heredado
+
+`python3 scripts/export_snf.py IN.cert OUT.lean` **rechaza `CERT 1`**. No es posible
+conservar esa cabecera y pasar directamente el parser sin modificarlo, acción
+prohibida para esta tarea. `scripts/julia/export_cert_v1.py` retira exactamente la
+primera línea en un archivo temporal y ejecuta el exporter original sin modificar.
+Los seis bloques y el título pasan intactos. Los archivos históricos sin cabecera
+son el formato legacy, no `cert v1`. `test_roundtrip.jl` verifica los BigInt y ejecuta
+este adaptador para cada certificado. No afirma haber compilado el `.lean` generado.
+El título nuevo declara el método; los archivos históricos pueden omitir inversas.
+
+## query v1
+
+```
+QUERY 1
+group experiments/L5/S3.group
+n 2
+out experiments/L5/S3.cert
+```
+
+Exactamente cuatro líneas: cabecera, `group ` y ruta no vacía, `n ` y entero ≥ 1,
+`out ` y ruta no vacía. El resto de cada línea de ruta se toma literalmente,
+incluidos espacios: sin escapes, expansión de `~`, variables ni interpretación de
+shell. Las rutas relativas se resuelven respecto al **directorio de trabajo del
+invocador**, como la CLI `certify.jl GROUPFILE N OUT`. Salida esperada: un archivo
+`cert v1` de Theorem 5.2. No lleva un resultado esperado ni autoriza construir un
+teorema a partir de stdout. Esta tarea especifica el formato; no implementa un
+lector de consultas. Para `bc_direct` se utiliza la opción explícita de la CLI;
+no se sobrecarga silenciosamente query v1.
+
+## Caché del spike Lean
+
+`#run_oracle "cmd" "arg" ...` ejecuta sin shell. La clave codifica con `reprStr`
+la terna (comando, argumentos, versión), y usa `hash` de Lean (64 bits). La versión
+es `SNFCERT_ORACLE_VERSION` si existe, o stdout de `cmd --version`. El archivo
+`.lake/snfcert-cache/<hash>.txt` contiene stdout; `.key` guarda la terna para
+rechazar colisiones. Se vuelve a consultar la versión incluso en un hit.
+
+No es una caché hermética de certificados: no incluye automáticamente contenido de
+archivos, PATH, cwd, proyecto Julia o dependencias. Para cambios de scripts/datos,
+el invocador debe cambiar la versión explícita o los argumentos. Tampoco es una
+implementación concurrente/atómica. Un hit NO repite efectos secundarios ni recrea
+archivos de salida borrados. No confiar en esta caché para pruebas: el consumidor
+futuro debe releer y verificar el certificado. No hay modo offline/check todavía.
+
+En macOS se midió una colisión entre LLVM de Lean y Julia debida a
+`DYLD_LIBRARY_PATH` de Lake. El spike elimina `DYLD_LIBRARY_PATH` y
+`LD_LIBRARY_PATH` únicamente del hijo Julia. PATH, HOME y JULIA_PROJECT se
+heredan; `--project` se pasa explícitamente. Véase el informe L2/L5 para el error
+y la prueba corregida.

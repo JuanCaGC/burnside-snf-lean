@@ -1,0 +1,9 @@
+2026/11/04 22:36:40.0344: [13816912]:  WARNING:       mongoc: Falling back to malloc for counters.
+C3 n=2 symbols=5 relations=4 group=Z seconds=2.079
+C3 n=3 symbols=9 relations=18 group=0 seconds=0.002
+C4 n=2 symbols=11 relations=10 group=Z seconds=0.082
+S3 n=2 symbols=11 relations=24 group=Z/2 seconds=0.02
+S3 n=3 symbols=18 relations=59 group=0 seconds=0.01
+D5 n=2 symbols=24 relations=52 group=(Z/2)^2 seconds=0.013
+S4 n=2 symbols=107 relations=270 group=(Z/2)^3 seconds=0.047
+C2xS3 n=2 symbols=68 relations=150 group=(Z/2)^5 × Z/4 seconds=0.068

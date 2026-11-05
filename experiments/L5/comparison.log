@@ -1,0 +1,8 @@
+S3 {'A': True, 'U': True, 'V': True, 'D': True}
+S3 A shape (10, 7)
+S3 D diagonal [1, 1, 1, 1, 1, 1, 2]
+S4 {'A': True, 'U': True, 'V': True, 'D': True}
+S4 A shape (54, 32)
+S4 D diagonal [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2]
+S3 legacy A/U/V/D bytes equal: True
+S4 legacy A/U/V/D bytes equal: True

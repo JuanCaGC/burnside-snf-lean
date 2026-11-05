@@ -1,0 +1,51 @@
+2026/11/04 22:35:02.0995: [13809596]:  WARNING:       mongoc: Falling back to malloc for counters.
+ERROR: LoadError: InterruptException:
+Stacktrace:
+  [1] include(mapexpr::Function, mod::Module, _path::String)
+    @ Base ./Base.jl:307
+  [2] include(mapexpr::Function, mod::Module, _path::String)
+    @ Base ./Base.jl:307
+  [3] include(mapexpr::Function, mod::Module, _path::String)
+    @ Base ./Base.jl:307
+  [4] include(mod::Module, _path::String)
+    @ Base ./Base.jl:306
+  [5] __require_prelocked(pkg::Base.PkgId, env::String)
+    @ Base ./loading.jl:2719
+  [6] _require_prelocked(uuidkey::Base.PkgId, env::String)
+    @ Base ./loading.jl:2493
+  [7] macro expansion
+    @ ./loading.jl:2421 [inlined]
+  [8] macro expansion
+    @ ./lock.jl:376 [inlined]
+  [9] __require(into::Module, mod::Symbol)
+    @ Base ./loading.jl:2386
+ [10] require(into::Module, mod::Symbol)
+    @ Base ./loading.jl:2362
+ [11] include(mapexpr::Function, mod::Module, _path::String)
+    @ Base ./Base.jl:307
+ [12] include(mod::Module, _path::String)
+    @ Base ./Base.jl:306
+ [13] __require_prelocked(pkg::Base.PkgId, env::String)
+    @ Base ./loading.jl:2719
+ [14] _require_prelocked(uuidkey::Base.PkgId, env::String)
+    @ Base ./loading.jl:2493
+ [15] macro expansion
+    @ ./loading.jl:2421 [inlined]
+ [16] macro expansion
+    @ ./lock.jl:376 [inlined]
+ [17] __require(into::Module, mod::Symbol)
+    @ Base ./loading.jl:2386
+ [18] require(into::Module, mod::Symbol)
+    @ Base ./loading.jl:2362
+ [19] eval(m::Module, e::Any)
+    @ Core ./boot.jl:489
+ [20] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:283
+ [21] _start()
+    @ Base ./client.jl:550
+in expression starting at /Users/juancagc/.julia/packages/Hecke/sbdcK/src/NumField/NfAbs/MPolyAbsFact.jl:1
+in expression starting at /Users/juancagc/.julia/packages/Hecke/sbdcK/src/NumField/NfAbs.jl:23
+in expression starting at /Users/juancagc/.julia/packages/Hecke/sbdcK/src/NumField.jl:8
+in expression starting at /Users/juancagc/.julia/packages/Hecke/sbdcK/src/Hecke.jl:1
+in expression starting at /Users/juancagc/.julia/packages/Oscar/clzsb/src/imports.jl:21
+in expression starting at /Users/juancagc/.julia/packages/Oscar/clzsb/src/Oscar.jl:1

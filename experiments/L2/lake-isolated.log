@@ -1,0 +1,9 @@
+ℹ [2/3] Built OracleSpike (7.7s)
+info: OracleSpike.lean:47:0: oracle cache MISS .lake/snfcert-cache/565877527402627322.txt
+L2 isolated lake stdout
+info: OracleSpike.lean:48:0: oracle cache HIT .lake/snfcert-cache/565877527402627322.txt
+L2 isolated lake stdout
+info: OracleSpike.lean:51:0: inherited PATH=some "/Users/juancagc/.elan/bin:/Users/juancagc/.elan/bin:/Users/juancagc/.elan/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/opt/homebrew/bin:/opt/homebrew/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/codex-path:/Users/juancagc/.codex/tmp/arg0/codex-arg0NfeF09:/Users/juancagc/.juliaup/bin:/Users/juancagc/.elan/bin:/opt/homebrew/sbin"
+info: OracleSpike.lean:51:0: inherited JULIA_PROJECT=none
+info: OracleSpike.lean:51:0: inherited HOME=some "/Users/juancagc"
+Build completed successfully (3 jobs).
