@@ -223,3 +223,7 @@ AI-written (statements in `Lemmas.lean` and the command's `REVIEW:` docstring ne
 ## Task L3/L4 (library spikes S3 + S4)
 Branch `claude/adoring-goodall-3xpeqz`; report `docs/reports/L3L4_generic_bc.md`; code in `SNFCert/Lib/` (`GroupTab`, `BCGeneric`, `Examples`, `GroupTabTests`, `Data/BCModelC3`; not imported by the root).
 Cayley-table input with decidable `IsGroupTab` (practical to |G| = 48; 120 runs out of memory) and a generic `bc_of_check`; `BC₂(S₃)` and `BC₂(C₃)` re-derived with no per-group proof file. No existing statement changed.
+
+
+## F4 — `#bc_cert` / `#bc_auto` (branch `claude/f4-bc-cert-auto-c901f0`)
+Glue of L1, L3/L4, L2/L5 into the user-facing commands; report `docs/reports/F4_bc_cert_auto.md`, tutorial `docs/guide/library/tutorial_U2.md`. AI-assisted; statements marked `REVIEW:` in `SNFCert/Lib/BCCert.lean`.

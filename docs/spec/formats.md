@@ -154,3 +154,17 @@ En macOS se midió una colisión entre LLVM de Lean y Julia debida a
 `LD_LIBRARY_PATH` únicamente del hijo Julia. PATH, HOME y JULIA_PROJECT se
 heredan; `--project` se pasa explícitamente. Véase el informe L2/L5 para el error
 y la prueba corregida.
+
+## Lectores Lean y entrada del oráculo (F4)
+
+**HECHO (F4).** Lean lee ahora los dos formatos: `SNFCert/Cert/GroupFile.lean` (`GROUP 1`, sintaxis y consistencia de
+`permutations`/`generators`; `diagnose` comprueba los axiomas con mensajes legibles; el kernel decide `IsGroupTab`) y
+`SNFCert/Cert/Parse.lean` (`CERT 1`: se salta la línea de versión; cualquier otra `CERT k` es error; con `CERT 1` se
+exigen exactamente un certificado y los seis bloques `A U V D Uinv Vinv` en ese orden; los archivos sin versión siguen
+leyéndose como formato heredado). Lean usa **solo la tabla**: `permutations`/`generators` no entran en el enunciado
+porque la relación (C) del modelo Lean recorre todos los elementos.
+
+**Entrada del productor SNF (`#bc_auto`).** Archivo de texto: línea de título `NAME n=N; …`, bloque `A (m x k)` y `m` filas.
+Es lo que leen `scripts/julia/snf_oracle.jl IN OUT` (salida `CERT 1`) y `scripts/snf_py.py IN OUT --from-cert` (salida heredada).
+La matriz es la del **modelo Lean** (`GTab.relationRows`), no la de `bc_direct` ni la del Teorema 5.2.
+Caché: `<cacheDir>/<label>_n<n>_<hash>.in` (la matriz de entrada, comparada byte a byte en cada acierto) y `.cert`.

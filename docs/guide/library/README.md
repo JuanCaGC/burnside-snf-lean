@@ -65,3 +65,7 @@ added to the root package.
 * **D-L4 license / public repository** (README has a `TODO(student): license`; no `LICENSE` file was added).
 * Final repository URL and release tag for the `require` snippet in the README.
 * Whether Roadmap's imports of Examples (§2) should be removed by moving the cross-check theorems.
+
+## 6. Using the library: `#bc_cert` / `#bc_auto`
+
+Tutorial (Spanish): [tutorial_U2.md](tutorial_U2.md) — from a group table to a kernel-checked `BC_n(G) ≃ ℤ^f × Π ℤ/dᵢ`; the new modules live in `SNFCertCore` (`Cert/GroupFile`) and `SNFCertBC` (`Lib/BCCert`, `Lib/BCAuto`); tests `Lib/TestBCCmd` are in `SNFCertAudit`.

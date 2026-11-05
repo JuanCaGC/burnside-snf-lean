@@ -90,12 +90,22 @@ def parseRow (ln : String) : Option (Array Int) :=
 
 /-! ## Blocks -/
 
-/-- Parse a whole file into blocks (no cross-matrix validation yet; see `Block.toData`). -/
+/-- `some line` if the line is a version line `CERT …` (first token exactly `CERT`); legacy titles are `<token> n=<k>; …`. -/
+def versionLine (ln : String) : Option String :=
+  if (ln.splitOn " ").head? == some "CERT" then some ln.trimAscii.toString else none
+
+/-- Parse a whole file into blocks (no cross-matrix validation yet; see `Block.toData`).
+A first line `CERT 1` is skipped (the version line of `docs/spec/formats.md`); any other `CERT …` line is an error. -/
 def parseBlocks (s : String) : Except String (Array Block) := do
   let lines := splitLines s
   if lines.isEmpty then throw "empty certificate file"
   let mut blocks : Array Block := #[]
   let mut i := 0
+  -- `CERT 1` version line (docs/spec/formats.md); files without it are the legacy format
+  match versionLine lines[0]! with
+  | some "CERT 1" => i := 1
+  | some other => throw s!"line 1: unsupported certificate version `{other}` (this reader knows `CERT 1` and the legacy header-less format)"
+  | none => pure ()
   while i < lines.size do
     let ln := lines[i]!
     match parseHeader ln with
@@ -204,6 +214,11 @@ def Block.toData (b : Block) : Except String Data := do
 def parseCert (s : String) (sel : Option (Nat ⊕ String) := none) : Except String Data := do
   let bs ← parseBlocks s
   if bs.isEmpty then throw "no blocks found"
+  -- `CERT 1` is stricter than the legacy format: one certificate, the six matrices in the order A U V D Uinv Vinv
+  if (versionLine (splitLines s)[0]!).isSome then
+    if bs.size != 1 then throw s!"`CERT 1` files contain exactly one certificate; this one has {bs.size} blocks"
+    if (bs[0]!.mats.map (·.1)).toList != matNames then
+      throw s!"`CERT 1`: the matrices must be exactly {matNames} in this order; found {(bs[0]!.mats.map (·.1)).toList}"
   let titles := String.intercalate "; " (bs.toList.map (·.title))
   match sel with
   | none =>
