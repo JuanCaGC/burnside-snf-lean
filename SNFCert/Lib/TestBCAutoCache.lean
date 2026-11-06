@@ -12,6 +12,8 @@ Fake producers: `tests/golden/fake_oracle/` (`fake.py`; modes `zero`, `badD`, `s
 * (b) a valid entry whose `.in` file no longer matches (so the command asks the producer again) is **not overwritten** by a bad run;
   afterwards a good producer repairs the entry and `check` mode hits it;
 * (c) time-out: a producer that sleeps (and one that ignores SIGTERM) is killed, its grandchild too; error message; no leftovers;
+* (c') A6 (audit 2, finding 1): a producer whose parent exits at once while a grandchild keeps the pipes open: the deadline covers the pipes;
+* (e) A6 (audit 2, finding 4): the published bytes are the verified ones, even if a descendant of the producer rewrites its output file later;
 * (d) normal path with the real `scripts/snf_py.py`: MISS publishes exactly `.in` + `.cert`, no temporary file; second use is a HIT.
 -/
 
@@ -56,7 +58,7 @@ set_option snfCert.cacheDir ".lake/snfcert-a2-test/a" in
 set_option snfCert.oracle "python" in
 set_option snfCert.scriptsDir "tests/golden/fake_oracle/zero" in
 /-- error: #bc_auto: the certificate's A is not the relation matrix of BC_2(G) for this group: entry (0,0) is -1 in the model's matrix and 0 in the certificate's A
-(#bc_auto: the certificate returned by the python producer was not accepted, so it was not stored: the cache was not modified.) -/
+(#bc_auto: the certificate came from cache MISS, produced by python → .lake/snfcert-a2-test/a/C3_n2_909617d5f303d53e.cert; it was not accepted, so it was not stored: the cache was not modified.) -/
 #guard_msgs in
 #bc_auto group "tests/golden/C3.group" n 2 as A2_zero
 #eval a2Expect ".lake/snfcert-a2-test/a" []
@@ -65,7 +67,7 @@ set_option snfCert.cacheDir ".lake/snfcert-a2-test/a" in
 set_option snfCert.oracle "python" in
 set_option snfCert.scriptsDir "tests/golden/fake_oracle/badD" in
 /-- error: #bc_auto: the certificate is not valid: U·A·V ≠ D (first difference at entry (0,0): left side has -1, right side has 0)
-(#bc_auto: the certificate returned by the python producer was not accepted, so it was not stored: the cache was not modified.) -/
+(#bc_auto: the certificate came from cache MISS, produced by python → .lake/snfcert-a2-test/a/C3_n2_909617d5f303d53e.cert; it was not accepted, so it was not stored: the cache was not modified.) -/
 #guard_msgs in
 #bc_auto group "tests/golden/C3.group" n 2 as A2_badD
 #eval a2Expect ".lake/snfcert-a2-test/a" []
@@ -76,7 +78,7 @@ set_option snfCert.cacheDir ".lake/snfcert-a2-test/a" in
 set_option snfCert.oracle "python" in
 set_option snfCert.scriptsDir "tests/golden/fake_oracle/zero" in
 /-- error: #bc_auto: the kernel rejected the check `the certificate's A is the relation matrix of the model BCModel n (enum table) (entry by entry)` (kernel: (kernel) application type mismatch)
-(#bc_auto: the certificate returned by the python producer was not accepted, so it was not stored: the cache was not modified.) -/
+(#bc_auto: the certificate came from cache MISS, produced by python → .lake/snfcert-a2-test/a/C3_n2_909617d5f303d53e.cert; it was not accepted, so it was not stored: the cache was not modified.) -/
 #guard_msgs in
 #bc_auto group "tests/golden/C3.group" n 2 as A2_zero_kernel
 #eval a2Expect ".lake/snfcert-a2-test/a" []
@@ -94,7 +96,7 @@ set_option snfCert.cacheDir ".lake/snfcert-a2-test/b" in
 set_option snfCert.oracle "python" in
 set_option snfCert.scriptsDir "tests/golden/fake_oracle/zero" in
 /-- error: #bc_auto: the certificate's A is not the relation matrix of BC_2(G) for this group: entry (0,0) is 1 in the model's matrix and 0 in the certificate's A
-(#bc_auto: the certificate returned by the python producer was not accepted, so it was not stored: the cache was not modified.) -/
+(#bc_auto: the certificate came from cache MISS, produced by python → .lake/snfcert-a2-test/b/S3_n2_e5031fc4c856d798.cert; it was not accepted, so it was not stored: the cache was not modified.) -/
 #guard_msgs in
 #bc_auto group "tests/golden/S3.group" n 2 as A2_b
 
@@ -144,6 +146,43 @@ set_option snfCert.oracleTimeoutSec 1 in
 #bc_auto group "tests/golden/C3.group" n 2 as A2_deaf
 #eval a2Expect ".lake/snfcert-a2-test/c" []
 #eval a2Dead ".lake/snfcert-a2-test/deaf.pid"
+
+/-! ## (c') the deadline also covers stdout/stderr held open by a descendant (A6, audit 2 finding 1) -/
+
+open SNFCert.Lib in
+#eval show IO Unit from do
+  a2Reset ".lake/snfcert-a2-test/c2"
+  IO.FS.createDirAll ".lake/snfcert-a2-test"
+  IO.FS.writeFile ".lake/snfcert-a2-test/c2/in.txt" "T\nA (1 x 1)\n1\n"
+  let t0 ← IO.monoMsNow
+  -- the parent exits immediately (status 0, no output file); a grandchild `sleep 6` holds the inherited pipes.  Limit: 1 s.
+  let r ← (runProducer "python3" #["tests/golden/fake_oracle/orphan/snf_py.py", ".lake/snfcert-a2-test/c2/in.txt",
+      ".lake/snfcert-a2-test/c2/out.cert"] ".lake/snfcert-a2-test/c2/out.cert" false 1).toBaseIO
+  let dt := (← IO.monoMsNow) - t0
+  match r with
+  | .ok _ => throw <| IO.userError "A2 test (c'): the orphan producer was not reported as a time-out"
+  | .error e =>
+    unless (toString e).endsWith "did not finish within snfCert.oracleTimeoutSec = 1 s and was killed" do
+      throw <| IO.userError s!"A2 test (c'): unexpected error: {e}"
+  unless dt < 3500 do   -- before the fix: ≈ 6000 ms (the whole life of the grandchild)
+    throw <| IO.userError s!"A2 test (c'): the deadline was not enforced on the pipes ({dt} ms with a 1 s limit)"
+#eval a2Dead ".lake/snfcert-a2-test/orphan.pid"      -- the grandchild died with the process group
+
+/-! ## (e) the published bytes are the verified ones (A6, audit 2 finding 4) -/
+
+-- The fake producer writes the valid golden S3 certificate, then starts a detached descendant (own stdio, same process group)
+-- that overwrites the producer's output file with garbage 0.3 s later, i.e. after `#bc_auto` read it but while it is verifying.
+set_option snfCert.cacheDir ".lake/snfcert-a2-test/e" in
+set_option snfCert.oracle "python" in
+set_option snfCert.scriptsDir "tests/golden/fake_oracle/tamper" in
+#guard_msgs (drop info) in
+#bc_auto group "tests/golden/S3.group" n 2 as A6_tamper
+#eval show IO Unit from do
+  IO.sleep 1500        -- let the descendant finish its overwrite (it targets the producer's temporary file, not the cache entry)
+  a2Expect ".lake/snfcert-a2-test/e" ["S3_n2_e5031fc4c856d798.cert", "S3_n2_e5031fc4c856d798.in"]
+  for ext in ["cert", "in"] do
+    unless (← IO.FS.readFile s!".lake/snfcert-a2-test/e/S3_n2_e5031fc4c856d798.{ext}") == (← IO.FS.readFile s!"tests/golden/cache/S3_n2_e5031fc4c856d798.{ext}") do
+      throw <| IO.userError s!"A6 test (e): the published .{ext} is not the verified one"
 
 /-! ## (d) normal path: real producer, MISS then HIT, exactly `.in` + `.cert` in the cache -/
 

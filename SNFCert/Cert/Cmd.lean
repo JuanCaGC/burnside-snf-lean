@@ -248,6 +248,22 @@ structure Target where
   /-- the target's entries as evaluated by the kernel's `whnf`, if that worked (untrusted, for messages only) -/
   entries : Option (Array (Array Int))
 
+/-- The only axioms a `target` term (and the definitions it mentions) may depend on. -/
+def allowedTargetAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+
+/-- Audit 2, finding 3: reject a target whose elaborated term depends (transitively, through the constants it mentions) on any
+further axiom besides `propext`, `Classical.choice`, `Quot.sound`.  This covers the axiom behind a hole in a term (`sorryAx`), user-declared
+axioms (say one of type `True` applied as `(fun _ : True => M) it`), `Lean.ofReduceBool`/`trustCompiler`, … : the theorem proved by `#snf_cert` contains the
+target term, so its axioms would otherwise show up in `#print axioms` of the result although the certificate is fine.  Always on
+(independent of `snfCert.precheck`). -/
+def checkTargetAxioms (e : Expr) : TermElabM Unit := do
+  let mut bad : Array Name := #[]
+  for c in e.getUsedConstants do
+    for ax in ← collectAxioms c do
+      if !allowedTargetAxioms.contains ax && !bad.contains ax then bad := bad.push ax
+  unless bad.isEmpty do
+    throwError "#snf_cert: the target term depends on the axiom(s) {bad.toList.map (s!"`{·}`")}; a target may only use propext, Classical.choice and Quot.sound (a target with a hole or an extra axiom would put it into the theorem)"
+
 /-- Elaborate the target.  A dense `List (List ℤ)` is tried first, then `Matrix (Fin ?m) (Fin ?n) ℤ`.  (Sparse data: write
 `SparseMat.toMat m n rows`, which is a matrix.) -/
 def elabTarget (ts : Syntax) (pre : Bool) : TermElabM Target := do
@@ -261,6 +277,7 @@ def elabTarget (ts : Syntax) (pre : Bool) : TermElabM Target := do
   match ← tryElab listTy with
   | .ok e =>
     if e.hasMVar then throwError "#snf_cert: the target `{e}` still has metavariables; add type ascriptions"
+    checkTargetAxioms e
     let entries ← try
         pure (some (← kRows e))
       catch ex =>
@@ -283,6 +300,7 @@ def elabTarget (ts : Syntax) (pre : Bool) : TermElabM Target := do
       let nE ← instantiateMVars nM
       if e.hasMVar || mE.hasMVar || nE.hasMVar then
         throwError "#snf_cert: the target `{e}` still has metavariables; add type ascriptions, e.g. `(!![1, 2; 3, 4] : Matrix (Fin 2) (Fin 2) ℤ)`"
+      checkTargetAxioms e
       let entries ← try
           let m ← kNat mE
           let n ← kNat nE

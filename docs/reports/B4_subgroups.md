@@ -57,8 +57,7 @@ B6 (general bridge `FreeSym/relBC ≃ BCModel n E`) needs, besides B3 + B4:
 2. `restrictChr`/`csub`/`conjChr` on model character lists ↔ `Set.mulIndicator`/`IsChr` operations on `toCircle` (B3 gives `toCircle` itself, injective and surjective,
    but not its compatibility with restriction and conjugation).
 3. The symbol level: `s.H ∈ T.subgroups` and `s.β` tuples ↔ R7's `Sym` (B3 + B4 supply the two sets; the generation condition `gen` is B1; B2 did this only for S₃ by finite computation).
-4. (B5, independent) order independence of the enumeration: `mem_subgroups_iff` characterises `T.subgroups` as a *set* of sorted lists independent of how `E.els` is ordered,
-   but the lexicographic order of the list (hence the order of columns) does depend on it; B5 is about relabelling.
+4. (B5, independent) order independence of the enumeration — **precision (A6, audit 2, MEASURED):** the set of *lists of indices* is NOT independent of how `E.els` is ordered (for C₃: `[[0], [0,1,2]]` with one enumeration and `[[0,1,2], [2]]` with the reversed one, because indices name different elements). What is independent of the enumeration is the set of *subgroups represented*, after transporting indices along the relabelling: `mem_subgroups_iff` says a list belongs to `T.subgroups` iff it is the sorted index list of a subgroup of `G`. The lexicographic order of the lists (hence the order of columns) also depends on the enumeration; B5 is about relabelling.
 
 ## NOT DONE / caveats
 * `GroupEnum` is assumed (as in the model) to enumerate the whole of `G`; no claim for infinite groups (a `GroupEnum` forces `G` finite).

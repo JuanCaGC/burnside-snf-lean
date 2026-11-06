@@ -12,8 +12,13 @@ python3 closure.py --assert-light
 rm -rf .lake/build
 LOG="${TMPDIR:-/tmp}/downstream_build_$$.log"
 t0=$(date +%s)
-lake build 2>&1 | tee "$LOG" | grep -E "error|Build completed|#snf_cert|#bc_cert|axioms" | cut -c1-220 || true
-rc=${PIPESTATUS[0]}
+# A6 (audit 2): the exit status of `lake build` must not be hidden by a pipeline (`... | grep || true` made PIPESTATUS[0] always 0).
+# So: build into the log first, remember its status, and only then filter the log for display.
+set +e
+lake build > "$LOG" 2>&1
+rc=$?
+set -e
+{ grep -E "error|Build completed|#snf_cert|#bc_cert|axioms" "$LOG" || true; } | cut -c1-220
 echo "downstream lake build: exit $rc, $(( $(date +%s) - t0 ))s (log: $LOG)"
 [ "$rc" -eq 0 ] || exit "$rc"
 if grep -qE "Built Mathlib\.|Compiling Mathlib|Building Mathlib\." "$LOG"; then echo "FAIL: Mathlib was compiled"; exit 1; fi
