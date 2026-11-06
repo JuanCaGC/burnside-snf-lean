@@ -23,7 +23,7 @@ forbidden() {
   # (it contains the deliberate native_decide experiment, and is not imported by SNFCert.lean).
   local hits
   hits=$(grep -rnE --include='*.lean' '(^|[^A-Za-z_.-])(sorry|native_decide)\b|^[[:space:]]*(private[[:space:]]+|protected[[:space:]]+)?(axiom|unsafe)\b' \
-         SNFCert SNFCert.lean ci 2>/dev/null | grep -v '^SNFCert/Spike/' \
+         SNFCert SNFCert.lean ci demo 2>/dev/null | grep -v '^SNFCert/Spike/' \
          | grep -vE ':[0-9]+:[[:space:]]*(--|/-|\*)' || true)
   if [ -n "$hits" ]; then echo "$hits"; return 1; fi
   echo "no sorry / native_decide / axiom / unsafe in non-Spike Lean sources"

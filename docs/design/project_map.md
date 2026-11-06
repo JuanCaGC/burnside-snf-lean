@@ -184,6 +184,7 @@ Capas (la comprueba `scripts/check_layers.py`): `SNFCertCore` < `SNFCertPres` < 
 | `tasks/` (15) | encargos de las tareas C/R iniciales | histórico |
 | `paper/` | `writeup.tex` + `Makefile` | borrador al día con el puente general (PR #40); sin compilar, demasiado largo (ver §2) |
 | `data/` | `bc_table.csv`, `group_invariants.csv`, `modcert/` | tablas de resultados |
+| `demo/` (7) | kit de la demo en vivo del progress check (D3): `README.md` (guion de 5 min, en español), `Demo1…Demo5_*.lean`, `run_all.sh` | se ejecuta con `lake env lean demo/DemoN.lean`; no es parte de Lake; los `.lean` entran en el gate de palabras prohibidas |
 | `ci/` | `github-actions-ci.yml` (plantilla), `AxiomsExtra.lean` | GitHub no ejecuta CI en este repo; el gate real es `scripts/ci.sh` |
 | `docbuild/` | `lakefile.toml` para construir documentación | no probado en esta sesión |
 
