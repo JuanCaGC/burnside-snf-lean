@@ -82,3 +82,7 @@ import SNFCert.Roadmap.RelBridgeOrd
 import SNFCert.Roadmap.RelBridgeAssembly
 import SNFCert.Roadmap.BridgeGeneral
 import SNFCert.Thm52CrossMore
+import SNFCert.DpCerts.Interior
+import SNFCert.DpCerts.Formula
+import SNFCert.DpCerts.Certs
+import SNFCert.DpCerts.CrossCheck
