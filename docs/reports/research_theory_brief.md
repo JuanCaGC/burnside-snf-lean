@@ -1,0 +1,26 @@
+# Encargo de investigación TEÓRICA (sin implementar): ¿qué problema se puede responder, qué resultado ampliar, qué dirección seguir?
+
+## Contexto
+Proyecto: Juan Camilo González C. (NYU Courant, MATH-GA 2650) replica y amplía resultados de Tschinkel–Yang–Zhang, "Combinatorial Burnside groups" (arXiv:2112.12801; también hay una versión posterior/relacionada de Kresch–Tschinkel sobre grupos de Burnside y birracionalidad equivariante). Para un grupo finito G y n ≥ 0 se define el grupo abeliano BC_n(G) (símbolos (H,Y,β), con H ≤ G abeliano, Y en el centralizador, β multiconjunto de n caracteres de H que genera H^∨; relaciones (C) conjugación, (V), (B2) con el término Θ₂), y su versión BC′_n(G); el Teorema 5.2 los identifica y reduce el cálculo a bloques B_n(Ĥ)/(C). Hay dos lados en el trabajo:
+1. **Experimentos en Julia** (repo `~/Groups`, SOLO LECTURA; commit público `JuanCaGC/combinatorial-burnside-groups`, archivo `bc/BurnsideC.jl`, más `bc/REPORT.md`, `bc/CODEX_LOG.md`, `bc/bc_note.tex`, `bc/gl_*.jl` y sus salidas `gl_*_output.txt`, `gl_*_certificates.txt`): cálculo de BC_n(G) para muchos grupos, B_n(ℤ/p), B_n(𝔽_p^r), acción de GL_r(𝔽_p), modulares, etc. Este es el lado de "replicar y ampliar resultados del paper en Julia".
+2. **Verificación en Lean 4 + Mathlib** (este repositorio, `/Users/juancagc/Final CAFM Lean`): certificados de forma normal de Smith comprobados por el kernel; ya está probado en Lean que el modelo ejecutable de BC_n(G) es el grupo abstracto del artículo para todo grupo finito enumerado y todo n, y que BC_n(G) ≃ BC′_n(G) (Teorema 5.2, mitad). Lee `docs/design/project_map.md` y `TRUST.md` para saber qué está y qué no.
+
+## Material que debes leer primero (todo ya existe; no lo repitas, úsalo)
+* El artículo: arXiv 2112.12801 (PDF/abs). Notas en español: `docs/paper_notes/*.md` y `docs/guide/*`.
+* Preguntas y huecos abiertos recopilados: `docs/guide/research/open_questions.md` (sección B = matemática abierta: fórmula BC₂(D_p), B₂(ℤ/p) y curvas modulares, torsión, Conjetura 4.2, B_n(ℤ/p) para n≥4, estructura de anillo (Problema 6.1), GL_r(𝔽_p)-módulo, fórmulas cerradas conjeturales), `docs/reports/R3_explore.md`, `R3_explore_tables.md`, `R5_open_problems.md`, `R6_modular_certificates.md`, `R8_modular_next.md`, `R4_formal_roadmap.md`, `R2_julia_review.md`, `docs/guide/research/results_table.md`, `glossary.md`, y los datos en `data/*.csv`, `certs/`.
+* El código y las salidas de Julia en `~/Groups/bc/` (solo lectura).
+
+## Qué se pide
+Investigación **teórica**: leer, entender, pensar, probar a mano, buscar en la literatura. **No** construyas librerías ni implementes nada nuevo en Lean ni en Julia. Se permiten únicamente cálculos mínimos de comprobación (lápiz, CAS, un script corto en tu carpeta temporal) para poner a prueba una conjetura o un lema, y siempre etiquetados como tales.
+Objetivo: determinar **qué problema concreto se puede responder, qué resultado del artículo o de los experimentos se puede ampliar, o qué dirección de investigación seguir**, con preferencia por algo que sea **nuevo, demostrable o verificable** (por ejemplo: una prueba de una de las conjeturas numéricas para una familia, una fórmula cerrada demostrada, un invariante nuevo, una reducción que convierta un cálculo en un teorema, un contraejemplo a una conjetura, una cota demostrada). La parte "verificable" importa: lo ideal es un enunciado preciso cuya prueba (o certificado) pudiera luego comprobarse con el kernel de Lean o con un cálculo exacto.
+**Tómate todo el tiempo que necesites. No termines hasta haber encontrado algo nuevo, demostrable o verificable** (o hasta haber agotado de verdad las líneas razonables y poder explicar por qué cada una está cerrada, es un callejón sin salida, o es más difícil de lo que parece). Si encuentras un resultado parcial, sigue empujando antes de reportar. Guarda el avance en un documento que vayas actualizando.
+
+## Cómo reportar (en español)
+Un único informe, con esta estructura y etiquetas honestas (PROBADO = prueba completa que escribiste y revisaste; ESBOZO = idea con huecos nombrados; CONJETURA; NUMÉRICO = comprobación finita; LEÍDO = de una fuente, cítala; NO VERIFICADO):
+1. Resumen (≤ 15 líneas): el hallazgo principal o, si no lo hay, el mapa de lo explorado.
+2. Candidatos de problema (4–8), cada uno con: enunciado preciso, por qué es nuevo (qué buscaste para comprobarlo), por qué puede ser accesible, evidencia a favor (datos de los experimentos del repo), qué sería una prueba o un certificado, riesgo y esfuerzo estimado.
+3. El o los candidatos que desarrollaste a fondo, con pruebas completas o esbozos con huecos explícitos, y contraejemplos probados.
+4. Recomendación: qué problema seguir en las ~4 semanas que quedan (el curso termina el 9 dic 2026) y cuál a más largo plazo; qué parte se podría verificar en Lean después.
+5. Lo que NO lograste, callejones sin salida y cosas de las fuentes que contradicen el repo.
+No afirmes que algo es nuevo sin decir qué buscaste y dónde. No copies texto largo de artículos (parafrasea; como mucho una cita corta). No modifiques archivos del repositorio salvo tu propio informe.
+Otro agente (de otro proveedor) recibe el mismo encargo y trabaja por separado: no leas ni esperes su resultado; tu valor está en una línea independiente.
