@@ -11,6 +11,8 @@ statement joins `A5_sparse_group` (the sparse certificate of Julia's 45×26 matr
 (the model `BCModel 2 a5E`, 2939×209 relation matrix computed inside Lean).
 -/
 
+set_option linter.style.longLine false
+
 open SNFCert SNFCert.Sparse SNFCert.BC SNFCert.Lib
 
 namespace SNFCert.Roadmap

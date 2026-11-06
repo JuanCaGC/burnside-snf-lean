@@ -287,3 +287,6 @@ Comment-only edits in `SNFCert/BC/SymbolFacts.lean` and `SNFCert/BC/Group.lean` 
 ## Research (theory, Claude) — BC₂(D_p) formula proved on paper (branch `claude/research-theory-e0ad6f`)
 `docs/reports/research_theory_claude.md` (Spanish; theory only, nothing implemented): proof of the paper's experimental formula `BC₂(D_p)=ℤ^{(p−5)(p−7)/24}⊕(ℤ/2)^{(p−3)/2}⊕ℤ/((p²−1)/12)` (graph/Euler-characteristic argument),
 extended to `B₂(ℤ/N)/(−1)` for all `N ≥ 4` (rank = R3's conjecture B2q); plus Problem 6.1 ring reduction and open candidates. Checks are NUMÉRICO scripts listed in the report's Appendix A; not yet Lean-verified. AI-written (Claude).
+
+## Task B7-cross — cross corollaries for A₅, D₅, D₇ (branch `claude/b7-cross-3a4a09`, report `docs/reports/B7_cross.md`)
+New `SNFCert/Thm52CrossMore.lean` (own lib `SNFCertCrossMore`, data in `data/crossmore/`): `thm52_A5_iso_BCModel`, `thm52_D5_iso_BCModel`, `thm52_D7_iso_BCModel` — Julia's Theorem-5.2 matrix and `BCModel 2 _` present isomorphic groups (abstract iso through a common explicit group; NOT the map Ψ). D₅/D₇ model side via `#bc_cert` with certificates from `snf_py.py` (D₇ kernel 10 s). Axioms standard. AI-written (Claude).
