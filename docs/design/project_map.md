@@ -6,7 +6,7 @@
 ## 0. Una frase
 Lean 4 + Mathlib verifica, con el kernel, certificados de forma normal de Smith (SNF) para los grupos de Burnside combinatorios `BC_n(G)` de Tschinkel–Yang–Zhang (arXiv:2112.12801), y ahora **prueba que el modelo ejecutable `BCModel n E` es el grupo abstracto del artículo** (formalizado en R7) para cualquier grupo finito enumerado y cualquier `n`.
 
-Tamaño (MEDIDO, archivos versionados): 869 archivos, 252 `.lean` con ≈ 86 000 líneas, 319 commits. La mayor parte de las líneas es **dato generado** (literales de matrices y etapas de cómputo), no matemática escrita a mano.
+Tamaño (MEDIDO, archivos versionados): 870 archivos (880 tras las fusiones del 6 nov; el conteo cambia con cada PR), 252 `.lean` con ≈ 86 000 líneas, 319 commits. La mayor parte de las líneas es **dato generado** (literales de matrices y etapas de cómputo), no matemática escrita a mano.
 
 ## 1. Qué está probado (todo con `lake build` sin `sorry`, sin `native_decide`, solo axiomas `propext`, `Classical.choice`, `Quot.sound`; gate de CI)
 | bloque | resultado | dónde |
@@ -31,7 +31,7 @@ Tamaño (MEDIDO, archivos versionados): 869 archivos, 252 `.lean` con ≈ 86 000
 * **Escala:** `#bc_cert` genérico llega a orden ≈ 12 (S₄ no entra por esa ruta); A₅ requiere la ruta especializada R9; S₅ y mayores no se calculan desde la definición en Lean.
 * **Confianza residual:** el kernel de Lean, el analizador de formatos (código no confiable pero sus salidas se vuelven a verificar), el oráculo (Julia/Python, no confiable), y la comparación byte a byte de `.in` en `#bc_auto` (código IO, no del kernel). `colOf` fuera de rango sigue siendo una comprobación por grupo en tiempo de ejecución.
 * **Teoría de representaciones modular:** solo instancias pequeñas; la instancia `(3,2,3)` completa (312×128) fue un resultado negativo por tamaño. Pista C depende de lo que responda el profesor.
-* **Escritos:** `paper/writeup.tex` (D2) se redactó antes de B6a–B6c y A6; **está desactualizado** respecto del puente general y no se ha compilado (no hay TeX en esta máquina).
+* **Escritos:** `paper/writeup.tex` (D2) se actualizó con el puente general y A6 (PR #40, 6 nov); **no se ha compilado** (no hay TeX en esta máquina; solo hay chequeos de sintaxis y de nombres) y es más largo (≈ 650 líneas) que las 3 páginas finales.
 * **Dependencias de Lake de los `.cert`/`.group`:** desde A3 Lake rastrea los datos que leen `#snf_cert`/`#bc_cert`/`#bc_auto` (`input_dir`/`input_file` + `needs` de la biblioteca; ver `docs/reports/A3_lake_deps.md`); la granularidad es la biblioteca. El proyecto externo de prueba (A4) usa `require` por ruta; por URL de git no está probado.
 * **Capas:** 1 violación conocida Roadmap→Examples (`BridgeS3`; A3 movió `Thm52Cross`/`PsiS3` a Examples; `scripts/layers_known.txt`).
 
@@ -182,7 +182,7 @@ Capas (la comprueba `scripts/check_layers.py`): `SNFCertCore` < `SNFCertPres` < 
 | `experiments/` (≈ 210) | `R5/`, `hexprobe/` (comparación con la biblioteca Smith de Lean FRO), `L5/`, `L2/`, `downstream/` (proyecto Lake externo que usa la biblioteca), `R8/`, `R1/`, `R4/` | exploración y evidencia; no es parte de la biblioteca |
 | `docs/` (≈ 182) | `design/` (plan, `decisions.md`, `library.md`, `next_steps.md`), `spec/` (`bc_definition.md`, `formats.md`), `reports/` (40 informes `.md` de tareas y auditorías (más carpetas de datos), incl. dos de GPT/Codex), `guide/` (guías: `lean/`, `pipeline/`, `library/`, `research/`), `paper_notes/` (notas en español sobre el artículo), `patches/julia/` | lectura para ti y para la defensa |
 | `tasks/` (15) | encargos de las tareas C/R iniciales | histórico |
-| `paper/` | `writeup.tex` + `Makefile` | borrador; desactualizado (ver §2) |
+| `paper/` | `writeup.tex` + `Makefile` | borrador al día con el puente general (PR #40); sin compilar, demasiado largo (ver §2) |
 | `data/` | `bc_table.csv`, `group_invariants.csv`, `modcert/` | tablas de resultados |
 | `ci/` | `github-actions-ci.yml` (plantilla), `AxiomsExtra.lean` | GitHub no ejecuta CI en este repo; el gate real es `scripts/ci.sh` |
 | `docbuild/` | `lakefile.toml` para construir documentación | no probado en esta sesión |
@@ -191,4 +191,4 @@ Capas (la comprueba `scripts/check_layers.py`): `SNFCertCore` < `SNFCertPres` < 
 `lake build` completo · palabras prohibidas (`sorry`, `native_decide`, `axiom`, `unsafe`) · auditoría de axiomas · suites de Python · capas · pruebas del productor y la caché de `#bc_auto` · prueba de axiomas en `target` · proyecto downstream · prueba negativa del gate downstream.
 
 ## 7. Qué leer primero
-`README.md` → `TRUST.md` → `docs/guide/research/results_table.md` → `docs/reports/B6c_assembly.md` (cadena completa del puente) → `docs/design/next_steps.md` (plan, parcialmente desactualizado).
+`README.md` → `TRUST.md` → `docs/guide/research/results_table.md` → `docs/reports/B6c_assembly.md` (cadena completa del puente) → `docs/design/next_steps.md` (plan, puesto al día el 6 nov) y `docs/guide/research/review_packet.md` (tu guía de revisión de los `REVIEW:`).
