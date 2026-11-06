@@ -16,3 +16,15 @@ path = "../.."
 [[lean_lib]]
 name = "Downstream"
 roots = ["Downstream.Snf", "Downstream.BC"]
+needs = ["@/downstreamCerts", "@/downstreamData"]   # A3
+
+# A3: the data files read by `#snf_cert` / `#bc_cert` at elaboration time are build inputs.  Without this Lake would
+# keep a stale `.olean` after `Downstream/certs/*.cert` or `Downstream/data/*` changed.  (Paths are relative to THIS
+# package's root, which is also the working directory of `lean` for this package's modules.)
+[[input_dir]]
+name = "downstreamCerts"
+path = "Downstream/certs"
+
+[[input_dir]]
+name = "downstreamData"
+path = "Downstream/data"

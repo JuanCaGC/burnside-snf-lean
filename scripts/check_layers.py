@@ -14,6 +14,7 @@ Allowed dependencies (a layer may import only the layers listed):
     SNFCertExamples  -> Core, Pres, BC, Examples
     SNFCertResearch  -> Core, Pres, BC, Scale, Examples, Research
     SNFCertAudit     -> everything
+    SNFCertCertTests, SNFCertCertTestsLarge, SNFCertBCCmdTests (A3: modules that read data files) -> everything
 
 Known, already-reported violations live in `scripts/layers_known.txt` (one `Importer -> Imported`
 per line).  The check FAILS on any violation that is not listed there, on any `.lean` module that no
@@ -38,6 +39,7 @@ ALLOWED = {
     "SNFCertResearch": {"SNFCertCore", "SNFCertPres", "SNFCertBC", "SNFCertScale",
                         "SNFCertExamples", "SNFCertResearch"},
     "SNFCertAudit": None,  # may import anything
+    "SNFCertCertTests": None, "SNFCertCertTestsLarge": None, "SNFCertBCCmdTests": None,   # A3: test libs, like Audit
 }
 
 
@@ -82,15 +84,29 @@ def main():
     libs = load_layers()
     mods = all_modules()
     layer_of, problems = {}, []
-    for name, globs in libs:
-        for g in globs:
-            hit = [m for m in mods if m != "SNFCert" and glob_matches(g, m)]
-            if not hit:
-                problems.append(f"glob {g!r} of {name} matches no module")
-            for m in hit:
-                if m in layer_of and layer_of[m] != name:
-                    problems.append(f"{m} is claimed by both {layer_of[m]} and {name}")
-                layer_of.setdefault(m, name)
+    # An exact-module glob wins over a directory glob (`A.+`) of another lib (A3: Thm52Cross & co. live in Examples although
+    # `SNFCert.Roadmap.+` of Scale also matches them; Lake allows overlapping libraries).  Two EXACT claims, or two `.+`
+    # claims, of different libs are still an error.
+    exact_claim = {}
+    for exact_pass in (True, False):
+        for name, globs in libs:
+            for g in globs:
+                is_dir = g.endswith(".+") or g.endswith(".*")
+                if is_dir == exact_pass:
+                    continue
+                hit = [m for m in mods if m != "SNFCert" and glob_matches(g, m)]
+                if not hit:
+                    problems.append(f"glob {g!r} of {name} matches no module")
+                for m in hit:
+                    if exact_pass:
+                        if m in layer_of and layer_of[m] != name:
+                            problems.append(f"{m} is claimed by both {layer_of[m]} and {name}")
+                        layer_of.setdefault(m, name)
+                        exact_claim[m] = True
+                    elif m not in exact_claim:
+                        if m in layer_of and layer_of[m] != name:
+                            problems.append(f"{m} is claimed by both {layer_of[m]} and {name}")
+                        layer_of.setdefault(m, name)
     unclaimed = [m for m in mods if m != "SNFCert" and m not in layer_of]
     for m in unclaimed:
         problems.append(f"{m} is not in any layer (add it to a [[lean_lib]] in lakefile.toml)")

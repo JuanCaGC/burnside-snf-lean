@@ -32,8 +32,8 @@ Tamaño (MEDIDO, archivos versionados): 869 archivos, 252 `.lean` con ≈ 86 000
 * **Confianza residual:** el kernel de Lean, el analizador de formatos (código no confiable pero sus salidas se vuelven a verificar), el oráculo (Julia/Python, no confiable), y la comparación byte a byte de `.in` en `#bc_auto` (código IO, no del kernel). `colOf` fuera de rango sigue siendo una comprobación por grupo en tiempo de ejecución.
 * **Teoría de representaciones modular:** solo instancias pequeñas; la instancia `(3,2,3)` completa (312×128) fue un resultado negativo por tamaño. Pista C depende de lo que responda el profesor.
 * **Escritos:** `paper/writeup.tex` (D2) se redactó antes de B6a–B6c y A6; **está desactualizado** respecto del puente general y no se ha compilado (no hay TeX en esta máquina).
-* **Dependencias de Lake de los `.cert`/`.group`:** cambiar solo un certificado no fuerza recompilar (A3 sin hacer). El proyecto externo de prueba (A4) usa `require` por ruta; por URL de git no está probado.
-* **Capas:** 7 violaciones conocidas Roadmap→Examples (`scripts/layers_known.txt`).
+* **Dependencias de Lake de los `.cert`/`.group`:** desde A3 Lake rastrea los datos que leen `#snf_cert`/`#bc_cert`/`#bc_auto` (`input_dir`/`input_file` + `needs` de la biblioteca; ver `docs/reports/A3_lake_deps.md`); la granularidad es la biblioteca. El proyecto externo de prueba (A4) usa `require` por ruta; por URL de git no está probado.
+* **Capas:** 1 violación conocida Roadmap→Examples (`BridgeS3`; A3 movió `Thm52Cross`/`PsiS3` a Examples; `scripts/layers_known.txt`).
 
 ## 3. Cómo está organizado el código (bibliotecas de Lake, `lakefile.toml`)
 Capas (la comprueba `scripts/check_layers.py`): `SNFCertCore` < `SNFCertPres` < `SNFCertBC` < `SNFCertScale`; encima `SNFCertExamples`, `SNFCertResearch`, `SNFCertAudit`. El agregado `SNFCert` (raíz `SNFCert.lean`) construye todo.

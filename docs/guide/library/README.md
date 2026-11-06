@@ -28,9 +28,17 @@ SNFCertCore  <  SNFCertPres  <  SNFCertBC  <  SNFCertScale
                                    |                may import Core/Pres/BC, Audit anything, nothing imports Audit)
 ```
 Rule (checked by `python3 scripts/check_layers.py`): a lib may import only libs at or below it (table in the script's docstring).
-Known violations are listed in `scripts/layers_known.txt` and are **reported, not fixed** (F1 may not edit Lean files):
-`Roadmap/PsiS3` and `Roadmap/Thm52Cross` (Scale) import `BC/BC2*`, `Data/Sparse/S3`, `SparseInstances` (Examples). Fix = move those two
-modules to Examples, or lower the BC2* inputs; either is a Lean-level change for a later phase. `--strict` fails on them too.
+Known violations are listed in `scripts/layers_known.txt` and are **reported, not fixed**. Task A3 moved `Roadmap/Thm52Cross`, `Roadmap/PsiS3`
+(+ `PsiS3Data`, `PresentedIso`) from Scale to Examples by editing `lakefile.toml` globs only (an exact-module glob wins over the
+`Roadmap.+` glob in `check_layers.py`); one violation is left: `Roadmap/BridgeS3` (Scale) imports `BC/BC2S3` (Examples) and is imported by the
+B6 modules (`BridgeGeneral`, `SymBridgeS3`), so it cannot move without splitting the file. `--strict` fails on it too.
+
+**Data files read by the commands (A3).** `#snf_cert`, `#bc_cert`, `#bc_auto` read their files at elaboration time, which Lake cannot see.
+A module that reads data files must live in a `lean_lib` whose `needs` lists the `input_file`/`input_dir` covering them (see the
+`SNFCertCertTests`, `SNFCertCertTestsLarge`, `SNFCertBCCmdTests` libs and `experiments/downstream/lakefile.toml`); these libs must be
+declared **after** the aggregate `SNFCert` lib. Gates: `scripts/check_data_deps.py`, `scripts/test_lake_data_deps.py`; details in
+`docs/reports/A3_lake_deps.md`. For your own project: declare `[[input_dir]]`/`[[input_file]]` for the folder with your `.cert`/`.group` files and add
+them to `needs` of your library (paths are relative to your package root, the working directory of `lean`).
 
 ## 3. Building a part
 

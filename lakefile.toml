@@ -67,6 +67,10 @@ globs = [
   "SNFCert.Data.+", "SNFCert.BC.BC2S3", "SNFCert.BC.BC2C2S3", "SNFCert.BC.BC2S4", "SNFCert.BC.Stage.C2xS3", "SNFCert.BC.Stage.S4", "SNFCert.BC.Stage.S4Parts.+",
   "SNFCert.BC.GroupA5", "SNFCert.BC.BC2A5", "SNFCert.BC.StageF.S4.+", "SNFCert.BC.StageF.C2xS3.+", "SNFCert.BC.StageF.A5.+",   # task R9
   "SNFCert.Lib.Examples", "SNFCert.Lib.Data.+",
+  # A3: sanity/cross-check modules of the Roadmap that import the BC2* theorems / certificate data (they were Roadmap -> Examples
+  # layer violations).  NOT renamed or edited.  Their directory glob `SNFCert.Roadmap.+` of SNFCertScale still matches them:
+  # `scripts/check_layers.py` lets an exact-module glob win over a `.+` glob (so later Roadmap modules need no list here).
+  "SNFCert.Roadmap.Thm52Cross", "SNFCert.Roadmap.PsiS3", "SNFCert.Roadmap.PsiS3Data", "SNFCert.Roadmap.PresentedIso",
 ]
 
 # Research material outside the published surface: modular certificates, phase-0 spikes, tools.
@@ -82,10 +86,67 @@ roots = ["SNFCert.Axioms"]
 globs = [
   "SNFCert.Axioms", "SNFCert.NegativeTests", "SNFCert.NegativeTestsC10",
   "SNFCert.BC.AuditC8", "SNFCert.BC.AuditC8Main",
-  "SNFCert.Cert.TestSmall", "SNFCert.Cert.TestS5", "SNFCert.Cert.TestS6", "SNFCert.Cert.TestNegative", "SNFCert.Cert.TestTarget", "SNFCert.Cert.TestEdge", "SNFCert.Lib.GroupTabTests",
-  "SNFCert.Lib.TestBCCmd", "SNFCert.Lib.TestBCAutoCache",
+  "SNFCert.Lib.GroupTabTests",
 ]
+
+# ---------------------------------------------------------------------------------------------------
+# Data files read at ELABORATION time by `#snf_cert` / `#bc_cert` / `#bc_auto` (task A3, docs/reports/A3_lake_deps.md).
+# Lake does not see `IO.FS.readFile` calls made by a command, so a module that reads a data file would keep a stale
+# `.olean` after the file changes.  Fix: declare the files as `input_file` / `input_dir` targets and list them in the
+# `needs` of the `lean_lib` that contains the module (Lake mixes the traces of `needs` into the trace of EVERY module of
+# that library, so the granularity is "one library" -> libraries that read data are kept small and grouped by data set).
+# RULE (checked by `scripts/check_data_deps.py`, a CI gate): every file named in a data-reading command of a module of
+# library L is covered by an `input_file`/`input_dir` in `needs` of L.  `text = false` on purpose: some test files are
+# deliberately CRLF/NBSP/tab variants and a byte-level change must rebuild.
+[[input_dir]]
+name = "certTestdata"
+path = "SNFCert/Cert/testdata"
+
+[[input_dir]]
+name = "goldenTests"
+path = "tests/golden"
+
+[[input_file]]
+name = "certC2S3"
+path = "certs/c2s3_certificate.txt"
+
+[[input_file]]
+name = "certSnf"
+path = "certs/snf_certificates.txt"
+
+[[input_file]]
+name = "certS5"
+path = "certs/s5_n2.txt"
+
+[[input_file]]
+name = "certS6"
+path = "certs/s6_n2.txt"
 
 # Aggregate: root module `SNFCert.lean` (imports everything that used to be built).
 [[lean_lib]]
 name = "SNFCert"
+
+# ORDER MATTERS (A3): `Package.findModule?` resolves an IMPORTED module to the LAST `lean_lib` that claims it, and the
+# aggregate `SNFCert` above claims every `SNFCert.*` module (its root is a prefix of all of them).  The libraries below
+# therefore have to be declared AFTER the aggregate, otherwise `lake build` would build their modules as members of the
+# aggregate, i.e. WITHOUT the `needs` (checked by `scripts/check_data_deps.py` and `scripts/test_lake_data_deps.sh`).
+# `#snf_cert` tests over small certificates (positive, negative, edge-format, target matrix).
+[[lean_lib]]
+name = "SNFCertCertTests"
+roots = ["SNFCert.Cert.TestSmall"]
+globs = ["SNFCert.Cert.TestSmall", "SNFCert.Cert.TestNegative", "SNFCert.Cert.TestTarget", "SNFCert.Cert.TestEdge", "SNFCert.Cert.TestDataDep"]
+needs = ["@/certTestdata", "@/certC2S3", "@/certSnf"]
+
+# `#snf_cert` on the big S5 / S6 certificates, separate so that a change to the small test data does not recompile them.
+[[lean_lib]]
+name = "SNFCertCertTestsLarge"
+roots = ["SNFCert.Cert.TestS5"]
+globs = ["SNFCert.Cert.TestS5", "SNFCert.Cert.TestS6"]
+needs = ["@/certS5", "@/certS6"]
+
+# `#bc_cert` / `#bc_auto` tests over `tests/golden` (group tables, certificates, cache directories, fake oracles).
+[[lean_lib]]
+name = "SNFCertBCCmdTests"
+roots = ["SNFCert.Lib.TestBCCmd"]
+globs = ["SNFCert.Lib.TestBCCmd", "SNFCert.Lib.TestBCAutoCache", "SNFCert.Lib.TestDataDep"]
+needs = ["@/goldenTests"]

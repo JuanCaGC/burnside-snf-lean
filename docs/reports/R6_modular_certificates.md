@@ -11,7 +11,10 @@ independently re-derived), **PROVED** (Lean build green, or a proof written out 
    `ℤ⁷`, `(ℤ/5)²×ℤ⁴⁶`, `(ℤ/14)³×ℤ¹⁵⁹`, p = 11, 13, **17, 19, 23** (free ranks 855, 1602, 4424, 6759, 14047 and the torsion groups), `(ℤ/2)⁸` (N=28),
    `(ℤ/2)⁶⁴` (N=840), and the whole-group values `BC_2(𝔽_3²)=ℤ¹⁵`, `BC_3(𝔽_3²)=ℤ³`, `BC_3(𝔽_3³)=ℤ¹⁴⁴`, `BC_2(𝔽_5²)=…×ℤ⁷⁰` via formula (6.1) (§2).
 2. **Certificate A** (the action is well defined): `R·P_g = X_g·R` for generators and their inverses; 7 certificates up to `(p,r,n)=(2,4,4)`, `(7,2,2)`; checked by a
-   stand-alone Python checker, and **PROVED sound in Lean** (`actionMap`, `actionEquiv : Coker R ≃ₗ[ℤ] Coker R`).
+   stand-alone Python checker (**MEASURED**). In Lean the *general soundness theorem* is **PROVED** (`actionMap`, `actionEquiv : Coker R ≃ₗ[ℤ] Coker R`, for any integer `X`
+   with `R·P = X·R`), but only **2 instances** are kernel-checked (`(p,r,n) = (2,2,2)` and `(3,2,2)`, §4.5); the other 5 certificates are checked by Python only. The Lean
+   "action" is a certified automorphism of `Coker R` (a permutation of generators preserving the relation lattice): there is no `GL_r(𝔽_p)` in Lean and no link to `B_n`/`BC` as
+   defined in `SNFCert/BC/Model.lean` (audit finding F2 of `C10_audit_merged.md`, reworded in task A3).
 3. **Certificate B** (composition series over `𝔽_ℓ` with a Norton irreducibility certificate for every factor): 8 certificates, `ℓ=p` and `ℓ≠p`.
    `p=2`: `M⊗𝔽₂` irreducible of dimension `2, 8, 64` (`r=2,3,4`). `p=3,r=n=2`: factors `3,2,2` mod 3 and `3,4` mod 73. `p=5,r=n=2`: 16 factors mod 5, `6,6,6,6,6,5,6,5` mod 241.
 4. **Steinberg characterisation (`p=2`, `r=2,3,4`)**: explicit isomorphism `M⊗𝔽₂ ≅ St₂` where `St₂ = 𝔽₂[G]·e_apartment ⊂ 𝔽₂[Flags]` is built **from its definition**, plus a vector whose
@@ -158,7 +161,7 @@ Table (`d = dim_{𝔽_p} B_n/pB_n`; "divisible" = `p^{r(r-1)/2} | d`, necessary 
 | (7,2,2) / (7,2,3) | `(ℤ/14)³×ℤ¹⁵⁹` / `(ℤ/2)⁷³(ℤ/4)¹⁶ℤ⁸⁷` | 162 / 87 | no | no |
 
 **Q1 (Steinberg at the top).** *CONJECTURE:* for `p∈{2,3}` and every `r`, with `n_top = r+p−2`, `B_{n_top}(𝔽_p^r)⊗𝔽_p ≅ St⊗det^{p−2}` and `B_n=0` for `n>n_top`. Evidence: `p=2`, `r=2,3,4` (certified), `p=3`, `r=2,3` (certified twist `det¹`); `B_n=0` for `n>n_top` computed for `(2,2),(2,3),(3,2)` only. **Fails for `p=5`** (`r=2`): `B_4(𝔽₅²)=(ℤ/2)⁶` has no 5-part and `B_3` has `d=22` not divisible by 5; so the right general statement must involve something else (the Julia notes' observation that the `p=11,17` twisted-Steinberg multiplicities differ also suggests `p`-dependence beyond `p≤3`).
-**Q2 (projectivity).** *PROVED where the data is a dimension obstruction:* a projective `𝔽_pG`-module has dimension divisible by `|G|_p` (textbook, T8-type, not re-read), so `B_n(𝔽_p^r)⊗𝔽_p` is **not** projective in all "no" rows above. *CONJECTURE:* it is projective exactly in the Steinberg-type cases of Q1 (these are U-free; U-freeness of the restriction to a Sylow `p`-subgroup is equivalent to projectivity — textbook, not re-read).
+**Q2 (projectivity).** *READ (textbook fact not re-read by me; nothing about it is checked in Lean) + COMPUTED where the data is a dimension obstruction:* a projective `𝔽_pG`-module has dimension divisible by `|G|_p` (T8-type), so `B_n(𝔽_p^r)⊗𝔽_p` is **not** projective in all "no" rows above. *CONJECTURE:* it is projective exactly in the Steinberg-type cases of Q1 (these are U-free; U-freeness of the restriction to a Sylow `p`-subgroup is equivalent to projectivity — textbook, not re-read).
 **Q3 (Loewy structure / extensions).** For `p=3`, `r=n=2`: `M⊗𝔽₃` has factors `2,2,3` (certified chain). Which order/Loewy length does `M` have, is the `St` factor a submodule, a quotient or in the middle? The certificate fixes one chain only; computing the radical/socle series by the same machinery is the natural next step.
 **Q4 (multiplicity of Steinberg-type constituents as a function of `(p,r,n)`).** Data so far: composition-factor dimensions for `p=3` (`2,2,3` mod 3; `3,4` mod 73) and `p=5` (`6,6,6,6,6,5,6,5` mod 241); `p=7` (`ℓ=7,2`, dimension 162) was not run, it is within reach of this code.
 
