@@ -115,7 +115,7 @@ use it (`docs/reports/F4_bc_cert_auto.md`, READ); (iv) any `target` term is part
    checks, not by `bridge_general`; (f) the older note that `Thm52Cross`/`PsiS3` prove only abstract isomorphisms for S₃, S₄, C₂×S₃ is now superseded for the link model ↔ abstract: any model isomorphism transfers to the abstract group (`abstract_of_model`).
 4. **Smaller known holes in `BCModel`** (`docs/reports/C8_bc_audit.md`): F1 `Θ₂` barely exercised by the oracle table; F2 `colOf` (`Model.lean:81`) maps a
    non-symbol to column `#symbols`, which `relMatrix` ignores (never triggered; controlled by `rowsInRangeOK` for the concrete groups);
-   F3 (V) is read for positions; `lexLt` being a total order is assumed.
+   F3 (V) is read for positions; that `lexLt` is a strict total order is proved since B4 (`lexLt_asymm/trans/tricho`, `SNFCert/Roadmap/SubgroupBridge.lean`; this sentence said «assumed» before, fixed by task Docs-B6).
 5. **Modular certificates** (`SNFCert/Modular/*`): format soundness is proved; that `R` is the relation matrix of `B_n(𝔽_p^r)` is validated
    numerically only, and Norton's criterion is proved (R6) and, since R8, stated for explicit matrices (`Modular/NortonMat`, `NortonChain`) and kernel-checked on the small instances `(2,2,2)` and `(3,2,2)` (`docs/reports/R8_modular_next.md` §0 items 1–3); the match of `R` with `B_n(𝔽_p^r)` itself is still validated numerically only, and larger instances (e.g. `(3,2,3)`) are not done.
 6. **Scale.** The kernel is the limit. Since R9, `BC₂(A₅) ≅ (ℤ/2)³` is proved for `BCModel 2 a5E` (`SNFCert/BC/BC2A5.lean`), i.e. from the *executable model*, so it inherits gaps 1–4 above; the generic `#bc_cert` path stops at group order ≈ 12 (`docs/reports/F4_bc_cert_auto.md`). S₅ and larger are not done.

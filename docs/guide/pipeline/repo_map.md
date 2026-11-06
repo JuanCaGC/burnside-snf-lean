@@ -1,9 +1,11 @@
 # Mapa del repositorio
 
+> **Actualización Docs-B6 (5–6 nov 2026, `master` `103a96d`).** Este mapa se escribió el 4 nov y **describe el repositorio de entonces** (C1–R6). Para el estado actual (qué está probado, qué no, un renglón por módulo Lean, carpetas que no son Lean, gates de CI) lee `docs/design/project_map.md`. Lo que sigue se corrigió donde se sabía obsoleto; la tabla de la §2 solo llega hasta R6 y la §2b añade las tareas posteriores. Los recuentos de abajo son de entonces: el 5 nov `project_map.md` mide 869 archivos versionados (yo conté 870 con `git ls-files` en `103a96d`), 252 `.lean` y 319 commits.
+
 Árbol anotado de las carpetas de primer nivel y de las subcarpetas que importan, y la tabla de cada tarea
 (C1–C9, R1–R6) con su brief, su informe, su PR y los ficheros que añadió.
 
-Recuento de ficheros versionados (`git ls-files`, 2026-11-04): 489 en total; `SNFCert/` 86, `docs/` 109, `experiments/`
+Recuento de ficheros versionados (`git ls-files`, 2026-11-04; **obsoleto**, ver arriba): 489 en total; `SNFCert/` 86, `docs/` 109, `experiments/`
 142, `scripts/` 80 (incluye 2 `.pyc`), `certs/` 17, `data/` 28, `tasks/` 15, `paper/` 2.
 
 ---
@@ -14,7 +16,10 @@ Recuento de ficheros versionados (`git ls-files`, 2026-11-04): 489 en total; `SN
 burnside-snf-lean/
 ├── CLAUDE.md          Instrucciones para agentes (reglas duras, trampas ya aprendidas). AGENTS.md es una copia idéntica
 │                      salvo el título. Leer primero.
-├── AGENTS.md          Copia de CLAUDE.md para otro agente.
+├── AGENTS.md          Reglas para otro agente. Nació como copia de CLAUDE.md; ya **no es idéntica** (p. ej. difieren las cifras de `lake build`): al
+│                      editar una, revisa la otra.
+├── TRUST.md           Qué hay que creer para confiar en un teorema y qué garantiza cada comando (tabla §3d). **Leer antes de usar un resultado.**
+├── LICENSE            MIT.
 ├── README.md          Resumen de una pantalla: qué prueba el proyecto y qué NO prueba.
 ├── NOTES.md           Diario del proyecto: decisiones de la Fase 1, el trust base y una sección por tarea (C1…R6).
 ├── lakefile.toml      Configuración de Lake: proyecto `SNFCert`, dependencia Mathlib `v4.35.0`.
@@ -32,12 +37,15 @@ burnside-snf-lean/
 │   ├── Axioms.lean, NegativeTests.lean          Auditoría `#print axioms`; certificados corruptos rechazados (C5).
 │   ├── Data/          GENERADO. `Snf.lean`, `C2S3.lean`, `BCModelS3.lean` (denso) y `Sparse/` (10 ficheros). Ver data_and_certs.md.
 │   ├── Sparse/        Checker disperso (C1): `Defs`, `Soundness`, `Bridge` (R1).
-│   ├── BC/            Modelo de `BC_n(G)` dentro de Lean (C2, C7, C8, C9). 28 ficheros (incluidos los de `Stage/`): definición (`Model`, `Group`,
-│   │                  `Groups`, `Char`), `Dump` (volcado de la matriz), `BC2S3`, `BC2S4`, `BC2C2S3` (los teoremas),
-│   │                  `Stage/` (etapas generadas), `StageGen.lean` (generador), `AuditC8*` (auditoría).
+│   ├── BC/            Modelo de `BC_n(G)` dentro de Lean (C2, C7, C8, C9, R9). Definición (`Model`, `Group`, `Groups`, `Char`), `Dump`, los teoremas
+│   │                  `BC2S3`, `BC2S4`, `BC2C2S3`, `BC2A5`, etapas generadas (`Stage/`, `StageF/`), generadores (`StageGen*.lean`), `Fast.lean` (R9),
+│   │                  `AuditC8*`. (El recuento «28 ficheros» del 4 nov ya no vale: hay muchos más por `StageF/`; ver `project_map.md` §4.)
+│   ├── Cert/, Lib/    Comandos de usuario: `#snf_cert` (`Cert/Cmd`, L1/L6), `#bc_cert`, `#bc_auto`, `bc_of_check` (`Lib/*`, L3/L4/F4) y sus pruebas.
 │   ├── Modular/       R6: `Action`, `Perm`, `Chain`, `Norton`, `Reduction`, `Audit`, `All` (agregador), `Data/` (generado).
-│   ├── Roadmap/       R4: `Mobius`, `PresentedIso`, `PsiS3`, `PsiS3Data` (generado), `Thm52Cross`.
+│   ├── Roadmap/       R4: `Mobius`, `PresentedIso`, `PsiS3`, `PsiS3Data` (generado), `Thm52Cross`. R7: `Thm52Sym/Rel/Conj/Decomp`, `LemmaB`. Pista B: `Pontryagin` (B1),
+│   │                  `BridgeS3` (B2), `CharBridge` (B3), `SubgroupBridge` (B4), `SymBridge*` (B6a), `RelBridge*` (B6b/B6c), **`BridgeGeneral`** (B6c: `bridge_general`).
 │   └── Spike/, Toy.lean   Material de la Fase 0 (no se compila desde la raíz).
+│   (la raíz `SNFCert.lean` agrega todo; `lakefile.toml` define varias bibliotecas por capas, ver `project_map.md` §3)
 │
 ├── certs/             Certificados de Julia y del modelo Lean (texto plano). Ver data_and_certs.md §1–2.
 │   ├── snf_certificates.txt        Fuente de `Data/Snf.lean` (S₃, S₄).
@@ -46,6 +54,8 @@ burnside-snf-lean/
 │   ├── bc_model_*_n2.txt           Matrices del modelo BC de Lean (vía `snf_py.py`).
 │   ├── oracle/                     Símbolos de la definición directa (Julia) para comparar con Lean.
 │   └── gen_more.log                Log de `gen_more_certs.sh`.
+│
+├── tests/, ci/, docbuild/   `tests/golden` (grupos y certificados para `#bc_cert`/`#bc_auto`, productores falsos), plantilla de CI, `lakefile` de documentación (no probado).
 │
 ├── data/              Tablas de R3 y certificados de R6 (Python). No los importa Lean.
 │   ├── bc_table.csv, group_invariants.csv   256 grupos, `BC_n(G)` para n calculado por `bc52.py`.
@@ -65,9 +75,10 @@ burnside-snf-lean/
 │
 ├── docs/              Documentación. Hay tres públicos y uno de trabajo:
 │   ├── PLAN.md, related_work.md, cloud_env.md    Plan del curso (español), trabajo relacionado, entorno de la nube.
-│   ├── spec/bc_definition.md       Especificación de la definición de `BC_n(G)` (el estudiante debe revisarla).
+│   ├── spec/bc_definition.md       Especificación de la definición de `BC_n(G)` (el estudiante debe revisarla); `spec/formats.md` formatos de archivo.
+│   ├── design/                     `project_map.md` (estado actual), `next_steps.md`, `library.md`, `decisions.md`.
 │   ├── paper_notes/                Notas del estudiante sobre el paper (español), con `bc_note.tex`.
-│   ├── reports/                    Un informe por tarea (`C*.md`, `R*.md`) y sus datos: `R1_data/`, `R2_evidence/`.
+│   ├── reports/                    Un informe por tarea (`C*`, `R*`, `L*`, `F*`, `A*`, `B*`, `D2`, y `GPT_audit_*` = auditorías de otra IA) y sus datos: `R1_data/`, `R2_evidence/`.
 │   ├── patches/julia/              Seis parches propuestos a la librería Julia (no aplicados) + README (R2).
 │   └── guide/                      ESTAS GUÍAS (pipeline, lean, research). Solo añaden, no cambian nada del código.
 │
@@ -76,9 +87,10 @@ burnside-snf-lean/
 │   ├── hexprobe/                   Proyecto Lean aislado de C3 (sonda de `hex`): su propio lakefile.
 │   ├── R1/, R4/                    Benchmarks Lean (R1) y esqueleto de R4.
 │
-├── paper/             LaTeX del borrador (C6): `writeup.tex` (≈ 45 KB) y `Makefile` (`make -C paper`).
+├── paper/             LaTeX del borrador (C6, D2, Docs-B6): `writeup.tex` y `Makefile` (`make -C paper`). Nunca compilado (no hay TeX); `scripts/check_tex_names.py` y
+│                      `scripts/check_tex_syntax.py` son comprobaciones sin TeX.
 │
-└── tasks/             Briefs de las tareas (C1…C9, R0…R6). Cada uno dice qué leer, qué entregar y las reglas.
+└── tasks/             Briefs de las tareas iniciales (C1…C9, R0…R6; 15 archivos). Las tareas posteriores (L, F, A, B, D) se lanzaron con briefs que no están aquí; su rastro son los informes de `docs/reports/`.
 ```
 
 Tres carpetas merecen atención especial:
@@ -122,6 +134,39 @@ Notas sobre la tabla:
   con «—» o sin dato; no las inventé.
 * Algunos ficheros de una tarea los modificaron otras tareas después (por ejemplo `SNFCert.lean`, que recibió una
   línea de cada rama). Esta tabla solo dice lo que **añadió** cada PR.
+
+---
+
+## 2b. Tareas posteriores (añadido por Docs-B6, 6 nov 2026)
+
+PR = número en `git log --merges` (`git log --merges --format='%h %s'`); informe = `docs/reports/…`. «Qué añadió» es un resumen mío de la cabecera del informe/`NOTES.md`, no la lista de archivos (no la calculé con `git diff`).
+
+| Tarea | PR | Informe | Qué añadió |
+|---|---|---|---|
+| C10 — auditoría fusionada | #18 | `C10_audit_merged.md` | `NegativeTestsC10.lean`, auditoría de axiomas |
+| R7 — Teorema 5.2 en Lean | #19 | `R7_thm52_lean.md` | `Roadmap/Thm52*.lean`, `LemmaB.lean` |
+| R8 — teoría modular, siguiente paso | #20 | `R8_modular_next.md` | `Modular/Norton{Mat,Chain}.lean` |
+| L3/L4 — grupo por tabla y `bc_of_check` | #21 | `L3L4_generic_bc.md` | `Lib/GroupTab.lean`, `Lib/BCGeneric.lean` |
+| L1 — comando `#snf_cert` | #22 | `L1_snf_cert_cmd.md` | `Cert/*` |
+| F1 — empaquetado | #23 | `F1_packaging.md` | bibliotecas por capas, `scripts/ci.sh`, `check_layers.py` |
+| R9 — `BC₂(A₅)` | #24 | `R9_a5_fast.md` | `BC/Fast.lean`, `BC/StageF/A5/*`, `BC/BC2A5.lean` |
+| F4 — `#bc_cert`/`#bc_auto` | #25 | `F4_bc_cert_auto.md` | `Lib/BCCert.lean`, `Lib/BCAuto.lean` |
+| L6 — `target`/`strict` | #26 | `L6_target_matrix.md` | `Cert/Target.lean` |
+| B1 — Pontryagin | #27 | `B1_pontryagin.md` | `Roadmap/Pontryagin.lean` |
+| B3 — caracteres | #28 | `B3_char_bridge.md` | `Roadmap/CharBridge.lean` |
+| A2 — validar la caché | #29 | `A2_cache_validate.md` | `Lib/BCAuto.lean` (editado), pruebas |
+| B2 — puente S₃ | #30 | `B2_s3_bridge.md` | `Roadmap/BridgeS3.lean` |
+| D2 — write-up y guías | #31 | `D2_writeup_update.md` | `paper/writeup.tex` y guías actualizados |
+| A5 — formatos frontera, tabla de garantías | #32 | `A5_format_edge.md` | `TRUST.md` §3d, `Cert/TestEdge.lean` |
+| B4 — subgrupos completos | #33 | `B4_subgroups.md` | `Roadmap/SubgroupBridge.lean` |
+| A4 — consumidor externo | #34 | `A4_downstream.md` | `experiments/downstream/` |
+| B6a — símbolos | #35 | `B6a_symbols.md` | `Roadmap/SymBridge*.lean` |
+| B6b-2 — relaciones (C) y Θ₂ | #36 | `B6b2_conj_theta.md` | `Roadmap/RelBridge{Base,C,Theta}.lean` |
+| B6b-1 — columnas, (V), (B2) | #37 | `B6b1_relations.md` | `Roadmap/RelBridge{,V,B2,B2b}.lean` |
+| B6c — ensamblaje: `bridge_general` | #38 | `B6c_assembly.md` | `Roadmap/RelBridge{Ord,Assembly}.lean`, `BridgeGeneral.lean` |
+| A6 — correcciones de la 2.ª auditoría Codex | #39 | `A6_audit2_fixes.md` (auditoría: `GPT_audit_round2.md`) | arreglos en `Lib/BCAuto.lean`, `Cert/Cmd.lean`, `experiments/downstream/` |
+
+En curso al escribir esto (sin fusionar, **no** las cuento como hechas): A3 (los `.cert`/`.group` como dependencias de Lake) y D1 (paquete de lectura de los `REVIEW:`); ramas `claude/a3-lake-deps-*` y `claude/d1-packet-*`.
 
 ---
 
