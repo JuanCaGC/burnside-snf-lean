@@ -162,8 +162,8 @@ y como existe `e=x_{[(0,1)]}` con `2e=Y` (de `x_h+x_{Jh}=Y` y `Jh=τh`), `ord e=
 * **`N` par:** `y_{1,N/2} ∈ Q` (coordenadas ≠0, primitivo) tiene `J h = τ h` (pues `−N/2=N/2`), luego `2y_{1,N/2}=Y`: `Y ∈ 2Q`.
 
 **Teorema 1 (p primo ≥5).** `Q_p ≅ ℤ^g ⊕ (ℤ/2)^{(p−3)/2} ⊕ ℤ/m`, `m=(p²−1)/12`, `g=(p−5)(p−7)/24`. Prueba: `N=p`: `φ=p−1`, `β=(p−1)/2`, `b=p−2`, `c=g`, `N` impar. ∎
-**Teorema C (N ≥ 4).** Con `μ=|P_N|/2`, `m=μ/6`, `φ=φ(N)`, `β_N` como en 3.3:
-`B₂(ℤ/N)/(−1) ≅ ℤ^{r_N} ⊕ [ℤ/m ⊕ (ℤ/2)^{β_N−1}]` (`N` impar), `ℤ^{r_N} ⊕ [ℤ/2m ⊕ (ℤ/2)^{β_N−2}]` (`N` par), `r_N=(μ/6+2−φ/2−β_N)/2`.
+**Teorema C (N ≥ 4).** Con `n=|P_N|/2`, `m=n/6`, `φ=φ(N)`, `β_N` como en 3.4 (Lema 3.3):
+`B₂(ℤ/N)/(−1) ≅ ℤ^{r_N} ⊕ [ℤ/m ⊕ (ℤ/2)^{β_N−1}]` (`N` impar), `ℤ^{r_N} ⊕ [ℤ/2m ⊕ (ℤ/2)^{β_N−2}]` (`N` par), `r_N=(n/6+2−φ/2−β_N)/2`.
 **NUMÉRICO:** igualdad con el Smith exacto de la presentación interior para `N=4..31` (A.2). **NUMÉRICO (aritmético):** `r_N = g(X₁(N)) + (c−φ)/2 − δ(N)` para todo `N=5..130`, i.e. **la Conjetura B2q de R3 queda demostrada para esos `N` modulo la fórmula de género (RECORDADA)**.
 
 ### 3.7 Teorema B (cocientes `X_Δ`) y relación con Kresch–Tschinkel
