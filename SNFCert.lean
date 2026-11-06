@@ -68,6 +68,7 @@ import SNFCert.Cert.TestS6
 import SNFCert.Cert.TestNegative
 import SNFCert.Cert.TestTarget
 import SNFCert.Cert.TestEdge
+import SNFCert.Cert.TestDataDep
 import SNFCert.Lib.GroupTab
 import SNFCert.Lib.BCGeneric
 import SNFCert.Lib.Examples
@@ -76,6 +77,7 @@ import SNFCert.Cert.GroupFile
 import SNFCert.Lib.BCCert
 import SNFCert.Lib.BCAuto
 import SNFCert.Lib.TestBCCmd
+import SNFCert.Lib.TestDataDep
 import SNFCert.Roadmap.RelBridgeOrd
 import SNFCert.Roadmap.RelBridgeAssembly
 import SNFCert.Roadmap.BridgeGeneral

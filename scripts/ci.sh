@@ -49,6 +49,8 @@ gate "forbidden tokens" forbidden
 if [ "${CI_SKIP_AXIOMS:-0}" = 1 ]; then results+=("SKIP  axioms gate"); else gate "axioms gate" axioms; fi
 gate "python suites" pytests
 gate "layer check" python3 scripts/check_layers.py
+# A3: every data file read by #snf_cert/#bc_cert/#bc_auto is a Lake build input (static coverage check, <1 s)
+gate "data-file deps (static)" python3 scripts/check_data_deps.py
 # A6: tests that are not imported by SNFCert.lean (they write below .lake/ and start python): producer time-out / cache publication
 # of #bc_auto (fake producers in tests/golden/fake_oracle), ~15 s.
 gate "bc_auto producer/cache tests" lake env lean SNFCert/Lib/TestBCAutoCache.lean
@@ -59,6 +61,15 @@ if [ "${CI_SKIP_DOWNSTREAM:-0}" = 1 ]; then results+=("SKIP  downstream"); else
   gate "downstream project" bash experiments/downstream/run.sh
   # A6: the gate must FAIL on a deliberately broken consumer (negative test of run.sh)
   gate "downstream gate negative test" bash experiments/downstream/test_gate.sh
+fi
+
+# A3: behavioural test: changing ONE byte of a data file read by a command makes Lake rebuild the importing module, an unchanged
+# file does not (3 main-package scenarios ~20 s; with the downstream scenarios ~1 min).  Runs after the downstream gate, which
+# leaves the downstream project built.
+if [ "${CI_SKIP_DOWNSTREAM:-0}" = 1 ]; then
+  gate "lake data-file rebuild test" python3 scripts/test_lake_data_deps.py --skip-downstream
+else
+  gate "lake data-file rebuild test" python3 scripts/test_lake_data_deps.py
 fi
 
 echo; echo "================ CI summary ================"
