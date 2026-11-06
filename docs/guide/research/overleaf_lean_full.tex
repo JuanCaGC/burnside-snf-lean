@@ -1,0 +1,129 @@
+% Sección completa sobre el proyecto de Lean para la nota de Overleaf. Reemplaza a overleaf_lean_section.tex. BORRADOR DE IA: reescríbela con tus palabras.
+% Preámbulo necesario:
+%   \usepackage{booktabs}  \usepackage{tikz}  \usetikzlibrary{arrows.meta,positioning}  \usepackage{fancyvrb}
+% (usa verbatim con ASCII para no depender del compilador de unicode; si compilas con LuaLaTeX/XeLaTeX puedes pegar el Lean con unicode.)
+% Bibliografía: \bibitem{Lean4}, \bibitem{Mathlib}, \bibitem{SNFLean}  (ver el final del archivo).
+% Estado de las afirmaciones: todo lo marcado "kernel" es Lean 4 + Mathlib, sin sorry, sin native_decide, axiomas estándar, según el CI de master (11 gates)
+% y docs/reports/*; ninguna formalización del enunciado del artículo (R7) ha sido leída aún por una persona.
+
+\section{A companion project: certifying the computations in Lean~4}\label{sec:lean}
+
+\subsection{Purpose and trust model}
+Everything in the previous sections is computed by programs that nobody has proved correct. The companion project (a course project, NYU Courant, MATH-GA~2650;
+code in~\cite{SNFLean}) keeps Julia as the \emph{search} engine and moves the \emph{trust} to the Lean~4 kernel~\cite{Lean4} with Mathlib~\cite{Mathlib}:
+Julia produces a certificate, a script converts it to a text file, and Lean checks it. If the certificate is wrong, the check fails; nothing in Julia, the exporter or the parser
+needs to be trusted for a theorem to be accepted.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=9mm, box/.style={draw, rounded corners, align=center, minimum height=9mm, inner sep=4pt}, >=Stealth]
+  \node[box] (jl) {Julia / OSCAR\\\small\textit{untrusted search}};
+  \node[box, right=of jl] (txt) {certificate\\\small text file};
+  \node[box, right=of txt] (par) {parser +\\ term builder\\\small\textit{untrusted}};
+  \node[box, right=of par, fill=black!8] (k) {Lean kernel\\\small $UAV=D$,\ $UU^{-1}=1$,\ldots};
+  \draw[->] (jl) -- (txt); \draw[->] (txt) -- (par); \draw[->] (par) -- (k);
+  \node[below=4mm of k, align=center] (th) {theorem:\ $\mathbb{Z}^n/\mathrm{rowspan}(A)\;\cong\;\prod_i \mathbb{Z}/d_i$\\\small only axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}};
+  \draw[->] (k) -- (th);
+\end{tikzpicture}
+\caption{Trust boundary. A certificate is a pair of unimodular integer matrices $U,V$ (with integer inverses) and a diagonal $D$ with $UAV=D$.}
+\label{fig:trust}
+\end{figure}
+
+\subsection{What is proved}
+\paragraph{Theory.} If $UAV=D$ with $U,V$ unimodular then $\Z^n/\mathrm{rowspan}(A)\cong\prod_i\Z/d_i$, and this splits into a free part and a torsion part. A sparse checker
+(rows as lists of (column, value) pairs, proved correct) makes the largest certificates practical.
+
+\paragraph{Commands.} \texttt{\#snf\_cert "file" as T} turns a certificate file into a theorem about the matrix in the file; with \texttt{target M} the theorem is about a matrix $M$ \emph{written by the user},
+so that a valid certificate of a different matrix is rejected; \texttt{\#bc\_cert} and \texttt{\#bc\_auto} take a \emph{group} (a multiplication table) and let Lean itself build the relation matrix of $\BC_n(G)$ from the definition
+before checking a certificate of it (\texttt{\#bc\_auto} also calls an external program, whose output is validated before it is trusted).
+
+\paragraph{Results.} Table~\ref{tab:lean} lists what the kernel has accepted. Two different kinds of statements appear and should not be confused: (i)~theorems about a \emph{matrix} supplied by Julia,
+and (ii)~theorems about $\BC_2(G)$ obtained from the \emph{definition}, where the relation matrix is computed inside Lean.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$G$ & (i) Julia's Theorem~5.2 matrix & (ii) $\BC_2(G)$ from the definition & model matrix & result \\
+\midrule
+$\Sym_3$ & $10\times7$ & yes & $26\times11$ & $\Z/2$ \\
+$\Sym_4$ & $54\times32$ & yes & (see repository) & $(\Z/2)^3$ \\
+$C_2\times\Sym_3$ & $59\times42$ & yes & (see repository) & $(\Z/2)^5\times\Z/4$ \\
+$\Alt_5$ & $45\times26$ & yes & $2939\times209$ & $(\Z/2)^3$ \\
+$\mathfrak D_5$ & $26\times16$ & yes & $74\times24$ & $(\Z/2)^2$ \\
+$\mathfrak D_7$ & $50\times29$ & yes & $146\times41$ & $(\Z/2)^2\times\Z/4$ \\
+$\Sym_5$ & $142\times68$ & no & -- & $(\Z/2)^6\times\Z/4$ \\
+$\Sym_6$ & $591\times259$ & no & -- & $(\Z/2)^{31}\times(\Z/4)^3\times\Z/8$ \\
+\bottomrule
+\end{tabular}
+\caption{Groups whose Smith normal form was accepted by the Lean kernel. For the first six groups the isomorphism class obtained from the definition equals the one obtained from Julia's matrix
+(as abstract groups, by two different computations; not through the explicit map $\Psi$, which exists in Lean only for $\Sym_3$). The values agree with~\cite[\S6]{TYZ}. The matrices of Lean and Julia differ in size; only the groups are compared.}
+\label{tab:lean}
+\end{table}
+
+\paragraph{A real run.} The following is the unedited output of a Lean session on the certificate of $\Sym_3$ (about 4~seconds), followed by the same file with one entry of $A$ changed, which is rejected:
+\begin{Verbatim}[fontsize=\scriptsize, frame=single]
+#snf_cert: S3_demo : 10x7, free rank 0, torsion [2]
+S3_demo : Nonempty (Coker (SparseMat.toMat 10 7 [[(0, -1), (1, 1)], ...]) ~=+
+            (Fin 0 -> Z) x ((i : Fin [2].length) -> ZMod ([2].get i)))
+'S3_demo' depends on axioms: [propext, Classical.choice, Quot.sound]
+error: #snf_cert: the certificate is not valid: U*A*V != D
+       (first difference at entry (0,0): left side has 0, right side has 1)
+\end{Verbatim}
+(The full demonstration files are in the repository, directory \texttt{demo/}; the output was lightly transliterated to ASCII here.)
+
+\subsection{A formal bridge to the definition of the paper}
+The weakest point of the pipeline of Figure~\ref{fig:trust} is that a certificate says nothing about \emph{which} matrix is being factored. To address it we proved
+in Lean that the executable model $\mathrm{BCModel}\ n\ E$ (whose relation matrix is computed from the definition) is isomorphic to a separate, abstract formalization of $\BC_n(G)$:
+\begin{Verbatim}[fontsize=\scriptsize, frame=single]
+theorem bridge_general (E : GroupEnum G) (n : Nat) :
+  Nonempty ((FreeSym G n / relBC true) ~=+ BCModel n E)
+\end{Verbatim}
+for \emph{every} finite group given by an enumeration $E$ and every $n$. Here \texttt{FreeSym} is free on symbols $(H,Y,\beta)$ with $H\le G$ a Mathlib subgroup and $\beta$ a multiset of $\mathbb C^\times$-valued
+characters generating $H^\vee$, and \texttt{relBC} encodes (C), (V), (4.1) and (4.2) with the term $\Theta_2$. Combined with a Lean version of Theorem~5.2 (Möbius inversion) it also gives $\BC'_n(G)$.
+The proof (about 5\,600 lines in 16 files, including sanity checks on $\Sym_3$) is a chain of links, each a separate theorem (Figure~\ref{fig:chain}); the final theorem depends only on the three standard axioms.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=5mm, box/.style={draw, rounded corners, align=center, font=\small, inner sep=3pt, minimum width=24mm}, >=Stealth]
+  \node[box] (a) {characters\\ $\mathrm{Hom}(H,\mathbb C^\times)$};
+  \node[box, right=of a] (b) {subgroups\\ complete};
+  \node[box, right=of b] (c) {symbols\\ bijection};
+  \node[box, right=of c] (d) {relations\\ (C),(V),(B2)+$\Theta_2$};
+  \node[box, right=of d, fill=black!8] (e) {$\BC_n(G)\cong$\\ \texttt{BCModel}};
+  \draw[->] (a)--(b); \draw[->] (b)--(c); \draw[->] (c)--(d); \draw[->] (d)--(e);
+\end{tikzpicture}
+\caption{Links of the general bridge (each is a Lean theorem; the first uses Pontryagin duality for the generation condition).}
+\label{fig:chain}
+\end{figure}
+
+\paragraph{Hardening.} The commands have negative tests (corrupted certificates and wrong targets are rejected and leave no trace), an automatic audit of the axioms in every theorem,
+and were audited twice by an independent language model; the findings (a timeout that did not cover output pipes, a gate that could hide a failing build, targets that could smuggle axioms)
+were reproduced and fixed.
+
+\subsection{What it does not do (yet)}
+\begin{itemize}
+\item \textbf{The definition has not been read by a human.} Lean proves that the model equals our formalization of $\BC_n(G)$; that this formalization says what~\cite{TYZ} says (in particular relation~(4.2)
+and the convention for (B) discussed in Question~\ref{q:B}) is still to be reviewed. All statements that carry this obligation are marked \texttt{REVIEW} in the code (134 of them) and collected in a reading guide.
+\item \textbf{Larger groups.} The matrices for $\Sym_5$, $\Sym_6$ are certified only as matrices. The generic route handles groups of order up to about 12, and $\Alt_5$ needed a specialized staged computation.
+\item \textbf{Scope.} $n=0$ is outside the scope ($\BC_0(G)=\Z$ in the paper). The code and the formulas are for the nontrivial part $H\neq1$; the version of January~2024 of~\cite{TYZ} also keeps the symbols with $H=1$.
+\item \textbf{Which group?} A theorem is about the group given by the multiplication table; nobody checks that a table read from a file is the group one has in mind.
+\item \textbf{Order of the enumeration.} Two enumerations of the same group give isomorphic groups (proved), but we make no claim that the relation matrices or certificates are the same.
+\end{itemize}
+
+\subsection{Where we want it to go}
+\begin{enumerate}
+\item \emph{Close the gap for the large groups.} Formalize Lemma~5.1 and the block matrix of the Julia code (decomposition by classes $[H,Y]$) so that the certified matrices of $\Sym_5$, $\Sym_6$ become theorems about $\BC_2(G)$
+      without computing the full model; a feasibility study estimates this as the one missing lemma, but it is not done and could fail.
+\item \emph{Formalize the AI-assisted results of Section~\ref{sec:ai}.} The finite check of the presentation for $\mathfrak D_p$ with $p\le31$ already passes the kernel;
+      the abstract lemma behind the proof (a module on a trivalent graph with a free action of an element of order 3 and one of order 2) and the Steinberg identification in characteristic~2 are candidates for a
+      general formalization.
+\item \emph{Certify new Julia output.} Run the pipeline on groups beyond the paper (e.g.\ the value for $\Sym_9$) so that new computations carry a checkable certificate.
+\item \emph{Review and cleanup.} Human review of the definitions, fixing the convention for $n=0$ and $H=1$, and reproducibility of the whole build from a clean machine.
+\end{enumerate}
+
+% --- añadir a thebibliography ---
+% \bibitem{Lean4} Leonardo de Moura and Sebastian Ullrich, \emph{The Lean 4 theorem prover and programming language}, CADE-28, 2021.
+% \bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, CPP 2020.
+% \bibitem{SNFLean} J.~C.~Gonz\'alez, \emph{SNFCert: Smith normal form certificates for combinatorial Burnside groups in Lean~4}, repository (URL por decidir; hoy privado).
