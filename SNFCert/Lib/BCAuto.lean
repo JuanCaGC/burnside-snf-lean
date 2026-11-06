@@ -29,10 +29,14 @@ re-verified by the kernel on every use.  `check` (or `set_option snfCert.offline
 **Cache publication (task A2).**  The producer never writes into the cache.  It reads a temporary copy of the input and writes
 a temporary certificate (`<base>.<pid>-<time>.{in,cert}.tmp`, unique, in the cache directory); the certificate is parsed and goes
 through the *same* back end as a cache hit (`addBcDecls`: pre-checks and kernel); **only if that succeeds** are the temporary
-files renamed (`IO.FS.rename`, atomic on one file system) to their final names, `.cert` first and `.in` last (`.in` is what
-makes an entry visible).  On any failure the temporaries are deleted and the cache is left exactly as it was.  The producer is
-started in its own process group and killed (SIGTERM, then SIGKILL after a grace period) when it exceeds
-`snfCert.oracleTimeoutSec` (default 600; 0 = no limit).
+files are published, but not the ones the producer wrote (audit 2: a descendant could still modify them): Lean writes the
+*verified text* itself (`certText`, and the input matrix) to fresh `<tmp>.pub` files and renames those (`IO.FS.rename`, atomic on
+one file system) to the final names, `.cert` first and `.in` last (`.in` is what makes an entry visible).  The two renames are
+*not* one transaction: if the second fails, the new `.cert` may already have replaced an old one (the entry stays invisible or
+is re-verified on use; nothing unverified is ever trusted).  On any other failure the temporaries are deleted and the cache is
+left exactly as it was.  The producer is started in its own process group and killed (SIGTERM, then SIGKILL after a grace
+period) when it exceeds `snfCert.oracleTimeoutSec` (default 600; 0 = no limit); the limit also covers the end of its
+stdout/stderr (see `runProducer`).
 
 Options: `snfCert.cacheDir` (default `.lake/snfcert-cache`), `snfCert.oracle` (`auto`|`julia`|`python`), `snfCert.julia` (the
 Julia executable; default `$SNFCERT_JULIA` or `julia`), `snfCert.juliaProject` (default `$SNFCERT_JULIA_PROJECT`, else the
@@ -112,12 +116,26 @@ private def waitUntil {cfg : IO.Process.StdioConfig} (child : IO.Process.Child c
     IO.sleep 25
   return none
 
+/-- Poll `done` every 25 ms until it holds (`true`) or `limitMs` (0 = unlimited) have passed since `t0` (`false`). -/
+private def pollUntil (done : IO Bool) (t0 : Nat) (limitMs : Nat) : IO Bool := do
+  repeat
+    if ← done then return true
+    if limitMs != 0 && (← IO.monoMsNow) - t0 ≥ limitMs then return false
+    IO.sleep 25
+  return false
+
 /-- Run a producer and return the text of the output file. `env` strips the loader paths for Julia.
 
-The child runs in its own session/process group (`setsid`) so that a time-out kills it *and* whatever it started.  After
-`timeoutSec` seconds (0 = no limit) it receives SIGTERM (`Child.kill`: Lean has no other signal), and if it is still alive
-`killGraceMs` later, SIGKILL for the whole group via the system `kill` command; a time-out is an `IO` error, which `produceCert`
-treats like any other producer failure.  (`IO.Process.output` cannot be used: it blocks until the child ends.) -/
+The child runs in its own session/process group (`setsid`) so that a time-out kills it *and* whatever it started.  The
+`timeoutSec` seconds (0 = no limit) are ONE deadline for (i) the child's exit **and** (ii) the end of its stdout/stderr (EOF):
+a descendant that inherited the pipes and outlives the parent (audit 2, finding 1: parent exits at once, grandchild keeps the
+pipes open) is therefore also covered.  On expiry the whole group receives SIGTERM (plus `Child.kill` for the child itself),
+and if the child or the pipes are still not finished `killGraceMs` later, SIGKILL for the group via the system `kill` command
+(the group id is the child's pid thanks to `setsid`, and it stays reserved while any member lives).  A time-out is an `IO` error,
+which `produceCert` treats like any other producer failure.  Limits (documented, not hidden): a descendant that leaves the group
+itself (`setsid`/`setpgid`) while holding the pipes survives the SIGKILL; we then stop waiting for the pipes after another
+grace period and still report the time-out (the reader threads are leaked).  (`IO.Process.output` cannot be used: it blocks until
+the child ends.) -/
 def runProducer (cmd : String) (args : Array String) (outPath : System.FilePath) (isJulia : Bool)
     (timeoutSec : Nat := 0) : IO String := do
   let env := if isJulia then #[("DYLD_LIBRARY_PATH", none), ("LD_LIBRARY_PATH", none)] else #[]
@@ -127,13 +145,30 @@ def runProducer (cmd : String) (args : Array String) (outPath : System.FilePath)
   -- drain both pipes concurrently (as `IO.Process.output` does), so a chatty child cannot block on a full pipe
   let outTask ← IO.asTask child.stdout.readToEnd Task.Priority.dedicated
   let errTask ← IO.asTask child.stderr.readToEnd Task.Priority.dedicated
-  let some code ← waitUntil child (timeoutSec * 1000) | do
+  let t0 ← IO.monoMsNow
+  let limitMs := timeoutSec * 1000
+  let pipesDone : IO Bool := do pure ((← IO.hasFinished outTask) && (← IO.hasFinished errTask))
+  -- (i) the child itself, (ii) EOF on both pipes, under the same deadline
+  let exited ← waitUntil child limitMs
+  let code? : Option UInt32 ←
+    match exited with
+    | none => pure none
+    | some c => pure (if ← pollUntil pipesDone t0 limitMs then some c else none)
+  let some code := code? | do
     let pid := child.pid
-    (try child.kill catch _ => pure ())
-    if (← waitUntil child killGraceMs).isNone then
-      -- still alive: SIGKILL to the process group (pgid = pid thanks to `setsid`); best effort
-      (try discard <| IO.Process.output { cmd := "kill", args := #["-KILL", "--", s!"-{pid}"], stdin := .null } catch _ => pure ())
-      discard <| waitUntil child killGraceMs
+    let sig (s : String) : IO Unit :=
+      try discard <| IO.Process.output { cmd := "kill", args := #[s, "--", s!"-{pid}"], stdin := .null } catch _ => pure ()
+    let reaped ← IO.mkRef exited.isSome
+    let settled : IO Bool := do
+      unless ← reaped.get do
+        if (← child.tryWait).isSome then reaped.set true
+      pure ((← reaped.get) && (← pipesDone))
+    unless exited.isSome do (try child.kill catch _ => pure ())
+    sig "-TERM"
+    let t1 ← IO.monoMsNow
+    unless ← pollUntil settled t1 killGraceMs do
+      sig "-KILL"                                    -- best effort; the group id equals the child's pid
+      discard <| pollUntil settled (← IO.monoMsNow) killGraceMs
     if ← outPath.pathExists then (try IO.FS.removeFile outPath catch _ => pure ())
     throw <| IO.userError s!"`{cmd}` did not finish within snfCert.oracleTimeoutSec = {timeoutSec} s and was killed"
   let stdout ← IO.ofExcept outTask.get
@@ -193,9 +228,12 @@ def produceCert (opts : Options) (inPath outPath : System.FilePath) (label : Str
       | .error e2 => throwError "#bc_auto: no SNF producer worked.\nJulia: {e}\nPython: {e2}"
   | other => throwError "#bc_auto: unknown snfCert.oracle `{other}` (expected auto, julia or python)"
 
+/-- The controlled copy (written by Lean itself, never opened by the producer) that gets published: `<tmp>.pub`. -/
+def pubOf (tmp : System.FilePath) : System.FilePath := System.FilePath.mk (tmp.toString ++ ".pub")
+
 /-- Delete the temporary files of a rejected or failed run (never the final cache files). -/
 def discardTmp (tmpIn tmpCert : System.FilePath) : IO Unit := do
-  for p in [tmpIn, tmpCert] do
+  for p in [tmpIn, tmpCert, pubOf tmpIn, pubOf tmpCert] do
     try if ← p.pathExists then IO.FS.removeFile p catch _ => pure ()
 
 /-- `#bc_auto group "g.txt" n 2 [via julia|python] [check] as T`.
@@ -236,6 +274,7 @@ syntax (name := bcAutoCmd) "#bc_auto " &"group " str &" n " num (&" via " (&"jul
   let inPath := base.addExtension "in"
   let certPath := base.addExtension "cert"
   let mut how := ""
+  let mut howShort := ""      -- `how` without the (non-deterministic) timing: used in error messages
   let mut certText := ""
   -- temporary files of a cache miss: `some (tmpIn, tmpCert)` until published or discarded (task A2)
   let mut fresh : Option (System.FilePath × System.FilePath) := none
@@ -244,7 +283,8 @@ syntax (name := bcAutoCmd) "#bc_auto " &"group " str &" n " num (&" via " (&"jul
     else pure false
   if hit then
     certText ← IO.FS.readFile certPath
-    how := s!"cache HIT {certPath}"
+    howShort := s!"cache HIT {certPath}"
+    how := howShort
   else if offline then
     throwError "#bc_auto: check mode: no cached certificate for this group and n (expected `{certPath}` with its `.in` file) and external programs are not allowed. Generate it once without `check` (needs Julia+Oscar or Python), or provide a certificate with `#bc_cert`."
   else
@@ -258,6 +298,7 @@ syntax (name := bcAutoCmd) "#bc_auto " &"group " str &" n " num (&" via " (&"jul
     let (prod, text) ← try produceCert opts tmpIn tmpCert g.label n
       catch e => discardTmp tmpIn tmpCert; throw e
     certText := text
+    howShort := s!"cache MISS, produced by {prod} → {certPath}"
     how := s!"cache MISS, produced by {prod} in {(← IO.monoMsNow) - t1} ms → {certPath}"
   -- 3. parse and verify exactly as `#bc_cert`; a fresh certificate enters the cache only after this succeeded
   let c ← match parseCert certText none with
@@ -267,19 +308,26 @@ syntax (name := bcAutoCmd) "#bc_auto " &"group " str &" n " num (&" via " (&"jul
         discardTmp ti tc
         throwError "#bc_auto: the certificate returned by the producer is malformed: {e}\n(#bc_auto: the cache was not modified.)"
       throwError "#bc_auto: the certificate ({certPath}) is malformed: {e}"
-  let who : String := how
+  let whoShort : String := howShort
   try
-    addBcDecls stx id "#bc_auto" g n c false (some (rows, k)) s!"oracle certificate, {who}"
+    addBcDecls stx id "#bc_auto" g n c false (some (rows, k)) s!"oracle certificate, {how}"
   catch e =>
     if let some (ti, tc) := fresh then
       discardTmp ti tc
-      throwError "{e.toMessageData}\n(#bc_auto: the certificate came from {who}; it was not accepted, so it was not stored: the cache was not modified.)"
-    throwError "{e.toMessageData}\n(#bc_auto: the certificate came from {who}; it was not accepted. Delete the cache files `{inPath}` and `{certPath}` to regenerate it.)"
+      throwError "{e.toMessageData}\n(#bc_auto: the certificate came from {whoShort}; it was not accepted, so it was not stored: the cache was not modified.)"
+    throwError "{e.toMessageData}\n(#bc_auto: the certificate came from {whoShort}; it was not accepted. Delete the cache files `{inPath}` and `{certPath}` to regenerate it.)"
   if let some (ti, tc) := fresh then
-    -- publish: certificate first, `.in` last (the entry is only visible when both exist and `.in` matches)
+    -- publish (audit 2, finding 4): the files the producer wrote (`ti`, `tc`) are NOT renamed, since a descendant of the producer
+    -- could still modify them.  We write the very text that was parsed and verified (`certText`; `input` for the `.in` file) to
+    -- fresh files `<tmp>.pub` that only Lean has opened, and rename those: `.cert` first, `.in` last.  The two renames are
+    -- NOT one transaction: if the second fails, the new `.cert` is already in place; the entry stays invisible (a hit needs
+    -- `.in` to equal the input) and a certificate is re-verified on every use anyway.
     try
-      IO.FS.rename tc certPath
-      IO.FS.rename ti inPath
+      IO.FS.writeFile (pubOf tc) certText
+      IO.FS.writeFile (pubOf ti) input
+      IO.FS.rename (pubOf tc) certPath
+      IO.FS.rename (pubOf ti) inPath
+      discardTmp ti tc
     catch ex =>
       discardTmp ti tc
       logWarning m!"#bc_auto: the certificate was verified but could not be stored in the cache ({ex.toMessageData}); it will be recomputed next time"
