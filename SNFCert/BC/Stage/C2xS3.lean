@@ -2,8 +2,8 @@
 import SNFCert.BC.Stage
 import SNFCert.BC.GroupsS4C2S3
 
-/-! Staged evaluation of the model of `BC_2(C2xS3)` (task C7).  Every `def` below is an UNTRUSTED literal;
-every `theorem ..._eq` states `computation = literal` and is checked by `decide +kernel`. -/
+/-! Staged evaluation of the model of `BC_2(C2xS3)` (task C7).  Every `def` is an UNTRUSTED
+literal; every `theorem ..._eq` states `computation = literal` and is checked by `decide +kernel`. -/
 
 namespace SNFCert.BC.Stage.C2xS3
 open SNFCert SNFCert.BC

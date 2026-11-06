@@ -195,7 +195,9 @@ open scoped Classical in
 /-- **Lemma 2.1 in the form used in the proof of Theorem 5.2**: `H` is the (abelian) ambient subgroup, `H′` a
 subgroup *not containing* `H` (in the paper `H′ := H̄ ⊊ H`), `H″` any subgroup:
 `∑_{K ≤ H, K ∩ H′ = H″} μ(K, H) = 0`, with `μ` the Möbius function of the subgroup lattice of `G`
-(equal to that of the subgroup lattice of `H` by `mu_map`). -/
+(the comparison with the Möbius function of the subgroup lattice of `H` itself would use `mu_map`, which needs the order
+embedding `Subgroup H ↪o Subgroup G` together with its `Icc`-compatibility hypothesis `he`; that instance is **not** proved
+here — `mu_map` is only the general tool, cf. audit finding F8 of `docs/reports/C10_audit_merged.md`). -/
 theorem lemma_2_1' [Fintype (Subgroup G)] {H H' H'' : Subgroup G} (hne : ¬ H ≤ H') :
     ∑ K ∈ (univ : Finset (Subgroup G)).filter (· ≤ H), (if K ⊓ H' = H'' then mu ℤ K H else 0) = 0 :=
   weisner_inf_le H hne
