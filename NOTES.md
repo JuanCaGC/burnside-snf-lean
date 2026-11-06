@@ -284,3 +284,6 @@ Documentation only (AI-written, nothing compiled, no Lean run). `docs/guide/rese
 ## Task D3 — live-demo kit and stale-docstring fixes (branch `claude/d3-demo-82f346`, report `docs/reports/D3_demo.md`)
 New `demo/` (5 runnable Lean files `Demo1…5`, `run_all.sh`, Spanish `README.md` with the 5-minute run-of-show and the outputs/times MEASURED on the student's Mac); not a Lake library. `scripts/ci.sh` forbidden-token scan now includes `demo`.
 Comment-only edits in `SNFCert/BC/SymbolFacts.lean` and `SNFCert/BC/Group.lean` (pointers to B3/B4/B6c for what they say is "not proved here") and `docs/guide/lean/trust_map.md` §T-D. No statement or code touched. AI-written (Claude); nothing for the student to review except wording.
+## Research (theory, Claude) — BC₂(D_p) formula proved on paper (branch `claude/research-theory-e0ad6f`)
+`docs/reports/research_theory_claude.md` (Spanish; theory only, nothing implemented): proof of the paper's experimental formula `BC₂(D_p)=ℤ^{(p−5)(p−7)/24}⊕(ℤ/2)^{(p−3)/2}⊕ℤ/((p²−1)/12)` (graph/Euler-characteristic argument),
+extended to `B₂(ℤ/N)/(−1)` for all `N ≥ 4` (rank = R3's conjecture B2q); plus Problem 6.1 ring reduction and open candidates. Checks are NUMÉRICO scripts listed in the report's Appendix A; not yet Lean-verified. AI-written (Claude).
