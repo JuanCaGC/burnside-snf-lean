@@ -60,7 +60,7 @@ So the target check itself is cheap (≈ 1.5 s kernel + ≈ 3 s elaborator at 54
   it does not protect against writing the wrong target — read the printed statement.
 * `target` for `#bc_cert`/`#bc_auto` is not needed (F4 already fixes the model's matrix).
 * No sparse-row term of type `SparseMat` as target without `SparseMat.toMat m n` (see above).
-* The target is evaluated in the elaborator with the kernel's `whnf` for the message only; very large targets (hundreds of rows defined by heavy computation) may make that evaluation slow; use `set_option snfCert.precheck false` and let the kernel decide (the kernel evaluates the target once more in the proof).
+* The target is evaluated in the elaborator with the kernel's `whnf` for the message only; very large targets (hundreds of rows defined by heavy computation) may make that evaluation slow; `set_option snfCert.precheck false` does NOT avoid this evaluation (A6, audit 2: `elabTarget` still runs `kRows`; the flag only skips the comparison with the file and some warnings), so such a target stays slow either way; the kernel evaluates it once more in the proof.
 * Free variables / `variable`s of the section in the target term are not supported (the declaration would be rejected).
 * The audit's other fixes (#2 Lake dependency on certificate files, #3 `colOf`, #5, #6 cache published only after validation, #7 empty matrices in the format, #9, #10) are NOT touched here.
 * Uniqueness of the invariant-factor list given the chain property (so that «canonical» is a theorem and not a remark) is NOT proved.
@@ -68,3 +68,7 @@ So the target check itself is cheap (≈ 1.5 s kernel + ≈ 3 s elaborator at 54
 ## 5. Gate results
 
 MEASURED, `bash scripts/ci.sh` on this branch (commit before the docs, machine heavily loaded by other jobs): PASS lake build (4711 s, wall clock under load, includes building the whole tree from the cloned Mathlib cache), PASS forbidden tokens, PASS axioms gate (81 s), PASS python suites (23 s), PASS layer check (6 known violations, 0 new); `CI: ALL GATES PASSED`.
+
+
+## Addendum (A6, audit 2 finding 3)
+A target may no longer bring axioms: the elaborated term is scanned (`checkTargetAxioms`, `Cert/Cmd.lean`) and rejected if it depends transitively on anything but `propext`, `Classical.choice`, `Quot.sound` (`sorryAx`, user axioms, `Lean.ofReduceBool`, also through a `def`; independent of `precheck`). Tests: `TestTarget.lean` §5. Report: `docs/reports/A6_audit2_fixes.md`.
