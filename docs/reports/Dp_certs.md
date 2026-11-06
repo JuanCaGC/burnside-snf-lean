@@ -66,7 +66,7 @@ MEASURED (kernel): `Q5_iso_D5 : Nonempty (Coker (interiorMat 5) ≃+ Coker (Spar
 
 ## 6. Gates
 
-See the end of the PR description for the `bash scripts/ci.sh` result (filled in after the run).
+MEASURED: `bash scripts/ci.sh` — ALL GATES PASSED (lake build 190 s incl. the new library with all nine primes; forbidden tokens, axioms gate, python suites, layer check, data-file deps, bc_auto tests, target-axiom test, downstream, lake data-file rebuild test).
 
 ## 7. NOT DONE / suggestions
 
