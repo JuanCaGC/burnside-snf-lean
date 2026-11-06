@@ -6,7 +6,7 @@
 ## 0. Una frase
 Lean 4 + Mathlib verifica, con el kernel, certificados de forma normal de Smith (SNF) para los grupos de Burnside combinatorios `BC_n(G)` de Tschinkel–Yang–Zhang (arXiv:2112.12801), y ahora **prueba que el modelo ejecutable `BCModel n E` es el grupo abstracto del artículo** (formalizado en R7) para cualquier grupo finito enumerado y cualquier `n`.
 
-Tamaño (MEDIDO, archivos versionados): 870 archivos (880 tras las fusiones del 6 nov; el conteo cambia con cada PR), 252 `.lean` con ≈ 86 000 líneas, 319 commits. La mayor parte de las líneas es **dato generado** (literales de matrices y etapas de cómputo), no matemática escrita a mano.
+Tamaño (MEDIDO, archivos versionados): 870 archivos (882 tras las fusiones del 6 nov; el conteo cambia con cada PR), 252 `.lean` con ≈ 86 000 líneas, 319 commits. La mayor parte de las líneas es **dato generado** (literales de matrices y etapas de cómputo), no matemática escrita a mano.
 
 ## 1. Qué está probado (todo con `lake build` sin `sorry`, sin `native_decide`, solo axiomas `propext`, `Classical.choice`, `Quot.sound`; gate de CI)
 | bloque | resultado | dónde |
