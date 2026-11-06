@@ -287,3 +287,7 @@ Comment-only edits in `SNFCert/BC/SymbolFacts.lean` and `SNFCert/BC/Group.lean` 
 ## Research (theory, Claude) — BC₂(D_p) formula proved on paper (branch `claude/research-theory-e0ad6f`)
 `docs/reports/research_theory_claude.md` (Spanish; theory only, nothing implemented): proof of the paper's experimental formula `BC₂(D_p)=ℤ^{(p−5)(p−7)/24}⊕(ℤ/2)^{(p−3)/2}⊕ℤ/((p²−1)/12)` (graph/Euler-characteristic argument),
 extended to `B₂(ℤ/N)/(−1)` for all `N ≥ 4` (rank = R3's conjecture B2q); plus Problem 6.1 ring reduction and open candidates. Checks are NUMÉRICO scripts listed in the report's Appendix A; not yet Lean-verified. AI-written (Claude).
+
+## Referee (Claude) of the GPT/Codex theory report (branch `claude/referee-gpt-report-9d414e`, report `docs/reports/referee_gpt_report.md`)
+Spanish, theory/verification only (scripts in a scratchpad, no repo code). Verdict: the `B_r(C_2^r) ≅ St_{F_2}` proof survives (20 steps COMPLETO, 2 HUECO, 0 ERROR, 1 NO PUDE VERIFICAR); recomputed `B_2,B_3,B_4(F_2^r)` = `(Z/2)^{2,8,64}`, `BC_n(C_2^r)` (r≤4) from the repo definition, and the `B_2(C_5^2)` non-splitting from the relations.
+Weak point: the ring claim `I_r²=0` depends on the v1 product formula (Prop. 6.2), not re-derived. AI-written; nothing here is reviewed by a person or checked in Lean.
