@@ -122,6 +122,10 @@ path = "certs/s5_n2.txt"
 name = "certS6"
 path = "certs/s6_n2.txt"
 
+[[input_dir]]
+name = "certsDp"
+path = "certs/dp"
+
 # Aggregate: root module `SNFCert.lean` (imports everything that used to be built).
 [[lean_lib]]
 name = "SNFCert"
@@ -150,3 +154,12 @@ name = "SNFCertBCCmdTests"
 roots = ["SNFCert.Lib.TestBCCmd"]
 globs = ["SNFCert.Lib.TestBCCmd", "SNFCert.Lib.TestBCAutoCache", "SNFCert.Lib.TestDataDep"]
 needs = ["@/goldenTests"]
+
+# Task Dp-certs: kernel-checked Smith certificates for the interior presentation Q_p = B_2(Z/p)/(-1) (p = 5 … 31), their transport to
+# the Lean definition `interiorMat p`, and the cross-check with the Theorem-5.2 certificates of D5, D7.  `Certs.lean` reads
+# `certs/dp/*.txt` at elaboration time (hence the own library with `needs`).  Layering: like Examples (it imports `SparseInstances`).
+[[lean_lib]]
+name = "SNFCertDpCerts"
+roots = ["SNFCert.DpCerts.Certs"]
+globs = ["SNFCert.DpCerts.Interior", "SNFCert.DpCerts.Formula", "SNFCert.DpCerts.Certs", "SNFCert.DpCerts.CrossCheck"]
+needs = ["@/certsDp"]
