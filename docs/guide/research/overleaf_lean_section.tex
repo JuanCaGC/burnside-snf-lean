@@ -1,0 +1,39 @@
+% Sección propuesta para la nota de Overleaf (Julia/OSCAR working note). Borrador de IA: reescríbela con tus palabras.
+% Requiere: \usepackage{xcolor} no hace falta; añade las dos entradas bibliográficas del final.
+% Estado de las afirmaciones: todo lo marcado "kernel" está en Lean 4 + Mathlib (sin sorry, sin native_decide, axiomas estándar), según
+% docs/reports/B6c_assembly.md y el CI de master; NO se ha revisado a mano que la formalización R7 de la definición coincida con el artículo.
+
+\section{Companion project: certifying the computations in Lean~4}\label{sec:lean}
+
+The computations above are untrusted programs. In a separate course project (NYU Courant, MATH-GA~2650) we check their \emph{output}
+in the Lean~4 proof assistant~\cite{Lean4} with Mathlib~\cite{Mathlib}: Julia searches, and the Lean kernel only checks the result.
+The code is in the repository~\cite{SNFLean}; this section summarizes what is, and is not, established.
+
+\paragraph{Certificates.} A relation matrix $A$ is accompanied by unimodular integer matrices $U,V$ (with integer right inverses) and a diagonal $D$
+such that $UAV=D$. Lean proves that this gives $\Z^n/\mathrm{rowspan}(A)\cong\prod_i\Z/d_i$ (and the splitting into a free and a torsion part), and the kernel
+checks $UAV=D$ and $UU^{-1}=1$, $VV^{-1}=1$ by computation. Certificates of the files of the Julia repository are accepted for
+$\Sym_3$, $\Sym_4$, $C_2\times\Sym_3$, $\Alt_5$, $\mathfrak D_5$, $\mathfrak D_7$, $\Sym_5$ and $\Sym_6$ (the largest, a $591\times259$ matrix, takes about 12 seconds
+with a sparse checker). These are theorems \emph{about the matrix}.
+
+\paragraph{From the definition.} Separately, Lean computes the relation matrix of $\BC_n(G)$ \emph{from the definition} (generators $(H,Y,\beta)$ over all abelian $H$
+and all $Y$, relations (C), (V), (B2) with the term $\Theta_2$), for a finite group given by an enumeration of its elements, and then checks a Smith certificate of that matrix.
+This proves, from the definition, $\BC_2(\Sym_3)\cong\Z/2$, $\BC_2(\Sym_4)\cong(\Z/2)^3$, $\BC_2(C_2\times\Sym_3)\cong(\Z/2)^5\times\Z/4$ and $\BC_2(\Alt_5)\cong(\Z/2)^3$,
+in agreement with Table~1 and~2. The Lean matrices are not the same as the Julia ones (for $\Sym_3$: $26\times11$ in Lean versus $24\times11$ for the direct Julia implementation
+and $10\times7$ for the Theorem~5.2 block matrix); only the resulting groups are compared.
+
+\paragraph{A formal link to the paper's definition.} For \emph{every} finite group given by an enumeration, and every $n$, we proved in Lean that the executable model is isomorphic
+to a separate formalization of the abstract group of~\cite{TYZ} (symbols with Mathlib subgroups and $\mathbb C^\times$-valued characters; relations (C), (V), (4.1), (4.2)),
+and that this abstract group is isomorphic to its Theorem~5.2 counterpart $\BC'_n(G)$ (Möbius inversion). The chain consists of: Pontryagin duality for the generation condition,
+completeness of the model's characters and of its list of subgroups, a bijection of symbols, a correspondence of each family of relations, and the final assembly.
+\textbf{Caveats:} (i)~whether our formalization of the abstract definition reads~\cite{TYZ} correctly has not yet been reviewed by a human and rests on our reading of
+relation~(4.2) and of the $\B_n$-convention discussed in Question~\ref{q:B}; (ii)~the statement is about the Lean group; for a group read from an external file nobody checks that it is the intended group;
+(iii)~$n=0$ is outside the scope (the paper has $\BC_0(G)=\Z$); (iv)~Julia's Theorem~5.2 block matrices for large groups ($\Sym_5,\Sym_6,\mathfrak D_5,\ldots$) are certified as matrices,
+but their identification with $\BC_n(G)$ in Lean exists only where the model could be computed (up to $\Alt_5$).
+
+\paragraph{Checks on the tooling.} Besides the proofs, the repository has negative tests (corrupted certificates are rejected), an audit of the axioms used, and two independent
+code audits by language models, whose findings were fixed or documented. Nothing in this section is evidence for the values of Table~\ref{tab:s9}, which are not yet certified.
+
+% --- añadir a thebibliography ---
+% \bibitem{Lean4} Leonardo de Moura and Sebastian Ullrich, \emph{The Lean 4 theorem prover and programming language}, CADE-28, 2021.
+% \bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, CPP 2020.
+% \bibitem{SNFLean} J.~C.~Gonz\'alez, \emph{SNFCert: Smith normal form certificates for combinatorial Burnside groups in Lean~4}, repository (URL por decidir; hoy privado).
