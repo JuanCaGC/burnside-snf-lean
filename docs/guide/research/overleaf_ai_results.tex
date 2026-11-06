@@ -26,9 +26,12 @@ and $M'=\Z[P]/\langle x_h-x_{J\sigma h}-x_{J\sigma^{-1}h}\rangle$ with $\sigma$ 
 A graph-theoretic argument on the trivalent graph whose vertices are the $\sigma$-orbits and whose edges are the $J$-orbits gives $M'\cong\Z^{n/6+1}\oplus\Z/(n/6)$, $n=|P|$.
 The reflection $z\mapsto\bar z$ acts on that graph; Tate cohomology of $C_2$ and a parity functional on odd moduli pass from $M'$ to $\B_2(\Z/p)/(-1)$ and give the stated formula,
 and the same method gives $\B_2(\Z/N)/(-1)$ for all $N\ge4$.
-\emph{Status.} Referee: the main steps are correct, with a sign misprint in the intermediate statement and one missing one-line justification; the companion statement for quotients $\B_2(\Z/p)/\Delta$ needs the explicit hypothesis $p\ge5$.
+\emph{Status.} Referees (a second model; and our recomputations): Theorems A, 1 and C reconstructed and correct for the repository's convention, with a sign misprint ($E-2F=-n/6$), the gaps ``$\mathrm{ord}(e)=2m$'' and the treatment of $N=4$ closed by the referee, and primitivity ($\gcd(a,b,N)=1$) instead of ``not both zero'' for composite $N$; the companion statement for quotients $\B_2(\Z/p)/\Delta$ needs the explicit hypothesis $p\ge5$.
 Exact Smith computations agree for $N=4,\dots,31$. In Lean, the kernel confirms the formula for the \emph{presentation} $Q_p$ (not its identification with $\BC_2(\mathfrak D_p)$) for $p\le31$.
-\emph{Novelty.} The \emph{rank} appears in the literature (and a related integral quotient is computed in recent work of Zhang~\cite{Zh}); a proof of the integral torsion for all $p$ was not found by us, which is not a proof that none exists.
+\emph{Novelty.} The quotient of the relevant module by the class $Y$ is $M_2^-(C_N)$, whose ranks and torsion are computed by Zhang~\cite{Zh}, and the rank was known; so the quotient and its rank are \emph{not} new.
+What the argument potentially adds is to keep $Y$, to determine its exact order, and to resolve the cyclic extension and the subgroup $Q_N$ (with the torsion of $\B_2(\Z/N)/(-1)$ for every $N\ge4$).
+We found no publication with the complete integral structure, but we did not read the full text of a 2025 UBC thesis on these groups, so this is a \emph{candidate}, not a certified, novelty.
+\emph{Convention.} In the version of January~2024 of~\cite{TYZ} the symbols with $H=1$ are kept, and then $\BC_2(\mathfrak D_p)$ has four more free summands, one for each class of subgroups ($1,C_2,C_p,\mathfrak D_p$); the formula above is for the nontrivial part.
 
 \subsection{Characteristic two: $\B_r(C_2^r)$ is the Steinberg module}
 \begin{claim*}[candidate]
@@ -36,7 +39,7 @@ For $r\ge2$, $\B_r(C_2^{\,r})\cong\mathrm{St}_{\F_2}\big((C_2^{\,r})^\vee\big)$ 
 \end{claim*}
 \emph{Sketch.} Concentration in degree $r$ is elementary; the group has exponent~2 using (B) three times; a hyperplane reduction and a flag argument give independence of a triangular family.
 \emph{Status.} Referee: 20 of 23 steps reconstructed and correct, 2 minor gaps (identification with the homological Steinberg module, which can be closed by Solomon--Tits), none wrong; the dimensions $2,8,64$ for $r=2,3,4$ were recomputed from the relations.
-The part about the ring structure ($I_r^2=0$) depends on a product formula that appears only in the first version of~\cite{TYZ}; we do not rely on it.
+The part about the ring structure ($I_r^2=0$) depends on a product formula that appears only in the first version of~\cite{TYZ} and holds only for the nontrivial part; we do not rely on it. A second referee independently confirms the case $n\ge2$ of this statement using the integral results of Church--Putman and Miller--Patzt--Putman, and notes that it fails for $n=1$ ($\B_1(C_2)=\Z$).
 A uniform statement was not found in the literature, but a conceptual route through known results on the Steinberg module could make it a corollary for experts.
 
 \subsection{A non-split extension for $p=5$}
@@ -45,4 +48,4 @@ This replaces the argument ``off-diagonal blocks are present'', which does not b
 
 \subsection{What we do \emph{not} claim}
 Further candidate directions (odd part of the torsion of $\B_2(\Z/N)$, whether (4.3) follows from (V) and (B), the ring structure of $\BC_*(\F_p^r)$ for odd $p$,
-$\B_3(\Z/p)$) are listed in our report with their obstacles; the ring-structure proposal had gaps found by the referee and is not stated here.
+$\B_3(\Z/p)$) are listed in our report with their obstacles; the ring-structure proposal had a wrong orientation of the Möbius idempotents and an unproved claim that the proposed relations generate the whole kernel, and is not stated here. The odd part of $\B_2(\Z/N)$ appears to follow from an existing lemma of Kresch--Tschinkel (arXiv:2012.04146, Lemma~2.2) for primes, so we do not present it as new.
