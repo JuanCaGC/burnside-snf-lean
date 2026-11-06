@@ -55,6 +55,9 @@ Etiquetas: **PROBADO** = prueba completa escrita y revisada por mí (puede apoya
 * **Reducción PROBADA (§3.8):** `B₂(ℤ/p)[1/2] = Q[1/2] ⊕ B₂^-[1/2]`, y `Q[1/2]` tiene torsión `ℤ/odd(m)` (Teorema 1). **T-odd ⇔ `B₂^-[1/2]` sin torsión**, y `rank B₂^- = (p−1)/2`.
 * **Por qué accesible:** la parte `(−)` es un cokernel del mismo tipo con bloques 3×3 *antisimétricos* (§3.8): `x = A′y`, `A′ = [[0,1,1],[−1,0,1],[−1,−1,0]]`, `ker A′ = ⟨(1,−1,1)⟩`.
   Heurística: la parte `(−)` está generada por las clases de frontera `x_{(0,a)}, x_{(a,0)}` (`p−1` clases, igual que el rango).
+* **Dato nuevo (NUMÉRICO, `N = 5..25`, `mord.py`):** el módulo completo `M_ord(N)=ℤ[P_N]/(x−λx−μx)` es `ℤ^{n/6+1+c(N)} ⊕ ℤ/(n/12)` con `c(N)` = nº de cúspides de `X₁(N)`
+  (`c = ½Σ_{d|N}φ(d)φ(N/d)`), i.e. la parte `(−)` tiene rango **exactamente `c(N)`** y la torsión de `M_ord` es **cíclica de orden `m/2`** (la mitad de la de `M′`). Esto es una **CONJETURA con 21 casos** (R5 vio lo mismo para `p ≤ 31`).
+  Por la estructura de `Z`, daría el rango `c(N)/2` de `B₂(ℤ/N)^-` (la fórmula B2 de R3). Interpretación: `P ≅ Γ₁(N)\SL₂(ℤ)` es el fibrado unitario tangente (estructura spin), y `(−)` es la parte de peso impar; el rango `c(N)` sugiere una aplicación "borde" a `ℤ[cúspides]^-`.
 * **Riesgo:** medio. **Esfuerzo:** 1–2 semanas (mío), prueba nueva de la forma "global + local" pero con signos.
 
 ### C3 — `B_n(𝔽₂ⁿ) ≅ Steinberg mod 2` ⇒ `BC_n((ℤ/2)^r)` en forma cerrada y `cd((ℤ/2)^r)=r` — **ESBOZO (apoyado en LEÍDO)** (§6)
