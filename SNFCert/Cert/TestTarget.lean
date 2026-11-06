@@ -16,6 +16,9 @@ VALID certificate, but of a different matrix than the one the test names as targ
 * Section 2: default options: a precise message naming the first differing entry (or the dimensions).
 * Section 3: `precheck false`: the **kernel** rejects (message names the failed check), nothing is declared.
 * Section 4: `strict`.
+* Section 5 (A6, audit 2 finding 3): a target whose term depends on `sorryAx` or on a user axiom is rejected (also through a `def`, and
+  also with `precheck false`); nothing is declared.  The tests with a USER-declared axiom are in `tests/lean/A6TargetAxiom.lean`
+  (the CI token gate forbids `axiom` declarations below `SNFCert/`).
 -/
 
 set_option linter.style.longLine false
@@ -224,3 +227,40 @@ example : Nonempty (Coker Rm ≃+ (Fin 1 → ℤ) × Π i : Fin ([2, 6] : List �
 /-- info: 'S3_ts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms S3_ts
+
+/-! ## 5. Targets may not bring axioms (A6, audit 2 finding 3) -/
+
+set_option warn.sorry false in
+/-- A matrix equal to `Rm` whose definition depends on the axiom `sorryAx` (spelled out: the CI token gate forbids the elaborator keyword). -/
+def RmSorry : Matrix (Fin 2) (Fin 3) ℤ := (fun (_ : False) => Rm) (sorryAx _ false)
+
+-- `sorryAx` inside a term
+/-- error: #snf_cert: the target term depends on the axiom(s) [`sorryAx`]; a target may only use propext, Classical.choice and Quot.sound (a target with a hole or an extra axiom would put it into the theorem) -/
+#guard_msgs in
+#snf_cert "SNFCert/Cert/testdata/target_rect.txt" target ((fun (_ : False) => Rm) (sorryAx _ false)) as A6_X_sorry
+/-- error: #snf_cert: the target term depends on the axiom(s) [`sorryAx`]; a target may only use propext, Classical.choice and Quot.sound (a target with a hole or an extra axiom would put it into the theorem) -/
+#guard_msgs in
+#snf_cert "SNFCert/Cert/testdata/target_rect.txt" target RmSorry as A6_X_sorry_def
+-- independent of `precheck`
+set_option snfCert.precheck false in
+/-- error: #snf_cert: the target term depends on the axiom(s) [`sorryAx`]; a target may only use propext, Classical.choice and Quot.sound (a target with a hole or an extra axiom would put it into the theorem) -/
+#guard_msgs in
+#snf_cert "SNFCert/Cert/testdata/target_rect.txt" target RmSorry as A6_X_sorry_nopre
+-- a completely `sorry` target (list or matrix; the audit's 0×2 case)
+/-- error: #snf_cert: the target term depends on the axiom(s) [`sorryAx`]; a target may only use propext, Classical.choice and Quot.sound (a target with a hole or an extra axiom would put it into the theorem) -/
+#guard_msgs in
+#snf_cert "SNFCert/Cert/testdata/target_rect.txt" target (sorryAx _ false) as A6_X_sorry_all
+/-- error: #snf_cert: the target term depends on the axiom(s) [`sorryAx`]; a target may only use propext, Classical.choice and Quot.sound (a target with a hole or an extra axiom would put it into the theorem) -/
+#guard_msgs in
+#snf_cert "SNFCert/Cert/testdata/target_rect.txt" target (sorryAx (Matrix (Fin 0) (Fin 3) ℤ) false) as A6_X_sorry_00
+/-- error: Unknown identifier `A6_X_sorry_all` -/
+#guard_msgs in
+#check A6_X_sorry_all
+
+-- control: a definition that only uses standard axioms (here `Rm`) is still accepted
+/-- info: #snf_cert: A6_X_ok : 2×3, free rank 1, torsion [2, 6] (matrix checked against the target) -/
+#guard_msgs in
+#snf_cert "SNFCert/Cert/testdata/target_rect.txt" target Rm as A6_X_ok
+/-- info: 'A6_X_ok' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms A6_X_ok
