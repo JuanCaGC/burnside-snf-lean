@@ -86,7 +86,7 @@ enumeración de subgrupos/caracteres (sigue abierto en los informes C7/C8/C9). *
 2. Un grupo entra por `GroupEnum G` sobre un grupo de Mathlib, con completitud y ausencia de duplicados probadas por `decide +kernel`
    (`SNFCert/BC/Groups.lean`). Cada grupo nuevo = un archivo Lean escrito a mano.
 3. Cada resultado es un archivo hecho a mano con el patrón de `BC2S3.lean` (datos generados por Python → `denseRows … = Data.A` → cuatro conjuntos → `check`). No hay un teorema genérico `bc_of_check`.
-4. El kernel calcula `relationRows` él mismo; S₄ tarda ≈ 136 s con etapas generadas; A₅ no se alcanza (R1 estima 1–1.5 h; R9 en curso).
+4. El kernel calcula `relationRows` él mismo; S₄ tarda ≈ 136 s con etapas generadas; A₅ no se alcanza (R1 estima 1–1.5 h). *[Nota 6 nov: R9 (PR #24) lo logró con definiciones rápidas probadas iguales: `BC2_A5`.]*
 5. Todo el repo es una sola `lean_lib` que incluye `Spike`, `Roadmap`, `Modular`, archivos con `maxHeartbeats 0`, datos de 7 000 líneas.
 6. Dependencia de versión: Mathlib fijado a `v4.35.0` (`lakefile.toml`); cualquier proyecto externo debe usar exactamente esa versión de Mathlib o actualizar la nuestra.
 7. El oráculo Julia vive en otro repositorio de la estudiante (`combinatorial-burnside-groups` @ `055d1b5`, `~/Groups/bc`), con rutas absolutas en `scripts/gen_cert.jl` (`const BC = "/Users/juancagc/Groups/bc"`).
@@ -220,7 +220,7 @@ Dado `#bc_auto group := "g.txt" n := 2 as T`:
 | **F2** P1 | API de `Core` (enunciados protegidos, ver §4.1), `cert v1`, `#snf_cert`, tutorial U1 | S1 | 2–3 días | proyecto de ejemplo externo (`examples/standalone/`) que hace `require` desde git |
 | **F3** P2-entrada | `GTab.IsGroup`, `bc_of_check`, formato `group v1`, tutorial U3 | S3, S4 | 3–4 días (+ reauditoría si cambia `BCModel`) | `BC2_S3/S4/C2S3` reproducidos por el teorema genérico |
 | **F4** oráculo | exportador Julia (S5), `#bc_auto` (S2), modo `check` con caché, U2 y U6 | S2, S5, F3 | 3 días | tutorial U2 de punta a punta en una máquina con Julia/OSCAR; en CI sin Julia con caché |
-| **F5** escala | R9 (en curso, estructuras rápidas con igualdad demostrada), generación por etapas parametrizada, límites documentados | R9 | variable, riesgo alto | tabla de tamaños alcanzables |
+| **F5** escala | R9 (HECHO a 6 nov, PR #24: estructuras rápidas con igualdad demostrada), generación por etapas parametrizada, límites documentados | R9 | variable, riesgo alto | tabla de tamaños alcanzables |
 | **F6** P3 *(parcial a 6 nov, ver «Estado»)* | puente Teorema 5.2 ↔ `BCModel` (R7 + L10–L12 de R4), certificados por bloques `[H,Y]`, `presIso_of_check` genérico | R7, R4 | semanas (≈ 1 500–2 000 líneas según R4) | A₅, S₅ certificados contra la definición |
 | **F7** release | docs finales, `TRUST.md`, `CHANGELOG`, etiquetas `v0.1.0`/`v0.5.0`, publicación en Reservoir (repositorio público, `lake-manifest.json` en la raíz, licencia OSI, ≥ 2 estrellas, etiquetas `v…`; LEÍDO en [los criterios de inclusión de Reservoir](https://reservoir.lean-lang.org/inclusion-criteria)) | F1–F4 | 1 día | página en Reservoir |
 

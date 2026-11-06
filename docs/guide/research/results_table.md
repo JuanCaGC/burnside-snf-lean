@@ -49,7 +49,7 @@ La columna **mi comprobación** remite a las verificaciones V1–V17 de la secci
 ## B. Certificados reales de la ruta Teorema 5.2 (Julia → Lean)
 
 Todos son PROVED-Lean **de un enunciado sobre la matriz**: `Coker (toMat m n Data.X.A) ≃+ …`. **No** prueban que esa `A` sea la matriz de relaciones de `BC_n(G)`
-(`CLAUDE.md`, "The gap that Lean does NOT close"; ese hueco lo cierran C2/C7 solo para S₃, S₄, C₂×S₃, ver sección C). Mi comprobación (V9): los cuatro conjuntos
+(`CLAUDE.md`, "The gap that Lean does NOT close"; ese hueco lo cierran C2/C7/R9 solo para S₃, S₄, C₂×S₃ y A₅, ver sección C). Mi comprobación (V9): los cuatro conjuntos
 `U·A·V=D`, `U·Uinv=I`, `V·Vinv=I`, `D` diagonal, recalculados en Python con enteros, **y** un SNF propio de `A` que no mira `D`, coinciden en todos los archivos probados.
 
 | id | grupo, n=2 | matriz A | valor | teorema Lean | valor en el paper [PDF] | mi comprobación |
