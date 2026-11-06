@@ -11,6 +11,7 @@ representaciones modulares. Estado del repo: `master` @ `8321a1f` (2026-11-05). 
 | [`open_questions.md`](open_questions.md) | lo que NO está demostrado, ordenado; incluye la sección de teoría de representaciones modulares y preguntas para el profesor |
 | [`progress_check_outline.md`](progress_check_outline.md) | guion de 10 min (25 nov) y esquema del write-up de 3 páginas (9 dic) |
 | [`defensa_preguntas.md`](defensa_preguntas.md) | las 15 preguntas más probables de la defensa, con respuesta corta y archivo/declaración (D2) |
+| [`review_packet.md`](review_packet.md) | **paquete de revisión (D1)**: las 134 líneas `REVIEW:` con qué comprobar en cada una, orden de lectura, comparación (4.2) del paper vs `relB2`, preguntas para los autores | 
 | [`verify_certs.py`](verify_certs.py) | script mío (no confiable): re-chequea certificados `certs/*.txt` con enteros de Python y un SNF propio |
 
 ## 1. ¿Qué es `BC_n(G)`?
