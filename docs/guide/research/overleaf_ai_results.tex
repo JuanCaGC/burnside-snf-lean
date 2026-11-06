@@ -1,0 +1,48 @@
+% Sección propuesta para la nota de Overleaf: resultados teóricos obtenidos con ayuda de IA (BORRADOR DE IA; reescríbela con tus palabras).
+% Estado (6 nov 2026): cada enunciado fue (a) escrito por un agente de IA, (b) revisado paso a paso por un agente de OTRO proveedor,
+% (c) contrastado con cálculos exactos de forma normal de Smith hechos desde las relaciones. NINGUNO ha sido revisado por una persona
+% ni formalizado en Lean (salvo lo dicho en \S\ref{sec:lean}). Informes: docs/reports/research_theory_{claude,gpt}.md, referee_gpt_report.md,
+% y el árbitro de Codex sobre el informe de Claude (informe final pendiente; ajusta las afirmaciones de novedad cuando llegue).
+% Preámbulo: añade \newtheorem*{claim}{Claim}  (usa amsthm, que ya cargas), y \bibitem{Zh} para Zhang.
+% Bibliografía a añadir (verifica cada referencia antes de enviar): Zhang arXiv:2407.11430; Kresch--Tschinkel arXiv:1910.07922;
+% Hassett--Kresch--Tschinkel arXiv:2010.08902; Kontsevich--Pestun--Tschinkel arXiv:1902.09894; Church--Putman; Miller--Patzt--Putman (Geom. Topol. 25, 2021).
+
+\section{Directions and partial results obtained with AI assistance}\label{sec:ai}
+
+\paragraph{How these results were obtained.} Two language-model agents from different providers were asked, independently and without writing any code,
+which problem about $\BC_n(G)$ could be answered or extended, using the paper, the computations of the previous sections and the data of the Julia repository.
+Each produced a written report; each report was then refereed step by step by an agent of the \emph{other} provider, who also recomputed the
+small cases from the relations by exact Smith normal form. \textbf{None of what follows has been reviewed by a human expert or formalized in Lean}
+(except the finite checks in \S\ref{sec:lean}); we state it as a set of candidate results and proof sketches, and we ask for your opinion on them.
+Novelty has been assessed only by literature searches, which are not exhaustive.
+
+\subsection{The dihedral formula (\S6.2 of~\cite{TYZ})}
+\begin{claim*}[candidate]
+For every prime $p\ge5$, $\BC_2(\mathfrak D_p)^{\mathrm{nontriv}}\cong \Z^{(p-5)(p-7)/24}\oplus(\Z/2)^{(p-3)/2}\oplus\Z/\tfrac{p^2-1}{12}$,
+where $\BC^{\mathrm{nontriv}}$ is the quotient by the symbols with $H=1$ (the convention of the later versions of~\cite{TYZ}, and the one used in our code).
+\end{claim*}
+\emph{Sketch.} By Theorem~5.2 and Lemma~5.1 of~\cite{TYZ} (assumed as in our computations), $\BC_2(\mathfrak D_p)=\B_2(\Z/p)/(-1)$. Let $P$ be the set of primitive vectors of $(\Z/p)^2$ modulo $\pm1$
+and $M'=\Z[P]/\langle x_h-x_{J\sigma h}-x_{J\sigma^{-1}h}\rangle$ with $\sigma$ of order~3 and $J$ of order~2, both acting freely.
+A graph-theoretic argument on the trivalent graph whose vertices are the $\sigma$-orbits and whose edges are the $J$-orbits gives $M'\cong\Z^{n/6+1}\oplus\Z/(n/6)$, $n=|P|$.
+The reflection $z\mapsto\bar z$ acts on that graph; Tate cohomology of $C_2$ and a parity functional on odd moduli pass from $M'$ to $\B_2(\Z/p)/(-1)$ and give the stated formula,
+and the same method gives $\B_2(\Z/N)/(-1)$ for all $N\ge4$.
+\emph{Status.} Referee: the main steps are correct, with a sign misprint in the intermediate statement and one missing one-line justification; the companion statement for quotients $\B_2(\Z/p)/\Delta$ needs the explicit hypothesis $p\ge5$.
+Exact Smith computations agree for $N=4,\dots,31$. In Lean, the kernel confirms the formula for the \emph{presentation} $Q_p$ (not its identification with $\BC_2(\mathfrak D_p)$) for $p\le31$.
+\emph{Novelty.} The \emph{rank} appears in the literature (and a related integral quotient is computed in recent work of Zhang~\cite{Zh}); a proof of the integral torsion for all $p$ was not found by us, which is not a proof that none exists.
+
+\subsection{Characteristic two: $\B_r(C_2^r)$ is the Steinberg module}
+\begin{claim*}[candidate]
+For $r\ge2$, $\B_r(C_2^{\,r})\cong\mathrm{St}_{\F_2}\big((C_2^{\,r})^\vee\big)$ as $\GL_r(\F_2)$-modules, with an explicit basis of $2^{\binom r2}$ elements; hence $\B_n(C_2^{\,m})=0$ for $n\ne m$ and all groups $\BC_n(C_2^{\,r})$ are determined.
+\end{claim*}
+\emph{Sketch.} Concentration in degree $r$ is elementary; the group has exponent~2 using (B) three times; a hyperplane reduction and a flag argument give independence of a triangular family.
+\emph{Status.} Referee: 20 of 23 steps reconstructed and correct, 2 minor gaps (identification with the homological Steinberg module, which can be closed by Solomon--Tits), none wrong; the dimensions $2,8,64$ for $r=2,3,4$ were recomputed from the relations.
+The part about the ring structure ($I_r^2=0$) depends on a product formula that appears only in the first version of~\cite{TYZ}; we do not rely on it.
+A uniform statement was not found in the literature, but a conceptual route through known results on the Steinberg module could make it a corollary for experts.
+
+\subsection{A non-split extension for $p=5$}
+The sequence $0\to(\Z/5)^2\to\B_2(C_5^2)\to\Z^{46}\to0$ does not split $\GL_2(\F_5)$-equivariantly: it already fails on a transvection, and a five-row witness certifies it (recomputed by the referee from the relations).
+This replaces the argument ``off-diagonal blocks are present'', which does not by itself imply non-splitting.
+
+\subsection{What we do \emph{not} claim}
+Further candidate directions (odd part of the torsion of $\B_2(\Z/N)$, whether (4.3) follows from (V) and (B), the ring structure of $\BC_*(\F_p^r)$ for odd $p$,
+$\B_3(\Z/p)$) are listed in our report with their obstacles; the ring-structure proposal had gaps found by the referee and is not stated here.
