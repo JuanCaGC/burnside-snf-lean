@@ -14,7 +14,7 @@ Allowed dependencies (a layer may import only the layers listed):
     SNFCertExamples  -> Core, Pres, BC, Examples
     SNFCertResearch  -> Core, Pres, BC, Scale, Examples, Research
     SNFCertAudit     -> everything
-    SNFCertCertTests, SNFCertCertTestsLarge, SNFCertBCCmdTests (A3: modules that read data files) -> everything
+    SNFCertCertTests, SNFCertCertTestsLarge, SNFCertBCCmdTests, SNFCertCrossMore (A3/B7: modules that read data files) -> everything
 
 Known, already-reported violations live in `scripts/layers_known.txt` (one `Importer -> Imported`
 per line).  The check FAILS on any violation that is not listed there, on any `.lean` module that no
@@ -39,7 +39,7 @@ ALLOWED = {
     "SNFCertResearch": {"SNFCertCore", "SNFCertPres", "SNFCertBC", "SNFCertScale",
                         "SNFCertExamples", "SNFCertResearch"},
     "SNFCertAudit": None,  # may import anything
-    "SNFCertCertTests": None, "SNFCertCertTestsLarge": None, "SNFCertBCCmdTests": None,   # A3: test libs, like Audit
+    "SNFCertCertTests": None, "SNFCertCertTestsLarge": None, "SNFCertBCCmdTests": None, "SNFCertCrossMore": None,   # A3: test libs, like Audit
 }
 
 
