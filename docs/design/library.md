@@ -6,6 +6,23 @@ Etiquetas: **HECHO** (existe en el repo, con ruta), **MEDIDO** (un comando que c
 
 ---------------------------------------------------------------------------------------------------------------------------------
 
+## Estado a 6 nov 2026 (`master` 103a96d) — nota añadida por la tarea Docs-B6; el resto del documento es el diseño del 4–5 nov
+Etiquetas como arriba. «HECHO» = fusionado en `master` con informe; lo que dicen los informes sobre `lake build`/axiomas es de segunda mano (el único chequeo conjunto anotado es el de `docs/design/project_map.md` §6: los 9 gates de `scripts/ci.sh` pasaron en `46d5d37`).
+
+| fase / producto | estado | dónde |
+|---|---|---|
+| F0 licencia | **HECHO**: `LICENSE` (MIT). Repo público, nombre del paquete: **sin decidir** (D-L4, D4 de `next_steps.md`; `README.md` dice que el repo aún no es público) | `LICENSE`, `README.md` |
+| F1 empaquetado | **HECHO** (PR #23): bibliotecas `SNFCertCore < Pres < BC < Scale` y `Examples/Research/Audit`; `scripts/ci.sh`; capas comprobadas por `scripts/check_layers.py` (7 violaciones conocidas Roadmap→Examples). Docs generadas con doc-gen4 (`docbuild/`): no probado | `docs/reports/F1_packaging.md`; `project_map.md` §3 |
+| F2 P1 (`#snf_cert`) | **HECHO** (PR #22) + L6 `target`/`strict` (PR #26) + A5 formatos frontera (PR #32). Sin `target`, el teorema habla de la matriz **del archivo** | `TRUST.md` §3c–3d |
+| F3 P2-entrada (`GTab/IsGroupTab`, `bc_of_check`) | **HECHO** (PR #21) | `SNFCert/Lib/GroupTab.lean`, `BCGeneric.lean` |
+| F4 oráculo (`#bc_cert`, `#bc_auto`) | **HECHO** (PR #25), con A2 (PR #29) y A6 (PR #39). Falta A3 (los `.cert`/`.group` como dependencias de Lake): **no fusionado** (sesión en curso) | `F4_bc_cert_auto.md`, `A2_cache_validate.md`, `A6_audit2_fixes.md` |
+| Proyecto consumidor externo | **HECHO** (PR #34, A4), por `require` de ruta; por URL de git: no probado | `experiments/downstream/`, `A4_downstream.md` |
+| F5 escala | **parcial** (PR #24, R9): `BC₂(A₅)` desde la definición; el límite genérico de `#bc_cert` sigue en orden ≈ 12; S₅ no intentado | `R9_a5_fast.md`, `TRUST.md` §4 punto 6 |
+| F6 P3: puente Teorema 5.2 ↔ `BCModel` | **parcial**: el puente **general** modelo ↔ definición abstracta de R7 está probado (`bridge_general`, PRs #27–#38: B1, B3, B4, B6a–B6c). **No hecho**: L11/L12 (Lema 5.1, matriz de bloques de Julia) y un `presIso_of_check` genérico (hoy `PresentedIso.lean` y `PsiS3` solo para S₃) | `B6c_assembly.md`; `next_steps.md` §2 (B7) |
+| F7 release | **no hecho** (docs finales, `CHANGELOG`, etiquetas, Reservoir; depende de D-L4) | – |
+
+Dos afirmaciones de este documento que **ya no son ciertas** y que se corrigen más abajo con una nota local: (i) «completitud de la enumeración de subgrupos/caracteres sigue abierta» (§1, §10.2): probada en general en B3/B4; (ii) «independencia del orden de `GroupEnum` sin hacer» (§10.2): probada **solo como isomorfismo abstracto** (`BCModel_enum_independent`), no para matriz o certificado.
+
 ## 0. Resumen
 
 1. **Objetivo.** Que otra persona, con un grupo `G` y una matriz `A` (o solo el grupo), pueda obtener en Lean un teorema del tipo
@@ -39,7 +56,7 @@ Etiquetas: **HECHO** (existe en el repo, con ruta), **MEDIDO** (un comando que c
 | **v1.0** «completa» | v0.5 + verificador de isomorfismo de presentaciones + grupos de tamaño de A₅/S₅ vía Teorema 5.2 + tutorial + estabilidad de API documentada | P3 (F5–F6) |
 
 «Completa» **no** incluye: demostrar que `BCModel` es la definición del paper (es la lectura de la estudiante; ver §10), ni probar la completitud de la
-enumeración de subgrupos/caracteres (sigue abierto en los informes C7/C8/C9).
+enumeración de subgrupos/caracteres (sigue abierto en los informes C7/C8/C9). *[Nota 6 nov: la completitud de subgrupos y caracteres ya está probada en general (B3/B4); lo que sigue siendo lectura de la estudiante es que la formalización R7 del artículo, a la que `BCModel` es ahora isomorfo por `bridge_general`, diga lo que dice el artículo. Ver «Estado» arriba.]*
 
 ## 2. Historias de usuario (lo que debe poder hacer alguien ajeno)
 
@@ -204,7 +221,7 @@ Dado `#bc_auto group := "g.txt" n := 2 as T`:
 | **F3** P2-entrada | `GTab.IsGroup`, `bc_of_check`, formato `group v1`, tutorial U3 | S3, S4 | 3–4 días (+ reauditoría si cambia `BCModel`) | `BC2_S3/S4/C2S3` reproducidos por el teorema genérico |
 | **F4** oráculo | exportador Julia (S5), `#bc_auto` (S2), modo `check` con caché, U2 y U6 | S2, S5, F3 | 3 días | tutorial U2 de punta a punta en una máquina con Julia/OSCAR; en CI sin Julia con caché |
 | **F5** escala | R9 (en curso, estructuras rápidas con igualdad demostrada), generación por etapas parametrizada, límites documentados | R9 | variable, riesgo alto | tabla de tamaños alcanzables |
-| **F6** P3 | puente Teorema 5.2 ↔ `BCModel` (R7 + L10–L12 de R4), certificados por bloques `[H,Y]`, `presIso_of_check` genérico | R7, R4 | semanas (≈ 1 500–2 000 líneas según R4) | A₅, S₅ certificados contra la definición |
+| **F6** P3 *(parcial a 6 nov, ver «Estado»)* | puente Teorema 5.2 ↔ `BCModel` (R7 + L10–L12 de R4), certificados por bloques `[H,Y]`, `presIso_of_check` genérico | R7, R4 | semanas (≈ 1 500–2 000 líneas según R4) | A₅, S₅ certificados contra la definición |
 | **F7** release | docs finales, `TRUST.md`, `CHANGELOG`, etiquetas `v0.1.0`/`v0.5.0`, publicación en Reservoir (repositorio público, `lake-manifest.json` en la raíz, licencia OSI, ≥ 2 estrellas, etiquetas `v…`; LEÍDO en [los criterios de inclusión de Reservoir](https://reservoir.lean-lang.org/inclusion-criteria)) | F1–F4 | 1 día | página en Reservoir |
 
 **Relación con el curso.** Progress check 25 nov: F0, F1 y los spikes S1–S5 son alcanzables y *demostrables* («aquí está el spike que lee un certificado y produce el teorema»). 9 dic: F2–F4 si
@@ -212,8 +229,8 @@ los spikes salen bien; F5–F6 como trabajo futuro con las piezas ya fusionadas 
 
 ## 10. Riesgos y huecos que no se cierran con empaquetado
 
-1. **La brecha de significado** (que `BCModel` es la definición del paper): se hereda. Debe aparecer en `TRUST.md` como supuesto del usuario #1, con las comprobaciones cruzadas (3 implementaciones) como evidencia, no como prueba.
-2. **Completitud de la enumeración** (subgrupos, caracteres) sin demostrar; independencia del orden de `GroupEnum` (C9 T4) sin hacer.
+1. **La brecha de significado** (que `BCModel` es la definición del paper): se hereda. *[Nota 6 nov: tras B6c la brecha se desplaza a la formalización R7 (`Thm52Sym/Rel/Conj.lean`), a la que `BCModel` es isomorfo en general; no desaparece.]* Debe aparecer en `TRUST.md` como supuesto del usuario #1, con las comprobaciones cruzadas (3 implementaciones) como evidencia, no como prueba.
+2. **Completitud de la enumeración** (subgrupos, caracteres) sin demostrar; independencia del orden de `GroupEnum` (C9 T4) sin hacer. *[Nota 6 nov: completitud **probada en general** (B3 caracteres, B4 subgrupos); independencia del orden **probada como isomorfismo abstracto** (`BCModel_enum_independent`, B6c). Sigue abierto: independencia de la *matriz* y del certificado exportado respecto del orden, y que la tabla de un archivo sea el grupo pretendido.]*
 3. **Escala**: el kernel es el límite; el usuario con |G| = 60 puede no obtener un resultado en tiempo razonable. Hay que fijar y publicar cotas honestas (p. ej. «S₄ ≈ 2 min; A₅: no alcanzado»).
 4. **Mantenimiento**: fijar Mathlib a un tag implica que cada subida de Mathlib puede romper cosas; coste continuo (política: subir sólo con CI verde).
 5. **Cambiar `BCModel`/`GroupEnum` (D-L3)** invalida las pruebas `BC2_*` y las auditorías C8/C10: presupuestar reauditoría.
@@ -237,3 +254,4 @@ los spikes salen bien; F5–F6 como trabajo futuro con las piezas ya fusionadas 
 - Costes de `IsGroup` por kernel para |G| > 24 (S3).
 - El comportamiento exacto de `polyrith` (sólo [memoria]); detalles de `bv_check` más allá de su documentación.
 - Que `hex` sea reutilizable como dependencia; C3 lo midió y la recomendación sigue siendo no depender de él.
+- (6 nov) Nada de lo marcado «HECHO» arriba lo reconstruí: es lo que dicen los informes y el PR; la tarea Docs-B6 no corrió Lean.
