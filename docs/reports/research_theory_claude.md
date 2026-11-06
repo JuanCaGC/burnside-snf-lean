@@ -79,14 +79,16 @@ Etiquetas: **PROBADO** = prueba completa escrita y revisada por mí (puede apoya
 
 ### C6 — Multiplicidades en `B_n(𝔽_p^n)⊗ℂ` (Problema 6.1, módulo `GL`) — **cota inferior PROBADA, resto CONJETURA** (§6.2)
 * **PROBADO (esbozo corto):** para todo carácter `χ` de `𝔽_p^×` con `χ(−1)=−1` existe epimorfismo `GL_n(𝔽_p)`-equivariante `B_n(𝔽_p^n) ↠ St_n(𝔽_p)⊗(χ∘det)`
-  (símbolo ↦ `χ(det)·[apartamento]`), así que `rank B_n(𝔽_p^n) ≥ ((p−1)/2)·p^{n(n−1)/2}` y **cada** `St⊗χ` con `χ` impar aparece. Explica por qué en R5 ese caso tiene multiplicidad `≥1`
-  (`g(X₀(p))+[χ impar]`) y por qué R6/Q1 ve `St⊗det^{p−2}` (impar solo para `p=3`; en `p=5` hay que usar `χ` de orden 4, `det^{(p−1)/4}`…).
+  (símbolo ↦ `χ(det)·[apartamento]`), así que `rank B_n(𝔽_p^n) ≥ ((p−1)/2)·p^{n(n−1)/2}` y **cada** `St⊗χ` con `χ` impar aparece al menos una vez (los `St⊗χ∘det` son irreducibles no isomorfos entre sí). Explica por qué en R5 (`n=r=2`) la multiplicidad
+  es `≥1` para `χ` impar (`g(X₀(p))+[χ impar]`, el "+1") y el dato `B₃(𝔽₃³)⊗ℂ ⊃ St⊗sgn` de R5/R8. (No explica Q1 de R6, que es otro `n`.)
 * **CONJETURA/dirección:** la parte "extra" (`g(X₀(p))` copias) es la parte excepcional de MPP ("para `p ≥ 7` las clases exóticas vienen de `H₁` de la curva modular compactificada").
 * **Esfuerzo:** semanas; **riesgo:** alto.
 
 ### C7 — Extensiones del método: puntos elípticos, `D_n` compuesto, `BC₂(AGL(1,p))`, `S_n` — **parcial**
 * Con `Δ` que contiene elementos de orden 3, 4 o 6 hay que cambiar el grafo por un orbigrafo (triángulos degenerados); la Conj. XD de R3 predice el rango. **No desarrollé.**
-* `BC₂(D_n)` para `n` compuesto = suma de `B₂(ℤ/d)/(−1)` con multiplicidad `τ(n/d)` (R3 §6, NUMÉRICO) y ahora **cada sumando está en forma cerrada (Teorema C)**: ESBOZO de una fórmula cerrada para `BC₂(D_n)`, falta escribir la clasificación de las clases `[H,Y]` (rutina).
+* `BC₂(D_n)` para `n` compuesto = suma de `B₂(ℤ/d)/(−1)` con multiplicidad `τ(n/d)` (R3 §6, NUMÉRICO) y ahora **cada sumando está en forma cerrada (Teorema C)**. Clasificación (hecha a mano): subgrupos abelianos de `D_n` = cíclicos `C_d ⊂ ⟨r⟩`, reflexiones, y (n par) cuatro-grupos de Klein;
+  para `d ≥ 3` `Z(C_d)=C_n`, los `Y` son `C_e` con `d|e|n`, y `N_G(H)∩N_G(Y)=G` actúa por `±1` ⇒ sumando `B₂(ℤ/d)/(−1)` por cada `e` (hay `τ(n/d)`); `B₂(ℤ/2)=0` mata `C₂` y las reflexiones. **Falta** (ESBOZO, solo COMPUTADO por R3) la contribución `(ℤ/2)²` de los Klein (`n` par).
+  Con eso: `BC₂(D_n) = (ℤ/2)^{2[n par]} ⊕ ⊕_{d|n,d≥3} (B₂(ℤ/d)/(−1))^{τ(n/d)}` con cada sumando dado por el Teorema C.
 * `BC₂(AGL(1,p))`: `Σ_{d|p−1} τ(...)·rank B₂(ℤ/d) + g(X₀(p))`; el rango de `B₂(ℤ/p)/F_p^×` solo está cubierto para `p ≡ 11 (12)` (Teorema B).
 
 ### C8 — `B₃(ℤ/p)` (rango `g(X₁(p))`, anomalía `p=43`) — **sin ataque**
