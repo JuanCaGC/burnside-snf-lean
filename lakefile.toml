@@ -106,6 +106,10 @@ path = "SNFCert/Cert/testdata"
 name = "goldenTests"
 path = "tests/golden"
 
+[[input_dir]]
+name = "crossMoreData"
+path = "data/crossmore"
+
 [[input_file]]
 name = "certC2S3"
 path = "certs/c2s3_certificate.txt"
@@ -150,3 +154,12 @@ name = "SNFCertBCCmdTests"
 roots = ["SNFCert.Lib.TestBCCmd"]
 globs = ["SNFCert.Lib.TestBCCmd", "SNFCert.Lib.TestBCAutoCache", "SNFCert.Lib.TestDataDep"]
 needs = ["@/goldenTests"]
+
+# B7-cross: Theorem-5.2 matrix vs. direct-definition model for A5, D5, D7.  Reads `data/crossmore/D{5,7}.{group,cert}` with
+# `#bc_cert`, so it is its own library (like the test libraries) with those files in `needs`.  Layer: Examples-like (imports
+# SNFCertCore/BC/Examples); `scripts/check_layers.py` lists it among the data-reading libraries (no import restriction).
+[[lean_lib]]
+name = "SNFCertCrossMore"
+roots = ["SNFCert.Thm52CrossMore"]
+globs = ["SNFCert.Thm52CrossMore"]
+needs = ["@/crossMoreData"]
