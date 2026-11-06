@@ -17,8 +17,11 @@ identity — all derived from `GroupEnum.tab_spec` and the group axioms of `G`):
 * `declRelsP_eq`, `BCModel.equivDeclP`: the declarative relations with the paper's wording of the side condition
   generate the same lattice, so `BCModel n E` is the quotient by (C), (V), (B2) exactly as in the spec.
 
-Not proved here: that `T.subgroups` contains *all* subgroups (completeness), nor that `T.chars` contains all
-characters.
+Not proved **in this file**: that `T.subgroups` contains *all* subgroups (completeness), nor that `T.chars` contains all
+characters.  (Both are proved later, in general for every `E : GroupEnum G`, by `SNFCert/Roadmap/SubgroupBridge.lean`
+(`subgroups_complete`, task B4) and `SNFCert/Roadmap/CharBridge.lean` (`toCircle_surjective`, `chars_bridge`, task B3);
+`SNFCert/Roadmap/BridgeGeneral.lean` (`bridge_general`, task B6c) assembles them into the isomorphism of the model with the
+abstract `BC_n(G)`.  Nothing in this file depends on those results.)
 -/
 
 namespace SNFCert.BC

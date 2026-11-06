@@ -59,7 +59,9 @@ def subsetB (H K : List ℕ) : Bool := H.all K.contains
 /-- **REVIEW:** the link between a Mathlib group `G` and the computation: a list `els` containing
 every element of `G` exactly once.  Nothing else about `G` is used by the model: the index of an
 element is its position in `els`.  (The relation matrix depends on the *order* of `els` only through
-a relabelling of generators; the group it presents does not.  That independence is not proved here.) -/
+a relabelling of generators; the group it presents does not.  That independence is not proved in this file; it is proved,
+as an abstract isomorphism, by `BCModel_enum_independent` in `SNFCert/Roadmap/BridgeGeneral.lean` (task B6c): two enumerations
+give isomorphic `BCModel`s, both being isomorphic to the abstract `BC_n(G)`.  It says nothing about the matrices themselves.) -/
 structure GroupEnum (G : Type) [Group G] [DecidableEq G] where
   els : List G
   nodup : els.Nodup
