@@ -84,7 +84,7 @@ Cambios respecto a la versión del 5 nov por la mañana (D2): la 7 incluye el pu
 
 ## 2. Write-up final de 3 páginas (9 dic)
 
-Los borradores existentes: `paper/writeup.tex` (C6, actualizado por D2 a `master` `9d5124f`: ≈600 líneas de LaTeX, 24 `\todo`, **sin compilar** por falta de TeX; en inglés; **cortar, no añadir**: hoy supera las 10 páginas) y `docs/reports/*`. Para 3 páginas la prioridad es: §1 problema, §2 teoremas, §3 trust (capas 1–2–3 en una tabla) y la lista corta de lo no probado. El texto debe ser tuyo; abajo, la estructura y qué entra.
+Los borradores existentes: `paper/writeup.tex` (C6, actualizado por D2 a `master` `9d5124f` y por Docs-B6 a `103a96d`: ≈650 líneas de LaTeX, 23 `\todo`, **sin compilar** por falta de TeX; en inglés; **cortar, no añadir**: hoy supera las 10 páginas, y Docs-B6 le añadió texto) y `docs/reports/*`. Para 3 páginas la prioridad es: §1 problema, §2 teoremas, §3 trust (capas 1–2–3 en una tabla) y la lista corta de lo no probado. El texto debe ser tuyo; abajo, la estructura y qué entra.
 
 | § | páginas | contenido | de dónde | qué NO poner |
 |---|---|---|---|---|
@@ -102,7 +102,7 @@ Control: ≈ 3 páginas; si sobra espacio, la prioridad para añadir es la prueb
 
 > *What is proved.* For each certificate in Table X, Lean checks `U A V = D`, `U Uinv = 1`, `V Vinv = 1` and `D` diagonal, and from this derives `Coker(A) ≅ ℤ^f × ⨁ ℤ/dᵢ` (Theorems 1–2, `Certificate.sound`). For `G ∈ {S₃, S₄, C₂×S₃, A₅}` and `n = 2`, `BC₂(G)` is the group `BCModel 2 E` defined in Lean from relations (C), (V), (B2), and its isomorphism type is proved in the kernel.
 >
-> *What is not proved.* (i) That `BCModel` is the group of the paper: the definition was read against §4 of arXiv:2112.12801 and tested against two independent implementations, but this is a human check. (ii) That the enumeration of subgroups and characters in the model is complete, and that the model does not depend on the order of the element list; both are validated against GAP-derived data and by an independent Python implementation, but not proved. (iii) That the matrices for A₅, D₅, D₇, S₅, S₆ present `BC₂(G)`: this requires Theorem 5.2 of the paper, which is only partly formalised (Möbius inversion, Weisner's lemma, and the cases S₃, S₄, C₂×S₃). (iv) For arbitrary `G`, that the abstract definition (Mathlib subgroups, `Circle`-valued characters, for which Theorem 5.2 is proved in Lean) equals `BCModel`: this is proved for `S₃`, `n = 2` only, and the completeness of the subgroup enumeration is open. (v) Degree `n = 0`: the model gives the trivial group while the paper has `BC₀(G) = ℤ`; all results are for `n ≥ 1`. (vi) Relation (4.3) of the paper (vanishing under partial sums) is not imposed in the model; it was observed not to change the relation lattice in the 25 cases tested.
+> *What is not proved.* (i) That `BCModel` is the group of the paper: the definition was read against §4 of arXiv:2112.12801 and tested against two independent implementations, but this is a human check. (ii) That the *matrix and certificate* do not depend on the order of the element list: the enumeration of subgroups and characters is proved complete and the group `BCModel n E` is proved independent of the enumeration up to isomorphism, but nothing is claimed about the particular matrix or Smith form. (iii) That Julia's Theorem-5.2 matrices for A₅, D₅, D₇, S₅, S₆ present `BC₂(G)`: this needs Lemma 5.1 and the block matrix, not formalised (the first half of Theorem 5.2, `BC ≃ BC′`, is; the cross-check with the model exists only for S₃, S₄, C₂×S₃, and A₅ is done directly from the definition). (iv) That the abstract definition formalised in Lean (Mathlib subgroups, `Circle`-valued characters, for which Theorem 5.2 is proved) is the definition of the paper: `BCModel` is proved isomorphic to it for every enumerated finite group and every `n` (`bridge_general`), so the reading to be checked by hand is that of the abstract definition; `theorem52` is a statement of that formalisation. (v) Degree `n = 0`: the model gives the trivial group while the paper has `BC₀(G) = ℤ`; all results are for `n ≥ 1`. (vi) Relation (4.3) of the paper (vanishing under partial sums) is not imposed in the model; it was observed not to change the relation lattice in the 25 cases tested.
 >
 > *Assistance.* The Lean proofs, exporters, scripts and first drafts of this document were produced by an AI assistant (Claude) from statements written and reviewed by the author; each statement is listed in Appendix X with the date it was reviewed.
 
@@ -124,6 +124,8 @@ lake env lean SNFCert/BC/BC2S3.lean
 lake env lean SNFCert/Roadmap/BridgeS3.lean
 # (b'') BC_2(A5) desde la definición (R9: `lake build SNFCert.BC.BC2A5` ≈ 45 s con las etapas ya construidas; las etapas cuestan ≈ 800 CPU-s, no las reconstruyas en vivo)
 lake build SNFCert.BC.BC2A5
+# (b''') el puente general (B6c): el archivo termina con `#print axioms` de `bridge_general` y compañía (NO lo corrí; B6c informa «unos segundos» sobre sus dependencias, MEASURED por esa sesión)
+lake env lean SNFCert/Roadmap/BridgeGeneral.lean
 # (c) valores del paper en Python (sin Lean; < 1 s cada uno, V3–V5)
 python3 -B scripts/bc52.py S6 2 3                      # (Z/2)^31 x (Z/4)^3 x Z/8 ; (Z/2)^5 x Z/4
 # (d) un certificado re-chequeado con enteros de Python y SNF propio (sin Lean; < 1 s, V9)
@@ -156,4 +158,4 @@ lake env lean demo.lean
 ```
 
 Si solo puedes mostrar una cosa en Lean: (b) más `#print axioms SNFCert.BC.BC2_S3` (la última línea de `BC2S3.lean` ya lo imprime); si quieres mostrar L6: (f) con el caso negativo (cambia una entrada del `target` y enseña el mensaje).
-Orden recomendado de la demo de 5 minutos de `next_steps.md` (D3): (f) → (g) → (b'').
+Orden recomendado de la demo de 5 minutos de `next_steps.md` (D3): (f) → (g) → (b'') → (b''') (el puente general, solo `#print axioms` y el enunciado de `bridge_general` en pantalla). Recordatorio: en esta sesión no se corrió ninguno de estos comandos.
