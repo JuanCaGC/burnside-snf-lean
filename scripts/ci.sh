@@ -49,8 +49,17 @@ gate "forbidden tokens" forbidden
 if [ "${CI_SKIP_AXIOMS:-0}" = 1 ]; then results+=("SKIP  axioms gate"); else gate "axioms gate" axioms; fi
 gate "python suites" pytests
 gate "layer check" python3 scripts/check_layers.py
+# A6: tests that are not imported by SNFCert.lean (they write below .lake/ and start python): producer time-out / cache publication
+# of #bc_auto (fake producers in tests/golden/fake_oracle), ~15 s.
+gate "bc_auto producer/cache tests" lake env lean SNFCert/Lib/TestBCAutoCache.lean
+# A6: `target` with a user-declared axiom (the declaration is outside SNFCert/, where the token gate forbids `axiom`)
+gate "target-axiom test" lake env lean tests/lean/A6TargetAxiom.lean
 # A4: external-consumer test (~40 s warm: two small downstream files, no Mathlib/Examples compilation).  CI_SKIP_DOWNSTREAM=1 skips it.
-if [ "${CI_SKIP_DOWNSTREAM:-0}" = 1 ]; then results+=("SKIP  downstream"); else gate "downstream project" bash experiments/downstream/run.sh; fi
+if [ "${CI_SKIP_DOWNSTREAM:-0}" = 1 ]; then results+=("SKIP  downstream"); else
+  gate "downstream project" bash experiments/downstream/run.sh
+  # A6: the gate must FAIL on a deliberately broken consumer (negative test of run.sh)
+  gate "downstream gate negative test" bash experiments/downstream/test_gate.sh
+fi
 
 echo; echo "================ CI summary ================"
 printf '%s\n' "${results[@]}"
