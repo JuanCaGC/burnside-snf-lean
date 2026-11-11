@@ -69,6 +69,7 @@ import SNFCert.Lib.BCAuto
 import SNFCert.Roadmap.RelBridgeOrd
 import SNFCert.Roadmap.RelBridgeAssembly
 import SNFCert.Roadmap.BridgeGeneral
+import SNFCert.AbstractExamples
 import SNFCert.Thm52CrossMore
 import SNFCert.DpCerts.Interior
 import SNFCert.DpCerts.Formula

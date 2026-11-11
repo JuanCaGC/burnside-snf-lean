@@ -40,6 +40,7 @@ ALLOWED = {
     "SNFCertResearch": {"SNFCertCore", "SNFCertPres", "SNFCertBC", "SNFCertScale",
                         "SNFCertExamples", "SNFCertResearch"},
     "SNFCertDpCerts": {"SNFCertCore", "SNFCertPres", "SNFCertBC", "SNFCertExamples", "SNFCertDpCerts"},   # task Dp-certs
+    "SNFCertAbstractExamples": {"SNFCertCore", "SNFCertPres", "SNFCertBC", "SNFCertScale", "SNFCertExamples"},   # bridge + model theorems
     "SNFCertAudit": None,  # may import anything
     "SNFCertCertTests": None, "SNFCertCertTestsLarge": None, "SNFCertBCCmdTests": None, "SNFCertCrossMore": None,   # A3: test libs, like Audit
 }

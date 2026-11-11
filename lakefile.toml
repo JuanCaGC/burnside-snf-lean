@@ -177,6 +177,13 @@ roots = ["SNFCert.DpCerts.Certs"]
 globs = ["SNFCert.DpCerts.Interior", "SNFCert.DpCerts.Formula", "SNFCert.DpCerts.Certs", "SNFCert.DpCerts.CrossCheck"]
 needs = ["@/certsDp"]
 
+# The abstract `BC_2(G)` for S4, C2xS3, A5: the general bridge (Scale) applied to the model computations (Examples).
+# It sits on top of both, so it is its own library (scripts/check_layers.py lists what it may import).
+[[lean_lib]]
+name = "SNFCertAbstractExamples"
+roots = ["SNFCert.AbstractExamples"]
+globs = ["SNFCert.AbstractExamples"]
+
 # Test aggregate: root `SNFCertTests.lean` imports the negative tests and the command tests (members of `SNFCertAudit`,
 # `SNFCertCertTests`, `SNFCertCertTestsLarge`, `SNFCertBCCmdTests` above).  It claims only the module `SNFCertTests`, so the
 # `needs` of those libraries still apply to their modules.  Nothing in `SNFCert.lean` imports it.
