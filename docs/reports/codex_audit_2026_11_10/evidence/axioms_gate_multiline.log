@@ -1,0 +1,7 @@
+Synthetic input (matches Lean multiline formatting):
+'good' depends on axioms: [propext]
+'bad' depends on axioms: [propext,
+ sorryAx]
+
+axioms_gate: 1 declarations audited (0 with exactly the 3 standard axioms, 1 with fewer)
+exit=0

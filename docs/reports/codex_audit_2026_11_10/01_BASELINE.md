@@ -35,6 +35,7 @@ Esto no equivale a una compilación íntegra desde cero ni audita el binario del
 - `math_bridge_probe.lean`: pasa; acción de `theorem52` sobre generadores por `rfl`, transporte de S4/C2S3/A5 al cociente abstracto y frontera n=0.
 - `tooling_empty_target.lean`: reproduce el rechazo incorrecto de dimensión definida; los casos literal y con precheck desactivado sí pasan.
 - Tests R8 fuera del CI: 15/15 pasan (`evidence/tooling_r8_tests.log`).
+- Escaneo completo de axiomas: 9128 declaraciones importadas de módulos del proyecto; **una** depende de `sorryAx`, el fixture `RmSorry`. Las restantes 9127 no presentan axiomas fuera de la lista permitida. No confundir este resultado con el gate oficial de 236 declaraciones; véase [T1](04_TOOLING.md).
 - Julia `validate.jl all`: 88/88 (`evidence/julia_validate_all.log`); tests TOM y GL repetidos y descritos en `06_JULIA.md`.
 - `paper/writeup.tex`: compila con Tectonic a 18 páginas. Las heurísticas de sintaxis y 185 nombres Lean pasan. Hay 23 `\todo` y warnings de maquetación.
 - `scripts/review_packet_check.py`: **falla**; véase `07_DOCUMENTATION.md`.

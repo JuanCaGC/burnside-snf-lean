@@ -1,0 +1,1 @@
+docs/reports/codex_audit_2026_11_10/probes/tooling_refeed.lean:3:0: error: #snf_cert: docs/reports/codex_audit_2026_11_10/evidence/tooling_refeed.cert: line 2: unexpected line (neither a title `<name> n=<k>; …` nor a matrix header `A (m x n)`): `CERT 1; Oscar snf_with_transform of the Lean model's relatio`

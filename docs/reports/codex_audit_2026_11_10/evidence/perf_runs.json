@@ -1,0 +1,22 @@
+[
+  {
+    "probe": "tooling_refeed",
+    "rc": 1,
+    "seconds": 15.911
+  },
+  {
+    "probe": "perf_import",
+    "rc": 0,
+    "seconds": 3.643
+  },
+  {
+    "probe": "perf_sparse",
+    "rc": 0,
+    "seconds": 3.64
+  },
+  {
+    "probe": "perf_dense",
+    "rc": 0,
+    "seconds": 36.766
+  }
+]

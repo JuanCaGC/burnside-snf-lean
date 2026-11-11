@@ -1,0 +1,59 @@
+Q N=4 shape=(3, 3) free=0 primary=BigInt[2] PASS
+Q N=5 shape=(6, 6) free=0 primary=BigInt[2, 2] PASS
+Q N=6 shape=(6, 6) free=0 primary=BigInt[2, 4] PASS
+Q N=7 shape=(12, 12) free=0 primary=BigInt[2, 2, 4] PASS
+Q N=8 shape=(12, 12) free=0 primary=BigInt[2, 2, 8] PASS
+Q N=9 shape=(18, 18) free=1 primary=BigInt[2, 2, 2, 3] PASS
+Q N=10 shape=(18, 18) free=0 primary=BigInt[2, 2, 2, 2, 3, 4] PASS
+Q N=11 shape=(30, 30) free=1 primary=BigInt[2, 2, 2, 2, 2, 5] PASS
+Q N=12 shape=(24, 24) free=2 primary=BigInt[2, 2, 16] PASS
+Q N=13 shape=(42, 42) free=2 primary=BigInt[2, 2, 2, 2, 2, 2, 7] PASS
+Q N=14 shape=(36, 36) free=1 primary=BigInt[2, 2, 2, 2, 2, 2, 2, 3, 8] PASS
+Q N=15 shape=(48, 48) free=5 primary=BigInt[2, 2, 2, 16] PASS
+Q N=16 shape=(48, 48) free=3 primary=BigInt[2, 2, 2, 2, 2, 2, 32] PASS
+Q N=17 shape=(72, 72) free=5 primary=BigInt[2, 2, 2, 2, 2, 2, 2, 3, 8] PASS
+Q N=18 shape=(54, 54) free=4 primary=BigInt[2, 2, 2, 2, 2, 2, 2, 4, 9] PASS
+Q N=19 shape=(90, 90) free=7 primary=BigInt[2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 5] PASS
+Q N=20 shape=(72, 72) free=7 primary=BigInt[2, 2, 2, 2, 2, 2, 3, 16] PASS
+Q N=21 shape=(96, 96) free=11 primary=BigInt[2, 2, 2, 2, 2, 32] PASS
+Q N=22 shape=(90, 90) free=6 primary=BigInt[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4, 5] PASS
+Q N=23 shape=(132, 132) free=12 primary=BigInt[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 11] PASS
+Q N=24 shape=(96, 96) free=11 primary=BigInt[2, 2, 2, 2, 2, 2, 64] PASS
+Q N=25 shape=(150, 150) free=16 primary=BigInt[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 25] PASS
+Q N=26 shape=(126, 126) free=10 primary=BigInt[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4, 7] PASS
+Q N=27 shape=(162, 162) free=19 primary=BigInt[2, 2, 2, 2, 2, 2, 2, 2, 2, 27] PASS
+Q N=28 shape=(144, 144) free=16 primary=BigInt[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 32] PASS
+Q N=29 shape=(210, 210) free=22 primary=BigInt[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 5, 7] PASS
+Q N=30 shape=(144, 144) free=17 primary=BigInt[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 32] PASS
+Q N=31 shape=(240, 240) free=26 primary=BigInt[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 5, 16] PASS
+Q N=32 shape=(192, 192) free=21 primary=BigInt[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 128] PASS
+Q N=33 shape=(240, 240) free=31 primary=BigInt[2, 2, 2, 2, 2, 2, 2, 2, 2, 5, 16] PASS
+Q N=34 shape=(216, 216) free=21 primary=BigInt[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 9, 16] PASS
+Q N=35 shape=(288, 288) free=37 primary=BigInt[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 32] PASS
+Q N=36 shape=(216, 216) free=28 primary=BigInt[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 9, 16] PASS
+Q N=37 shape=(342, 342) free=40 primary=BigInt[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 19] PASS
+Q N=38 shape=(270, 270) free=28 primary=BigInt[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 5, 9] PASS
+Q N=39 shape=(336, 336) free=45 primary=BigInt[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 7, 16] PASS
+Q N=40 shape=(288, 288) free=37 primary=BigInt[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 64] PASS
+CONE N=4 shape=(6, 6) free=2 primary=BigInt[] PASS
+CONE N=5 shape=(12, 12) free=3 primary=BigInt[2] PASS
+CONE N=6 shape=(12, 12) free=3 primary=BigInt[2] PASS
+CONE N=7 shape=(24, 24) free=5 primary=BigInt[4] PASS
+CONE N=8 shape=(24, 24) free=5 primary=BigInt[4] PASS
+CONE N=9 shape=(36, 36) free=7 primary=BigInt[2, 3] PASS
+CONE N=10 shape=(36, 36) free=7 primary=BigInt[2, 3] PASS
+CONE N=11 shape=(60, 60) free=11 primary=BigInt[2, 5] PASS
+CONE N=12 shape=(48, 48) free=9 primary=BigInt[8] PASS
+CONE N=13 shape=(84, 84) free=15 primary=BigInt[2, 7] PASS
+CONE N=14 shape=(72, 72) free=13 primary=BigInt[3, 4] PASS
+CONE N=15 shape=(96, 96) free=17 primary=BigInt[16] PASS
+CONE N=16 shape=(96, 96) free=17 primary=BigInt[16] PASS
+CONE N=17 shape=(144, 144) free=25 primary=BigInt[3, 8] PASS
+CONE N=18 shape=(108, 108) free=19 primary=BigInt[2, 9] PASS
+CONE N=19 shape=(180, 180) free=31 primary=BigInt[2, 3, 5] PASS
+CONE N=20 shape=(144, 144) free=25 primary=BigInt[3, 8] PASS
+CONE N=21 shape=(192, 192) free=33 primary=BigInt[32] PASS
+CONE N=22 shape=(180, 180) free=31 primary=BigInt[2, 3, 5] PASS
+CONE N=23 shape=(264, 264) free=45 primary=BigInt[4, 11] PASS
+CONE N=24 shape=(192, 192) free=33 primary=BigInt[32] PASS
+PASS: 37 interior and 21 cone presentations; finite checks, no general proof

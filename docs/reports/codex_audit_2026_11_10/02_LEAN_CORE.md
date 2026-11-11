@@ -2,7 +2,7 @@
 
 ## Veredicto acotado
 
-No encontré un fallo matemático en los enunciados y pruebas revisados del núcleo. El build oficial pasa sin `sorry` detectados; las dependencias axiomáticas verificadas son las permitidas. Esto es una evaluación de las definiciones y del alcance, además de la aceptación por Lean, no una garantía sobre toda interpretación posible de nombres y comentarios.
+No encontré un fallo matemático en los enunciados y pruebas revisados del núcleo. El build oficial y su gate de axiomas pasan. **La auditoría ampliada sí encuentra una dependencia de `sorryAx` en el fixture `RmSorry`, importado por la raíz**: véase [T1](04_TOOLING.md). Los teoremas finales y puentes examinados solo usan los axiomas permitidos. Esto es una evaluación de las definiciones y del alcance, además de la aceptación por Lean, no una garantía sobre toda interpretación posible de nombres y comentarios.
 
 ## Núcleo SNF
 

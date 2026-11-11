@@ -1,0 +1,42 @@
+Demo1_snf_cert.lean          exit 1     14.9s  S3 certificate accepted; corrupted ones rejected (2 errors by design + 1 'unknown identifier')  [AS EXPECTED]
+=== demo/Demo1_snf_cert.lean: exit 1 in 14.9s
+    #snf_cert: certs/snf_certificates.txt: validated only the selected block `S_3 n=2; all 2 [H,Y] blocks`; NOT validated (never checked): [`S_4 n=2; all 11 [H,Y] blocks`]
+    #snf_cert: S3_demo : 10×7, free rank 0, torsion [2] (Uinv/Vinv computed by the elaborator, re-checked by the kernel)
+    S3_demo : Nonempty
+      (Coker
+          (Sparse.SparseMat.toMat 10 7
+            [[(0, Int.negSucc 0), (1, Int.ofNat 1)], [(1, Int.ofNat 1)], [(2, Int.ofNat 1), (3, Int.negSucc 0)],
+              [(2, Int.negSucc 0), (3, Int.ofNat 1)], [(2, Int.negSucc 0), (4, Int.ofNat 1)],
+              [(4, Int.ofNat 1), (6, Int.negSucc 0)], [(5, Int.ofNat 1)],
+Demo2_target.lean            exit 1      3.8s  target / strict: accepted + 2 rejections by design  [AS EXPECTED]
+=== demo/Demo2_target.lean: exit 1 in 3.8s
+    #snf_cert: S3_t : 10×7, free rank 0, torsion [2] (matrix checked against the target)
+    'S3_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+    demo/Demo2_target.lean:26:0: error: #snf_cert: SNFCert/Cert/testdata/target_rect_other.txt: the certificate is not for the target matrix: first differing entry (0,0): the certificate's A has 1, the ta
+    #snf_cert: D23 : 2×2, free rank 0, torsion [2, 3]
+    demo/Demo2_target.lean:32:0: error: #snf_cert: the kernel rejected the check `the diagonal of D is a Smith diagonal (d₀ ∣ d₁ ∣ …, all ≥ 0)` (kernel: (kernel) application type mismatch)
+    #snf_cert: D24s : 2×2, free rank 0, torsion [2, 4] (strict: Smith chain checked)
+    'D24s' depends on axioms: [propext, Classical.choice, Quot.sound]
+Demo3_bc_cert.lean           exit 1      4.1s  #bc_cert on S3.group accepted; tampered cert rejected  [AS EXPECTED]
+=== demo/Demo3_bc_cert.lean: exit 1 in 4.1s
+    #bc_cert: S3_demo : BC_2(S3) ≃+ ℤ^0 × Π ℤ/dᵢ with d = [2]; A is 26×11 (certificate `tests/golden/S3.cert`, block `S3 n=2; Oscar snf_with_transform of the Lean model's relation matrix`)
+    S3_demo : Nonempty
+      (BC.BCModel 2 (S3_demo.table.enum S3_demo.isGroup) ≃+ (Fin 0 → ℤ) × ((i : Fin [2].length) → ZMod ([2].get i)))
+    S3_demo.isGroup : S3_demo.table.IsGroupTab
+    'S3_demo' depends on axioms: [propext, Classical.choice, Quot.sound]
+    demo/Demo3_bc_cert.lean:23:0: error: #bc_cert: the certificate's A is not the relation matrix of BC_2(G) for this group: entry (0,0) is 1 in the model's matrix and 2 in the certificate's A
+    demo/Demo3_bc_cert.lean:24:7: error(lean.unknownIdentifier): Unknown identifier `S3_bad`
+Demo4_bridge.lean            ok          3.5s  bridge_general statement + axioms  [AS EXPECTED]
+=== demo/Demo4_bridge.lean: ok in 3.5s
+    @bridge_general : ∀ {G : Type} [inst : Group G] [inst_1 : DecidableEq G] (E : BC.GroupEnum G) (n : ℕ),
+      Nonempty (Roadmap.Thm52.FreeSym G n ⧸ Roadmap.Thm52.relBC true ≃+ BC.BCModel n E)
+    'SNFCert.Roadmap.BridgeGeneral.bridge_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+    @BCModel_enum_independent : ∀ {G : Type} [inst : Group G] [inst_1 : DecidableEq G] (E E' : BC.GroupEnum G) (n : ℕ),
+      Nonempty (BC.BCModel n E ≃+ BC.BCModel n E')
+    'SNFCert.Roadmap.BridgeGeneral.BCModel_enum_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+    BC2_S3_abstract_general : Nonempty (Roadmap.Thm52.FreeSym Roadmap.BridgeS3.S3 2 ⧸ Roadmap.Thm52.relBC true ≃+ ZMod 2)
+    'SNFCert.Roadmap.BridgeGeneral.BC2_S3_abstract_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+Demo5_A5.lean                ok          3.5s  BC2_A5 statement + axioms (no recomputation)  [AS EXPECTED]
+=== demo/Demo5_A5.lean: ok in 3.5s
+    BC2_A5 : Nonempty (BCModel 2 a5E ≃+ (Fin 3 → ZMod 2))
+    'SNFCert.BC.BC2_A5' depends on axioms: [propext, Classical.choice, Quot.sound]

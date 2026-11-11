@@ -17,6 +17,7 @@
   {
     "probe": "all_project_axioms",
     "rc": 1,
-    "seconds": 4.23
+    "seconds": 4.23,
+    "note": "Initial probe did not elaborate because local counters lacked Nat annotations; this timing is NOT the completed axiom scan. Corrected probe was subsequently run to completion; see all_project_axioms.log: 9128 declarations, 1 forbidden dependency, expected failure. Final duration was not recorded."
   }
 ]
