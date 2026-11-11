@@ -61,3 +61,17 @@ El usuario pregunta de dónde sale `allChars`. Se lee directamente `BC/Char.lean
 ## Intercambio 5 — conformidad con la explicación
 
 Respuesta literal del usuario: «entendido looks good». Se registra comprensión y conformidad con la explicación de la procedencia de `allChars`, la diferencia `allC`/`nz` y la codificación presentada. No se interpreta como revisión de la prueba de completitud, de `charSpan`, ni aprobación global de Model.lean. Siguiente tema: H≤Y≤Z_G(H), lectura de `GTab.cent` y `GTab.ysOf`, y distinción entre centralizar y normalizar.
+
+## Intercambio 6 — centralizador frente a normalizador
+
+El usuario concluye correctamente que para G=S₃ y H=⟨(123)⟩ no se puede elegir Y=S₃, argumentando falta de conmutatividad. Su expresión repite (123)(12) a ambos lados del signo ≠. Se corrige la escritura y se explicita la convención: componiendo de derecha a izquierda, (123)(12)=(13) y (12)(123)=(23); conjugación por (12) envía (123) a (132). Conclusión pedagógica: H es normal, pero (12) no centraliza H. En este caso Z_G(H)=H, por lo que el único Y admisible es H. Respuesta conceptual correcta; no se atribuye al usuario una comprobación formal del código ni aprobación general de `ysOf`.
+
+## Aprobación explícita 1 — descripción matemática de los símbolos
+
+Fecha: 11 noviembre 2026. Respuesta literal: «considero correcto la descripcion de los simbolos».
+
+**Aprobado por el usuario:** la descripción de los símbolos (H,Y,β) con H abeliano no trivial, H≤Y≤Z_G(H), y β un multiset de longitud entre 1 y n de caracteres no triviales que generan H dual; las repeticiones están permitidas y la lista no es el producto de sus entradas. Esta aprobación sigue a los ejemplos C₂, C₃, C₂×C₂ y S₃ discutidos arriba.
+
+**Fuera del alcance de esta aprobación:** corrección/completitud de los algoritmos de enumeración, prueba de `charSpan`, fidelidad a todas las versiones del artículo, convención externa de grado cero, relaciones C/V/B2, puentes y teoremas finales. No interpretar esta aprobación matemática como revisión integral de los archivos Lean.
+
+Siguiente bloque iniciado: relación de conjugación (C), `SNFCert/BC/Model.lean`, `GTab.relC`. Pendiente de discusión y aprobación.
