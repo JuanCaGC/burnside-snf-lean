@@ -202,7 +202,8 @@ noncomputable def Psi : FreeSym G n →ₗ[ℤ] FreeSym G n :=
   Finsupp.linearCombination ℤ (fun s : Sym G n => ∑ K ∈ univ.filter (· ≤ s.H), rF s K)
 
 /-- **REVIEW:** `Φ((H,Y,β)) = ∑_{H′ ≤ H} μ(H′,H) (H′, Y, β|_{H′})`, `μ` the Möbius function of the subgroup lattice
-of `G` (which equals that of the lattice of subgroups of `H` — `mu_map`). -/
+of `G` (NOT of the lattice of subgroups of `H`; that the two agree on `K ≤ H` is true but is not proved in this project:
+`Mobius.mu_map` is the general tool, its instance for `Subgroup H ↪o Subgroup G` is not stated, see `lemma_2_1'`). -/
 noncomputable def Phi : FreeSym G n →ₗ[ℤ] FreeSym G n :=
   Finsupp.linearCombination ℤ (fun s : Sym G n => ∑ K ∈ univ.filter (· ≤ s.H), mu ℤ K s.H • rF s K)
 

@@ -30,8 +30,8 @@ theorem res_one (K : Subgroup G) : res K (1 : G → Circle) = 1 := by
 
 /-- **REVIEW:** the correction term of relation (4.2).  With `δ = b₁ - b₂` and `H̄ = ker δ ∩ H` (given by `Hb`):
 for `θ = true` it is `0` if some `c ∈ β` lies in `⟨δ⟩` (i.e. `c = δ^m`), and the symbol `(H̄, Y, β|_{H̄})` otherwise
-(`rF s Hb`, which is `0` when `β|_{H̄}` has a zero entry — by Lemma B this never happens in the "otherwise" branch,
-see `theta_ne_zero`); for `θ = false` (relation (B2′) of `BC′`) there is no correction term. -/
+(`rF s Hb`, which is `0` when `β|_{H̄}` has a zero entry — by Lemma B, `LemmaB.lemmaB`, this never happens in the "otherwise" branch;
+that consequence is used inside the proofs of `Thm52Rel`/`RelBridgeB2` and is not a separate named lemma); for `θ = false` (relation (B2′) of `BC′`) there is no correction term. -/
 noncomputable def theta (θ : Bool) (s : Sym G n) (δ : G → Circle) (Hb : Subgroup G) : FreeSym G n :=
   if θ then (if ∃ c ∈ s.β, ∃ m : ℤ, c = δ ^ m then 0 else rF s Hb) else 0
 
