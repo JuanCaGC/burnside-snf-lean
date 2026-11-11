@@ -1,7 +1,7 @@
 name = "SNFCert"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["SNFCert"]
+defaultTargets = ["SNFCert", "SNFCertTests"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -18,8 +18,9 @@ rev = "v4.35.0"
 # Libraries.  One package, several `lean_lib`s defined by MODULE LISTS (no file was moved or renamed:
 # docs/design/decisions.md D-L1).  Layering (checked by `scripts/check_layers.py`):
 #   SNFCertCore < SNFCertPres < SNFCertBC < SNFCertScale ;  SNFCertExamples, SNFCertResearch, SNFCertAudit on top.
-# `SNFCert` (the aggregate, root `SNFCert.lean`) builds exactly what `lake build` built before the split;
-# it stays the only default target.  A downstream package that wants only the core builds `SNFCertCore`
+# `SNFCert` (the aggregate, root `SNFCert.lean`) is the library; `SNFCertTests` (root `SNFCertTests.lean`) is the aggregate of the
+# negative / command tests, which the root does NOT import (they contain fixtures that depend on `sorryAx`).  Both are default
+# targets, so `lake build` builds exactly what it built before.  A downstream package that wants only the core builds `SNFCertCore`
 # (`lake build SNFCertCore`) and never compiles the generated data modules.  See docs/guide/library/README.md.
 # NB: use `A.+` only for directories without an `A.lean` of their own (Lake tried to build `SNFCert.Data` for `Data.*`).
 # Lake allows overlapping libraries; every module below is listed in exactly one of the 6+1 split libs
@@ -175,3 +176,9 @@ name = "SNFCertDpCerts"
 roots = ["SNFCert.DpCerts.Certs"]
 globs = ["SNFCert.DpCerts.Interior", "SNFCert.DpCerts.Formula", "SNFCert.DpCerts.Certs", "SNFCert.DpCerts.CrossCheck"]
 needs = ["@/certsDp"]
+
+# Test aggregate: root `SNFCertTests.lean` imports the negative tests and the command tests (members of `SNFCertAudit`,
+# `SNFCertCertTests`, `SNFCertCertTestsLarge`, `SNFCertBCCmdTests` above).  It claims only the module `SNFCertTests`, so the
+# `needs` of those libraries still apply to their modules.  Nothing in `SNFCert.lean` imports it.
+[[lean_lib]]
+name = "SNFCertTests"

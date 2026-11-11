@@ -21,12 +21,21 @@ build() { lake build 2>&1 | tee "$LOG/build.log" | tail -5; [ "${PIPESTATUS[0]}"
 forbidden() {
   # code, not docstrings/comments: `sorry`, `native_decide`, `axiom` / `unsafe` declarations.  Spike/ is excluded
   # (it contains the deliberate native_decide experiment, and is not imported by SNFCert.lean).
-  local hits
+  local hits more
   hits=$(grep -rnE --include='*.lean' '(^|[^A-Za-z_.-])(sorry|native_decide)\b|^[[:space:]]*(private[[:space:]]+|protected[[:space:]]+)?(axiom|unsafe)\b' \
-         SNFCert SNFCert.lean ci demo 2>/dev/null | grep -v '^SNFCert/Spike/' \
+         SNFCert SNFCert.lean SNFCertTests.lean ci demo 2>/dev/null | grep -v '^SNFCert/Spike/' \
          | grep -vE ':[0-9]+:[[:space:]]*(--|/-|\*)' || true)
+  # other spellings of the same things: `admit`, the axiom `sorryAx` written out, `decide +native`, and the option that
+  # switches the kernel off.  A name in backticks (documentation) is not a hit.  The ONE allowed file is the negative-test
+  # fixture SNFCert/Cert/TestTarget.lean (targets depending on `sorryAx` that `#snf_cert` must reject); it is imported by
+  # SNFCertTests.lean only, never by SNFCert.lean (checked by scripts/check_layers.py).
+  more=$(grep -rnE --include='*.lean' '(^|[^A-Za-z_.`-])(sorryAx|admit)\b|decide[[:space:]]*\+native|skipKernelTC' \
+         SNFCert SNFCert.lean SNFCertTests.lean ci demo 2>/dev/null | grep -v '^SNFCert/Spike/' \
+         | grep -v '^SNFCert/Cert/TestTarget\.lean:' \
+         | grep -vE ':[0-9]+:[[:space:]]*(--|/-|\*)' || true)
+  hits="$hits$more"
   if [ -n "$hits" ]; then echo "$hits"; return 1; fi
-  echo "no sorry / native_decide / axiom / unsafe in non-Spike Lean sources"
+  echo "no sorry / native_decide / admit / sorryAx / decide +native / skipKernelTC / axiom / unsafe in non-Spike Lean sources"
 }
 axioms() {
   : > "$LOG/axioms.txt"

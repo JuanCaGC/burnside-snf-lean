@@ -30,6 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 AGGREGATE = "SNFCert"
+TEST_AGGREGATE = "SNFCertTests"   # root `SNFCertTests.lean`: the tests; the library root must not import any of them
 ALLOWED = {
     "SNFCertCore": {"SNFCertCore"},
     "SNFCertPres": {"SNFCertCore", "SNFCertPres"},
@@ -57,7 +58,7 @@ def load_layers():
     cfg = tomllib.loads((ROOT / "lakefile.toml").read_text())
     libs = []
     for lib in cfg.get("lean_lib", []):
-        if lib["name"] == AGGREGATE:
+        if lib["name"] in (AGGREGATE, TEST_AGGREGATE):
             continue
         libs.append((lib["name"], lib.get("globs", lib.get("roots", [lib["name"]]))))
     return libs
@@ -108,6 +109,15 @@ def main():
                         if m in layer_of and layer_of[m] != name:
                             problems.append(f"{m} is claimed by both {layer_of[m]} and {name}")
                         layer_of.setdefault(m, name)
+    # The library root must not import a test module (they contain fixtures that depend on `sorryAx`).
+    test_root = ROOT / (TEST_AGGREGATE + ".lean")
+    if not test_root.exists():
+        problems.append(f"{TEST_AGGREGATE}.lean is missing")
+    else:
+        tests = set(imports_of(test_root))
+        for imp in imports_of(mods["SNFCert"]):
+            if imp in tests:
+                problems.append(f"SNFCert.lean imports the test module {imp} (it belongs in {TEST_AGGREGATE}.lean only)")
     unclaimed = [m for m in mods if m != "SNFCert" and m not in layer_of]
     for m in unclaimed:
         problems.append(f"{m} is not in any layer (add it to a [[lean_lib]] in lakefile.toml)")
