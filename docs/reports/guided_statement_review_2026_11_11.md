@@ -47,3 +47,9 @@ Explicación de seguimiento: β almacena caracteres completos, no sus valores ni
 El usuario recuerda correctamente que un grupo abeliano finito es isomorfo a su grupo de caracteres y concluye que [χ,χ²] se incluye en el ejemplo C₃. Respuesta correcta para χ de orden 3 y n=2. Se precisa que el isomorfismo con el dual complejo/Circle no es en general canónico y que las entradas siguen siendo funciones. La razón concreta de admisibilidad es: dos entradas no triviales, longitud permitida y generación del dual. Su producto trivial no impide enumerar el símbolo; V anula después su clase.
 
 Progreso: respuesta correcta al ejemplo C₃; no equivale todavía a aprobación explícita de las definiciones Lean. Siguiente comprobación propuesta: C₂×C₂ y la diferencia entre un carácter no trivial y una familia que genera todo el dual.
+
+## Intercambio 3 — generación de todo el dual
+
+El usuario responde correctamente que [χ₁,χ₂] genera todo el dual de C₂×C₂. Se explica que [χ₁,χ₁] solo genera {1,χ₁}, mientras [χ₁,χ₂] genera {1,χ₁,χ₂,χ₁χ₂}. Esto muestra comprensión en el ejemplo de la condición de generación, además de no trivialidad y longitud.
+
+Siguiente lectura presentada: `GTab.generates` calcula `S := charSpan D H β` y exige `allChars.all S.contains`. Interpretación: todos los caracteres enumerados deben pertenecer al subgrupo generado por β. La corrección/completitud de `charSpan` y `allChars` sigue pendiente de su bloque específico. No se registra aún aprobación global ni formal de los enunciados.
