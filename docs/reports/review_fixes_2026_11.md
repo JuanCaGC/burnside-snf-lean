@@ -1,8 +1,8 @@
 # review_fixes_2026_11 — Tanda 1 de arreglos tras la revisión de noviembre
 
 Rama `claude/review-fixes-2026-11`, creada desde `master` (`96bc293`) el 11 nov 2026. Escrito por Claude (IA).
-Origen: `docs/reports/review_2026_11/` (Claude) y `docs/reports/codex_audit_2026_11_10/` (Codex); esas dos carpetas
-no están en esta rama. Nada está fusionado en `master`.
+Origen: `docs/reports/review_2026_11/` (Claude, añadida a esta rama) y `docs/reports/codex_audit_2026_11_10/` (Codex,
+que no está en esta rama). Nada está fusionado en `master`.
 
 ## Estado verificado
 `bash scripts/ci.sh` en el Mac del estudiante, 11 nov 2026: **11 de 11 gates pasan** (`lake build` 97 s en caliente;
