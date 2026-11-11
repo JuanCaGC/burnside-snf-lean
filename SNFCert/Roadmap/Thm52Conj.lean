@@ -229,6 +229,20 @@ noncomputable def theorem52 :
       (FreeSym G n ⧸ (relBC false : Submodule ℤ (FreeSym G n))) :=
   Submodule.Quotient.equiv _ _ PsiEquiv map_Psi_relBC
 
+/-- **REVIEW:** `theorem52` is the map induced by `Ψ`: it sends the class of `x` in `BC_n(G)` to the class of `Ψ x` in
+`BC′_n(G)`.  (Without this lemma the statement of `theorem52` only says that *some* isomorphism exists.)
+Line by line: left side, `theorem52` applied to the class `[x]` modulo `relBC true` (relations (C), (V), (B2));
+right side, the class of `Psi x` modulo `relBC false` (relations (C), (V), (B2′)); `Psi` is the `Ψ` of §5.4. -/
+@[simp] theorem theorem52_mk (x : FreeSym G n) :
+    theorem52 (Submodule.Quotient.mk x : FreeSym G n ⧸ (relBC true : Submodule ℤ (FreeSym G n))) =
+      Submodule.Quotient.mk (Psi x) := rfl
+
+/-- **REVIEW:** the inverse of `theorem52` is the map induced by `Φ` (the Möbius-inverse of `Ψ`, §5.4): it sends the
+class of `y` in `BC′_n(G)` to the class of `Φ y` in `BC_n(G)`. -/
+@[simp] theorem theorem52_symm_mk (y : FreeSym G n) :
+    theorem52.symm (Submodule.Quotient.mk y : FreeSym G n ⧸ (relBC false : Submodule ℤ (FreeSym G n))) =
+      Submodule.Quotient.mk (Phi y) := rfl
+
 /-- For abelian `G` the (C)-relations are trivial, so `relBC θ = relCore θ`. -/
 theorem relC_eq_bot_of_comm (hG : ∀ a b : G, a * b = b * a) :
     (relC : Submodule ℤ (FreeSym G n)) = ⊥ := by
