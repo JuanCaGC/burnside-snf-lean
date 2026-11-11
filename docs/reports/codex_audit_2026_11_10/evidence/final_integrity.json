@@ -1,0 +1,15 @@
+{
+  "baseline_files_checked": 1006,
+  "unexpected_changes": [],
+  "authorized_changes": [
+    {
+      "root": "/Users/juancagc/Final CAFM Lean",
+      "file": "NOTES.md",
+      "before": "2cac432d2d5d39a923436abe712dc3dcc8780df894c06b0dcbe5b3d8ff7b623e",
+      "after": "a49e588d5c9eae71c9ed58cedae6be55245c8a806570187179b8b334acfae4ba"
+    }
+  ],
+  "notes_change": "append only; original prefix SHA-256 equals baseline",
+  "julia_changes": 0,
+  "protected_untracked_files_changed": 0
+}
