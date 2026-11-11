@@ -87,3 +87,15 @@ Seguimiento explicado: (C) identifica las clases de (H,H,[χ]) y (H,H,[χ²]) pa
 El usuario resume: «la relacion basicamente es que los conjugados no cambian la clase». Tras precisar la conjugación simultánea de H, Y y todos los caracteres por el mismo g, responde «si entendido, continuemos». Se registra comprensión expresada y conformidad para avanzar con la descripción matemática de (C); no se atribuye una revisión formal de su implementación o pruebas.
 
 Siguiente explicación: (V) anula la clase del símbolo cuando existen dos posiciones distintas cuyos caracteres son inversos (suma cero en la notación aditiva de Lean). Las entradas pueden ser iguales si el carácter tiene orden 2. Se lee `GTab.relV`: recorre i<j y compara `cadd` con `czero`; emite una fila con coeficiente 1 en la columna del símbolo. Ejemplos: [χ,χ] para C₂ y [χ,χ²] para C₃ se anulan directamente; [χ,χ] para C₃ no satisface por sí misma (V). Esto último no afirma que sobreviva a las demás relaciones. Estado de (V): explicación presentada, comprensión/aprobación pendientes.
+
+## Intercambio 9 — parejas frente al producto total
+
+Ante el ejemplo χ de orden 3 y β=[χ,χ,χ], el usuario responde «si es admitible, porque la relacion es solo para parejas». Se precisa: admisible para H=C₃ y n≥3, y no activa directamente V, pues cada pareja tiene producto χ²≠1 aunque el producto total sea 1. Su admisibilidad procede de las condiciones del símbolo; no satisfacer V no garantiza clase no nula en el cociente. Se registra comprensión del carácter binario de V, sin atribuir aprobación formal de la implementación.
+
+Siguiente explicación preparada: rama de caracteres iguales de `relB2` (4.1), que elimina una ocurrencia cuando bi=bj; [χ,χ,χ] se identifica con [χ,χ] y luego con [χ], manteniendo H,Y y el mismo n≥3. La longitud disminuye, no el parámetro n. Comprensión/aprobación de esta nueva relación pendientes.
+
+## Intercambio 10 — simultaneidad de las relaciones
+
+El usuario expresa que entiende la relación de repetidos y pregunta cuál se aplica primero, V o C. Se explica que el grupo es el cociente del grupo libre por el subgrupo generado simultáneamente por C,V,B2; `relC ++ relV ++ relB2` concatena filas, sin transformar secuencialmente el símbolo. C preserva V porque el transporte preserva la suma de caracteres. Ejemplo: para H=C₂ y n≥2, V mata [χ,χ] y (4.1) lo iguala a [χ], por tanto también esta última clase es cero. El usuario responde «entiendo continuamos». Se registra comprensión de repetidos y simultaneidad; no aprobación general del checker.
+
+Siguiente bloque preparado: rama bi≠bj de `relB2`. En notación multiplicativa δ=bi bj⁻¹; β₁ reemplaza bi por δ, β₂ reemplaza bj por δ⁻¹; la relación es s=s₁+s₂+Θ₂. Se comienza por los dos términos principales, aclarando que no se puede omitir Θ₂ en general. La condición exacta y restricción al núcleo se revisarán a continuación. Estado: pendiente de respuesta del usuario.
