@@ -1,0 +1,3 @@
+docs/reports/codex_audit_2026_11_10/probes/all_project_axioms.lean:8:0: error: BAD SNFCert.Cert.TestTarget RmSorry: [propext, sorryAx, Quot.sound]
+ALL_PROJECT_AXIOMS declarations=9128 forbidden=1
+docs/reports/codex_audit_2026_11_10/probes/all_project_axioms.lean:8:0: error: Forbidden axioms detected

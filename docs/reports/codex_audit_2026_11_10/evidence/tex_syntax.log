@@ -1,0 +1,4 @@
+note: line 102: non-ASCII ö (check it is covered by T1/utf8)
+note: line 401: non-ASCII ö (check it is covered by T1/utf8)
+paper/writeup.tex: 648 lines, 23 \todo, 19 labels, 7 bibitems
+syntax sanity check: OK (not a compilation)

@@ -1,0 +1,22 @@
+[
+  {
+    "probe": "core_edges",
+    "rc": 0,
+    "seconds": 7.09
+  },
+  {
+    "probe": "math_bridge_probe",
+    "rc": 0,
+    "seconds": 3.75
+  },
+  {
+    "probe": "tooling_empty_target",
+    "rc": 1,
+    "seconds": 4.99
+  },
+  {
+    "probe": "all_project_axioms",
+    "rc": 1,
+    "seconds": 4.23
+  }
+]

@@ -1,0 +1,95 @@
+note: "version 2" Tectonic command-line interface activated
+note: Running TeX ...
+note: downloading seqsplit.sty
+warning: writeup.tex:109: Overfull \hbox (10.57405pt too wide) in paragraph at lines 106--109
+note: downloading ec-lmtti10.tfm
+warning: writeup.tex:155: Overfull \hbox (11.39847pt too wide) in paragraph at lines 154--155
+warning: writeup.tex:280: Underfull \hbox (badness 10000) in paragraph at lines 280--280
+warning: writeup.tex:280: Underfull \hbox (badness 10000) in paragraph at lines 280--280
+warning: writeup.tex:280: Underfull \hbox (badness 10000) in paragraph at lines 280--280
+note: downloading ec-lmri9.tfm
+warning: writeup.tex:280: Underfull \hbox (badness 10000) in paragraph at lines 280--280
+warning: writeup.tex:280: Underfull \hbox (badness 3872) in paragraph at lines 280--280
+warning: writeup.tex:281: Underfull \hbox (badness 10000) in paragraph at lines 281--281
+warning: writeup.tex:281: Underfull \hbox (badness 10000) in paragraph at lines 281--281
+warning: writeup.tex:281: Underfull \hbox (badness 10000) in paragraph at lines 281--281
+warning: writeup.tex:281: Underfull \hbox (badness 1043) in paragraph at lines 281--281
+warning: writeup.tex:281: Underfull \hbox (badness 10000) in paragraph at lines 281--281
+warning: writeup.tex:283: Underfull \hbox (badness 8094) in paragraph at lines 282--283
+warning: writeup.tex:283: Underfull \hbox (badness 10000) in paragraph at lines 283--283
+warning: writeup.tex:283: Underfull \hbox (badness 10000) in paragraph at lines 283--283
+warning: writeup.tex:283: Underfull \hbox (badness 10000) in paragraph at lines 283--283
+warning: writeup.tex:283: Underfull \hbox (badness 10000) in paragraph at lines 283--283
+warning: writeup.tex:283: Underfull \hbox (badness 10000) in paragraph at lines 283--283
+warning: writeup.tex:283: Underfull \hbox (badness 10000) in paragraph at lines 283--283
+warning: writeup.tex:283: Underfull \hbox (badness 10000) in paragraph at lines 283--283
+warning: writeup.tex:284: Underfull \hbox (badness 1163) in paragraph at lines 283--284
+warning: writeup.tex:284: Underfull \hbox (badness 10000) in paragraph at lines 284--284
+warning: writeup.tex:284: Underfull \hbox (badness 10000) in paragraph at lines 284--284
+warning: writeup.tex:284: Underfull \hbox (badness 10000) in paragraph at lines 284--284
+warning: writeup.tex:284: Underfull \hbox (badness 10000) in paragraph at lines 284--284
+warning: writeup.tex:284: Underfull \hbox (badness 10000) in paragraph at lines 284--284
+warning: writeup.tex:284: Underfull \hbox (badness 10000) in paragraph at lines 284--284
+warning: writeup.tex:284: Underfull \hbox (badness 10000) in paragraph at lines 284--284
+warning: writeup.tex:284: Underfull \hbox (badness 10000) in paragraph at lines 284--284
+warning: writeup.tex:284: Underfull \hbox (badness 2941) in paragraph at lines 284--284
+warning: writeup.tex:284: Underfull \hbox (badness 4492) in paragraph at lines 284--284
+note: downloading rm-lmtt12.tfm
+warning: writeup.tex:356: Underfull \hbox (badness 10000) in paragraph at lines 356--356
+warning: writeup.tex:407: Overfull \hbox (36.32236pt too wide) in paragraph at lines 401--407
+warning: writeup.tex:440: Overfull \hbox (26.0145pt too wide) in paragraph at lines 432--440
+warning: writeup.tex:445: Overfull \hbox (19.5923pt too wide) in paragraph at lines 442--445
+warning: writeup.tex:457: Overfull \hbox (21.28365pt too wide) in paragraph at lines 451--457
+note: downloading ec-lmbxi10.tfm
+warning: writeup.tex:636: Overfull \hbox (2.07274pt too wide) in paragraph at lines 634--636
+warning: writeup.tex:636: Overfull \hbox (34.6373pt too wide) in paragraph at lines 634--636
+note: Rerunning TeX because "writeup.out" changed ...
+warning: writeup.tex:109: Overfull \hbox (10.57405pt too wide) in paragraph at lines 106--109
+warning: writeup.tex:155: Overfull \hbox (11.39847pt too wide) in paragraph at lines 154--155
+warning: writeup.tex:280: Underfull \hbox (badness 10000) in paragraph at lines 280--280
+warning: writeup.tex:280: Underfull \hbox (badness 10000) in paragraph at lines 280--280
+warning: writeup.tex:280: Underfull \hbox (badness 10000) in paragraph at lines 280--280
+warning: writeup.tex:280: Underfull \hbox (badness 10000) in paragraph at lines 280--280
+warning: writeup.tex:280: Underfull \hbox (badness 3872) in paragraph at lines 280--280
+warning: writeup.tex:281: Underfull \hbox (badness 10000) in paragraph at lines 281--281
+warning: writeup.tex:281: Underfull \hbox (badness 10000) in paragraph at lines 281--281
+warning: writeup.tex:281: Underfull \hbox (badness 10000) in paragraph at lines 281--281
+warning: writeup.tex:281: Underfull \hbox (badness 1043) in paragraph at lines 281--281
+warning: writeup.tex:281: Underfull \hbox (badness 10000) in paragraph at lines 281--281
+warning: writeup.tex:283: Underfull \hbox (badness 8094) in paragraph at lines 282--283
+warning: writeup.tex:283: Underfull \hbox (badness 10000) in paragraph at lines 283--283
+warning: writeup.tex:283: Underfull \hbox (badness 10000) in paragraph at lines 283--283
+warning: writeup.tex:283: Underfull \hbox (badness 10000) in paragraph at lines 283--283
+warning: writeup.tex:283: Underfull \hbox (badness 10000) in paragraph at lines 283--283
+warning: writeup.tex:283: Underfull \hbox (badness 10000) in paragraph at lines 283--283
+warning: writeup.tex:283: Underfull \hbox (badness 10000) in paragraph at lines 283--283
+warning: writeup.tex:283: Underfull \hbox (badness 10000) in paragraph at lines 283--283
+warning: writeup.tex:284: Underfull \hbox (badness 1163) in paragraph at lines 283--284
+warning: writeup.tex:284: Underfull \hbox (badness 10000) in paragraph at lines 284--284
+warning: writeup.tex:284: Underfull \hbox (badness 10000) in paragraph at lines 284--284
+warning: writeup.tex:284: Underfull \hbox (badness 10000) in paragraph at lines 284--284
+warning: writeup.tex:284: Underfull \hbox (badness 10000) in paragraph at lines 284--284
+warning: writeup.tex:284: Underfull \hbox (badness 10000) in paragraph at lines 284--284
+warning: writeup.tex:284: Underfull \hbox (badness 10000) in paragraph at lines 284--284
+warning: writeup.tex:284: Underfull \hbox (badness 10000) in paragraph at lines 284--284
+warning: writeup.tex:284: Underfull \hbox (badness 10000) in paragraph at lines 284--284
+warning: writeup.tex:284: Underfull \hbox (badness 2941) in paragraph at lines 284--284
+warning: writeup.tex:284: Underfull \hbox (badness 4492) in paragraph at lines 284--284
+warning: writeup.tex:356: Underfull \hbox (badness 10000) in paragraph at lines 356--356
+warning: writeup.tex:407: Overfull \hbox (36.32236pt too wide) in paragraph at lines 401--407
+warning: writeup.tex:440: Overfull \hbox (26.0145pt too wide) in paragraph at lines 432--440
+warning: writeup.tex:445: Overfull \hbox (19.5923pt too wide) in paragraph at lines 442--445
+warning: writeup.tex:457: Overfull \hbox (21.28365pt too wide) in paragraph at lines 451--457
+warning: writeup.tex:636: Overfull \hbox (2.07274pt too wide) in paragraph at lines 634--636
+warning: writeup.tex:636: Overfull \hbox (34.6373pt too wide) in paragraph at lines 634--636
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: downloading lmsy8.pfb
+note: downloading lmmi8.pfb
+note: downloading lmtti10.pfb
+note: downloading lmri9.pfb
+note: downloading lmmi12.pfb
+note: downloading lmbxi10.pfb
+note: downloading lmbx9.pfb
+note: Writing `docs/reports/codex_audit_2026_11_10/evidence/tex/writeup.pdf` (219.318359375 KiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)

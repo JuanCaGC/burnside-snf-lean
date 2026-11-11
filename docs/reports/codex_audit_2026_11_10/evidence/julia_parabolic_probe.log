@@ -1,0 +1,4 @@
+F2^3 subspaces= 16 lines= 7 supergroups_per_line= 5
+dim-H=1 piece rank at n=1: 35 single-fiber induction rank: 7
+g swaps e2,e3, fixes H=<e1> pointwise, but sends [0, 1, 2, 3] to [0, 1, 4, 5]
+Therefore fiber action does not factor through GL(H) alone.

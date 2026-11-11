@@ -1,0 +1,5 @@
+platform=Darwin
+command: scripts/memtime.py 5 python3 -c <allocate 32 MiB>
+rc=0
+stdout=48660480
+stderr=[memtime] rc=0 wall=0.0s peakRSS=46.44 GB

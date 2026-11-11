@@ -1,0 +1,2 @@
+cert_b.check on composite l=4 ACCEPTED: {'p': 2, 'r': 1, 'n': 1, 'l': 4, 'dim': 1, 'factor_dims': [1]}
+The arithmetic is modulo 4, so the factor Z/4 has a nonzero proper invariant subgroup 2Z/4. It is not a simple module.

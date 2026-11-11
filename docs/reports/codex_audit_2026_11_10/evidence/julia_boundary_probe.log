@@ -1,0 +1,9 @@
+Julia=1.12.4 Oscar=1.8.2 GAP=GAP: "4.16.1"
+OVERFLOW input=[1 4294967296; 4294967296 0] exact_D=[1 0; 0 18446744073709551616] det=-18446744073709551616
+OVERFLOW cokernel_group=(Z, (0, 0))
+OVERFLOW reproduced: original finite Z/(2^64), routine returns Z
+RANDOM 500 exact-SNF comparisons passed
+BC_INVALID_DEGREE n=0 value=0
+BC_INVALID_DEGREE n=-1 value=0
+AB_ZERO_MODULUS value=0 (mathematically should be Z or rejected)
+AB_ZERO_MULT equalzero=false value=(Z/2)^0

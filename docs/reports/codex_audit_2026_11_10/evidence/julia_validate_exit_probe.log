@@ -1,0 +1,8 @@
+  [FAIL] AUDIT injected wrong expectation computed: Z                                              paper: Z^999                                        0.41s  (1 classes [H,Y])
+
+====================================================================================================
+SUMMARY
+====================================================================================================
+  passed: 0   failed: 1
+  FAILED: AUDIT injected wrong expectation
+AUDIT intentionally failed check did not throw; original script ends after summary()
