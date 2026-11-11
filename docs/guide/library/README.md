@@ -15,7 +15,8 @@ file was edited.
 | `SNFCertExamples` | `Instances`, `InstancesC2S3`, `SparseSmall`, `SparseInstances`, `Data/*`, `BC/BC2S3`, `BC/BC2C2S3`, `BC/BC2S4`, `BC/Stage/*` | S₃, S₄, C₂×S₃, A₅, … certified; generated data | [b_certificates](../lean/b_certificates.md), [c_bc_definition](../lean/c_bc_definition.md) |
 | `SNFCertResearch` | `Modular/*`, `Spike/*`, `Toy`, `BC/Dump` | modular certificates, phase-0 spikes, dump tool | [e_modular](../lean/e_modular.md), [f_audit_tests_spikes](../lean/f_audit_tests_spikes.md) |
 | `SNFCertAudit` | `Axioms`, `NegativeTests`, `NegativeTestsC10`, `BC/AuditC8`, `BC/AuditC8Main` | axioms audit, negative tests, C8 audit | [f_audit_tests_spikes](../lean/f_audit_tests_spikes.md) |
-| `SNFCert` | root `SNFCert.lean` | **aggregate**: `lake build` (the default target) builds exactly this | [lean/README](../lean/README.md) |
+| `SNFCert` | root `SNFCert.lean` | **aggregate** of the library (default target) | [lean/README](../lean/README.md) |
+| `SNFCertTests` | root `SNFCertTests.lean` | aggregate of the negative and command tests (default target; not imported by `SNFCert.lean`) | [f_audit_tests_spikes](../lean/f_audit_tests_spikes.md) |
 
 The lists are the single source of truth for `scripts/check_layers.py` (it parses `lakefile.toml`); when you add a module, add it to
 exactly one lib or CI fails ("not in any layer").

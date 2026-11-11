@@ -2,7 +2,7 @@
 
 > Guía en español; código en inglés. `archivo:línea` leído en la rama `claude/fervent-edison-6xfg1x`. Mapa general: [README.md](README.md).
 
-Nada de esta familia entra en las hipótesis de un teorema principal. `Axioms` y `NegativeTests` están importados por la raíz (`SNFCert.lean`) para que `lake build` los re-ejecute;
+Nada de esta familia entra en las hipótesis de un teorema principal. `Axioms` está importado por la raíz (`SNFCert.lean`); desde el 11 nov 2026 `NegativeTests` y los demás tests están importados por `SNFCertTests.lean` (segundo objetivo por defecto) y no por la raíz, de modo que `lake build` los sigue re-ejecutando;
 `Toy` y `Spike/*` **no** lo están (se compilan solo a mano con `lake env lean`).
 
 ---
