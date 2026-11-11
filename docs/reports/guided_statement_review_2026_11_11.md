@@ -53,3 +53,11 @@ Progreso: respuesta correcta al ejemplo C₃; no equivale todavía a aprobación
 El usuario responde correctamente que [χ₁,χ₂] genera todo el dual de C₂×C₂. Se explica que [χ₁,χ₁] solo genera {1,χ₁}, mientras [χ₁,χ₂] genera {1,χ₁,χ₂,χ₁χ₂}. Esto muestra comprensión en el ejemplo de la condición de generación, además de no trivialidad y longitud.
 
 Siguiente lectura presentada: `GTab.generates` calcula `S := charSpan D H β` y exige `allChars.all S.contains`. Interpretación: todos los caracteres enumerados deben pertenecer al subgrupo generado por β. La corrección/completitud de `charSpan` y `allChars` sigue pendiente de su bloque específico. No se registra aún aprobación global ni formal de los enunciados.
+
+## Intercambio 4 — procedencia de allChars
+
+El usuario pregunta de dónde sale `allChars`. Se lee directamente `BC/Char.lean` y el llamador `symbolsOfH` en `BC/Model.lean`: `allChars` es un parámetro de `generates`; recibe `allC := T.chars D H`. `chars` escoge generadores de H, enumera asignaciones de valores mod D compatibles con sus órdenes, extiende las asignaciones, filtra con `isHom`, ordena y elimina duplicados. D proviene de `T.exponent` en `symbols`. Se distingue `allC` (incluye trivial) de `nz` (excluye trivial y suministra las entradas de β). Ejemplo pedagógico preparado: para C₂ ordenado como [e,s], D=2, `allC=[[0,0],[0,1]]`, `nz=[[0,1]]`; los números codifican exponentes de raíces de unidad. La demostración formal de completitud no se da por revisada con esta explicación del algoritmo.
+
+## Intercambio 5 — conformidad con la explicación
+
+Respuesta literal del usuario: «entendido looks good». Se registra comprensión y conformidad con la explicación de la procedencia de `allChars`, la diferencia `allC`/`nz` y la codificación presentada. No se interpreta como revisión de la prueba de completitud, de `charSpan`, ni aprobación global de Model.lean. Siguiente tema: H≤Y≤Z_G(H), lectura de `GTab.cent` y `GTab.ysOf`, y distinción entre centralizar y normalizar.
