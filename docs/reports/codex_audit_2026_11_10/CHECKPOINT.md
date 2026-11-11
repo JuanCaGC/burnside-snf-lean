@@ -14,9 +14,9 @@ Auditoría sustantiva completada el 10 noviembre 2026. Índice principal: [READM
 
 ## Protección y cierre
 
-Comparación SHA-256 tras todas las pruebas: 1006 archivos preexistentes, cero diferencias. Solo se añadirá una nota breve autorizada en NOTES.md. No se cambió código Lean/Julia, archivos generados ni trabajo del usuario sin subir. No hay procesos de prueba activos.
+Comparación SHA-256 tras todas las pruebas: 1006 archivos preexistentes, cero diferencias. Se añadió únicamente una nota breve autorizada en NOTES.md; su prefijo original conserva el hash inicial. El control final está en `evidence/final_integrity.json`. No se cambió código Lean/Julia, archivos generados ni trabajo del usuario sin subir. No hay procesos de prueba activos.
 
-Pendiente administrativo al guardar este checkpoint: nota NOTES, registro final de integridad, commit/push y verificación de sincronización. No repetir las pruebas matemáticas por ese trabajo documental. Se actualizará este párrafo al terminar.
+Cierre completado: informes, evidencia, nota NOTES y registro de integridad guardados y publicados en la rama. GitHub confirmó `2e22b84` para esos contenidos; este checkpoint se guarda como commit documental posterior. No quedan pruebas activas ni trabajo de auditoría en curso. El árbol solo conserva los archivos no versionados preexistentes del usuario; no se subieron.
 
 ## Si se retoma para implementar mejoras
 
