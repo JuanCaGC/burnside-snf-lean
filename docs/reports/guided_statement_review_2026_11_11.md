@@ -35,3 +35,15 @@ Ejercicio propuesto: G=H=Y=C₂, n=2, χ el único carácter no trivial. Determi
 ## Decisiones y aprobaciones
 
 Ninguna todavía. La única decisión expresada por el usuario es iniciar esta revisión asistida y guardar evidencia para otras sesiones.
+
+## Intercambio 1 — qué contiene β
+
+El usuario identifica el carácter no trivial de C₂ como el signo y escribe «β=[χ,χ] = 1», indicando que no comprende bien qué entra en β. Identificación del carácter correcta; hay que distinguir la lista de su producto. No se registra aprobación del bloque.
+
+Explicación de seguimiento: β almacena caracteres completos, no sus valores ni su producto. Para C₂={e,s}, χ(e)=1 y χ(s)=−1 en notación multiplicativa. [χ,χ] tiene dos entradas aunque χ·χ sea el carácter trivial. Con n=2, [χ] y [χ,χ] cumplen la condición de generación; la lista vacía se excluye por longitud. Después, la relación V mata la clase del símbolo con [χ,χ], porque dos posiciones contienen caracteres cuyo producto es trivial (suma cero en notación aditiva). Eso no identifica la lista β con 1. Pendiente comprobar comprensión mediante el ejemplo de C₃.
+
+## Intercambio 2 — dual de un grupo abeliano finito
+
+El usuario recuerda correctamente que un grupo abeliano finito es isomorfo a su grupo de caracteres y concluye que [χ,χ²] se incluye en el ejemplo C₃. Respuesta correcta para χ de orden 3 y n=2. Se precisa que el isomorfismo con el dual complejo/Circle no es en general canónico y que las entradas siguen siendo funciones. La razón concreta de admisibilidad es: dos entradas no triviales, longitud permitida y generación del dual. Su producto trivial no impide enumerar el símbolo; V anula después su clase.
+
+Progreso: respuesta correcta al ejemplo C₃; no equivale todavía a aprobación explícita de las definiciones Lean. Siguiente comprobación propuesta: C₂×C₂ y la diferencia entre un carácter no trivial y una familia que genera todo el dual.
