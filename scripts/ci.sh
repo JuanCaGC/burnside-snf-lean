@@ -33,7 +33,8 @@ axioms() {
   lake env lean SNFCert/Axioms.lean >> "$LOG/axioms.txt" 2>&1 || { tail -20 "$LOG/axioms.txt"; return 1; }
   lake env lean ci/AxiomsExtra.lean >> "$LOG/axioms.txt" 2>&1 || { tail -20 "$LOG/axioms.txt"; return 1; }
   # also every `#print axioms` that the build itself printed (only present when modules were compiled in this run)
-  [ -f "$LOG/build.log" ] && grep -E "axioms" "$LOG/build.log" >> "$LOG/axioms.txt"
+  # (the whole log, not a line filter: Lean wraps long axiom lists over several lines)
+  [ -f "$LOG/build.log" ] && cat "$LOG/build.log" >> "$LOG/axioms.txt"
   python3 scripts/axioms_gate.py --min 50 "$LOG/axioms.txt"
 }
 pytests() {
