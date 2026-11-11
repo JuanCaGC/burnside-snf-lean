@@ -75,3 +75,15 @@ Fecha: 11 noviembre 2026. Respuesta literal: «considero correcto la descripcion
 **Fuera del alcance de esta aprobación:** corrección/completitud de los algoritmos de enumeración, prueba de `charSpan`, fidelidad a todas las versiones del artículo, convención externa de grado cero, relaciones C/V/B2, puentes y teoremas finales. No interpretar esta aprobación matemática como revisión integral de los archivos Lean.
 
 Siguiente bloque iniciado: relación de conjugación (C), `SNFCert/BC/Model.lean`, `GTab.relC`. Pendiente de discusión y aprobación.
+
+## Intercambio 7 — transporte de caracteres por conjugación
+
+Se presentó (C): (H,Y,β)=(gHg⁻¹,gYg⁻¹,βᵍ), con bᵍ(h′)=b(g⁻¹h′g), y la fila de relación con coeficientes +1 y −1. Para G=S₃, H=Y=⟨(123)⟩, g=(12), χ((123))=ζ₃, el usuario calcula correctamente χᵍ((123))=χ((132))=ζ₃² y concluye que el transportado es χ². Al estar H generado por (123), ese valor determina el carácter completo.
+
+Seguimiento explicado: (C) identifica las clases de (H,H,[χ]) y (H,H,[χ²]) para n≥1, pero no declara iguales los caracteres como funciones. No es anulación por (V): cada lista tiene una sola entrada. Todos los caracteres de una misma β se transportan simultáneamente por el mismo g. Estado: ejemplo resuelto correctamente; aprobación explícita de (C) todavía pendiente.
+
+## Intercambio 8 — comprensión de (C) y paso a (V)
+
+El usuario resume: «la relacion basicamente es que los conjugados no cambian la clase». Tras precisar la conjugación simultánea de H, Y y todos los caracteres por el mismo g, responde «si entendido, continuemos». Se registra comprensión expresada y conformidad para avanzar con la descripción matemática de (C); no se atribuye una revisión formal de su implementación o pruebas.
+
+Siguiente explicación: (V) anula la clase del símbolo cuando existen dos posiciones distintas cuyos caracteres son inversos (suma cero en la notación aditiva de Lean). Las entradas pueden ser iguales si el carácter tiene orden 2. Se lee `GTab.relV`: recorre i<j y compara `cadd` con `czero`; emite una fila con coeficiente 1 en la columna del símbolo. Ejemplos: [χ,χ] para C₂ y [χ,χ²] para C₃ se anulan directamente; [χ,χ] para C₃ no satisface por sí misma (V). Esto último no afirma que sobreviva a las demás relaciones. Estado de (V): explicación presentada, comprensión/aprobación pendientes.
