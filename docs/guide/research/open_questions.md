@@ -36,6 +36,32 @@ Leyenda de valor: ★★★ imprescindible / muy rentable, ★★ útil, ★ opc
 * **OQ-B9 (Teorema 5.2 formalizado):** primera mitad **hecha en Lean para la definición abstracta** (`theorem52`, RT-I1) y, desde B6c, el modelo es isomorfo a ella para todo `GroupEnum` y todo `n` (`bridge_general`, RT-I10; actualizado por Docs-B6). Faltan L11/L12 (Lema 5.1 y matriz de bloques de Julia, no iniciados). El "más barato siguiente: L6" de esa fila ya está hecho (`lemmaB`).
 * **Sección C (modular):** R8 enchufó Norton a matrices explícitas y verificó instancias pequeñas en el kernel (RT-G11); la frase "no está enchufado a ninguna matriz concreta" de C.1 es anterior a R8. Las preguntas de C.4 siguen vigentes (la 7 se responde parcialmente: el pegamento ya está, +150–250 líneas ya gastadas).
 
+### OQ-A11 (idea guardada el 2026-11-12): representantes de clases de conjugación, camino a S₅/S₆ sin el Lema 5.1
+
+**Problema.** `BCModel` lista **todos** los símbolos `(H, Y, β)` e impone (C) para todo `g ∈ G`: S₄ 107 símbolos,
+A₅ 209, S₅ 749. Por eso los teoremas «desde la definición» llegan hasta A₅, y S₅/S₆ son solo teoremas sobre la
+matriz de Julia (presentación del Teorema 5.2). El camino «oficial» para cerrarlo es el Lema 5.1 + (5.2) fuerte
+(semanas).
+
+**Idea (opción 1).** La relación (C) solo dice «un símbolo = su conjugado». Entonces:
+1. quedarse con **un símbolo por órbita de conjugación** y reescribir (V), (4.1), (4.2) en esos representantes;
+2. probar **una vez** un lema general de presentaciones: eliminar generadores que una relación identifica con
+   otro generador no cambia el cociente (`ℤ^S/⟨R, s − s′⟩ ≅ ℤ^{S/∼}/⟨R̄⟩`);
+3. con eso, `BCModel n E ≅ modelo reducido`, y un certificado de la matriz reducida es un teorema sobre `BC_n(G)`.
+
+Tamaño estimado: días, no semanas. Es además el primer paso natural hacia el Lema 5.1 / (5.2) fuerte.
+
+**Lo que NO está comprobado.**
+* Cuánto se ahorra en S₅ (no se contaron las órbitas) ni si la matriz reducida de S₆ cabe en el kernel.
+* Cómo se comporta el término `Θ₂` al reescribir: `(H̄, Y, β|_{H̄})` puede no ser un representante y hay que
+  conjugarlo; el lema del paso 2 debe cubrir ese caso.
+* Los enunciados nuevos (modelo reducido, lema de eliminación) serían del estudiante: llevarían `REVIEW:`.
+
+**Experimento barato relacionado (sin probar).** Ejecutar `#bc_auto` directamente sobre la tabla de S₅ (749
+símbolos, sin reducción) con el camino por etapas de A₅. S₆ es casi seguro demasiado grande.
+
+**Estado:** nada implementado. No es para antes de la entrega salvo decisión expresa del estudiante.
+
 ### Pregunta al autor / al profesor que desbloquea trabajo del curso (no se puede resolver con código)
 * (4.3) como consecuencia de (V)+(B2) [PDF §4, citado de [8, Prop. 4.7]]: nadie en el repo lo ha leído; el modelo de Lean **no** lo impone y R4 §5.2 comprobó en 25 casos que no cambia el retículo. Si no fuera consecuencia, el `BC` del paper podría ser un cociente propio del modelo. (R4 E6)
 * Definición de `B_n(H)` (el (B) impreso en §3 dice "para todo β", lo que daría `β = 2β` con dos ceros): confirmar la definición operativa de la prueba del Lema 5.1 (R4 E1–E2; pregunta 2 de `docs/paper_notes/06_questions_for_authors_EN.md`).
