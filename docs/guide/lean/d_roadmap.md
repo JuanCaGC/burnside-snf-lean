@@ -1,11 +1,9 @@
 # Familia (d) — `Roadmap/*`: Möbius, corolario cruzado del Teorema 5.2, `Ψ` para S₃
 
 > Guía en español; código en inglés. `archivo:línea` leído en la rama `claude/fervent-edison-6xfg1x`. Mapa general: [README.md](README.md).
-> Procede de la tarea **R4** (`docs/reports/R4_formal_roadmap.md`). **Ninguna de estas definiciones lleva `REVIEW:`** (`Mobius.lean:30`):
-> son piezas del *camino* hacia formalizar el Teorema 5.2, no parte de la definición de `BC_n(G)`.
+> Procede de la tarea **R4** (`docs/reports/R4_formal_roadmap.md`). Las piezas iniciales de R4 aquí descritas no introducían la definición abstracta. Los módulos posteriores `Roadmap/Thm52Sym.lean`, `Roadmap/Thm52Rel.lean` y `Roadmap/Thm52Conj.lean` sí contienen definiciones y enunciados `REVIEW:`.
 
-Qué es el Teorema 5.2 (paper): `BC_n(G)` ≅ grupo presentado por una matriz de bloques `B_n([H,Y])` más simple (la que produce Julia). Las matrices de Julia
-(`Data/Sparse/*.A`) son *esa* matriz; el modelo de Lean (`BCModel`) es la definición *directa* (§4). Estos archivos relacionan ambas cosas **solo parcialmente**.
+El **Teorema 5.2 (BC ≅ BC′)** está formalizado como `theorem52` en `Roadmap/Thm52Conj.lean`. La identificación con los bloques que usa Julia requiere además el **Lema 5.1 y la forma fuerte de (5.2)**, aún no probados. `BCprime_decomp` (`Roadmap/Thm52Decomp.lean`) prueba la forma débil. `BCModel` es el modelo ejecutable; `bridge_general` lo relaciona con la definición abstracta. La convención es arXiv v1 (dic. 2021), `H ≠ 1`, `n ≥ 1`; se excluyen `n = 0` y el sector trivial de 2024.
 
 ---
 
@@ -31,12 +29,12 @@ Imports: Mathlib (`IncidenceAlgebra`, subgrupos) — no importa nada del proyect
 **Idea de la prueba.** `phi_psi`/`psi_phi`: intercambiar el orden de suma y usar `∑_{x∈[a,b]} μ(a,x) = [a=b]` (Mathlib `sum_Icc_mu_right/left`).
 `weisner_inf_le`: `indicator_inf_eq` expresa el indicador como suma de `μ`, y `∑_{x∈[y,t]} μ(x,t) = [y=t]` es `0` porque `y ≤ a` y `¬ t ≤ a`. `mu_map`: inducción fuerte sobre `|Icc a b|`.
 **Axiomas:** el propio archivo termina con `#print axioms` de `phi_psi`, `psi_phi`, `weisner_inf`, `lemma_2_1`, `weisner_inf_le`, `lemma_2_1'`, `mu_map` (`Mobius.lean:248-254`); cuando se compile deben listar solo los estándar — ver [trust_map.md](trust_map.md) para lo que pude confirmar.
-**Revisar tú:** que `psi`/`phi` coinciden con `Ψ`/`Φ` del paper §2 (D1) *como mapas sobre un poset*; no están todavía definidas sobre `SC_n(G)` (símbolos).
+**Revisar tú:** que `psi`/`phi` coinciden con `Ψ`/`Φ` del paper §2 (D1) *como mapas sobre un poset*; las versiones sobre símbolos están ahora en `Roadmap/Thm52Sym.lean` (`Psi`, `Phi`).
 **No creer:** que esto pruebe el Teorema 5.2 ni la Proposición del paper que usa Möbius sobre `𝓗` (abelianos): solo son los lemas puramente combinatorios.
 
 ## 2. `SNFCert/Roadmap/Thm52Cross.lean` (65 líneas) — corolario cruzado (R4 paso 1)
 
-Imports: `SparseInstances`, `BC.BC2S3`, `BC.BC2S4`, `BC.BC2C2S3` — es el único archivo que junta las **dos** matrices.
+Imports: `SparseInstances`, `BC.BC2S3`, `BC.BC2S4`, `BC.BC2C2S3` — para estos tres grupos; `SNFCert/Thm52CrossMore.lean` añade A₅, D₅ y D₇.
 
 | teorema | línea | enunciado |
 |---|---|---|
@@ -47,7 +45,7 @@ Imports: `SparseInstances`, `BC.BC2S3`, `BC.BC2S4`, `BC.BC2C2S3` — es el únic
 
 **Idea.** Composición de términos existentes: `S3_sparse_group` (familia (b)) ∘ `BC2_S3` (familia (c))⁻¹; nada nuevo se calcula.
 **Lo que SÍ dice:** los grupos presentados por la matriz de Julia y por el modelo directo son isomorfos *como grupos abstractos* para S₃, S₄ y C₂×S₃ (n=2).
-**Lo que NO dice** (docstring `Thm52Cross.lean:21-27`): no dice que el isomorfismo sea el inducido por `Ψ`/`Φ` del paper; no prueba el Teorema 5.2; no dice nada para otros `G`, `n`. Son dos cálculos que casualmente dan el mismo grupo.
+**Lo que NO dice** (docstring `Thm52Cross.lean:21-27`): no dice que el isomorfismo sea el inducido por `Ψ`/`Φ` del paper; no prueba el Teorema 5.2; no dice nada para otros `G`, `n`. Son dos cálculos separados que dan el mismo grupo. Los teoremas `thm52_A5_iso_BCModel`, `thm52_D5_iso_BCModel` y `thm52_D7_iso_BCModel` amplían esta comparación; D₅/D₇ usan tablas de `data/crossmore/`, sin identificar formalmente esas tablas con los grupos de Mathlib.
 
 ## 3. `SNFCert/Roadmap/PresentedIso.lean` (70 líneas) — isomorfismo de grupos presentados por certificado
 
@@ -73,6 +71,6 @@ Los datos (`Q`, `R`, …) no son confiables: si fueran incorrectos, `decide +ker
 
 ## 5. Estado del camino (R4)
 
-R4 §7 propone 13 lemas L0–L12; hechos: L0, L1, L1′, L2 genérico (los de `Mobius.lean`). Con L0–L9 se formalizaría `BC_n(G) ≃ BC′_n(G)` (Teorema 5.2), y con L10–L12 se mostraría que los bloques de Julia *presentan* `BC_n(G)`; solo entonces un certificado Theorem-5.2 sería una *prueba* para grupos sin definición directa factible (A₅, S₅, S₆, …).
+R4 §7 propuso 13 lemas L0–L12. Hoy `theorem52` prueba el Teorema 5.2 (BC ≅ BC′), y `theorem52_mk`/`theorem52_symm_mk` identifican los mapas inducidos por `Psi`/`Phi`. `bridge_general` y `abstract_of_model` transfieren los cálculos del modelo a la definición abstracta: S₃ (`BC2_S3_abstract_general`), S₄, C₂×S₃ y A₅ (`BC2_S4_abstract`, `BC2_C2S3_abstract`, `BC2_A5_abstract` en `SNFCert/AbstractExamples.lean`). Faltan el Lema 5.1 y la forma fuerte de (5.2): S₅ y S₆ siguen siendo solo **certificados de la matriz de Julia**.
 Un esqueleto con tipos comprobados está en `experiments/R4/RoadmapSkeleton.lean` (**no** en el build) — `NO VERIFICADO` por mí.
 Evidencia de R4 que **no** es prueba en Lean: `scripts/r4_psi_check.py` (Ψ∘Φ = Φ∘Ψ = Id y `Ψ(R_BC) ⊆ R_BC′`, 17 pares `(G,n)`), `scripts/r4_check_mobius.py`.

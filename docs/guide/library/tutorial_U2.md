@@ -9,7 +9,7 @@ Resumen: das un grupo finito como **tabla de Cayley** (archivo `GROUP 1`) y un `
 theorem BC2_S3 : Nonempty (BCModel 2 (FinGroupTable.enum BC2_S3.table BC2_S3.isGroup) ≃+ (Fin 0 → ℤ) × Π i : Fin [2].length, ZMod ([2].get i))
 ```
 
-es decir `BC₂(S₃) ≃ ℤ/2`, **sin que tengas que confiar en Julia, OSCAR ni Python**: lo que ellos produzcan solo puede hacer que el comando falle.
+es decir, el resultado **probado desde el modelo** de la tabla. Para llamarlo `BC₂(S₃) ≃ ℤ/2` debes revisar que la tabla sea la de S₃ y que las definiciones correspondan al artículo: arXiv v1 (dic. 2021), `H ≠ 1`, `n ≥ 1`; `n = 0` y el sector trivial de 2024 quedan fuera de alcance. No se confía en Julia, OSCAR ni Python para la corrección del certificado; la identificación de la tabla con el grupo deseado sigue siendo humana.
 
 ## 0. Instalación mínima
 
@@ -60,8 +60,8 @@ Qué hace (en este orden):
 2. **calcula en Lean la matriz de relaciones del modelo** (`GTab.relationRows`, 26×11 para S₃) — *no* la de `bc_direct` de Julia (24×11) ni la del
    Teorema 5.2 (10×7): el teorema es sobre `BCModel`, y su matriz es esta;
 3. busca en la caché (`.lake/snfcert-cache/`, clave = texto de la matriz) o ejecuta un productor SNF: `scripts/julia/snf_oracle.jl` (OSCAR
-   `snf_with_transform`) y, si falla, `scripts/snf_py.py`. El productor escribe en **archivos temporales** del directorio de caché; el certificado solo
-   se mueve (`rename`, atómico) a su nombre definitivo **después** de que el paso 4 lo haya aceptado (ver «Caché» abajo);
+   `snf_with_transform`) y, si falla, `scripts/snf_py.py`. El productor escribe en **archivos temporales** del directorio de caché; el texto verificado solo
+   se publica **después** de que el paso 4 lo haya aceptado, mediante archivos nuevos y dos operaciones `rename` (no una transacción conjunta; ver «Caché» abajo);
 4. el **kernel** comprueba: axiomas de grupo de la tabla; que `A` es igual a `denseRows (relationRows n)` calculado por el propio modelo; `U·A = T`,
    `T·V = D`, `U·Uinv = 1`, `V·Vinv = 1`; y que el rango libre y la lista de torsión del enunciado salen de `D`.
 
@@ -103,7 +103,7 @@ Si un acierto de caché falla (archivo editado a mano), el mensaje sigue pidiend
 #bc_cert group "tests/golden/S3.group" n 2 cert "tests/golden/S3.cert" as BC2_S3          -- sparse (por defecto)
 #bc_cert group "tests/golden/S3.group" n 2 cert "tests/golden/S3.legacy.cert" dense as BC2_S3'   -- matrices densas de Mathlib en el kernel
 ```
-Sirve para U3 («calculé yo `A`, ¿es la matriz de `BC_n(G)`?»): si tu `A` no es la matriz que calcula el modelo, el error dice **en qué entrada** difiere:
+Sirve para U3 («calculé yo `A`, ¿es la matriz de `BC_n(G)`?»): si tu `A` no es la matriz que calcula `BCModel`, el error dice **en qué entrada** difiere:
 
 ```
 #bc_cert: the certificate's A is not the relation matrix of BC_2(G) for this group: entry (0,0) is 1 in the model's matrix and 2 in the certificate's A
@@ -148,11 +148,10 @@ Para S₄ y mayores existe la maquinaria por etapas de `SNFCert/BC/Stage*` (`BC2
 
 ## 6. Límites y supuestos
 
-* `BCModel` es la lectura de la estudiante del artículo (`TRUST.md` §2); estos comandos no la comparan con el artículo.
-* La tabla fija el orden de los elementos; que `BCModel` no dependa de ese orden **no está demostrado** (C9 T4). Dos tablas isomorfas dan matrices distintas.
-* No hay tiempo límite para los productores; matrices con 0 filas o 0 columnas (grupo trivial, p. ej. `n = 1` para algunos grupos) no se admiten (el formato exige dimensiones positivas).
-* Rutas relativas: al directorio de trabajo (la raíz del proyecto bajo `lake build`) y luego al directorio del archivo `.lean`. Lake **no** sabe que los archivos `.group`/`.cert` son
-  entradas: si los editas, toca el `.lean` para reconstruir.
+* `BCModel` es el modelo ejecutable; `bridge_general` y `abstract_of_model` (`SNFCert/Roadmap/BridgeGeneral.lean`) permiten transferir sus resultados a la definición abstracta. La comparación de las definiciones con el artículo sigue siendo lectura humana (`docs/STATUS.md` §4).
+* La tabla fija el orden de los elementos. `BCModel_enum_independent` prueba que dos enumeraciones del mismo grupo dan modelos isomorfos; no prueba igualdad de matrices ni de certificados. Tampoco identifica automáticamente una tabla leída con el grupo que quieres.
+* Los productores tienen un límite de `600` segundos por defecto (`snfCert.oracleTimeoutSec`; `0` lo desactiva). `#bc_auto` todavía rechaza modelos con 0 filas o 0 símbolos; es una restricción del comando, no del formato: `#snf_cert` admite matrices de dimensión cero (`SNFCert/Cert/TestEdge.lean`).
+* Rutas relativas: al directorio de trabajo (la raíz del proyecto bajo `lake build`) y luego al directorio del archivo `.lean`. Para que Lake reconstruya al cambiar `.group`/`.cert`, declara los archivos como `input_file`/`input_dir` y añádelos a `needs` de la biblioteca, situada después del agregado `SNFCert` en `lakefile.toml`. El repositorio ya lo hace; `scripts/check_data_deps.py` y `scripts/test_lake_data_deps.py` lo comprueban.
 * No probado en el editor (VS Code/LSP) ni con otro entorno de Julia que el de `~/Groups/bc`.
 
 ## 7. Dónde está el código

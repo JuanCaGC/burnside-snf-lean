@@ -1,8 +1,8 @@
-# Familia (c) — `Presentation`, `PresentedLattice` y `BC/*`: la definición de `BC_n(G)` en Lean
+# Familia (c) — `Presentation`, `PresentedLattice` y `BC/*`: el modelo ejecutable de `BC_n(G)` en Lean
 
 > Guía en español; código e identificadores en inglés. `archivo:línea` leído en la rama `claude/fervent-edison-6xfg1x`. Mapa general: [README.md](README.md).
 > Especificación matemática que implementa esta familia: `docs/spec/bc_definition.md` §1 (relaciones (C), (V), (B2) con el término `Θ₂`).
-> **Esta familia contiene la mayoría de los `REVIEW:` que tú debes verificar contra el paper.**
+> **Los `REVIEW:` de esta familia requieren tu lectura contra el paper.** Convención: arXiv v1 (dic. 2021), `H ≠ 1`, `n ≥ 1`; `n = 0` y el sector trivial de 2024 quedan fuera de alcance.
 
 Cadena de ideas:
 ```
@@ -67,9 +67,8 @@ Todo lo que evalúa el kernel vive sobre **índices** `0..|G|-1` y listas de ín
 | **`GroupEnum.tab_spec`** | `:185` | – (teorema) | `els[mul i j] = els[i] * els[j]`: la tabla ES la multiplicación de `G` |
 
 **Idea de la prueba de `tab_spec`:** `els[i]*els[j] ∈ els` por `complete`; `List.getElem_idxOf`.
-**Qué revisar:** (i) que `GroupEnum` sea la única puerta por la que entra el grupo de Mathlib; (ii) que `subgroups` sea completo — **esto NO está probado**
-(C9 solo prueba que lo que se encuentra *es* un subgrupo, `subgroups_spec`); lo respaldan las pruebas diferenciales con Julia y Python.
-**No creer:** que el grupo presentado no dependa del orden de `els`: *la independencia del orden NO está probada* (T4 de C9, no intentado; evidencia empírica en C8 y `AuditC8`).
+**Qué revisar:** (i) cómo `GroupEnum` introduce el grupo de Mathlib; (ii) `subgroups_spec` prueba que lo hallado es un subgrupo y `subgroups_complete` (`Roadmap/SubgroupBridge.lean`) prueba la completitud para todo `GroupEnum`.
+**Independencia del orden:** `BCModel_enum_independent` (`Roadmap/BridgeGeneral.lean`) da un isomorfismo entre modelos de dos enumeraciones del mismo grupo; no afirma igualdad de matrices ni de certificados.
 
 ## 4. `SNFCert/BC/Char.lean` (101 líneas) — caracteres como listas de valores
 
@@ -86,9 +85,9 @@ Decisión D3 del spec: `χ : H → ℤ/D`, guardado como lista de valores (repre
 | **`chars T D H`** | `:85` | **sí** (`:81`): `H^∨` = todos los homomorfismos `H → ℤ/D`, ordenados; enumerados por valores sobre un generador y *verificados* con `isHom` |
 | `restrictChr`, `conjChr` | `:93`, `:96` | – |
 
-**Qué revisar:** que `isHom` exprese realmente "homomorfismo `H → ℤ/D`". **No creer:** que `chars` esté probado completo (cada homomorfismo aparece): no; `Tests.charsCountOK` solo verifica `|H^∨| = |H|` en grupos concretos (`Tests.lean:23`).
+**Qué revisar:** que `isHom` exprese realmente "homomorfismo `H → ℤ/D`". **Completitud:** `toCircle_surjective` y `chars_bridge` (`Roadmap/CharBridge.lean`) la prueban en general para el modelo. `Tests.charsCountOK` solo verifica `|H^∨| = |H|` en grupos concretos (`Tests.lean:23`).
 
-## 5. `SNFCert/BC/Model.lean` (151 líneas) — LA definición de `BC_n(G)`
+## 5. `SNFCert/BC/Model.lean` (151 líneas) — el modelo ejecutable `BCModel`
 
 | declaración | línea | `REVIEW:` |
 |---|---|---|
@@ -149,7 +148,7 @@ Idea: ⊆ y ⊇ de retículos, mirando fila por fila qué relación declarativa 
 * `declB2aP`, `declB2bP`, `declRelsP` (`:448`, `:456`, `:465`, todas `REVIEW:`), **`declRelsP_eq`** (`:470`), **`BCModel.equivDeclP`** (`:491`).
 
 Esto sustituye las pruebas por kernel de C2/C8 (`thetaEquivOK`, `Tests.lean:28`) por una demostración para **todo** grupo dado por `GroupEnum`.
-**Todavía NO probado** (C9): completitud de `T.subgroups` y `T.chars`; que `ysOf` implemente "H ≤ Y ≤ Z_G(H)" y `generates` "β genera H^∨"; que `lexLt` sea orden total; independencia del orden de `els`; el agujero `colOf`.
+**Actualización de los límites de C9:** la completitud de subgrupos y caracteres, la generación del dual y la correspondencia de relaciones están ensambladas en `bridge_general` (`Roadmap/BridgeGeneral.lean`); `BCModel_enum_independent` prueba independencia de la enumeración como grupo. Sigue pendiente la lectura humana de las definiciones contra el artículo; no se afirma independencia de la matriz o del certificado.
 
 ## 8. Grupos concretos y utilidades de prueba
 
@@ -165,6 +164,9 @@ Esto sustituye las pruebas por kernel de C2/C8 (`thetaEquivOK`, `Tests.lean:28`)
 | **`SNFCert.BC.BC2_S3`** | `BC/BC2S3.lean:52` | `Nonempty (BCModel 2 s3E ≃+ ZMod 2)` |
 | **`SNFCert.BC.BC2_C2S3`** | `BC/BC2C2S3.lean:93` | `Nonempty (BCModel 2 c2s3E ≃+ ((Fin 5 → ZMod 2) × ZMod 4))` |
 | **`SNFCert.BC.BC2_S4`** | `BC/BC2S4.lean:79` | `Nonempty (BCModel 2 s4E ≃+ (Fin 3 → ZMod 2))` |
+| **`BC2_A5`** | `SNFCert/BC/BC2A5.lean` | `Nonempty (BCModel 2 a5E ≃+ (Fin 3 → ZMod 2))` |
+
+Estos resultados están **probados desde el modelo** y **transferidos a la definición abstracta**: `BC2_S3_abstract_general` (`Roadmap/BridgeGeneral.lean`), `BC2_S4_abstract`, `BC2_C2S3_abstract`, `BC2_A5_abstract` (`SNFCert/AbstractExamples.lean`).
 
 **`BC2_S3` (denso, C2).** `S3_shape` (`BC2S3.lean:21`: 26 filas, 11 símbolos), `S3_rows_dense` (`:24`: `denseRows 11 S3rows = Data.BCModelS3.A`, `decide +kernel` — *el dato exportado ES la matriz que calcula el modelo*),
 `S3bc_check` (`:39`), `S3bc_A` (`:47`), y el teorema.
@@ -181,10 +183,10 @@ Esto sustituye las pruebas por kernel de C2/C8 (`thetaEquivOK`, `Tests.lean:28`)
 **Idea global:** `relationRows` (función del modelo, sin tocar) = literal `rowsL` (por etapas, kernel) ⇒ `relMatrix = toMat A` (`rowsAgree`) ⇒ `SparseCertificate.check` ⇒ `Coker ≃ …`.
 
 **Qué NO debe creer un lector.**
-* "Probado desde la definición" vale **dado** que `Model.lean` + `Char.lean` + `Group.lean` (los `REVIEW:`) sean la definición del paper. Eso lo cierras tú.
+* "Probado desde el modelo" y "transferido a la definición abstracta" no sustituyen la revisión humana de que los `REVIEW:` correspondan al artículo. Eso lo cierras tú.
 * Los literales de `Stage/*` son texto no confiable, pero cada igualdad está verificada por el kernel.
 * `AuditC8.lean` (79) re-enumera los grupos con otros órdenes (`reorderEnum`, `:19`) y solo *instancia* el modelo; `AuditC8Main.lean` (61) es un driver de línea de comandos y NO está en la raíz.
-* `Stage/S4.lean` tarda ≈ 136 s en pared (R1, 4 núcleos) y es el módulo más pesado de todo el proyecto.
+* `Stage/S4.lean` tardó ≈ 136 s en pared (R1, 4 núcleos); es una medición histórica, anterior al cálculo rápido de `BC/StageF/`.
 
 ## 10. Auditorías de esta familia
 * **C8** (`docs/reports/C8_bc_audit.md`): tercera implementación independiente (Python `scripts/audit_bc_py.py`): conjuntos de símbolos y retículos de filas (Hermite) **iguales** en 19 configuraciones; sin discrepancias. Hallazgos: F1 (`Θ₂` casi invisible en las pruebas), F2 (agujero `colOf`), F3 (V por posiciones), F4 (docstring), F5 (alcance: C7 después lo cerró para S₄ y C₂×S₃), F6 (torsión en `BC₂(C_p)`).

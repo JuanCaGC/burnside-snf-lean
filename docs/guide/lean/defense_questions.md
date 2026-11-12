@@ -39,7 +39,7 @@ Solo si `D` cumple la cadena de divisibilidad. `check` no la exige (hallazgo C5-
 `decide +kernel` evalúa la proposición decidible con el kernel y **no añade axiomas**; `decide` (elaborador) falla por recursión/heartbeats en datos grandes; `native_decide` compila y añade `Lean.ofReduceBool` (confía en el compilador). Regla 1 de CLAUDE.md: solo `decide +kernel`. Único `native_decide` del repo: `Spike/Experiments/TestListsS4native.lean` (no está en el build).
 
 **11. ¿Qué axiomas usan tus teoremas finales y cómo lo compruebas?**
-Solo `propext`, `Classical.choice`, `Quot.sound`. `SNFCert/Axioms.lean` (59 líneas) imprime `#print axioms` de los teoremas principales; listado de R1 en `docs/reports/R1_data/axioms_after_step6.txt`. Excepciones inofensivas: cuatro teoremas dan solo `[propext]` (`S4cert_corrupt_check`, `S6cert_corrupt_check`, `Stage.{C2xS3,S4}.symbols_eq`).
+Solo `propext`, `Classical.choice`, `Quot.sound`. `SNFCert/Axioms.lean`, junto con `ci/AxiomsExtra.lean` y los comandos de los demás módulos, imprime `#print axioms` de los teoremas principales; listado de R1 en `docs/reports/R1_data/axioms_after_step6.txt`. En aquel listado histórico, cuatro teoremas daban solo `[propext]` (`S4cert_corrupt_check`, `S6cert_corrupt_check`, `Stage.{C2xS3,S4}.symbols_eq`).
 
 ---
 
@@ -68,7 +68,7 @@ Desde los certificados dispersos: `S3_check := Sparse.check_of_dense Sparse.S3sc
 
 ---
 
-## C. La definición de `BC_n(G)` en Lean
+## C. El modelo ejecutable de `BC_n(G)` en Lean
 
 **19. ¿Cómo entra el grupo `G` de Mathlib al modelo?**
 Solo mediante `GroupEnum G` (`BC/Group.lean:63`): una lista `els` que contiene cada elemento exactamente una vez (`nodup`, `complete`). Se extrae la tabla de multiplicar `E.tab` (`:74`) y `GroupEnum.tab_spec` (`:185`) **prueba** que `els[mul i j] = els[i] * els[j]`. Todo lo demás (subgrupos, caracteres, símbolos) es código sobre índices.
@@ -95,7 +95,7 @@ El código decide "algún `b_k ∈ ⟨δ⟩`" con `charSpan` (fuel `|H|`); el pa
 La misma lista de relaciones escrita como conjuntos con cuantificadores sobre `FreeSym := Sym →₀ ℤ` (`Declarative.lean:28,127`). `lattice_decl` (`:363`) y `BCModel.equivDecl` (`:374`): el grupo es `ℤ^{#símbolos}/⟨declRels⟩`. Se lee como el spec (`for every symbol, every g: s − s^g`, …). No elimina la lista de símbolos de la base de confianza.
 
 **27. ¿Qué NO está probado de la definición? (pregunta clásica)**
-(i) completitud de `T.subgroups` y `T.chars`; (ii) que `ysOf`/`generates` implementen sus descripciones; (iii) que `lexLt` sea orden total; (iv) independencia del orden de `els` (T4 de C9, no intentado); (v) el agujero `colOf` (`Model.lean:81`); (vi) que la especificación sea el paper. Fuente: `docs/reports/C9_bc_foundations.md` ("Honest list") y `docs/reports/C8_bc_audit.md` §8.
+La identificación humana de las definiciones con el artículo sigue pendiente: convención arXiv v1 (dic. 2021), `H ≠ 1`, `n ≥ 1`; `n = 0` y el sector trivial de 2024 quedan fuera de alcance. La completitud de subgrupos (`subgroups_complete`) y caracteres (`toCircle_surjective`, `chars_bridge`) ya está probada; `bridge_general` ensambla el puente a la definición abstracta, y `BCModel_enum_independent` prueba independencia de la enumeración **como grupo**, no de la matriz o del certificado. Fuente actual: `docs/STATUS.md` §§3–4.
 
 **28. ¿Cómo se prueba `BC2_S4` si el kernel no puede evaluar todo el modelo de una vez?**
 Por etapas (`BC/Stage.lean`): para cada etapa un teorema `computation(literal) = literal` por `decide +kernel` (`tab_eq`, `reps_eq`, `nw*_eq`, `step1/2/3`, `symbols_eq`, `chunks_eq`, `dd*_eq`, `rows_eq`) encadenados con lemas pegamento (`subgroups_stage`, `symbols_stage`, `relationRows_stage`, `Stage.lean:49,91,160`); las `*_eq` de re-expresión son `rfl`. Luego `rowsAgree rowsL A` (`RowAgree.lean:36`) y el certificado disperso. Los literales los escribe `StageGen.lean` (no confiable). `BC2S4.lean:28-79`.
@@ -108,10 +108,10 @@ Por etapas (`BC/Stage.lean`): para cada etapa un teorema `computation(literal) =
 ## D. Hoja de ruta y resultados derivados
 
 **30. ¿Qué dice `Thm52Cross` y qué no?**
-Para S₃, S₄, C₂×S₃ (n=2): `Coker (matriz de Julia) ≃+ BCModel 2 E` (`Thm52Cross.lean:41,48,55`), componiendo `*_sparse_group` con `BC2_*`⁻¹. **No** dice que sea el isomorfismo inducido por `Ψ`, ni prueba el Teorema 5.2, ni vale para otros `G`, `n` (docstring `Thm52Cross.lean:21-27`).
+Para S₃, S₄, C₂×S₃ (n=2): `Coker (matriz de Julia) ≃+ BCModel 2 E` (`Thm52Cross.lean:41,48,55`), componiendo `*_sparse_group` con `BC2_*`⁻¹. **No** dice que sea el isomorfismo inducido por `Ψ`, ni prueba el Teorema 5.2, ni vale para otros `G`, `n` (docstring `Thm52Cross.lean:21-27`). `SNFCert/Thm52CrossMore.lean` añade `thm52_A5_iso_BCModel`, `thm52_D5_iso_BCModel`, `thm52_D7_iso_BCModel`; en D₅/D₇ el modelo se construye desde tablas de `data/crossmore/`.
 
 **31. ¿Qué prueba `PsiS3`?**
-Un isomorfismo **explícito** `Coker A2 ≃+ BCModel 2 s3E` dado por `x ↦ x * Q`. `PresentedIso.cokerEquivOfCert` (`PresentedIso.lean:46`) lo construye a partir de 6 matrices y 4 ecuaciones (`A₁Q = P₁A₂`, `A₂R = P₂A₁`, `RQ = 1 + MA₂`, `QR = 1 + NA₁`), verificadas por kernel (`PsiS3.lean:44-47`). Datos de `scripts/r4_psi_s3.py` (no confiable). No prueba que `Q` sea `Ψ` en general.
+Un isomorfismo **explícito** `Coker A2 ≃+ BCModel 2 s3E` dado por `x ↦ x * Q`. `SNFCert.Roadmap.cokerEquivOfCert` (`PresentedIso.lean:46`) lo construye a partir de 6 matrices y 4 ecuaciones (`A₁Q = P₁A₂`, `A₂R = P₂A₁`, `RQ = 1 + MA₂`, `QR = 1 + NA₁`), verificadas por kernel (`PsiS3.lean:44-47`). Datos de `scripts/r4_psi_s3.py` (no confiable). No prueba que `Q` sea `Ψ` en general.
 
 **32. ¿Por qué hace falta `Mobius.lean` si Mathlib ya tiene `IncidenceAlgebra.mu`?**
 Mathlib tiene la función `mu` y la inversión **solo con top o bottom**; el poset de abelianos `𝓗` no tiene top (p. ej. S₃). Aquí: `phi_psi`/`psi_phi` para cualquier poset finito (`Mobius.lean:76,88`), Weisner dual (`:164`), **Lema 2.1 del paper** (`lemma_2_1`, `:189`; y la forma de la prueba del Teorema 5.2, `lemma_2_1'`, `:199`) y `mu_map` (`:218`). Compilado por mí: depende solo de los tres axiomas estándar (ver README, "Verificación realizada").
@@ -119,8 +119,8 @@ Mathlib tiene la función `mu` y la inversión **solo con top o bottom**; el pos
 **33. ¿Qué prueba y qué no `Modular/*`?**
 Prueba la solidez de formatos de certificado: acción bien definida (`actionEquiv`, `Action.lean:77`), reducción mod `ℓ` explícita (`reductionEquiv`, `Reduction.lean:53`), cadenas de submódulos (`chainSub_invariant`, `Chain.lean:52`) y el criterio de Norton sobre cualquier cuerpo (`norton`, `Norton.lean:50`). **No** prueba que `R` sea `B_n(𝔽_p^r)` (modelo Python) ni conecta Norton con datos de matrices; `P2R3N3L2.lean` ni siquiera está en el build.
 
-**34. ¿Qué haría falta para probar el Teorema 5.2 en Lean?**
-La hoja de ruta de R4 §7: lemas L0–L12 (hechos: L0, L1, L1′, L2). L0–L9 darían `BC_n(G) ≃ BC′_n(G)`; L10–L12, que los bloques de Julia presentan `BC_n(G)`. Solo entonces un certificado Teorema-5.2 sería prueba para A₅, S₅, S₆. Estimación de R4 (`R4_formal_roadmap.md`, resumen punto 7): restan ≈ 1 500–2 000 líneas; el núcleo duro es L3 (contabilidad de tipos dependientes de los símbolos) y L7/L8 (los cálculos con `Θ₂`). Es una estimación de R4, no mía.
+**34. ¿Qué está probado del Teorema 5.2 y qué falta?**
+`theorem52` (`Roadmap/Thm52Conj.lean`) prueba el **Teorema 5.2 (BC ≅ BC′)**, con los mapas inducidos por `Psi`/`Phi`. `BCprime_decomp` prueba la forma débil de (5.2); faltan el **Lema 5.1 y la forma fuerte de (5.2)**. S₃, S₄, C₂×S₃ y A₅ están probados desde el modelo y transferidos a la definición abstracta (`BC2_S3_abstract_general`, `BC2_S4_abstract`, `BC2_C2S3_abstract`, `BC2_A5_abstract`). S₅ y S₆ siguen siendo solo certificados de la matriz de Julia.
 
 ---
 

@@ -1,5 +1,7 @@
 # Guía de navegación del código Lean de `SNFCert` (en español)
 
+Estado canónico: [docs/STATUS.md](../../STATUS.md); prevalece sobre las notas históricas de esta guía.
+
 > Para Juan Camilo, que debe entender y defender oralmente (NYU Courant, MATH-GA 2650) cada parte del código Lean.
 > Identificadores, rutas y fragmentos de Lean están en inglés. Todos los `archivo:línea` se leyeron en el código de la rama
 > `claude/fervent-edison-6xfg1x`, que parte de `master` = `8321a1f` ("Merge PR #10: R5"). Lo que no pude comprobar está marcado `NO VERIFICADO`.
@@ -24,8 +26,8 @@
 `Julia/OSCAR (no confiable) → certs/*.txt → scripts/export_snf*.py (no confiable) → SNFCert/Data/*.lean → kernel de Lean` (`CLAUDE.md`).
 Para una matriz entera `A` con `U * A * V = D` (`U`, `V` unimodulares, `D` diagonal), Lean demuestra `ℤⁿ/rowspan A ≅ ℤ^(n−r) × ⨁ ℤ/dᵢ` (Teoremas 1 y 2), tiene un comprobador
 con prueba de solidez (`Certificate.check`/`sound`; versión dispersa `SparseCertificate`) y lo aplica a certificados de grupos de Burnside combinatorios
-`BC_n(G)` (Tschinkel–Yang–Zhang, arXiv:2112.12801). **La brecha que Lean no cerraba**: que la matriz `A` de Julia sea la de `BC_n(G)`; la tarea C2/C7 la ataca definiendo `BC_n(G)`
-dentro de Lean (`BCModel`) y demostrando `BC2_S3`, `BC2_S4`, `BC2_C2S3` desde la definición.
+`BC_n(G)` (Tschinkel–Yang–Zhang, arXiv:2112.12801). **La brecha general que sigue abierta**: que la matriz `A` de Julia sea la de `BC_n(G)`. `BC2_S3`, `BC2_S4`, `BC2_C2S3` y `BC2_A5` están probados desde el modelo `BCModel` y transferidos a la definición abstracta mediante `bridge_general` y `abstract_of_model`.
+La convención es arXiv v1 (dic. 2021), `H ≠ 1`, `n ≥ 1`; `n = 0` y el sector trivial de 2024 quedan fuera de alcance.
 
 **Teoremas principales (cabecera):**
 
@@ -37,10 +39,12 @@ dentro de Lean (`BCModel`) y demostrando `BC2_S3`, `BC2_S4`, `BC2_C2S3` desde la
 | `SparseCertificate.sound` | `Sparse/Soundness.lean:375` | ídem para el checker disperso |
 | `S3_group`, `S4_group`, `C2S3_group` | `Instances.lean:183,197`; `InstancesC2S3.lean:108` | `ℤ/2`, `(ℤ/2)³`, `(ℤ/2)⁵×ℤ/4` para la **matriz de Julia** |
 | `X_sparse_group` (S₃…S₆, A₅, D₅, D₇) | `SparseSmall.lean`, `SparseInstances.lean` | grupos de las matrices de Julia (más grandes) |
-| `BC2_S3`, `BC2_C2S3`, `BC2_S4` | `BC/BC2S3.lean:52`, `BC/BC2C2S3.lean:93`, `BC/BC2S4.lean:79` | los mismos grupos **desde la definición** `BCModel` |
-| `thm52_*_iso_BCModel`, `thm52_S3_psi_iso` | `Roadmap/Thm52Cross.lean:41,48,55`; `Roadmap/PsiS3.lean:63` | ambas matrices dan grupos isomorfos |
+| `BC2_S3`, `BC2_C2S3`, `BC2_S4`, `BC2_A5` | `BC/BC2S3.lean`, `BC/BC2C2S3.lean`, `BC/BC2S4.lean`, `BC/BC2A5.lean` | los grupos **probados desde el modelo** `BCModel` |
+| `thm52_*_iso_BCModel`, `thm52_S3_psi_iso` | `Roadmap/Thm52Cross.lean`, `Thm52CrossMore.lean`; `Roadmap/PsiS3.lean:63` | ambas matrices dan grupos isomorfos |
 
-## 2. Diagrama de dependencias (solo `import`s del proyecto; Mathlib se omite)
+Los corolarios `BC2_S3_abstract_general` (`Roadmap/BridgeGeneral.lean`), `BC2_S4_abstract`, `BC2_C2S3_abstract` y `BC2_A5_abstract` (`AbstractExamples.lean`) dan los resultados en la definición abstracta. `theorem52` prueba el Teorema 5.2 (BC ≅ BC′); faltan el Lema 5.1 y la forma fuerte de (5.2). S₅ y S₆ siguen siendo solo certificados de la matriz de Julia.
+
+## 2. Diagrama de dependencias (selección histórica; Mathlib se omite)
 
 ```mermaid
 flowchart TD
@@ -122,8 +126,8 @@ flowchart TD
 ```
 
 Notas sobre el diagrama (comprobadas con las líneas `import` de cada archivo):
-* Importados por la raíz `SNFCert.lean` (directa o transitivamente) **todos** los de arriba excepto: `BC/StageGen.lean` (generador, no confiable), `BC/Dump.lean`, `BC/AuditC8Main.lean` (drivers de línea de comandos), `Toy.lean`, `Spike/*` y `Modular/Data/P2R3N3L2.lean`.
-* `Axioms.lean` además importa `InstancesC2S3`, `BC2S3`, `BC2C2S3`, `Clean`, `Declarative`, `SideCondition` (`Axioms.lean:1-10`).
+* Importados por la raíz `SNFCert.lean` (directa o transitivamente) **todos** los de arriba excepto: `NegativeTests.lean` (ahora en `SNFCertTests.lean`, segundo objetivo por defecto), `BC/StageGen.lean` (generador, no confiable), `BC/Dump.lean`, `BC/AuditC8Main.lean` (drivers de línea de comandos), `Toy.lean`, `Spike/*` y `Modular/Data/P2R3N3L2.lean`.
+* `Axioms.lean` además importa `InstancesC2S3`, `BC2S3`, `BC2C2S3`, `Clean`, `Declarative`, `SideCondition` ; también importa `BC/BC2A5.lean`, los módulos `BC/StageF/{S4,C2xS3}/Glue.lean` y `Cert/Target.lean`.
 * `Mobius.lean`, `Chain.lean`, `Norton.lean` solo importan Mathlib.
 
 ## 3. Tabla: archivo · propósito · declaraciones clave · confianza · tiempo
@@ -161,7 +165,7 @@ Notas sobre el diagrama (comprobadas con las líneas `import` de cada archivo):
 | `PresentedLattice.lean` | el grupo solo depende del retículo de filas (C9 T1) | `rowSpan_relMatrix` `:42`, `rowLattice_dropTrivialRows` `:184` | P | 14 s M |
 | `BC/Group.lean` | `GroupEnum`, tabla, subgrupos, centralizador, exponente | `GroupEnum` `:63`, `tab` `:74`, `subgroups` `:152`, `ysOf` `:172`, `tab_spec` `:185` | **T** (`REVIEW`) + P | 14 s M |
 | `BC/Char.lean` | caracteres como listas de valores mod `D` | `isHom` `:76`, `chars` `:85`, `charSpan` `:39` | **T** | 13 s M |
-| `BC/Model.lean` | **LA definición**: símbolos, (C), (V), (B2), `BCModel` | `Sym` `:23`, `symbols` `:76`, `relB2` `:113`, `relationRows` `:139`, `BCModel` `:148` | **T** (`REVIEW`) | 13 s M |
+| `BC/Model.lean` | **modelo ejecutable**: símbolos, (C), (V), (B2), `BCModel` | `Sym` `:23`, `symbols` `:76`, `relB2` `:113`, `relationRows` `:139`, `BCModel` `:148` | **T** (`REVIEW`) | 13 s M |
 | `BC/Clean.lean` | el modelo con relaciones sin limpiar (C9 T1) | `BCModel.equivRaw` `:41` | P | 13 s M |
 | `BC/Declarative.lean` | las relaciones como conjuntos con cuantificadores (C9 T2) | `declRels` `:127`, `lattice_decl` `:363`, `BCModel.equivDecl` `:374` | **T** (`REVIEW`) + P | 14 s M |
 | `BC/SideCondition.lean` | aritmética de la condición lateral de (B2) (C9 T3) | `zmod_graph` `:58`, `mem_charSpan_iff` `:436` | P | 14 s M |
@@ -175,7 +179,7 @@ Notas sobre el diagrama (comprobadas con las líneas `import` de cada archivo):
 | `BC/Stage/C2xS3.lean` (2326 líneas) | literales + `computation = literal` (GENERADO) | `rows_eq`, `symbols_eq` | D + P | ≈ 57 s R1 |
 | `BC/Stage/S4.lean` + `S4Parts/{Lits,A1,A2,A3,B,C}.lean` (7494 líneas en `Lits`) | ídem para S₄, partido en 6 partes + pegamento (R1) | `rows_eq`, `rows_length` | D + P | ≈ 136 s de pared, ≈ 340 s de CPU, R1 |
 | `BC/RowAgree.lean` | comparar filas del modelo con el dato ordenado | `rowsAgree` `:36`, `relMatrix_eq_of_rowsAgree` `:53` | P | 12 s M |
-| `BC/BC2C2S3.lean`, `BC/BC2S4.lean` | `BC₂(C₂×S₃)`, `BC₂(S₄)` desde la definición (C7) | `BC2_C2S3` `:93`, `BC2_S4` `:79` | P | ≈ 15 s / ≈ 19 s R1 |
+| `BC/BC2C2S3.lean`, `BC/BC2S4.lean` | `BC₂(C₂×S₃)`, `BC₂(S₄)` probados desde el modelo (C7) | `BC2_C2S3` `:93`, `BC2_S4` `:79` | P | ≈ 15 s / ≈ 19 s R1 |
 | `BC/AuditC8.lean`, `BC/AuditC8Main.lean` | re-enumeraciones del grupo (independencia del orden, empírica) | `reorderEnum` `:19` | Test (el 2º no importado) | ≈ 13 s R1 / — |
 
 ### (d) Roadmap
@@ -230,14 +234,14 @@ Notas sobre el diagrama (comprobadas con las líneas `import` de cada archivo):
 
 ## 5. Verificación realizada para esta guía
 
-Ejecutado en este contenedor (4 núcleos, 15 GB), un módulo a la vez, sin ningún `lake build` completo y sin tocar ningún `.lean`:
+Registro histórico de la sesión original, no repetido en esta actualización documental: ejecutado en aquel contenedor (4 núcleos, 15 GB), un módulo a la vez, sin ningún `lake build` completo y sin tocar ningún `.lean`:
 
 1. `bash scripts/cloud_bootstrap.sh` → `bootstrap OK: Lean (version 4.35.0, …)`; caché de Mathlib descargada (9031 archivos) y `lake build SNFCert.Core` verde.
-2. `lake build SNFCert.<M>` (código de salida 0) para estos 36 módulos, en este orden: `Torsion, Checker, Sparse.Defs, Sparse.Soundness, Sparse.Bridge, Presentation, PresentedLattice, BC.Group, BC.Char, BC.Model, BC.Clean, BC.Declarative, BC.SideCondition, BC.SymbolFacts, BC.RowAgree, BC.Stage, Roadmap.Mobius, Roadmap.PresentedIso, Modular.{Action,Perm,Chain,Reduction,Norton}, Modular.Data.{P2R2N2L2,P3R2N2L3}, Modular.Audit, BC.Groups, BC.Tests, BC.Export, Data.BCModelS3, BC.BC2S3, Roadmap.PsiS3, SparseSmall, Instances, InstancesC2S3, NegativeTests`. (Un intento adicional de `Roadmap.PsiSData` falló solo porque escribí mal el nombre del módulo.) Detuve la secuencia antes de `Axioms` (que arrastra `BC.Stage.S4` y casi todo el build).
+2. `lake build SNFCert.<M>` (código de salida 0) para estos 36 módulos, en este orden: `Torsion, Checker, Sparse.Defs, Sparse.Soundness, Sparse.Bridge, Presentation, PresentedLattice, BC.Group, BC.Char, BC.Model, BC.Clean, BC.Declarative, BC.SideCondition, BC.SymbolFacts, BC.RowAgree, BC.Stage, Roadmap.Mobius, Roadmap.PresentedIso, Modular.{Action,Perm,Chain,Reduction,Norton}, Modular.Data.{P2R2N2L2,P3R2N2L3}, Modular.Audit, BC.Groups, BC.Tests, BC.Export, Data.BCModelS3, BC.BC2S3, Roadmap.PsiS3, SparseSmall, Instances, InstancesC2S3, NegativeTests`. (Un intento adicional falló por escribir mal el nombre del módulo `Roadmap.PsiS3Data`.) Detuve la secuencia antes de `Axioms` (que arrastra `BC.Stage.S4` y casi todo el build).
 3. **No compilé** (se citan los números de R1/C7): `BC.Stage.C2xS3`, `BC.Stage.S4*`, `BC.BC2C2S3`, `BC.BC2S4`, `BC.AuditC8`, `SparseInstances`, `Roadmap.Thm52Cross`, `Axioms`, los `Data/Sparse/*` grandes, `Modular/Data/P2R3N3L2` (no importado). Para ellos todo lo dicho viene de leer el código y de los informes.
 4. `lake env lean` sobre un archivo de comprobación (en el *scratchpad* de la sesión, no en el repositorio) con `#print axioms` y `#check`. Resultado: **`[propext, Classical.choice, Quot.sound]`** para `coker_equiv_pi_zmod`, `coker_equiv_free_prod_torsion`, `Certificate.sound`, `S3_group`, `S4_group`, `C2S3_group`, `SparseCertificate.sound`, `S3_sparse_group`, `S4_sparse_group`, `C2xS3_sparse_group`, `BC2_S3`, `thm52_S3_psi_iso`, `side_condition_iff`, `mem_charSpan_iff`, `subgroups_spec`, `BCModel.equivDeclP`, `BCModel.equivDecl`, `BCModel.equivRaw`, `rowLattice_dropTrivialRows` y `NegativeTests.mutA_rejected`. Además los `#print axioms` que el propio build imprimió: `Roadmap/Mobius.lean:248-254` (7 teoremas) y `Modular/Audit.lean` (13 declaraciones), todos con los tres axiomas estándar. `#check` confirmó los enunciados de `SparseCertificate.sound`, `BC2_S3`, `GroupEnum.tab_spec` y `side_condition_iff` tal como se citan.
 5. `grep -rn "native_decide\|sorry" SNFCert` (con `--include=*.lean`): solo `SNFCert/Spike/Experiments/TestListsS4native.lean`.
-6. Todos los números `archivo:línea` de esta guía salen de `grep -n`/`sed -n` sobre los archivos tal como están en la rama; si el código cambia, reverifícalos.
+6. Los números `archivo:línea` y los tiempos proceden de la rama histórica indicada arriba; los identificadores y rutas se contrastaron con el código actual sin ejecutar Lean. Los números históricos de línea pueden haberse desplazado.
 
 **Notas sobre los tiempos `M`.** Son de un único proceso por módulo y contienen ≈ 11–12 s de importar Mathlib. Los de `Instances` (38 s), `InstancesC2S3` (47 s), `SparseSmall` (22 s) y `Roadmap.PsiS3` (22 s) **incluyen compilar sus archivos de datos** (`Data.Snf`, `Data.C2S3`, `Data.Sparse.{S3,S4,C2xS3}`, `PsiS3Data`), que se construyeron por primera vez dentro de esas llamadas. `Modular.Data.P3R2N2L3` (50 s) es casi todo kernel (matrices 24×24 sobre `ZMod 3`). `Roadmap.Mobius` (4,5 s) importa solo partes de Mathlib. Para S₄, `R1` indica ≈ 136 s de pared.
 
@@ -246,5 +250,5 @@ Ejecutado en este contenedor (4 núcleos, 15 GB), un módulo a la vez, sin ning�
 * **Docstrings obsoletos** (no afectan a la corrección): `BC/Model.lean:70` dice `H != [1]` pero el código es `H != [T.one]` (C8-F4); `BC/Declarative.lean:17` menciona `BCModel_equiv_decl`, el nombre real es `BCModel.equivDecl` (`:374`).
 * **`Modular/Data/P2R3N3L2.lean` no está importado** por `Modular/All.lean` ni por la raíz: no se compila en `lake build` (`NO VERIFICADO` si compila).
 * **Dos nociones de "fila dispersa"**: `SparseRow` (`Presentation.lean:23`, columnas repetidas se suman, sin orden) y `Sparse.SRow` (`Sparse/Defs.lean:28`, con `WF`: columnas estrictamente crecientes, valores no nulos). No confundirlas.
-* **Dos matrices para el mismo grupo**: la de Julia (Teorema 5.2; 10×7 para S₃) y la del modelo (`BCModel`; 26×11 para S₃, 542×107 para S₄). Solo `Roadmap/Thm52Cross.lean` las relaciona (isomorfismo abstracto).
+* **Dos matrices para el mismo grupo**: la de Julia (Teorema 5.2; 10×7 para S₃) y la del modelo (`BCModel`; 26×11 para S₃, 542×107 para S₄). `Roadmap/Thm52Cross.lean` y `Thm52CrossMore.lean` las relacionan por isomorfismos de grupos para S₃, S₄, C₂×S₃, A₅, D₅ y D₇; en D₅/D₇ el modelo usa tablas de `data/crossmore/`.
 * Cifras de tiempo: dependen mucho de la máquina; R1 advierte que ≈ 400 s de los 1198 s del build secuencial son el coste fijo de importar Mathlib por módulo.
