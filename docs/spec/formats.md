@@ -90,7 +90,7 @@ A y D: m×n; U y Uinv: m×m; V y Vinv: n×n. Aquí n es el número de columnas,
 **no** el parámetro BC del título. Dimensiones no negativas; cero columnas implica
 filas vacías. La implementación Python heredada no admite dimensiones vacías:
 el test lo señala como error explícito, aunque el transporte Julia sí las conserva.
-El lector Lean (`Cert/Parse.lean`) **sí** las admite desde A5 (ver «Política de formato» abajo).
+El lector Lean (`SNFCert/Cert/Parse.lean`) **sí** las admite desde A5 (ver «Política de formato» abajo).
 
 Obligaciones del certificado: U*A*V=D, U*Uinv=I, V*Vinv=I, D diagonal,
 valores diagonales no nulos antes de los ceros, divisibilidad de valores absolutos
@@ -178,7 +178,8 @@ archivos, PATH, cwd, proyecto Julia o dependencias. Para cambios de scripts/dato
 el invocador debe cambiar la versión explícita o los argumentos. Tampoco es una
 implementación concurrente/atómica. Un hit NO repite efectos secundarios ni recrea
 archivos de salida borrados. No confiar en esta caché para pruebas: el consumidor
-futuro debe releer y verificar el certificado. No hay modo offline/check todavía.
+debe releer y verificar el certificado. Este spike no tiene modo offline/check; el comando posterior `#bc_auto`
+sí tiene modo `check` (`SNFCert/Lib/BCAuto.lean`), con otra caché descrita abajo.
 
 En macOS se midió una colisión entre LLVM de Lean y Julia debida a
 `DYLD_LIBRARY_PATH` de Lake. El spike elimina `DYLD_LIBRARY_PATH` y

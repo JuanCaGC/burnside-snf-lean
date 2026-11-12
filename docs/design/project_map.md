@@ -3,8 +3,11 @@
 > Etiquetas: **MEDIDO** = lo conté o lo corrí al escribir esto; **LEÍDO** = de un informe o docstring del repo, no re-verificado hoy.
 > Las tablas de módulos de la sección 4 se generaron con un script a partir de los archivos (`git ls-files`); el texto de las secciones 1–3 y 5–6 es mío.
 
+Estado vigente: [STATUS.md](../STATUS.md) (12 nov). Los conteos y primeras líneas de módulos de §4–§5 son
+una instantánea histórica, no un inventario exhaustivo actual; las notas siguientes corrigen el estado.
+
 ## 0. Una frase
-Lean 4 + Mathlib verifica, con el kernel, certificados de forma normal de Smith (SNF) para los grupos de Burnside combinatorios `BC_n(G)` de Tschinkel–Yang–Zhang (arXiv:2112.12801), y ahora **prueba que el modelo ejecutable `BCModel n E` es el grupo abstracto del artículo** (formalizado en R7) para cualquier grupo finito enumerado y cualquier `n`.
+Lean 4 + Mathlib verifica, con el kernel, certificados de forma normal de Smith (SNF) para los grupos de Burnside combinatorios `BC_n(G)` de Tschinkel–Yang–Zhang (arXiv:2112.12801), y ahora **prueba que el modelo ejecutable `BCModel n E` es isomorfo a la definición abstracta `FreeSym G n ⧸ relBC true`** para cualquier grupo finito enumerado y cualquier `n`.
 
 Tamaño (MEDIDO, archivos versionados): 870 archivos (882 tras las fusiones del 6 nov; el conteo cambia con cada PR), 252 `.lean` con ≈ 86 000 líneas, 319 commits. La mayor parte de las líneas es **dato generado** (literales de matrices y etapas de cómputo), no matemática escrita a mano.
 
@@ -15,37 +18,41 @@ Tamaño (MEDIDO, archivos versionados): 870 archivos (882 tras las fusiones del 
 | **Verificador disperso** | Matrices como listas de filas `(columna, valor)`; corrección del producto disperso; certificados de S₃, S₄, C₂×S₃, A₅, D₅, D₇, S₅, S₆ (S₆: 591×259, ≈ 30 s y 2 GB) | `Sparse/*`, `SparseInstances`, `Data/Sparse/*` |
 | **Comandos de biblioteca** | `#snf_cert "archivo" [block …] [target <matriz>] [strict] as nombre` (el teorema habla de la matriz del archivo o de la que da el usuario; `strict` pide cadena de divisibilidad). `#bc_cert` (grupo + certificado del usuario) y `#bc_auto` (llama a un oráculo Julia/Python, valida el certificado antes de guardarlo en caché y lo vuelve a verificar con el kernel). | `Cert/*`, `Lib/BCCert`, `Lib/BCAuto`, `Lib/BCGeneric` |
 | **El modelo de `BC_n(G)` desde la definición** | `BCModel n E` = grupo presentado con columnas = símbolos `(H,Y,β)` y filas = relaciones (C), (V), (B2)+Θ₂, calculadas por Lean a partir de una enumeración `E : GroupEnum G`. | `BC/Group`, `BC/Char`, `BC/Model`, `BC/Declarative`, `BC/SideCondition`, `BC/SymbolFacts` |
-| **Resultados concretos desde la definición** | `BC₂(S₃) ≃ ℤ/2`; `BC₂(S₄) ≃ (ℤ/2)³`; `BC₂(C₂×S₃) ≃ (ℤ/2)⁵ × ℤ/4`; `BC₂(A₅) ≃ (ℤ/2)³` (A₅ por la ruta rápida R9; los módulos más pesados usan ≈ 9–10 GB, la meta de 6 GB no se cumplió). | `BC/BC2S3`, `BC2S4`, `BC2C2S3`, `BC2A5`, `BC/Stage*`, `BC/Fast` |
-| **Teorema 5.2 (abstracto, R7)** | Símbolos con subgrupos de Mathlib y caracteres a `Circle`; `Ψ`, `Φ`; relaciones (C), (V), (4.1), (4.2); `BC_n(G) ≃ BC′_n(G)` por inversión de Möbius; descomposición por clases. | `Roadmap/Thm52*`, `Mobius`, `LemmaB` |
-| **Puente modelo ↔ artículo, general (pista B)** | B1 dualidad de Pontryagin; B3 caracteres del modelo = `Hom(H, Circle)` (completo); B4 todo subgrupo aparece en `T.subgroups`; B6a biyección de símbolos `symbolsEquiv`; B6b (V), (B2), (C), Θ₂ coinciden fila a fila; B6c ensamblaje: **`bridge_general : BC_n(G) abstracto ≃+ BCModel n E`** para todo `GroupEnum` y todo `n`, y `bridge_general_prime` para `BC′`. | `Roadmap/Pontryagin`, `CharBridge`, `SubgroupBridge`, `SymBridge*`, `RelBridge*`, `BridgeGeneral` |
+| **Resultados concretos desde el modelo** | `BC₂(S₃) ≃ ℤ/2`; `BC₂(S₄) ≃ (ℤ/2)³`; `BC₂(C₂×S₃) ≃ (ℤ/2)⁵ × ℤ/4`; `BC₂(A₅) ≃ (ℤ/2)³` (A₅ por la ruta rápida R9; los módulos más pesados usan ≈ 9–10 GB, la meta de 6 GB no se cumplió). | `BC/BC2S3`, `BC2S4`, `BC2C2S3`, `BC2A5`, `BC/Stage*`, `BC/Fast` |
+| **Teorema 5.2 (abstracto, R7)** | Símbolos con subgrupos de Mathlib y caracteres a `Circle`; `Ψ`, `Φ`; relaciones (C), (V), (4.1), (4.2); `BC_n(G) ≃ BC′_n(G)` por inversión de Möbius; descomposición débil por clases (no Lema 5.1 ni forma fuerte de (5.2)). | `Roadmap/Thm52*`, `Mobius`, `LemmaB` |
+| **Puente modelo ↔ definición abstracta, general (pista B)** | B1 dualidad de Pontryagin; B3 caracteres del modelo = `Hom(H, Circle)` (completo); B4 todo subgrupo aparece en `T.subgroups`; B6a biyección de símbolos `symbolsEquiv`; B6b (V), (B2), (C), Θ₂ coinciden fila a fila; B6c ensamblaje: **`bridge_general : BC_n(G) abstracto ≃+ BCModel n E`** para todo `GroupEnum` y todo `n`, y `bridge_general_prime` para `BC′`. | `Roadmap/Pontryagin`, `CharBridge`, `SubgroupBridge`, `SymBridge*`, `RelBridge*`, `BridgeGeneral` |
 | **Puente concreto S₃** | Isomorfismo explícito entre la matriz del Teorema 5.2 de Julia (10×7) y el modelo (26×11), y `BC₂(S₃)` abstracto `≃ ℤ/2`. Cruces análogos para S₄ y C₂×S₃. | `PsiS3`, `PsiS3Data`, `BridgeS3`, `Thm52Cross` |
-| **Teoría modular (R6/R8)** | Certificados de acción y cadenas de submódulos sobre cuerpos, criterio de Norton en matrices explícitas; instancias pequeñas `B_2(F_2²)`, `B_3(F_2³)`, `B_2(F_3²)`. | `Modular/*` |
+| **Cruces y corolarios adicionales (hecho)** | `thm52_A5_iso_BCModel`, `thm52_D5_iso_BCModel`, `thm52_D7_iso_BCModel` (D₅/D₇: tablas en `data/crossmore/`); `BC2_S4_abstract`, `BC2_C2S3_abstract`, `BC2_A5_abstract` | `SNFCert/Thm52CrossMore.lean`, `SNFCert/AbstractExamples.lean` |
+| **Teoría modular (R6/R8)** | Certificados de acción y cadenas de submódulos sobre cuerpos, criterio de Norton en matrices explícitas; instancias `(2,2,2)` y `(3,2,2)`; la identificación de la matriz de Python con `B_n(𝔽_p^r)` solo tiene validación numérica. | `Modular/*` |
 | **Pruebas negativas y auditorías** | El verificador rechaza certificados corrompidos; `#snf_cert`, `target`, formatos frontera, caché de `#bc_auto`; auditoría de axiomas. | `NegativeTests*`, `Cert/Test*`, `Lib/Test*`, `Axioms.lean`, `tests/` |
 
 ## 2. Qué NO hace, o no está probado (lista honesta)
 * **R7 (la formalización del artículo) no está revisada por ti.** El puente prueba «modelo = formalización R7»; que R7 diga lo que dice el artículo es obligación tuya (`REVIEW:` en `Thm52Sym/Rel/Conj.lean`) y es la comparación pendiente de (4.2) contra `relB2` (`BC/Model.lean` ≈ 113–134). `theorem52` es un enunciado de R7.
 * **Grupo de Lean contra grupo pretendido.** Los teoremas hablan del tipo `G` de Lean. Para grupos leídos de un archivo externo (`#bc_cert`, `#bc_auto`) nadie comprueba que la tabla sea del grupo que tienes en mente.
-* **n = 0:** el teorema vale (ambos lados son triviales) pero no es un enunciado sobre el artículo; la especificación cubre `n ≥ 1`.
+* **n = 0:** el teorema vale (ambos lados son triviales) pero no es un enunciado sobre el artículo; la especificación cubre arXiv v1 (dic. 2021), `H ≠ 1`, `n ≥ 1`; el sector trivial de 2024 queda fuera.
 * **Independencia del orden de enumeración (B5):** solo como corolario *abstracto* (dos enumeraciones dan modelos isomorfos). **No** se afirma que la matriz ni el certificado exportado sean independientes del orden.
-* **Matrices de Julia grandes ↔ modelo:** los certificados de D₅, D₇, S₅, S₆ y la matriz del Teorema 5.2 de grupos grandes están verificados como *matrices*; su conexión con `BCModel` solo existe donde se calculó el modelo (S₃, S₄, C₂×S₃, A₅). La matriz de Julia de S₃ (24×11 en el reporte original) difiere de la de Lean (26×11); `#bc_auto` calcula la SNF de la matriz que Lean produce.
-* **Escala:** `#bc_cert` genérico llega a orden ≈ 12 (S₄ no entra por esa ruta); A₅ requiere la ruta especializada R9; S₅ y mayores no se calculan desde la definición en Lean.
-* **Confianza residual:** el kernel de Lean, el analizador de formatos (código no confiable pero sus salidas se vuelven a verificar), el oráculo (Julia/Python, no confiable), y la comparación byte a byte de `.in` en `#bc_auto` (código IO, no del kernel). `colOf` fuera de rango sigue siendo una comprobación por grupo en tiempo de ejecución.
+* **Matrices de Julia grandes ↔ modelo:** S₅/S₆ solo tienen certificados de matrices de Julia. Hay isomorfismos concretos con `BCModel` para S₃/S₄/C₂×S₃/A₅/D₅/D₇, obtenidos mediante cálculos separados; no un enlace general de matrices (faltan Lema 5.1 y forma fuerte de (5.2)). La matriz de Julia de S₃ (24×11 en el reporte original) difiere de la de Lean (26×11); `#bc_auto` calcula la SNF de la matriz que Lean produce.
+* **Escala:** `#bc_cert` genérico llega a orden ≈ 12 (S₄ no entra por esa ruta); A₅ requiere la ruta especializada R9; S₅/S₆ no se calculan desde el modelo en Lean.
+* **Confianza residual:** kernel, Mathlib y enunciados revisados por el estudiante. Parser y oráculos son productores no confiables; la comparación byte a byte de `.in` es código IO, no prueba. El puente general relaciona las filas del modelo con las relaciones abstractas.
+* **Otros huecos:** fórmula general de `BC₂(D_p)` (los certificados `SNFCert/DpCerts/` solo cubren `Q_p` para nueve primos), resto de §6, Prop. 6.2, (6.1), anillo y unicidad de factores invariantes; ver STATUS §4.
 * **Teoría de representaciones modular:** solo instancias pequeñas; la instancia `(3,2,3)` completa (312×128) fue un resultado negativo por tamaño. Pista C depende de lo que responda el profesor.
 * **Escritos:** `paper/writeup.tex` (D2) se actualizó con el puente general y A6 (PR #40, 6 nov); **no se ha compilado** (no hay TeX en esta máquina; solo hay chequeos de sintaxis y de nombres) y es más largo (≈ 650 líneas) que las 3 páginas finales.
 * **Dependencias de Lake de los `.cert`/`.group`:** desde A3 Lake rastrea los datos que leen `#snf_cert`/`#bc_cert`/`#bc_auto` (`input_dir`/`input_file` + `needs` de la biblioteca; ver `docs/reports/A3_lake_deps.md`); la granularidad es la biblioteca. El proyecto externo de prueba (A4) usa `require` por ruta; por URL de git no está probado.
 * **Capas:** 1 violación conocida Roadmap→Examples (`BridgeS3`; A3 movió `Thm52Cross`/`PsiS3` a Examples; `scripts/layers_known.txt`).
 
 ## 3. Cómo está organizado el código (bibliotecas de Lake, `lakefile.toml`)
-Capas (la comprueba `scripts/check_layers.py`): `SNFCertCore` < `SNFCertPres` < `SNFCertBC` < `SNFCertScale`; encima `SNFCertExamples`, `SNFCertResearch`, `SNFCertAudit`. El agregado `SNFCert` (raíz `SNFCert.lean`) construye todo.
+Capas (la comprueba `scripts/check_layers.py`): `SNFCertCore` < `SNFCertPres` < `SNFCertBC` < `SNFCertScale`; encima `SNFCertExamples`, `SNFCertResearch`, `SNFCertAudit`. Los agregados `SNFCert` (biblioteca) y `SNFCertTests` (pruebas) son los dos objetivos por defecto.
 | biblioteca | contiene | propósito |
 |---|---|---|
 | `SNFCertCore` | `Core`, `Torsion`, `Checker`, `Sparse/*`, `Cert/{Parse,Lemmas,Target,Cmd,GroupFile}` | P1: matriz + certificado ⇒ grupo; comando `#snf_cert`. Solo depende de Mathlib. |
 | `SNFCertPres` | `Presentation`, `PresentedLattice` | grupos presentados por listas de relaciones dispersas |
-| `SNFCertBC` | `BC/{Group,Char,Model,…,Fast}`, `Lib/{GroupTab,BCGeneric,BCCert,BCAuto}` | P2: la definición de `BC_n(G)`, grupos, marco de cómputo por etapas, `#bc_cert`, `#bc_auto` |
-| `SNFCertScale` | `Roadmap/*` | P3: Teorema 5.2 abstracto y todo el puente modelo ↔ artículo |
-| `SNFCertExamples` | `Instances*`, `SparseInstances`, `Data/*`, `BC/BC2*`, `BC/Stage*`, `Lib/Examples`, `Lib/Data/*` | instancias certificadas y datos generados; nada de las capas de abajo depende de esto |
+| `SNFCertBC` | `BC/{Group,Char,Model,…,Fast}`, `Lib/{GroupTab,BCGeneric,BCCert,BCAuto}` | P2: el modelo ejecutable `BCModel`, grupos, marco de cómputo por etapas, `#bc_cert`, `#bc_auto` |
+| `SNFCertScale` | `Roadmap/*` | P3: Teorema 5.2 (BC ≅ BC′) y puente modelo ↔ definición abstracta |
+| `SNFCertExamples` | `Instances*`, `SparseInstances`, `Data/*`, `BC/BC2*`, `BC/Stage*`, `Lib/Examples`, `Lib/Data/*` | instancias certificadas y datos generados; excepción conocida: `BridgeS3` (§2) |
 | `SNFCertResearch` | `Modular/*`, `Spike/*`, `Toy`, `BC/Dump`, `BC/StageGenF` | investigación: certificados modulares, experimentos de la fase 0 y herramientas |
-| `SNFCertAudit` | `Axioms`, `NegativeTests*`, `BC/AuditC8*`, pruebas | importan todo; nadie los importa |
+| `SNFCertAudit` | `Axioms`, `NegativeTests*`, `BC/AuditC8*`, pruebas | auditorías; las pruebas negativas entran por `SNFCertTests` |
+| `SNFCertCrossMore`, `SNFCertDpCerts`, `SNFCertAbstractExamples` | cruces A₅/D₅/D₇, certificados `Q_p`, corolarios abstractos | bibliotecas adicionales sobre ejemplos; las dos primeras declaran entradas de datos |
+| `SNFCertCertTests`, `SNFCertCertTestsLarge`, `SNFCertBCCmdTests` | tests de comandos, separados por datos | entradas declaradas mediante `needs` |
 
 ## 4. Todos los módulos Lean
 ### Módulos escritos a mano o con contenido propio (un renglón por archivo)
@@ -178,18 +185,23 @@ Capas (la comprueba `scripts/check_layers.py`): `SNFCertCore` < `SNFCertPres` < 
 | raíz | `README.md`, `CLAUDE.md`, `AGENTS.md` (reglas para agentes), `TRUST.md` (qué garantiza cada comando y qué no), `NOTES.md` (bitácora de lo escrito con IA), `LICENSE` (MIT), `lakefile.toml`, `lean-toolchain` (`v4.35.0`), `lake-manifest.json` | `TRUST.md` es el documento a leer antes de confiar en cualquier teorema |
 | `certs/` (17) | certificados de texto producidos por Julia (S₃…S₆, D₅, D₇, A₅, C₂×S₃, matrices del modelo) y `oracle/` (símbolos de la definición directa) | entrada no confiable; Lean los vuelve a verificar |
 | `scripts/` (111) | `ci.sh` (los gates), `check_layers.py`, `axioms_gate.py`, exportadores `export_snf*.py`, generadores de etapas `regen_*`, `gen_*`, `julia/snf_oracle.jl`, `modcert/`, `timeit.py` | los generadores de Julia necesitan Julia+OSCAR (solo en tu Mac) |
-| `tests/` (33) | `golden/` (grupos y certificados para `#bc_cert`/`#bc_auto`, productores falsos para pruebas de caché y *timeout*) y `lean/A6TargetAxiom.lean` | usados por los gates del CI |
+| `tests/` (33) | `golden/` (grupos y certificados para `#bc_cert`/`#bc_auto`, productores falsos para pruebas de caché y *timeout*) y `lean/A6TargetAxiom.lean`, `lean/A3KernelOff.lean` | usados por los gates del CI |
 | `experiments/` (≈ 210) | `R5/`, `hexprobe/` (comparación con la biblioteca Smith de Lean FRO), `L5/`, `L2/`, `downstream/` (proyecto Lake externo que usa la biblioteca), `R8/`, `R1/`, `R4/` | exploración y evidencia; no es parte de la biblioteca |
 | `docs/` (≈ 182) | `design/` (plan, `decisions.md`, `library.md`, `next_steps.md`), `spec/` (`bc_definition.md`, `formats.md`), `reports/` (40 informes `.md` de tareas y auditorías (más carpetas de datos), incl. dos de GPT/Codex), `guide/` (guías: `lean/`, `pipeline/`, `library/`, `research/`), `paper_notes/` (notas en español sobre el artículo), `patches/julia/` | lectura para ti y para la defensa |
 | `tasks/` (15) | encargos de las tareas C/R iniciales | histórico |
 | `paper/` | `writeup.tex` + `Makefile` | borrador al día con el puente general (PR #40); sin compilar, demasiado largo (ver §2) |
-| `data/` | `bc_table.csv`, `group_invariants.csv`, `modcert/` | tablas de resultados |
-| `demo/` (7) | kit de la demo en vivo del progress check (D3): `README.md` (guion de 5 min, en español), `Demo1…Demo5_*.lean`, `run_all.sh` | se ejecuta con `lake env lean demo/DemoN.lean`; no es parte de Lake; los `.lean` entran en el gate de palabras prohibidas |
+| `data/` | `bc_table.csv`, `group_invariants.csv`, `modcert/`, `crossmore/` | tablas de resultados |
+| `demo/` (7) | kit de la demo en vivo del progress check (D3): `README.md` (guion de 5 min, en español), `Demo1…Demo5_*.lean`, `run_all.sh` | se ejecuta con `bash demo/run_all.sh`; no es parte de Lake; los `.lean` entran en el gate de palabras prohibidas |
 | `ci/` | `github-actions-ci.yml` (plantilla), `AxiomsExtra.lean` | GitHub no ejecuta CI en este repo; el gate real es `scripts/ci.sh` |
 | `docbuild/` | `lakefile.toml` para construir documentación | no probado en esta sesión |
 
-## 6. Cómo se comprueba (gates de `scripts/ci.sh`, los 9 pasan en `46d5d37`, MEDIDO)
-`lake build` completo · palabras prohibidas (`sorry`, `native_decide`, `axiom`, `unsafe`) · auditoría de axiomas · suites de Python · capas · pruebas del productor y la caché de `#bc_auto` · prueba de axiomas en `target` · proyecto downstream · prueba negativa del gate downstream.
+## 6. Cómo se comprueba
+Medición histórica: 9 gates pasaron en `46d5d37`. Estado actual (lectura de `scripts/ci.sh`, sin ejecutarlo en esta revisión):
+14 gates: `lake build` · `forbidden tokens` · `axioms gate` · `python suites` · `layer check` ·
+`review packet coverage` · `third oracle (direct definition, Python)` · `data-file deps (static)` ·
+`bc_auto producer/cache tests` · `target-axiom test` · `kernel-off test` · `downstream project` ·
+`downstream gate negative test` · `lake data-file rebuild test`.
+El tercer oráculo, `scripts/bc_direct_indep.py`, aporta evidencia independiente (23/23 valores hasta A₆ según STATUS; 11 casos en CI), no prueba.
 
 ## 7. Qué leer primero
-`README.md` → `TRUST.md` → `docs/guide/research/results_table.md` → `docs/reports/B6c_assembly.md` (cadena completa del puente) → `docs/design/next_steps.md` (plan, puesto al día el 6 nov) y `docs/guide/research/review_packet.md` (tu guía de revisión de los `REVIEW:`).
+`docs/STATUS.md` → `README.md` → `TRUST.md` → `docs/guide/research/results_table.md` → `docs/reports/B6c_assembly.md` (cadena completa del puente) → `docs/design/next_steps.md` (plan, puesto al día el 6 nov) y `docs/guide/research/review_packet.md` (tu guía de revisión de los `REVIEW:`).

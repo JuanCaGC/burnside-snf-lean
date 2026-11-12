@@ -1,5 +1,9 @@
 # Guía de estudio: *Combinatorial Burnside groups* (Tschinkel–Yang–Zhang) y su implementación
 
+Estado de Lean (12 nov): [STATUS.md](../STATUS.md) distingue certificados de matrices, modelo `BCModel`
+y definición abstracta. Los cálculos de Julia descritos aquí no son por sí solos pruebas Lean: S₅/S₆ tienen
+solo certificados de matrices; el puente general y los corolarios abstractos cubren los casos indicados allí.
+
 Esta carpeta contiene una guía de estudio en varios archivos para entender **(a)** el paper
 arXiv:2112.12801, **(b)** los resultados que reprodujimos, y **(c)** el código Julia/OSCAR que escribimos.
 Está pensada para alguien con formación matemática (teoría de grupos de un curso de posgrado) pero sin

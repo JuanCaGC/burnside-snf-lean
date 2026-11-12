@@ -16,9 +16,9 @@ El repo debe existir en GitHub (privado está bien) y la app/cuenta de Claude Co
   (No he podido comprobar desde aquí qué dominios exactos usa la caché de Mathlib en Linux; si el bootstrap falla en
   `lake exe cache get`, el mensaje de error dice qué host está bloqueado — añádelo.)
 * **Script de preparación (setup script)**, opcional pero acelera: pega el contenido de `scripts/cloud_bootstrap.sh`
-  sin la línea `cd`. El propio repo trae `scripts/cloud_bootstrap.sh`; `CLAUDE.md` pide a cada sesión ejecutarlo primero,
-  así que funciona aunque no configures nada más que la red.
+  sin la línea `cd` y ejecutándolo desde la raíz del repo. El propio repo trae `scripts/cloud_bootstrap.sh`;
+  `CLAUDE.md` lo documenta como bootstrap idempotente. El estado actual está en [STATUS.md](STATUS.md).
 
 ## 3. Comprobación rápida
-Lanza la sesión C1 (la más barata y predecible) y mira que `bash scripts/cloud_bootstrap.sh` termine con
+Desde la raíz del repo, comprueba que `bash scripts/cloud_bootstrap.sh` termine con
 `bootstrap OK: Lean (version 4.35.0 …)`. Si falla, detén la sesión desde la app (no gastes créditos) y arregla la red.

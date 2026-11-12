@@ -1,5 +1,11 @@
 # 4. Guía del código
 
+Nota de alcance Lean: este archivo describe Julia/GAP. [STATUS.md](../STATUS.md) registra por separado lo
+probado desde `BCModel` y transferido a la definición abstracta. `theorem52` prueba BC ≅ BC′ y hay una
+descomposición débil por clases; faltan Lema 5.1 y la forma fuerte de (5.2). S₅/S₆ solo tienen certificados
+de las matrices de Julia. Convención Lean: arXiv v1 (dic. 2021), `H ≠ 1`, `n ≥ 1`; grado cero y sector
+trivial de 2024 fuera de alcance.
+
 Archivos (todos en `/Users/juancagc/Groups/bc/`):
 
 | archivo | líneas | qué contiene |

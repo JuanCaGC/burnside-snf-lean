@@ -32,7 +32,13 @@ Para un usuario realmente externo (sin el repo local) el `require` sería `git "
 
 `#snf_cert "ruta"` busca primero relativo al *cwd* y luego relativo al directorio del archivo `.lean`. Con `lake build` el cwd es la raíz del
 proyecto Lake que se construye, por eso las rutas son `Downstream/certs/mine.cert`, también si se invoca como `lake --dir experiments/downstream build`
-desde otro directorio. Con `lake env lean archivo.lean` lanzado desde otro cwd la ruta falla.
+desde otro directorio. Con `lake env lean` desde otro cwd puede funcionar la segunda búsqueda si la ruta es relativa al archivo Lean;
+las rutas usadas aquí incluyen `Downstream/` y requieren el cwd del proyecto.
+
+CI incluye `downstream project` (`run.sh`), `downstream gate negative test` (`test_gate.sh`, consumidor
+deliberadamente roto) y `lake data-file rebuild test` (`scripts/test_lake_data_deps.py` desde la raíz del repo).
+Este proyecto declara sus archivos de datos con `input_file` y `needs` en su `lakefile.toml`; un consumidor
+externo debe hacer lo mismo para que un cambio de datos fuerce la recompilación. Véase [STATUS.md](../../docs/STATUS.md).
 
 ## Medidas
 

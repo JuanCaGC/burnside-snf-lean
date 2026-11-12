@@ -3,7 +3,8 @@
 Short answer (checked 2026-11-04): **the SNF → cokernel step and a certificate checker already exist in an
 unreleased part of the `hex` project (Lean 4)**; nothing connects it to groups such as `BC_n(G)`. Details and
 sources below. Everything marked *(verified)* was read in source form on 2026-11-04; the rest is from
-abstracts/search results.
+abstracts/search results. Current project status is in [STATUS.md](STATUS.md).
+The C3 probe subsequently checked builds and axioms; see the dated update below (no build rerun for this documentation edit).
 
 ## 1. `hex` (Lean FRO) — `github.com/leanprover/hex` and `github.com/kim-em/hex-dev`
 * `leanprover/hex` is an **aggregator** ("Verified computational algebra in Lean 4"), created 2026-06-24,
@@ -33,11 +34,14 @@ abstracts/search results.
     `mkAuxLemma` — the same kernel path as `decide +kernel` (`HexMatrixTheory/Literal.lean`).
     It only accepts closed *literal* integer matrices (`!![…]`).
 * Hygiene of the closure `HexSmithTheory` (11 libraries, ≈ 49 k lines) at that commit *(verified by grep)*:
-  0 × `sorry`, 0 × `native_decide`, 0 × `axiom`, 0 × `unsafe`, 0 × `implemented_by`; `partial` only in tactic
+  0 × `sorry`, 0 × `native_decide`, 0 × `axiom`, 0 × `unsafe`; **C3 correction: 2 × `implemented_by`**
+  in the upstream `HexBasic/Kernel.lean` (producer code, not kernel checking); `partial` only in tactic
   meta-code (`presentationInput?`, `latticeInput?`); `@[extern]` only in `HexArith` (C FFI such as
   `lean_hex_nat_extended_gcd`, each with a Lean reference body). Project policy: `native_decide` is banned
-  (`SPEC/prior-art.md`). **Not verified**: `#print axioms` on the final theorems (needs a build) and
-  whether the code builds against our toolchain (their pin: Lean `v4.35.0-rc3`, Mathlib commit `6b7abb3c`).
+  (`SPEC/prior-art.md`). **Subsequently checked by C3**: builds on Lean/Mathlib `v4.35.0`, standard axioms, and a full-rank bridge
+  to our target type (`experiments/hexprobe/HexProbe/Bridge/Generic.lean`,
+  `experiments/hexprobe/logs/axioms.txt`, `docs/reports/C3_hex_probe.md`). The upstream pin was Lean
+  `v4.35.0-rc3`, Mathlib commit `6b7abb3c`; the vendored upstream sources are not present in this worktree.
 * Status caveats: `libraries.yml` marks `HexSmith` `done_through: 7` but `HexSmithTheory` `done_through: 4`;
   unreleased ⇒ the API may move; `HexArith` needs a C toolchain for its FFI objects.
 * **Trust verdict.** In Lean you do not need to trust an author: you read the *statements* you rely on
@@ -46,9 +50,9 @@ abstracts/search results.
   replace the group-to-matrix link, which is the novel part of this project. See `tasks/C3_hex_probe.md`.
 
 ## 2. Mathlib (v4.35.0, grep-verified)
-* `Submodule.smithNormalForm` / `Module.Basis.SmithNormalForm` (`LinearAlgebra/FreeModule/PID.lean`): existence
+* `Submodule.smithNormalForm` / `Module.Basis.SmithNormalForm` (`Mathlib/LinearAlgebra/FreeModule/PID.lean`): existence
   of adapted bases for a submodule of a free module over a PID — **non-computable, no matrix-level statement**.
-* `Submodule.quotientEquivPiZMod` (`…/Finite/Quotient.lean`): needs `finrank N = finrank M` (finite quotient), so it
+* `Submodule.quotientEquivPiZMod` (`Mathlib/LinearAlgebra/FreeModule/Finite/Quotient.lean`): needs `finrank N = finrank M` (finite quotient), so it
   misses the free part. `Module.equiv_free_prod_directSum`, `AddCommGroup.equiv_free_prod_directSum_zmod`:
   structure theorems, again existential.
 * Missing: `U * A * V = D` with `U, V` unimodular as a Mathlib theorem; any computable SNF; cokernel of an
@@ -77,6 +81,8 @@ abstracts/search results.
 1. A kernel-checked **cokernel theorem for rectangular, possibly rank-deficient integer matrices** with a
    one-sided-inverse unimodularity certificate (Theorems 1–2; hex has an equivalent unreleased one).
 2. The **pipeline Julia/OSCAR → Lean** for `BC_n(G)` certificates (S₃, S₄, C₂×S₃, …).
-3. **(in progress)** Defining `BC_n(G)` in Lean from the paper's definition and proving the group computed
-   from the *definition* — closing the group-to-matrix gap (`docs/spec/bc_definition.md`, task C2).
-4. Sparse/fast certificate checking tuned to these matrices (task C1).
+3. **Done for the model:** computations `BC2_S3`, `BC2_S4`, `BC2_C2S3`, `BC2_A5`, transferred to the
+   abstract definition by `bridge_general` (`SNFCert/Roadmap/BridgeGeneral.lean`, `SNFCert/AbstractExamples.lean`).
+   Fidelity to the paper remains the student's review; S₅/S₆ are certificates of Julia's matrices only.
+   Convention: arXiv v1 (Dec. 2021), `H ≠ 1`, `n ≥ 1`; see `docs/spec/bc_definition.md`.
+4. Sparse/fast certificate checking tuned to these matrices (done: `SNFCert/Sparse/Soundness.lean`, task C1).

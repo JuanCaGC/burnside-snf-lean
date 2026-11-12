@@ -2,9 +2,12 @@
 
 Escrito el 5 nov 2026 por Claude (asistido por IA; las decisiones marcadas **[TÚ]** son de la estudiante).
 Etiquetas: **HECHO** (existe en el repo, con ruta), **MEDIDO** (un comando que corrí), **LEÍDO** (de una fuente nombrada),
-**PROPUESTA** (diseño, no existe), **NO VERIFICADO**. (Estado al escribir el diseño, 2026-11-04. A 2026-11-05 ya existen `#snf_cert`, `GTab/IsGroupTab`, `bc_of_check`, `#bc_cert` y `#bc_auto`; ver `docs/reports/F4_bc_cert_auto.md`. El resto sigue como propuesta.)
+**PROPUESTA** (diseño, no existe), **NO VERIFICADO**. (Estado al escribir el diseño, 2026-11-04. A 2026-11-05 ya existen `#snf_cert`, `FinGroupTable.IsGroupTab`, `bc_of_check`, `#bc_cert` y `#bc_auto`; ver `docs/reports/F4_bc_cert_auto.md`. Las secciones de diseño siguen siendo propuestas históricas salvo las notas de estado.)
 
 ---------------------------------------------------------------------------------------------------------------------------------
+
+Nota al 12 nov: estado canónico en [STATUS.md](../STATUS.md); los nombres y rutas de la API propuesta abajo
+son bocetos, no declaraciones existentes. El CI actual tiene 14 gates (la medición de 9 citada abajo es histórica).
 
 ## Estado a 6 nov 2026 (`master` 103a96d) — nota añadida por la tarea Docs-B6; el resto del documento es el diseño del 4–5 nov
 Etiquetas como arriba. «HECHO» = fusionado en `master` con informe; lo que dicen los informes sobre `lake build`/axiomas es de segunda mano (el único chequeo conjunto anotado es el de `docs/design/project_map.md` §6: los 9 gates de `scripts/ci.sh` pasaron en `46d5d37`).
@@ -12,13 +15,14 @@ Etiquetas como arriba. «HECHO» = fusionado en `master` con informe; lo que dic
 | fase / producto | estado | dónde |
 |---|---|---|
 | F0 licencia | **HECHO**: `LICENSE` (MIT). Repo público, nombre del paquete: **sin decidir** (D-L4, D4 de `next_steps.md`; `README.md` dice que el repo aún no es público) | `LICENSE`, `README.md` |
-| F1 empaquetado | **HECHO** (PR #23): bibliotecas `SNFCertCore < Pres < BC < Scale` y `Examples/Research/Audit`; `scripts/ci.sh`; capas comprobadas por `scripts/check_layers.py` (7 violaciones conocidas Roadmap→Examples). Docs generadas con doc-gen4 (`docbuild/`): no probado | `docs/reports/F1_packaging.md`; `project_map.md` §3 |
+| F1 empaquetado | **HECHO** (PR #23): bibliotecas `SNFCertCore < Pres < BC < Scale` y `Examples/Research/Audit`; `scripts/ci.sh`; capas comprobadas por `scripts/check_layers.py` (hecho A3: queda 1 violación conocida Roadmap→Examples, `BridgeS3`). Docs generadas con doc-gen4 (`docbuild/`): no probado | `docs/reports/F1_packaging.md`; `project_map.md` §3 |
 | F2 P1 (`#snf_cert`) | **HECHO** (PR #22) + L6 `target`/`strict` (PR #26) + A5 formatos frontera (PR #32). Sin `target`, el teorema habla de la matriz **del archivo** | `TRUST.md` §3c–3d |
-| F3 P2-entrada (`GTab/IsGroupTab`, `bc_of_check`) | **HECHO** (PR #21) | `SNFCert/Lib/GroupTab.lean`, `BCGeneric.lean` |
-| F4 oráculo (`#bc_cert`, `#bc_auto`) | **HECHO** (PR #25), con A2 (PR #29) y A6 (PR #39). Falta A3 (los `.cert`/`.group` como dependencias de Lake): **no fusionado** (sesión en curso) | `F4_bc_cert_auto.md`, `A2_cache_validate.md`, `A6_audit2_fixes.md` |
+| F3 P2-entrada (`FinGroupTable.IsGroupTab`, `bc_of_check`) | **HECHO** (PR #21) | `SNFCert/Lib/GroupTab.lean`, `BCGeneric.lean` |
+| F4 oráculo (`#bc_cert`, `#bc_auto`) | **HECHO** (PR #25), con A2 (PR #29) y A6 (PR #39). (Hecho A3: `.cert`/`.group` y caché como dependencias de Lake, con gates estático y de recompilación) | `F4_bc_cert_auto.md`, `A2_cache_validate.md`, `A6_audit2_fixes.md` |
 | Proyecto consumidor externo | **HECHO** (PR #34, A4), por `require` de ruta; por URL de git: no probado | `experiments/downstream/`, `A4_downstream.md` |
-| F5 escala | **parcial** (PR #24, R9): `BC₂(A₅)` desde la definición; el límite genérico de `#bc_cert` sigue en orden ≈ 12; S₅ no intentado | `R9_a5_fast.md`, `TRUST.md` §4 punto 6 |
+| F5 escala | **parcial** (PR #24, R9): `BC₂(A₅)` desde el modelo; el límite genérico de `#bc_cert` sigue en orden ≈ 12; S₅/S₆ solo tienen certificados de matrices de Julia | `R9_a5_fast.md`, `TRUST.md` §4 punto 6 |
 | F6 P3: puente Teorema 5.2 ↔ `BCModel` | **parcial**: el puente **general** modelo ↔ definición abstracta de R7 está probado (`bridge_general`, PRs #27–#38: B1, B3, B4, B6a–B6c). **No hecho**: L11/L12 (Lema 5.1, matriz de bloques de Julia) y un comando o teorema de usuario del tipo `presIso_of_check` (la herramienta genérica `cokerEquivOfCert` existe en `SNFCert/Roadmap/PresentedIso.lean`, pero solo se usó con datos para S₃ en `PsiS3`) | `B6c_assembly.md`; `next_steps.md` §2 (B7) |
+| Corolarios concretos (hecho al 12 nov) | A₅/D₅/D₇: `thm52_A5_iso_BCModel`, `thm52_D5_iso_BCModel`, `thm52_D7_iso_BCModel`; S₄/C₂×S₃/A₅: `BC2_S4_abstract`, `BC2_C2S3_abstract`, `BC2_A5_abstract` | `SNFCert/Thm52CrossMore.lean`, `SNFCert/AbstractExamples.lean` |
 | F7 release | **no hecho** (docs finales, `CHANGELOG`, etiquetas, Reservoir; depende de D-L4) | – |
 
 Dos afirmaciones de este documento que **ya no son ciertas** y que se corrigen más abajo con una nota local: (i) «completitud de la enumeración de subgrupos/caracteres sigue abierta» (§1, §10.2): probada en general en B3/B4; (ii) «independencia del orden de `GroupEnum` sin hacer» (§10.2): probada **solo como isomorfismo abstracto** (`BCModel_enum_independent`), no para matriz o certificado.
@@ -30,10 +34,11 @@ Dos afirmaciones de este documento que **ya no son ciertas** y que se corrigen m
    y sin tener que confiar en nuestros scripts.
 2. **Ya tenemos la arquitectura correcta** (productor no confiable → certificado → verificador con teorema de corrección). Falta la
    *forma de biblioteca*: API estable, entrada cómoda de grupos, un comando/tactic que lea un certificado, empaquetado, CI, docs, licencia.
+   (Hecho: entrada por tabla, comandos, empaquetado, CI local y MIT; estabilidad y publicación siguen pendientes.)
 3. **Tres productos con tres niveles de ambición**, para no mezclar lo que se puede entregar en semanas con lo que son meses:
    - **P1 `SNFCert.Core`**: cualquier matriz entera + certificado SNF ⇒ grupo. Independiente de Burnside. (Casi listo: §3.)
    - **P2 `SNFCert.BC`**: «dado un grupo finito `G` y `n`, ¿es `A` la matriz de `BC_n(G)`?» para grupos pequeños (|G| ≲ 50 hoy).
-   - **P3 `SNFCert.BC.Scale`**: lo mismo para grupos grandes vía Teorema 5.2 (necesita el puente R7 ↔ `BCModel`; meses, no para el 9 dic).
+   - **P3 `SNFCert.BC.Scale`**: lo mismo para grupos grandes vía Teorema 5.2 (hecho: puente de la definición abstracta ↔ `BCModel`; pendiente: Lema 5.1 y forma fuerte de (5.2)).
 4. **Julia ↔ Lean.** Recomiendo que el *contrato* sea un **formato de archivo versionado** (§6) y encima tres conveniencias, de menor a mayor
    acoplamiento (§7): (A) Julia escribe el archivo, Lean lo lee con un comando; (B) un comando Lean que *invoca* a Julia y cachea el resultado
    (el patrón de `bv_decide`/`bv_check`); (C) Julia como «director» que lanza `lake` para verificar. **No** recomiendo FFI Lean↔libjulia ni confiar
@@ -78,16 +83,16 @@ enumeración de subgrupos/caracteres (sigue abierto en los informes C7/C8/C9). *
 - Formato de texto de certificados (`A (m x n)`, `U`, `V`, `D`, `Uinv`, `Vinv`) y `scripts/export_snf*.py`.
 - `NegativeTests*.lean`: pruebas de que certificados corruptos se rechazan.
 
-**HECHO pero NO empaquetado (P2):** `SNFCert/BC/*` (`GroupEnum`, `GTab`, `Sym`, `relationRows`, `BCModel`), `Presentation`, `PresentedLattice`; pruebas por grupo
+**HECHO (P2; empaquetado desde F1):** `SNFCert/BC/*` (`GroupEnum`, `GTab`, `Sym`, `relationRows`, `BCModel`), `Presentation`, `PresentedLattice`; pruebas por grupo
 (`BC2S3`, `BC2S4`, `BC2C2S3`) escritas a mano + etapas generadas (`Stage/*`).
 
 **Obstáculos concretos para un tercero (todos leídos en el repo):**
 1. (Estado al escribir el diseño; hoy ya hay `LICENSE` MIT y `scripts/ci.sh`.) No había `LICENSE` (MEDIDO: `ls LICENSE*` vacío), ni CI (`.github` no existe), ni tags, ni docs generadas, ni API declarada estable.
 2. Un grupo entra por `GroupEnum G` sobre un grupo de Mathlib, con completitud y ausencia de duplicados probadas por `decide +kernel`
-   (`SNFCert/BC/Groups.lean`). Cada grupo nuevo = un archivo Lean escrito a mano.
-3. Cada resultado es un archivo hecho a mano con el patrón de `BC2S3.lean` (datos generados por Python → `denseRows … = Data.A` → cuatro conjuntos → `check`). No hay un teorema genérico `bc_of_check`.
+   (`SNFCert/BC/Groups.lean`). (Hecho: `FinGroupTable` y `#bc_cert`/`#bc_auto` permiten entrada por archivo de tabla.)
+3. Cada resultado es un archivo hecho a mano con el patrón de `BC2S3.lean` (datos generados por Python → `denseRows … = Data.A` → cuatro conjuntos → `check`). (Hecho: teorema genérico `bc_of_check` en `SNFCert/Lib/BCGeneric.lean`.)
 4. El kernel calcula `relationRows` él mismo; S₄ tarda ≈ 136 s con etapas generadas; A₅ no se alcanza (R1 estima 1–1.5 h). *[Nota 6 nov: R9 (PR #24) lo logró con definiciones rápidas probadas iguales: `BC2_A5`.]*
-5. Todo el repo es una sola `lean_lib` que incluye `Spike`, `Roadmap`, `Modular`, archivos con `maxHeartbeats 0`, datos de 7 000 líneas.
+5. El repo era una sola `lean_lib` (hecho F1: varias bibliotecas; `lakefile.toml` tiene ahora los agregados por defecto `SNFCert` y `SNFCertTests`).
 6. Dependencia de versión: Mathlib fijado a `v4.35.0` (`lakefile.toml`); cualquier proyecto externo debe usar exactamente esa versión de Mathlib o actualizar la nuestra.
 7. El oráculo Julia vive en otro repositorio de la estudiante (`combinatorial-burnside-groups` @ `055d1b5`, `~/Groups/bc`), con rutas absolutas en `scripts/gen_cert.jl` (`const BC = "/Users/juancagc/Groups/bc"`).
 
@@ -148,7 +153,8 @@ Hoy: `GroupEnum` sobre un grupo de Mathlib. Propuesta (PROPUESTA):
 
 ## 6. Contrato de formatos (PROPUESTA; v1 formaliza lo que ya existe)
 
-**Certificado SNF `cert v1`** (texto, una matriz por bloque; ya es el formato de `certs/*.txt`):
+**Certificado SNF `cert v1`** (boceto histórico; hecho: la cabecera implementada es `CERT 1`, no `SNFCERT 1`;
+`certs/*.txt` incluye archivos heredados sin versión. Véase `docs/spec/formats.md`):
 ```
 SNFCERT 1
 title <libre>
@@ -163,8 +169,8 @@ Se publica una especificación (`docs/spec/formats.md`) y archivos *dorados* (`t
 | artefacto del oráculo | quién lo verifica | cómo |
 |---|---|---|
 | SNF (`U,V,D,Uinv,Vinv`) | kernel | `U·A·V = D`, `U·Uinv = 1`, `V·Vinv = 1`, `D` diagonal (HECHO) |
-| matriz `A` afirmada por el usuario | kernel | `A = denseRows n (relationRows …)` (HECHO por grupo; genérico en F3) |
-| literales por etapas (para escala) | kernel | `cómputo = literal` (HECHO para S₄, C₂×S₃; el generador es Lean, `StageGen`) |
+| matriz `A` afirmada por el usuario | kernel | `A = denseRows n (relationRows …)` (hecho: genérico desde F3, `bc_of_check`) |
+| literales por etapas (para escala) | kernel | `cómputo = literal` (hecho para S₄, C₂×S₃ y A₅; generadores `StageGen.lean` y `StageGenF.lean`) |
 | iso. de presentaciones `M, Φ, X, Y` | kernel | identidades enteras (HECHO a mano para S₃ en `PresentedIso`/`PsiS3`) |
 
 ## 7. El pipeline Julia ↔ Lean (lo que preguntaste)
@@ -231,7 +237,7 @@ los spikes salen bien; F5–F6 como trabajo futuro con las piezas ya fusionadas 
 
 1. **La brecha de significado** (que `BCModel` es la definición del paper): se hereda. *[Nota 6 nov: tras B6c la brecha se desplaza a la formalización R7 (`Thm52Sym/Rel/Conj.lean`), a la que `BCModel` es isomorfo en general; no desaparece.]* Debe aparecer en `TRUST.md` como supuesto del usuario #1, con las comprobaciones cruzadas (3 implementaciones) como evidencia, no como prueba.
 2. **Completitud de la enumeración** (subgrupos, caracteres) sin demostrar; independencia del orden de `GroupEnum` (C9 T4) sin hacer. *[Nota 6 nov: completitud **probada en general** (B3 caracteres, B4 subgrupos); independencia del orden **probada como isomorfismo abstracto** (`BCModel_enum_independent`, B6c). Sigue abierto: independencia de la *matriz* y del certificado exportado respecto del orden, y que la tabla de un archivo sea el grupo pretendido.]*
-3. **Escala**: el kernel es el límite; el usuario con |G| = 60 puede no obtener un resultado en tiempo razonable. Hay que fijar y publicar cotas honestas (p. ej. «S₄ ≈ 2 min; A₅: no alcanzado»).
+3. **Escala**: el kernel es el límite; el usuario con |G| = 60 puede no obtener un resultado en tiempo razonable. Hay que fijar y publicar cotas honestas (hecho: A₅ alcanzado por la ruta especializada R9, `BC2_A5`; el límite genérico sigue en orden ≈ 12).
 4. **Mantenimiento**: fijar Mathlib a un tag implica que cada subida de Mathlib puede romper cosas; coste continuo (política: subir sólo con CI verde).
 5. **Cambiar `BCModel`/`GroupEnum` (D-L3)** invalida las pruebas `BC2_*` y las auditorías C8/C10: presupuestar reauditoría.
 6. **Reservoir** exige repositorio público y ≥ 2 estrellas (LEÍDO): no es inmediato; un `require` desde git funciona sin Reservoir.
@@ -249,8 +255,8 @@ los spikes salen bien; F5–F6 como trabajo futuro con las piezas ya fusionadas 
 - **D-L8** ¿el wrapper Julia vive en el repo de Julia (tú lo gestionas) o aquí bajo `scripts/julia/`? (Esta sesión no puede escribir en `~/Groups`.)
 
 ## 12. Qué no verifiqué
-- Que un `elab` pueda emitir la prueba `decide +kernel` para matrices de S₆ sin problemas de memoria/recursión (S1).
-- Cualquier medida de `IO.Process` dentro de `lake build`/servidor de Lean (S2).
+- En esta sesión de diseño no se verificó S1 (hecho después: `SNFCert/Cert/TestS6.lean`; certificado de matriz solamente).
+- En esta sesión de diseño no se midió S2 (hecho después: `experiments/L2/` y F4; caché/timeout probados en `SNFCert/Lib/TestBCAutoCache.lean`).
 - Costes de `IsGroup` por kernel para |G| > 24 (S3).
 - El comportamiento exacto de `polyrith` (sólo [memoria]); detalles de `bv_check` más allá de su documentación.
 - Que `hex` sea reutilizable como dependencia; C3 lo midió y la recomendación sigue siendo no depender de él.

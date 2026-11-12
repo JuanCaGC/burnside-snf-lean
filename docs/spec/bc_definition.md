@@ -6,6 +6,9 @@ not the Möbius-inverted Theorem 5.2. Source of truth for the computation: the p
 `bc_direct` in `JuanCaGC/combinatorial-burnside-groups`, file `bc/BurnsideC.jl` (pinned commit `055d1b5`),
 whose output on small groups is recorded in `certs/oracle/direct_symbols_*.txt` (see "Oracle").
 
+Paper convention: **arXiv v1 (December 2021), `H ≠ 1`, `n ≥ 1`**. Degree `n = 0` and the trivial sector
+of the 2024 version are out of scope. Current implementation status: [STATUS.md](../STATUS.md).
+
 ## 1. The definition (mathematical)
 Let `G` be a finite group, `n ≥ 1`. For an abelian `H ≤ G`, `H^∨ = Hom(H, ℂ^×)` (written additively; `0` = trivial
 character).
@@ -46,7 +49,7 @@ Suggested pipeline (all computable, kernel-evaluable for `|G| ≤ 24`):
    ones, centralisers, the `Y` between `H` and `Z_G(H)`;
 3. all characters of each abelian `H`, multisets of ≤ `n` nonzero characters generating `H^∨`;
 4. symbols → column indices; relations (C) (all `g ∈ G`), (V), (B2) → sparse integer rows;
-5. `BCModel n G := (Fin ncols → ℤ) ⧸ rowSpan(relation matrix)` and the group theorem via an SNF certificate
+5. `BCModel n E` for `E : GroupEnum G`: `(Fin ncols → ℤ) ⧸ rowSpan(relation matrix)` and the group theorem via an SNF certificate
    (producer untrusted: Python/Julia; checker: `SNFCert.Certificate` or the sparse checker of task C1).
 
 ## 3. Oracle (differential testing against Julia) — must match
@@ -76,7 +79,9 @@ format lets `diff <(sort ours) <(grep -v '^#' oracle | sort)` decide exact equal
 ## 4. Decisions the student has to make (defaults in bold)
 * **D1** model: **computational model + differential tests (this spec)** vs. abstract Mathlib definition
   (`Subgroup`, `AddChar`/`MonoidHom` to `Circle`) with a bridge theorem. The abstract statement is the more
-  convincing one but needs a classification of subgroups/characters of `S₃` by hand; keep as stretch (Tier 3).
+  convincing one (implemented: `Sym`, `FreeSym`, `relBC` in `SNFCert/Roadmap/Thm52Sym.lean` and
+  `SNFCert/Roadmap/Thm52Conj.lean`; `bridge_general` in `SNFCert/Roadmap/BridgeGeneral.lean`
+  links it to the model for every `GroupEnum`). Student review of the definitions remains pending.
 * **D2** (C) for **all `g ∈ G`** (faithful to the paper) vs. generators only (smaller matrix).
 * **D3** characters as functions to `ZMod D`, `D = exponent(G)` (**yes**), vs. coordinates in a chosen
   decomposition of `H` (as Julia does).

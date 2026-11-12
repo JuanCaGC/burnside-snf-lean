@@ -11,7 +11,7 @@ y sin comprometer nada irreversible**, así (cada una se puede revertir antes de
 | D-L4 | **licencia MIT (decidida por la estudiante el 2026-11-05; archivo `LICENSE`)**; el repositorio sigue privado: hacerlo público es decisión pendiente de la estudiante | es legal y de cara al exterior | – |
 | D-L5 | alcance objetivo antes del 9 dic: F0–F4 (v0.5), F5–F6 como trabajo futuro | §9 de library.md | sí |
 | D-L6 | `SNFCert.Core` se mantiene en el mismo repo; separarlo es posterior | menos mantenimiento | sí |
-| D-L7 | formato de intercambio: texto (`cert v1`) | continuidad con `certs/*.txt` | sí |
+| D-L7 | formato de intercambio: texto (`cert v1`; hecho: cabecera `CERT 1`, especificada en `docs/spec/formats.md`) | continuidad con `certs/*.txt` | sí |
 | D-L8 | el wrapper Julia vive en `scripts/julia/` de este repo (el repo de Julia es de solo lectura para los agentes) | `~/Groups` solo lectura | sí |
 
 Reglas para los agentes de la biblioteca: no cambiar enunciados existentes ni `REVIEW:`; código nuevo en archivos nuevos; nada de `sorry`/`native_decide`/axiomas;
