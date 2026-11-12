@@ -19,6 +19,7 @@ to have been built once (`bash experiments/downstream/run.sh`, as in the CI orde
 """
 import os
 import re
+import signal
 import subprocess
 import sys
 import time
@@ -100,6 +101,9 @@ def package(label, cwd, mods, libs):
 
 
 def main():
+    # SIGTERM/SIGHUP become SystemExit, so the `finally` in `package` restores the probed files (SIGKILL cannot be caught)
+    for sig in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(sig, lambda n, _f: sys.exit(128 + n))
     skip_dl = "--skip-downstream" in sys.argv
     t0 = time.time()
     for label, cwd, mods, libs in PACKAGES:
