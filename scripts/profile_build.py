@@ -32,7 +32,7 @@ with open(out, "w") as f:
         # fresh process per module so ru_maxrss of children is per module
         code = ("import resource,subprocess,sys,time;t=time.time();"
                 "r=subprocess.run(['lake','build',sys.argv[1]],stdout=subprocess.DEVNULL,stderr=open(sys.argv[2],'w'));"
-                "print(r.returncode, round(time.time()-t,1), round(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss/1048576,2))")
+                "print(r.returncode, round(time.time()-t,1), round(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss/(1073741824 if sys.platform=='darwin' else 1048576),2))")  # bytes on macOS, KiB on Linux
         os.makedirs("docs/reports/R1_data/logs", exist_ok=True)
         p = subprocess.run([sys.executable, "-c", code, m, f"docs/reports/R1_data/logs/{m}.log"], capture_output=True, text=True)
         rc, wall, rss = p.stdout.split()
