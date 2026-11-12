@@ -1,7 +1,9 @@
 # SNFCert — Lean 4 verification of Smith-normal-form certificates (and of combinatorial Burnside groups)
 
 A Lean 4 + Mathlib library, started as a course project (NYU Courant, MATH-GA 2650) by Juan Camilo González C. and now being
-packaged so that other people can depend on it. **Status: pre-release (`v0.0`), API not stable. License: MIT (see `LICENSE`).**
+packaged so that other people can depend on it. **Status: pre-release (package version `0.1.0` in `lakefile.toml`), API not stable. License: MIT (see `LICENSE`).**
+
+Canonical status: [`docs/STATUS.md`](docs/STATUS.md) (Spanish). The paper convention is **arXiv v1 (December 2021), `H ≠ 1`, `n ≥ 1`**. Degree `n = 0` and the trivial sector of the 2024 version are out of scope.
 
 ## What it is
 
@@ -10,9 +12,9 @@ packaged so that other people can depend on it. **Status: pre-release (`v0.0`), 
    (`coker_equiv_pi_zmod`, `coker_equiv_free_prod_torsion`), together with a computable checker (`Certificate.check`) and its
    soundness theorem (`Certificate.sound`), plus a sparse variant (`SparseCertificate.sound`) that scales to matrices of a few
    hundred rows. Unimodularity is certified by an integer right inverse, so nothing about OSCAR/Sage/Magma has to be trusted.
-2. **`SNFCertBC`** — a Lean definition of the *combinatorial Burnside group* `BC_n(G)` of Tschinkel–Yang–Zhang
+2. **`SNFCertBC`** — an executable model of the *combinatorial Burnside group* `BC_n(G)` of Tschinkel–Yang–Zhang
    ([arXiv:2112.12801](https://arxiv.org/abs/2112.12801)) for a finite group `G` given by an enumeration (`BCModel`), and computations
-   *from that definition*: `BC₂(S₃) ≅ ℤ/2`, `BC₂(S₄) ≅ (ℤ/2)³`, `BC₂(C₂×S₃) ≅ (ℤ/2)⁵ × ℤ/4`, and (R9) `BC₂(A₅) ≅ (ℤ/2)³` for `BCModel`, the executable model. `bridge_general` (`SNFCert/Roadmap/BridgeGeneral.lean`) proves, for every finite group and every `n`, that `BCModel n E` is isomorphic to the abstract quotient `FreeSym G n ⧸ relBC true` (symbols modulo the relations (C), (V), (B2), written without an enumeration); `SNFCert/AbstractExamples.lean` states the four results for that abstract group. What remains trusted is that those `REVIEW:` definitions read the paper correctly (see `TRUST.md`).
+   *from that model*: `BC₂(S₃) ≅ ℤ/2`, `BC₂(S₄) ≅ (ℤ/2)³`, `BC₂(C₂×S₃) ≅ (ℤ/2)⁵ × ℤ/4`, and (R9) `BC₂(A₅) ≅ (ℤ/2)³` for `BCModel`, the executable model. `bridge_general` (`SNFCert/Roadmap/BridgeGeneral.lean`) proves, for every finite group and every `n`, that `BCModel n E` is isomorphic to the abstract quotient `FreeSym G n ⧸ relBC true` (symbols modulo the relations (C), (V), (B2), written without an enumeration); `SNFCert/AbstractExamples.lean` states the four results for that abstract group. What remains trusted is that those `REVIEW:` definitions read the paper correctly (see `TRUST.md`).
 3. **`SNFCertScale` / `SNFCertResearch`** — research material: the Lean development of Theorem 5.2 (Möbius inversion, cross-checks),
    modular-representation certificates. Not part of the intended public surface.
 
@@ -23,9 +25,35 @@ packaged so that other people can depend on it. **Status: pre-release (`v0.0`), 
   computed model and a declarative form of the relations.
 * **Trusted:** the Lean kernel, Mathlib, and the *statements* (definitions of `Coker`, `toMat`, and, for `SNFCertBC`, the `REVIEW:`
   definitions that read the paper). **Not trusted:** Julia/OSCAR, Python, the exporters, the certificate file format.
-* **Proved since B3–B6c:** completeness of the subgroup/character enumerations, and the general bridge between the paper's abstract `BC_n(G)` (R7) and `BCModel n E` for every `GroupEnum` (`Roadmap/BridgeGeneral.lean`; hence also independence of the enumeration order as an abstract isomorphism).
-* **Open:** that R7's formalisation of the paper is faithful (student review), and the bridge from the
+* **Proved since B3–B6c:** completeness of the subgroup/character enumerations, and the general bridge between the abstract definition `FreeSym G n ⧸ relBC true` and `BCModel n E` for every `GroupEnum` (`SNFCert/Roadmap/BridgeGeneral.lean`; hence also independence of the enumeration order as an abstract isomorphism).
+* **Open:** that the abstract definition faithfully reads the paper (student review), and the bridge from the
   Theorem 5.2 *matrices* of large groups to `BCModel` (the abstract side is now connected). **Read [`TRUST.md`](TRUST.md) before relying on any theorem.**
+
+The certificates of Julia's matrices have the following status (matrix dimensions are rows × columns):
+
+| group | matrix | cokernel | link to `BCModel` |
+|---|---|---|---|
+| S₃ | 10×7 | ℤ/2 | `thm52_S3_iso_BCModel` |
+| S₄ | 54×32 | (ℤ/2)³ | `thm52_S4_iso_BCModel` |
+| C₂×S₃ | 59×42 | (ℤ/2)⁵×ℤ/4 | `thm52_C2S3_iso_BCModel` |
+| A₅ | 45×26 | (ℤ/2)³ | `thm52_A5_iso_BCModel` |
+| D₅ | 26×16 | (ℤ/2)² | `thm52_D5_iso_BCModel` |
+| D₇ | 50×29 | (ℤ/2)²×ℤ/4 | `thm52_D7_iso_BCModel` |
+| S₅ | 142×68 | (ℤ/2)⁶×ℤ/4 | matrix only |
+| S₆ | 591×259 | (ℤ/2)³¹×(ℤ/4)³×ℤ/8 | matrix only |
+
+The first three links are in `SNFCert/Roadmap/Thm52Cross.lean`; the next three are in
+`SNFCert/Thm52CrossMore.lean` (D₅/D₇ use tables read from `data/crossmore/`). These compose separately computed
+group isomorphisms; they do not establish a general Julia-matrix-to-model theorem. The model results transfer to the
+abstract definition as `BC2_S3_abstract_general` (`SNFCert/Roadmap/BridgeGeneral.lean`), `BC2_S4_abstract`,
+`BC2_C2S3_abstract`, and `BC2_A5_abstract` (`SNFCert/AbstractExamples.lean`), with corresponding BC′ corollaries.
+
+Not proved: fidelity of the abstract definition to the paper (student review); Lemma 5.1 and the strong block form
+of (5.2); the general dihedral formula for `BC₂(D_p)`, the rest of §6, Proposition 6.2, (6.1), and the ring structure;
+independence of matrices/certificates from enumeration order; uniqueness of invariant factors; identification of an
+input table with the intended group; and identification of the modular Python matrix with `B_n(𝔽_p^r)`.
+`DpCerts` certifies only the presentation `Q_p` for the nine primes listed in STATUS §3. Theorem 5.2 here means
+BC ≅ BC′, with a weak decomposition by classes, not the missing strong block form. See STATUS §4 and TRUST §4.
 
 ## Use it from another Lean project
 
@@ -76,11 +104,12 @@ kernel checks it (`SNFCert/Instances.lean` shows `S3_group : Nonempty (Coker (to
 |---|---|
 | `SNFCertCore` | `Core`, `Torsion`, `Checker`, `Sparse/*` — depends only on Mathlib |
 | `SNFCertPres` | `Presentation`, `PresentedLattice` |
-| `SNFCertBC` | `BC/*` (definition of `BC_n(G)`, groups, staged-computation framework) |
+| `SNFCertBC` | `BC/*` (executable model `BCModel`, groups, staged-computation framework) |
 | `SNFCertScale` | `Roadmap/*` (Theorem 5.2 development) |
 | `SNFCertExamples` | `Instances*`, `SparseInstances`, generated `Data/*`, `BC/BC2*`, `BC/Stage/*` |
 | `SNFCertResearch`, `SNFCertAudit` | `Modular/*`, `Spike/*`, `Toy`; `Axioms`, `NegativeTests*`, `BC/AuditC8*` |
-| `SNFCert` | aggregate: `lake build` builds exactly this |
+| `SNFCert`, `SNFCertTests` | library and test aggregates: the two default targets of `lake build` |
+| `SNFCertCrossMore`, `SNFCertDpCerts`, `SNFCertAbstractExamples` | further matrix/model links, `Q_p` certificates, abstract corollaries |
 
 Details: [`docs/guide/library/README.md`](docs/guide/library/README.md).
 
@@ -90,8 +119,31 @@ Details: [`docs/guide/library/README.md`](docs/guide/library/README.md).
 bash scripts/cloud_bootstrap.sh     # elan + `lake exe cache get` + smoke build (idempotent)
 lake build                          # whole project, ≈ 2 min warm / ≈ 6 min cold on 4 cores, ≈ 4 GB RAM
 lake build SNFCertCore              # only the core
-bash scripts/ci.sh                  # all gates: build, forbidden tokens, axioms gate, Python suites, layer check
+bash scripts/ci.sh                  # all 14 gates listed below
 ```
+
+The exact gate names in `scripts/ci.sh` are:
+
+1. `lake build`
+2. `forbidden tokens`
+3. `axioms gate`
+4. `python suites`
+5. `layer check`
+6. `review packet coverage`
+7. `third oracle (direct definition, Python)`
+8. `data-file deps (static)`
+9. `bc_auto producer/cache tests`
+10. `target-axiom test`
+11. `kernel-off test`
+12. `downstream project`
+13. `downstream gate negative test`
+14. `lake data-file rebuild test`
+
+The third oracle is `scripts/bc_direct_indep.py`: STATUS records agreement on 23/23 values through A₆;
+`scripts/third_oracle_check.py` runs 11 cases in CI. This is evidence, not proof. The kernel-off test checks that the
+commands refuse disabled kernel checking; the downstream gates test an external consumer and deliberate failure,
+and the final gate checks rebuilding when data files change. GitHub Actions has a template in
+`ci/github-actions-ci.yml`; the local entry point is `scripts/ci.sh`.
 
 ## Documentation
 

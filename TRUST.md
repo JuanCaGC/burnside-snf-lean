@@ -9,6 +9,8 @@ Provenance: almost all proofs were written with AI assistance (Claude) and are l
 student's to review (`CLAUDE.md`, rule 2). Pointers below are `file:line` in the tree at the time of writing (`f690ab6`+);
 `docs/guide/lean/trust_map.md` has the per-theorem version. If code moves, re-check them.
 
+Canonical status: [`docs/STATUS.md`](docs/STATUS.md) (Spanish). The paper convention is **arXiv v1 (December 2021), `H ≠ 1`, `n ≥ 1`**. Degree `n = 0` and the trivial sector of the 2024 version are out of scope.
+
 ## 1. Trusted (the base of every theorem)
 
 | what | why it is needed | pointer |
@@ -26,15 +28,16 @@ student's to review (`CLAUDE.md`, rule 2). Pointers below are `file:line` in the
   `SparseMat.toMat` (`Sparse/Defs.lean:42`, `REVIEW:` at `:38`) with `SparseCertificate.sound` (`Sparse/Soundness.lean:375`).
   Hand-typed dimensions in `S3_group` etc. (`10 7`, `54 32`, `59 42`) are tied to the data by `S*_wf` (`docs/reports/C5_audit.md` F3).
 * **`BCModel` as a reading of the paper.** `BCModel n E` (`SNFCert/BC/Model.lean:148`) is `ℤ^{#symbols}` modulo the relations of
-  Tschinkel–Yang–Zhang (arXiv:2112.12801 §4, the arXiv version of December 2021; convention: `n ≥ 1` and only symbols with `H ≠ 1`. Later versions of the
+  Tschinkel–Yang–Zhang (arXiv:2112.12801 §4, the arXiv v1 of December 2021; convention: `n ≥ 1` and only symbols with `H ≠ 1`. Later versions of the
   paper keep a "trivial" sector and call the group used here the non-trivial quotient: see §4 gap 3(d) and `docs/reports/review_2026_11/10_comparacion_codex.md`, M1); every `REVIEW:` docstring in `BC/Group.lean`, `BC/Char.lean`, `BC/Model.lean` is part
   of the trusted statement (34 `REVIEW` occurrences in `SNFCert/BC/`), as are the declarative forms in `BC/Declarative.lean` and
   `BC/SymbolFacts.lean:448-465` and the spec `docs/spec/bc_definition.md` §1. **No tool compares them to the paper**; this is a human
   review item (`docs/reports/C8_bc_audit.md` §8 lists exactly what to read by hand: (C), (V) read for *positions* not values, the
-  indices and signs of β₁,β₂ in (B2), the sign of the `Θ₂` term). Theorems that rest on it: `BC2_S3`, `BC2_C2S3`, `BC2_S4`
+  indices and signs of β₁,β₂ in (B2), the sign of the `Θ₂` term). Theorems that rest on it: `BC2_S3`, `BC2_C2S3`, `BC2_S4`, `BC2_A5`
   (`BC/BC2S3.lean:52`, `BC/BC2C2S3.lean:93`, `BC/BC2S4.lean:79`).
   Evidence (not proof): three independent implementations agree (Lean, Julia/OSCAR oracle, the Python re-implementation
-  `scripts/audit_bc_py.py`) on symbol sets and row lattices in 19 configurations (`docs/reports/C8_bc_audit.md` §3).
+  `scripts/bc_direct_indep.py`): 23/23 values through A₆ according to STATUS §5; 11 cases run in CI via
+  `scripts/third_oracle_check.py`. The older C8 checks (`scripts/audit_bc_py.py`) are separate historical evidence.
 * **`GroupEnum`** (`BC/Group.lean:63`): the link between a Mathlib group and its computed multiplication table; the lists `s3els`,
   `s4els`, `c2s3els` are complete and duplicate-free (kernel-checked, `BC/Groups.lean:24-25`, `BC/GroupsS4C2S3.lean:39-40,61-62`)
   and `GroupEnum.tab_spec` (`Group.lean:185`) proves the table is the group's multiplication.
@@ -47,7 +50,13 @@ generated `SNFCert/Data/**`, `SNFCert/BC/Stage/**`; the text format of `certs/*.
 (unselected blocks of a multi-block file are not validated at all; since A5 the command lists them in an info message; policy in `docs/spec/formats.md`) (`SNFCert/NegativeTests.lean`; `SNFCert/NegativeTestsC10.lean`: 31 negative tests + `Nodup` checks; four real data mutations were rejected in
 `docs/reports/C10_audit_merged.md` §7). Caveat: for `S3_group`, `S4_group`, `C2S3_group` and the `*_sparse_group` theorems the *statement
 is about the matrix of the data files*, not about `BC_n(G)`; that the data matrix is the Theorem 5.2 matrix of `BC_n(G)` comes from Julia
-(`docs/guide/lean/trust_map.md` T-B, T-C). Only for S₃, S₄, C₂×S₃ is it related to the Lean definition, by `Roadmap/Thm52Cross.lean`.
+(`docs/guide/lean/trust_map.md` T-B, T-C). For S₃, S₄, C₂×S₃, `SNFCert/Roadmap/Thm52Cross.lean` supplies matrix-to-model isomorphisms.
+`SNFCert/Thm52CrossMore.lean` adds `thm52_A5_iso_BCModel`, `thm52_D5_iso_BCModel`, and
+`thm52_D7_iso_BCModel` (D₅/D₇ use tables read from `data/crossmore/`). Each composes two independently computed
+isomorphisms through a common group; no general identification of Julia's matrix with the model is proved.
+S₅ and S₆ remain certificates of Julia's matrices only. The result table in [README.md](README.md) records all eight.
+`BC2_S4_abstract`, `BC2_C2S3_abstract`, and `BC2_A5_abstract` in `SNFCert/AbstractExamples.lean` transfer the model
+results to the abstract definition; S₃ is `BC2_S3_abstract_general` in `SNFCert/Roadmap/BridgeGeneral.lean`.
 
 ## 3b. The oracle path (`#bc_cert`, `#bc_auto`; task F4)
 
@@ -66,7 +75,7 @@ The statement of `T` is `Nonempty (BCModel n (FinGroupTable.enum T.table T.isGro
 user's file, `n` from the command; the oracle chooses only `f` and `L`, which the kernel proves to be the invariants of the model. A lying or missing oracle makes the
 command fail (and leaves no declaration); it cannot make a false theorem. Trusted additionally (statements to review): `FinGroupTable.IsGroupTab`, `bc_table_sparse` /
 `bc_table_dense` (`SNFCert/Lib/BCCert.lean`, `REVIEW:` docstrings) and everything in §2. Not covered: that the printed table is the group you meant (read the statement),
-independence of the result from the element order (open gap 2), and the `check` mode guarantee is a property of the command's code (it does not start any process; tested by
+independence of the matrix/certificate from the element order (gap 2; the group is independent up to isomorphism), and the `check` mode guarantee is a property of the command's code (it does not start any process; tested by
 `SNFCert/Lib/TestBCCmd.lean` with a deliberately missing producer), not a sandbox.
 Producers run with a wall-clock limit (`snfCert.oracleTimeoutSec`, default 600 s, 0 = none); on expiry the process group is killed (SIGTERM, then SIGKILL) and the producer counts as failed. Since A6 the limit covers the producer's exit **and** EOF on its stdout/stderr (before: a descendant holding the pipes after the parent exited delayed the command for the descendant's whole lifetime, measured 6 s with a 1 s limit). Exception that remains: a descendant that leaves the process group (`setsid`/`setpgid`) while holding the pipes survives the SIGKILL; we stop waiting for the pipes after one more grace period and still report the time-out, but that process is not killed. This is a robustness measure, not a sandbox: a producer can still read and write anything the user can (`docs/reports/A2_cache_validate.md`).
 The Julia `certify.jl` (Theorem 5.2 matrices) is a *separate* path: its matrix is not the model's matrix and cannot be used with `#bc_cert`.
@@ -80,7 +89,7 @@ lemma (`sparse_group_target`, `dense_group_target`, `sparse_group_list`, `dense_
 Since A6 (audit 2) the elaborated target must not depend on any axiom other than `propext`, `Classical.choice`, `Quot.sound` (`sorryAx`, a user `axiom`, `Lean.ofReduceBool`, … are rejected by `checkTargetAxioms`, also via a `def`, also with `precheck false`; `SNFCert/Cert/TestTarget.lean` §5). This guard is elaborator code (not a kernel check): the theorem's `#print axioms` remains the ground truth. Before A6 a target such as `(fun _ : True => Rm) injected` put `injected` into the theorem's axioms.
 Trusted additionally: that `t` is the matrix you mean (read the statement: `#check` prints it), and `toMat` / `SparseMat.toMat` (§2). Still not covered: that `t` is the relation matrix of any group `BC_n(G)`
 (use `#bc_cert`/`#bc_auto`, where the matrix comes from the model, §3b).
-`strict` additionally makes the kernel check `SmithDiag d` (`d₀ ∣ d₁ ∣ …`, all `≥ 0`) and strengthens the conclusion to `… ∧ List.IsChain (· ∣ ·) T`, so `torsionInvariants` is the canonical list of invariant factors;
+`strict` additionally makes the kernel check `SmithDiag d` (`d₀ ∣ d₁ ∣ …`, all `≥ 0`) and strengthens the conclusion to `… ∧ List.IsChain (· ∣ ·) T`, so the cyclic factors satisfy the Smith divisibility chain (uniqueness is not proved here);
 without `strict` it is only *a* list of cyclic factors (audit §1 «diagonalización frente a SNF»). Report: `docs/reports/L6_target_matrix.md`.
 
 ## 3d. What each command guarantees (one table; task A5)
@@ -94,7 +103,7 @@ term is the one printed by `#check`. `T` below is the list of `|dⱼ| > 1`, `f` 
 | `#snf_cert … dense` | same with `Coker (toMat m n A)` (Mathlib matrices) | `U·A·V = D`, `U·Uinv = 1`, `V·Vinv = 1`, `D` diagonal (`IsDiagRect`), `f`, `T` against `D` | same as above; `toMat` pads/truncates a ragged list (the parser rejects ragged rows, so only the file is exposed to this) | `Cert/Lemmas.lean:49` (`dense_group`), `Checker.lean:22` (`toMat`) |
 | `#snf_cert … target t` | `Coker t ≃+ …` for the **user's** `t : Matrix (Fin m) (Fin n) ℤ` (or `Coker (toMat m n t)` for a dense `List (List ℤ)`); the file's `A` does not occur in the statement | all of the above **and** `toMat A = t` entry by entry plus the exact shape of `A` (resp. `m` rows of `n` entries of `t`) | that `t` is the matrix you mean (read `#check`); that `t` is the relation matrix of some `BC_n(G)`; the elaborator-side evaluation of `t` is untrusted and produces the message / the shape of a list target (`precheck false` skips only the comparison and some warnings, **not** the evaluation); since A6 a target depending on axioms other than `propext`/`Classical.choice`/`Quot.sound` (e.g. `sorryAx`, a user axiom) is rejected by an elaborator-side guard (not a kernel check; before A6 such a target was accepted and its axioms appeared in the theorem); a dense **list** target cannot express `0 × n` (its shape is read from the list), use a `Matrix` target (MEASURED, `TestEdge`) | `Cert/Target.lean:75,92,108,123`; `Cert/Cmd.lean` `elabTarget`/`checkTarget`; `docs/reports/L6_target_matrix.md`; `TestTarget.lean` |
 | `#snf_cert … strict` (with or without `target`) | the conclusion above `∧ List.IsChain (· ∣ ·) T` | additionally `SmithDiag d` (`d₀ ∣ d₁ ∣ …`, all `≥ 0`) | without `strict`, `T` is only *a* list of cyclic factors (not the canonical invariant factors); with it, uniqueness of Smith normal form is **not** proved in Lean here | `Cert/Target.lean:65` (`strictify`); `L6_target_matrix.md` |
-| `#bc_cert group "G" n k cert "C" [dense]` | `Nonempty (BCModel k (FinGroupTable.enum T.table T.isGroup) ≃+ (Fin f → ℤ) × Π i, ZMod L[i])` plus `T.table` (the file's table) and `T.isGroup`; the file's `A` is not in the statement | `T.table.IsGroupTab`; `|relationRows| = m`, `|symbols| = k'`; **`A = denseRows (relationRows k)` computed by the model itself**; the SNF identities; `f`, `L` | that `BCModel` is the paper's `BC_n(G)` (§2, §4 gaps 1–4); that the table is the group you *named* (a valid table of another group passes; only the table is the input); `n = 0` is outside the specification (`BCModel 0 E` is trivial; the command does not forbid it, READ, untested); the certificate file must contain exactly one block (`parseCert … none`), so block selection does not arise; element-order independence (gap 2); Lake tracks the `.group`/`.cert` files only where the project declares them (note (iii)) | `Lib/BCCert.lean:49,64,284,294` (`bc_table_*`, syntax, single-block parse), `Lib/BCGeneric.lean:44`; `F4_bc_cert_auto.md` |
+| `#bc_cert group "G" n k cert "C" [dense]` | `Nonempty (BCModel k (FinGroupTable.enum T.table T.isGroup) ≃+ (Fin f → ℤ) × Π i, ZMod L[i])` plus `T.table` (the file's table) and `T.isGroup`; the file's `A` is not in the statement | `T.table.IsGroupTab`; `|relationRows| = m`, `|symbols| = k'`; **`A = denseRows (relationRows k)` computed by the model itself**; the SNF identities; `f`, `L` | that `BCModel` is the paper's `BC_n(G)` (§2, §4 gaps 1–4); that the table is the group you *named* (a valid table of another group passes; only the table is the input); `n = 0` is outside the specification (`BCModel 0 E` is trivial; the command does not forbid it, READ, untested); the certificate file must contain exactly one block (`parseCert … none`), so block selection does not arise; matrix/certificate independence from element order (gap 2); Lake tracks the `.group`/`.cert` files only where the project declares them (note (iii)) | `Lib/BCCert.lean:49,64,284,294` (`bc_table_*`, syntax, single-block parse), `Lib/BCGeneric.lean:44`; `F4_bc_cert_auto.md` |
 | `#bc_auto group "G" n k [via …] [check]` | same theorem as `#bc_cert`; the certificate comes from the cache or from an external producer | same checks; the cache entry's `.in` file is compared byte for byte (by IO code in the elaborator, **not** by the kernel); a fresh producer output is installed in the cache only after pre-check + kernel accepted it, and what is installed is the validated text written by Lean, not the producer's file (A2, A6) | all of the `#bc_cert` column; the producer is an external process run with a wall-clock limit (which covers its pipes since A6; a descendant that leaves the process group while holding the pipes is not killed), **not a sandbox**; the cache is not transactional: two renames, a failure between them can leave a new `.cert` next to an old `.in` (harmless, re-verified); in `check` mode no process is started (a property of the command's code, tested with a missing producer, not a sandbox); cache files: see note (iii) | `Lib/BCAuto.lean:206,263`; §3b above; `docs/reports/A2_cache_validate.md` |
 | `bc_of_check` / `bc_of_sparse_check` (+ `_inv`) | `Nonempty (BCModel n E ≃+ (Fin f → ℤ) × Π i, ZMod L[i])` for **any** `GroupEnum E` | **hypotheses** the caller must discharge: `hm`, `hk` (sizes), `hA` (`c.A` = the model's relation matrix), `c.check = true` | everything that is not a hypothesis: `E` is a correct enumeration of the intended group (`GroupEnum`, §2); the theorem holds for every `n` (there is no `n ≥ 1` hypothesis); only its reading as the paper's `BC_n(G)` is restricted to `n ≥ 1` by the specification (`BCModel 0 E` is trivial); `G : Type` only | `Lib/BCGeneric.lean:30-90` (REVIEW docstring) |
 | plain `decide +kernel` instances (`BC2_S3`, `BC2_C2S3`, `BC2_S4`, `BC2_A5`, `S3_group`, …) | `Nonempty (BCModel 2 s3E ≃+ ZMod 2)` etc. for the **Mathlib** group (`Equiv.Perm (Fin 3)`, …); `S*_group` are about the matrix of a generated data file | the whole chain by `decide +kernel` on generated data (`Data/**`, `BC/Stage**`) glued by `PresentedGroup.equiv_of_check`; no tactic trust beyond the kernel | generated modules are untrusted producers but their output is re-checked; `BCModel` as a reading of the paper is inherited (§4 gaps 3–4); completeness of the subgroup and character enumerations is proved in general since B3/B4 (§4 gap 1) but the instance theorems do not use it; `S*_group` do **not** say the matrix is the one of `BC_n(G)` (only the `BC2_*` do) | `BC/BC2S3.lean:52`, `BC/BC2C2S3.lean:93`, `BC/BC2S4.lean:79`, `BC/BC2A5.lean:74`; `Instances.lean` |
@@ -104,7 +113,7 @@ Across all rows: (i) the kernel certifies the cokernel of **the matrix the state
 
 ## 4. Open gaps (stated, not closed)
 
-1. **Completeness of the enumeration of subgroups and characters — proved in general since B3/B4** (characters: `chars_bridge`/`toCircle_surjective`, with `D` = exponent of `G`; subgroups: `subgroups_complete`, `mem_subgroups_iff`, `SNFCert/Roadmap/SubgroupBridge.lean`; `chars_bridge` in `SNFCert/Roadmap/CharBridge.lean`; `docs/reports/B3_char_bridge.md`, `B4_subgroups.md`). Older statements («`subgroups_spec` and `symbol_spec` only prove that what was found *is* a subgroup/character», `docs/reports/C9_bc_foundations.md`, `trust_map.md` T-D item 1) are superseded. What remains of this gap: the assembled model-level statements for the *concrete* instances do not use these theorems (they use finite kernel checks), transport of the other operations (restriction/conjugation of characters, B4 caveat 2 in `B4_subgroups.md`), and the remaining items of gaps 3–4.
+1. **Completeness of the enumeration of subgroups and characters — proved in general since B3/B4** (characters: `chars_bridge`/`toCircle_surjective`, with `D` = exponent of `G`; subgroups: `subgroups_complete`, `mem_subgroups_iff`, `SNFCert/Roadmap/SubgroupBridge.lean`; `chars_bridge` in `SNFCert/Roadmap/CharBridge.lean`; `docs/reports/B3_char_bridge.md`, `B4_subgroups.md`). Older statements («`subgroups_spec` and `symbol_spec` only prove that what was found *is* a subgroup/character», `docs/reports/C9_bc_foundations.md`, `trust_map.md` T-D item 1) are superseded. What remains of this gap: the assembled model-level statements for the *concrete* instances do not use these theorems (they use finite kernel checks), the remaining reading-of-the-paper obligation in gap 3. Transport of restriction and conjugation is now part of the general bridge (B6b); it is not an open completeness gap.
 2. **Independence of `GroupEnum`'s element order.** As an abstract isomorphism of groups this now follows from the general bridge (`BCModel_enum_independent`, B6c: two enumerations of the same Lean group present isomorphic groups); independence of the matrices/certificates is not claimed. Before B6c: not attempted (`docs/reports/C9_bc_foundations.md` T4, §"T4 — independence of the
    `GroupEnum` order"); only empirical evidence (`SNFCert/BC/AuditC8.lean`, C8).
 3. **Theorem 5.2 ↔ `BCModel` bridge — proved in general (B6c), with the caveats below.** For **every** `E : GroupEnum G` and every `n`,
@@ -114,19 +123,46 @@ Across all rows: (i) the kernel certifies the cokernel of **the matrix the state
    **Still not covered:** (a) whether R7's formalisation of the paper (`Thm52Sym/Rel/Conj.lean`, `REVIEW:` docstrings) reads the paper correctly; (b) `theorem52` is R7's own theorem; (c) the theorem is about the Lean type `G` of the `GroupEnum`
    (for groups read from external files the intended group is not checked); (d) `n = 0` is true but is not a statement about the paper (spec: `n ≥ 1`): the Lean quotient is `0` for `n = 0`, whereas the paper sets degree zero apart. **Version of the paper:** the object is the group of arXiv:2112.12801 (December 2021) in positive degree, where symbols with trivial `H` do not occur. According to the Codex audit of 10 Nov 2026 (M1; three versions compared there, not re-read for this file), the January 2024 version keeps a trivial sector, free on conjugacy classes of subgroups `Y`, and the group here is its quotient `BC_n(G)^nontriv`; a finite answer such as `BC₂(S₃) = ℤ/2` must not be announced as the full group of that later version; (e) the exported certificates (`Data/*.lean`, `*_group` instances) are tied to the model by their own per-group
    checks, not by `bridge_general`; (f) the older note that `Thm52Cross`/`PsiS3` prove only abstract isomorphisms for S₃, S₄, C₂×S₃ is now superseded for the link model ↔ abstract: any model isomorphism transfers to the abstract group (`abstract_of_model`).
-4. **Smaller known holes in `BCModel`** (`docs/reports/C8_bc_audit.md`): F1 `Θ₂` barely exercised by the oracle table; F2 `colOf` (`Model.lean:81`) maps a
+4. **Model conventions and historical test caveats** (`docs/reports/C8_bc_audit.md`): F1 `Θ₂` barely exercised by the oracle table; F2 `colOf` (`Model.lean:81`) maps a
    non-symbol to column `#symbols`, which `relMatrix` ignores (never triggered; controlled by `rowsInRangeOK` for the concrete groups);
    F3 (V) is read for positions; that `lexLt` is a strict total order is proved since B4 (`lexLt_asymm/trans/tricho`, `SNFCert/Roadmap/SubgroupBridge.lean`; this sentence said «assumed» before, fixed by task Docs-B6).
 5. **Modular certificates** (`SNFCert/Modular/*`): format soundness is proved; that `R` is the relation matrix of `B_n(𝔽_p^r)` is validated
    numerically only, and Norton's criterion is proved (R6) and, since R8, stated for explicit matrices (`Modular/NortonMat`, `NortonChain`) and kernel-checked on the small instances `(2,2,2)` and `(3,2,2)` (`docs/reports/R8_modular_next.md` §0 items 1–3); the match of `R` with `B_n(𝔽_p^r)` itself is still validated numerically only, and larger instances (e.g. `(3,2,3)`) are not done.
-6. **Scale.** The kernel is the limit. Since R9, `BC₂(A₅) ≅ (ℤ/2)³` is proved for `BCModel 2 a5E` (`SNFCert/BC/BC2A5.lean`), i.e. from the *executable model*, so it inherits gaps 1–4 above; the generic `#bc_cert` path stops at group order ≈ 12 (`docs/reports/F4_bc_cert_auto.md`). S₅ and larger are not done.
+6. **Scale.** The kernel is the limit. Since R9, `BC₂(A₅) ≅ (ℤ/2)³` is proved for `BCModel 2 a5E` (`SNFCert/BC/BC2A5.lean`), i.e. from the *executable model*, so it inherits gaps 1–4 above; the generic `#bc_cert` path stops at group order ≈ 12 (`docs/reports/F4_bc_cert_auto.md`). S₅ and S₆ have matrix certificates, but no link to `BCModel`.
+
+7. **Missing mathematics.** Lemma 5.1 and the strong form of (5.2), with blocks `B_n(H)/C_{(H,Y)}`, remain open.
+   `theorem52` proves BC ≅ BC′; `BCprime_decomp` gives only the weak decomposition by classes. The general
+   formula for `BC₂(D_p)`, the rest of the §6 table, Proposition 6.2, (6.1), and the ring structure are not proved.
+   `SNFCert/DpCerts/` certifies the presentation `Q_p` for `p ∈ {5,7,11,13,17,19,23,29,31}`, not the general dihedral formula.
+8. **Invariant factors.** `strict` checks the divisibility chain, not uniqueness. Degree zero and the 2024 trivial
+   sector are outside the paper convention above. See STATUS §4 for the canonical list.
 
 ## 5. Checks you can re-run
 
 ```
-bash scripts/ci.sh        # all gates: build, forbidden tokens, axioms gate, Python suites, layer check, review-packet coverage,
-                          # data-file dependencies, producer/cache tests, target-axiom test, downstream project (see the script)
+bash scripts/ci.sh        # all 14 gates listed below
 ```
+Exact names from `scripts/ci.sh`:
+
+1. `lake build`
+2. `forbidden tokens`
+3. `axioms gate`
+4. `python suites`
+5. `layer check`
+6. `review packet coverage`
+7. `third oracle (direct definition, Python)`
+8. `data-file deps (static)`
+9. `bc_auto producer/cache tests`
+10. `target-axiom test`
+11. `kernel-off test`
+12. `downstream project`
+13. `downstream gate negative test`
+14. `lake data-file rebuild test`
+
+The kernel-off test checks command refusal under disabled kernel checking. The downstream project tests an external
+consumer; its negative test makes sure a broken consumer fails the gate. The final gate checks actual rebuilds on
+data-file changes. The third oracle is independent numerical evidence (§2), not a Lean proof.
+
 The axioms gate (`scripts/axioms_gate.py`) reads the output of the audit files (`SNFCert/Axioms.lean`, `ci/AxiomsExtra.lean`) and of the build, and fails if a
 listed declaration depends on anything other than `propext, Classical.choice, Quot.sound`, or if a `#print axioms` record cannot be parsed (before 11 Nov 2026 a list
 that Lean wrapped over several lines was silently skipped). Declarations with a *subset* of the three axioms are allowed (12 on 11 Nov 2026).

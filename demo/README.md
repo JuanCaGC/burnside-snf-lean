@@ -1,5 +1,8 @@
 # Demo en vivo (≈ 5 min) — progress check, 25 nov 2026
 
+Estado de los teoremas: [docs/STATUS.md](../docs/STATUS.md). Convención: arXiv v1 (dic. 2021), `H ≠ 1`,
+`n ≥ 1`; grado cero y sector trivial de 2024 fuera de alcance.
+
 Todo se ejecuta **desde la raíz del repositorio** (las rutas `certs/…`, `tests/golden/…`, `SNFCert/Cert/testdata/…` son relativas a ella)
 y necesita un `.lake` ya construido (`lake exe cache get && lake build`, una vez). **Ningún paso reconstruye nada**: cada archivo solo
 importa módulos ya compilados y elabora unas pocas líneas.
@@ -9,14 +12,14 @@ bash demo/run_all.sh          # los 5 archivos, con tiempo, una línea de resume
 DEMO_VERBOSE=1 bash demo/run_all.sh   # además, las primeras 8 líneas de cada salida
 ```
 
-**Tiempos MEASURED** en esta máquina (MacBook Apple M4, 24 GB, macOS, `lake env lean demo/DemoN.lean`, sesión D3, 6 nov 2026):
+**Tiempos MEASURED** en esta máquina (MacBook Apple M4, 24 GB, macOS, `lake env lean demo/Demo1_snf_cert.lean` y los otros cuatro archivos, sesión D3, 6 nov 2026):
 ≈ 4–5 s por archivo con la caché de disco caliente (2 corridas seguidas de `run_all.sh` más corridas sueltas: 4,0–4,8 s por archivo; los cinco archivos tardan casi lo mismo, incluido
 el Demo 5 que no calcula nada, así que casi todo parece ser cargar `Mathlib`/`SNFCert`); la **primera** corrida tras construir/clonar `.lake` tardó 39,7 s en el Demo 1 (caché de disco fría).
 → Antes de la presentación, corre `bash demo/run_all.sh` una vez para calentar la caché. Estos números **no** son los de otra máquina.
 
 > Los Demos 1–3 contienen **rechazos deliberados**: `lean` termina con código 1 y escribe líneas `error:`. Eso es lo que se quiere mostrar
 > («el verificador *rechaza* un certificado malo»). `run_all.sh` espera `exit 1` para ellos y `ok` para los Demos 4 y 5.
-> `run_all.sh` solo compara el código de salida; para ver *qué* error salió, mira la salida completa (`lake env lean demo/DemoN….lean`).
+> `run_all.sh` solo compara el código de salida; para ver *qué* error salió, mira la salida completa (`lake env lean demo/Demo1_snf_cert.lean` (o el archivo correspondiente)).
 
 ---
 
@@ -103,7 +106,8 @@ demo/Demo3_bc_cert.lean:24:7: error(lean.unknownIdentifier): Unknown identifier 
 **Qué decir:** aquí el *grupo* también viene de un archivo (`tests/golden/S3.group`, una tabla de Cayley). El kernel comprueba que la tabla es un grupo,
 **recalcula él mismo** la matriz de relaciones del modelo `BCModel 2 G` y comprueba que es la `A` del certificado; luego `U·A·V = D`.
 El resultado es `BC_2(S₃) ≃ ℤ/2` sobre el *modelo*. Con `A` manipulada se rechaza y no queda ninguna declaración.
-**Qué NO muestra:** que `BCModel` sea el `BC_n(G)` del paper — eso es el Paso 4.
+**Qué NO muestra:** el enlace con la definición abstracta (Paso 4), ni que la tabla sea el grupo pretendido.
+La fidelidad de la definición abstracta al paper sigue siendo revisión del estudiante.
 
 **Plan B:** `SNFCert/Lib/TestBCCmd.lean` tiene las mismas líneas con sus mensajes pegados (`#guard_msgs`).
 
@@ -134,7 +138,7 @@ S3_sizes : (BC.s3E.tab.symbols 2).length = 11 ∧ (BC.s3E.tab.relationRows 2).le
 
 **Qué decir:** `bridge_general` — para *todo* grupo finito `G` enumerado y todo `n`, el grupo **abstracto** `FreeSym G n ⧸ relBC true`
 (símbolos `(H, Y, β)` con `H` subgrupo de Mathlib y `β` caracteres a valores en el círculo, relaciones (C),(V),(4.1),(4.2) con `Θ₂`) es isomorfo
-como grupo abelino al modelo ejecutable. Eso cierra la brecha «la matriz es la del grupo del paper» **como isomorfismo abstracto**.
+como grupo abeliano al modelo ejecutable. Es un enlace modelo ↔ definición abstracta; no identifica en general las matrices de Julia con el modelo.
 `BC2_S3_abstract_general` es el caso S₃: el `BC₂(S₃)` abstracto es `ℤ/2`. `colEquiv_phi` es un control de cordura (el diccionario general coincide con el de
 B2 hecho a mano). Solo se imprimen enunciados y axiomas: la prueba (varios módulos de `SNFCert/Roadmap/`) ya está compilada. **Lo que hay que leer a mano** son los
 enunciados con `REVIEW:` (`docs/guide/research/review_packet.md`), p. ej. que `relBC` y `Thm52.Sym` sean la definición del paper.
@@ -156,8 +160,10 @@ BC2_A5 : Nonempty (BCModel 2 a5E ≃+ (Fin 3 → ZMod 2))
 'SNFCert.BC.BC2_A5' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-**Qué decir:** `BC₂(A₅) ≅ (ℤ/2)³` desde la definición, con la matriz de relaciones de 2939×209. La parte pesada (datos por etapas, comprobaciones en el kernel,
+**Qué decir:** `BC₂(A₅) ≅ (ℤ/2)³` desde el modelo, con la matriz de relaciones de 2939×209. La parte pesada (datos por etapas, comprobaciones en el kernel,
 ≈ 800 CPU-s según R9) **no se recalcula**: el archivo importa el módulo ya construido y solo imprime. Las ≈ 4 s son (casi seguro) cargar los módulos importados.
+El resultado también se transfiere a la definición abstracta en `BC2_A5_abstract` (`SNFCert/AbstractExamples.lean`),
+y se cruza con la matriz de Julia en `thm52_A5_iso_BCModel` (`SNFCert/Thm52CrossMore.lean`).
 **Qué NO muestra:** no se ve el cálculo; se ve el enunciado y que no usa axiomas extra. Para reconstruirlo de verdad: `lake build SNFCert.BC.BC2A5` (≈ 45 s con las etapas ya construidas; las etapas, no en vivo).
 
 **Plan B:** `grep -n "theorem BC2_A5" -A1 SNFCert/BC/BC2A5.lean` y mostrar el enunciado en el editor.
