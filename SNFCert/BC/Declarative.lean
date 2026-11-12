@@ -72,7 +72,7 @@ def kernelOf (H : List ℕ) (δ : Chr) : List ℕ := H.filter fun x => Chr.val H
 
 /-- The generator (basis vector of `ℤ^{#symbols}`) named by the symbol `s`: `1` at the position where
 `s` occurs in `syms`, `0` everywhere if `s` is not a symbol.  (If `syms` had repetitions it would be the
-first occurrence; `symbols` has none, checked by the oracle comparison, not proved.) -/
+first occurrence; for a `GroupEnum`, `Roadmap.SymBridge.symbols_nodup` proves that `symbols` has none.) -/
 def genVec (syms : List Sym) (s : Sym) : Fin syms.length → ℤ :=
   fun j => if syms.idxOf s = j.val then 1 else 0
 

@@ -15,8 +15,8 @@ never about the literal `A` of the file.
 * `sparse_group_list`, `dense_group_list`     : target a dense `Td : List (List ℤ)` with `WF m n Td` (exactly `m` rows of
   length `n`: the dimensions in the statement are the shape of the user's list, not padding).
 * `SmithDiag`, `strictify`                    : the optional *strict* mode: the diagonal is a Smith diagonal
-  (`d₀ ∣ d₁ ∣ …`, all `≥ 0`, hence zeros last), and then `torsionInvariants` is a divisibility chain, i.e. the
-  canonical list of invariant factors.
+  (`d₀ ∣ d₁ ∣ …`, all `≥ 0`, hence zeros last), and then `torsionInvariants` is a divisibility chain.
+  Uniqueness of the invariant factors is not proved here.
 
 Only the existing, unchanged theorems `sparse_group`, `dense_group` (themselves instances of `SparseCertificate.sound`,
 `Certificate.sound`) are used.
@@ -60,8 +60,8 @@ theorem torsionInvariants_isChain {n : ℕ} (d : Fin n → ℤ) (h : IsChain d) 
 
 /-- REVIEW (strict mode).  If the diagonal `d` of the certificate is a Smith diagonal and `T = torsionInvariants d`, the
 statement `P` that was proved (the isomorphism with `ℤ^f × Π ℤ/Tᵢ`) can be strengthened by `T₀ ∣ T₁ ∣ ⋯`: the list is then
-the canonical list of invariant factors (the unique one with this divisibility property), not just *some* list of
-cyclic factors. -/
+in Smith invariant-factor form.  This theorem adds only the divisibility-chain assertion; uniqueness of the
+invariant factors is not proved here. -/
 theorem strictify {P : Prop} {n : ℕ} {d : Fin n → ℤ} {T : List ℕ} (hT : torsionInvariants d = T)
     (hS : SmithDiag d) (hP : P) : P ∧ List.IsChain (· ∣ ·) T :=
   ⟨hP, hT ▸ torsionInvariants_isChain d hS.1⟩

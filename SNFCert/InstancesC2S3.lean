@@ -11,8 +11,8 @@ New certificate, generated for this project (not from `~/Groups/bc/snf_certifica
 `SNFCert/Data/C2S3.lean`.  The group is the one of `validate.jl` (`group_C2S3`, paper §6.5).
 
 **What is NOT proved here**: that `Data.C2xS3.A` is the relation matrix of `BC₂(C₂ × S₃)` in
-Theorem 5.2 of Tschinkel–Yang–Zhang (arXiv:2112.12801).  The Julia run reports that the
-certified group equals the paper's `(ℤ/2)⁵ × ℤ/4`; that is not re-derived in Lean.
+Theorem 5.2 of Tschinkel–Yang–Zhang (arXiv:2112.12801).  `C2S3_group` proves the matrix's cokernel is
+`(ℤ/2)⁵ × ℤ/4`; `BC2_C2S3` and `thm52_C2S3_iso_BCModel` separately establish the model result and the group isomorphism.
 -/
 
 open Matrix

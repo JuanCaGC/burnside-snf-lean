@@ -11,8 +11,8 @@ matrices `toMat … Data.S3.A` etc.
 
 **What is NOT proved here**: that `Data.S3.A` (resp. `Data.S4.A`) is the relation matrix of the
 combinatorial Burnside group `BC₂(S₃)` (resp. `BC₂(S₄)`) of Tschinkel–Yang–Zhang
-(arXiv:2112.12801, Theorem 5.2).  That link comes from the Julia implementation and is
-documented only in `NOTES.md`.
+(arXiv:2112.12801, Theorem 5.2).  The matrix construction comes from Julia; group isomorphisms with
+`BCModel` are proved separately in `SNFCert/Roadmap/Thm52Cross.lean` (see `docs/STATUS.md`).
 -/
 
 open Matrix

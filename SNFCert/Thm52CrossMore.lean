@@ -38,7 +38,7 @@ end SNFCert.Roadmap
 
 /-! ## `D₅` and `D₇`: the model side through `#bc_cert`
 
-For the dihedral groups there is no Mathlib `GroupEnum`: the group is the one given by the Cayley table
+These dihedral instances use a table group rather than a Mathlib `DihedralGroup` enumeration: the Cayley table is
 `data/crossmore/D<p>.group` (written by `scripts/gen_dihedral_group.py`, untrusted; the kernel decides the
 group axioms of the table), and the SNF certificate of the model's relation matrix
 `data/crossmore/D<p>.cert` was produced by `scripts/snf_py.py` (untrusted; `#bc_cert` makes the kernel check that

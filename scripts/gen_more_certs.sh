@@ -1,5 +1,5 @@
 #!/bin/bash
-# Generate extra BC_2(G) certificates for scaling tests (needs Julia + OSCAR, read-only use of ~/Groups/bc).
+# Generate certificates of Julia's matrices for scaling tests (needs Julia + OSCAR, read-only use of ~/Groups/bc).
 set -u
 cd "$(dirname "$0")/.."
 J="julia --project=/Users/juancagc/Groups/bc scripts/gen_cert.jl"

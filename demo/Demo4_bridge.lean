@@ -18,7 +18,7 @@ open SNFCert SNFCert.Roadmap.BridgeGeneral
 #print axioms BCModel_enum_independent
 
 -- S₃ sanity, n = 2
-#check @BC2_S3_abstract_general        -- BC₂(S₃) (abstract, from the paper) ≃+ ZMod 2
+#check @BC2_S3_abstract_general        -- BC₂(S₃) (abstract Lean definition) ≃+ ZMod 2
 #print axioms BC2_S3_abstract_general
 #check @colEquiv_phi                   -- the general dictionary agrees with B2's hand-built one
 #print axioms colEquiv_phi

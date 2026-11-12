@@ -6,7 +6,7 @@ with y_{a,b} = y_{b,a} = y_{-a,-b}, and the relations
     (V)  y_{a,-a} = 0                                  (a != 0)
     (B)  y_{a,b} = y_{a-b,b} + y_{a,b-a}               (a != b, both nonzero; INCLUDING b = -a)
 
-Indexing (MUST be identical to `SNFCert/Examples/DpCerts/Interior.lean`; the Lean definition is what the theorem is about, this script
+Indexing (MUST be identical to `SNFCert/DpCerts/Interior.lean`; the Lean definition is what the theorem is about, this script
 only produces the certificate that Lean then compares against it entry by entry):
   * residues are 0..p-1; the pair (a,b) has code  a*p + b;
   * the orbit of (a,b) under {swap, negation} has the four codes of (a,b),(b,a),(-a,-b),(-b,-a); its representative is the least code;

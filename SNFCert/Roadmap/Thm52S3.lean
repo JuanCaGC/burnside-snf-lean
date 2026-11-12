@@ -10,7 +10,7 @@ import SNFCert.Roadmap.Thm52Rel
   This is the content of R4 §4 ("`Ψ` is the identity on the 11 symbols of `S₃`, `BC₂′(S₃) = BC₂(S₃)` literally"),
   now **proved for the abstract `Sym`/`Ψ`/`Φ` for every `n`**, not only checked on the 11 symbols of the model.
 * `S3_minimal`: for `G = S₃ = Perm (Fin 3)` the hypothesis holds.
-* `c2Sym` : an explicit symbol for `G = C₂` (so the structure `Sym` is not vacuous).
+* `c2Sym` (in `Thm52Example.lean`): an explicit symbol for `G = C₂` (so the structure `Sym` is not vacuous).
 All PROVED.
 -/
 

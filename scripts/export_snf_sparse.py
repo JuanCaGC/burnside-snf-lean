@@ -5,7 +5,7 @@ Inputs (any number, mixed):
   * `certs/*.txt`      plain-text certificates from Julia (blocks `A U V D [Uinv Vinv]`); parsed with
                        the parser of `scripts/export_snf.py` (reused, not copied).
   * `SNFCert/Data/*.lean`   the older GENERATED dense Lean data (`def A : List (List Int) := [[..]]`),
-                       used for S3/S4, whose original text file is not in the repository.
+                       used for S3/S4; text certificates are also in `certs/snf_certificates.txt`.
 Output: one file `<OUT_DIR>/<Name>.lean` per certificate, namespace `SNFCert.Data.Sparse.<Name>`:
 
     def mA, nA : Nat                              -- shape of A (m rows, n columns)

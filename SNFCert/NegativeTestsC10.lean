@@ -139,8 +139,8 @@ end P3
 /-! ## 4. A convention of C9 made checkable: the symbol lists have no repetitions
 
 `BC.genVec syms s` (C9, `Declarative.lean`) is the basis vector at the FIRST occurrence of `s` in `syms`; C9 notes that "`syms`
-has no repetition" is not proved in general.  For the three groups whose model is evaluated in the kernel it IS checkable, and
-here it is checked (so for these groups the column named by a symbol is unique). -/
+has no repetition" was then unproved in general; `Roadmap.SymBridge.symbols_nodup` now proves it for every `GroupEnum` and `n`.
+Here it is also checked directly for S₃, S₄ and C₂×S₃ (so for these groups the column named by a symbol is unique). -/
 
 theorem S3_symbols_nodup : (BC.s3E.tab.symbols 2).Nodup := by decide +kernel
 theorem S4_symbols_nodup : BC.Stage.S4.symsAll.Nodup := by decide +kernel

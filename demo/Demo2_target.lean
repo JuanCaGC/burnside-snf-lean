@@ -12,7 +12,7 @@ Run from the project root:  `lake env lean demo/Demo2_target.lean`
   Positive: S₃'s matrix.  Negative: a perfectly VALID certificate of another 2×3 matrix is rejected (the message names the
   first differing entry).
 * `strict` additionally makes the kernel check that the diagonal of `D` is a Smith diagonal (d₀ ∣ d₁ ∣ …, all ≥ 0), so the
-  reported torsion invariants are the canonical ones: diag(2,3) is accepted by default but rejected by `strict`.
+  reported torsion invariants form a divisibility chain (uniqueness is not proved): diag(2,3) is rejected by `strict`.
 -/
 
 open SNFCert SNFCert.Sparse
