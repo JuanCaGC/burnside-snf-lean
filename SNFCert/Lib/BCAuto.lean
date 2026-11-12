@@ -244,6 +244,7 @@ by the kernel.  `check` (cache only) never starts a process; a cache miss is an 
 syntax (name := bcAutoCmd) "#bc_auto " &"group " str &" n " num (&" via " (&"julia" <|> &"python"))? (&" check")? " as " ident : command
 
 @[command_elab bcAutoCmd] def elabBcAuto : CommandElab := fun stx => do
+  refuseKernelOff "#bc_auto"
   let some gpath := stx[2].isStrLit? | throwUnsupportedSyntax
   let some n := stx[4].isNatLit? | throwUnsupportedSyntax
   let viaOpt : Option String :=

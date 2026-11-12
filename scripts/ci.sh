@@ -28,10 +28,12 @@ forbidden() {
   # other spellings of the same things: `admit`, the axiom `sorryAx` written out, `decide +native`, and the option that
   # switches the kernel off.  A name in backticks (documentation) is not a hit.  The ONE allowed file is the negative-test
   # fixture SNFCert/Cert/TestTarget.lean (targets depending on `sorryAx` that `#snf_cert` must reject); it is imported by
-  # SNFCertTests.lean only, never by SNFCert.lean (checked by scripts/check_layers.py).
+  # SNFCertTests.lean only, never by SNFCert.lean (checked by scripts/check_layers.py).  The two marked lines of
+  # SNFCert/Cert/Cmd.lean are the guard that makes the commands REFUSE to run under that option (`refuseKernelOff`).
   more=$(grep -rnE --include='*.lean' '(^|[^A-Za-z_.`-])(sorryAx|admit)\b|decide[[:space:]]*\+native|skipKernelTC' \
          SNFCert SNFCert.lean SNFCertTests.lean ci demo 2>/dev/null | grep -v '^SNFCert/Spike/' \
          | grep -v '^SNFCert/Cert/TestTarget\.lean:' \
+         | grep -vE '^SNFCert/Cert/Cmd\.lean:[0-9]+:.*-- ci-allow: kernel-off guard$' \
          | grep -vE ':[0-9]+:[[:space:]]*(--|/-|\*)' || true)
   hits="$hits$more"
   if [ -n "$hits" ]; then echo "$hits"; return 1; fi
@@ -68,6 +70,7 @@ gate "data-file deps (static)" python3 scripts/check_data_deps.py
 gate "bc_auto producer/cache tests" lake env lean SNFCert/Lib/TestBCAutoCache.lean
 # A6: `target` with a user-declared axiom (the declaration is outside SNFCert/, where the token gate forbids `axiom`)
 gate "target-axiom test" lake env lean tests/lean/A6TargetAxiom.lean
+gate "kernel-off test" lake env lean tests/lean/A3KernelOff.lean
 # A4: external-consumer test (~40 s warm: two small downstream files, no Mathlib/Examples compilation).  CI_SKIP_DOWNSTREAM=1 skips it.
 if [ "${CI_SKIP_DOWNSTREAM:-0}" = 1 ]; then results+=("SKIP  downstream"); else
   gate "downstream project" bash experiments/downstream/run.sh

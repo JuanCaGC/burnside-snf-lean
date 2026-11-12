@@ -165,6 +165,7 @@ def addBcDecls (stx idStx : Syntax) (srcCmd : String) (g : GroupFile) (n : Nat) 
   let grpName := declName ++ `isGroup
   for nm in [declName, tabName, grpName] do
     if (← getEnv).contains nm then throwErrorAt idStx "{srcCmd}: `{nm}` is already declared"
+  refuseKernelOff srcCmd
   let opts ← getOptions
   let verbose := snfCert.verbose.get opts
   let pre := snfCert.precheck.get opts
@@ -284,6 +285,7 @@ computed by the model **itself** from the table; the file's `A` does not appear 
 syntax (name := bcCertCmd) "#bc_cert " &"group " str &" n " num &" cert " str (&" dense")? " as " ident : command
 
 @[command_elab bcCertCmd] def elabBcCert : CommandElab := fun stx => do
+  refuseKernelOff "#bc_cert"
   let some gpath := stx[2].isStrLit? | throwUnsupportedSyntax
   let some n := stx[4].isNatLit? | throwUnsupportedSyntax
   let some cpath := stx[6].isStrLit? | throwUnsupportedSyntax

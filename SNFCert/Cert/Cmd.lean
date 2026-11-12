@@ -236,6 +236,13 @@ partial def kList (e : Expr) : MetaM (Array Expr) := do
 def kRows (e : Expr) : MetaM (Array (Array Int)) := do
   (← kList e).mapM fun r => do (← kList r).mapM kInt
 
+/-- The kernel is the only check behind the three commands (`#snf_cert`, `#bc_cert`, `#bc_auto`): with the debug option that
+switches the kernel's type checker off, `addDecl` would accept the `decide +kernel`-style proofs unchecked and
+`#print axioms` would not show it.  The commands therefore refuse to run under that option (audit finding A3). -/
+def refuseKernelOff (cmd : String) : CommandElabM Unit := do
+  if debug.skipKernelTC.get (← getOptions) then  -- ci-allow: kernel-off guard
+    throwError "{cmd}: refusing to run with `debug.skipKernelTC` set: the kernel check is the only thing that makes the resulting theorem trustworthy"  -- ci-allow: kernel-off guard
+
 /-- What the user wrote after `target`. -/
 structure Target where
   /-- `true`: a `List (List ℤ)` (statement about `toMat m n Td`); `false`: a `Matrix (Fin m) (Fin n) ℤ` (statement about it) -/
@@ -247,6 +254,9 @@ structure Target where
   nE : Expr
   /-- the target's entries as evaluated by the kernel's `whnf`, if that worked (untrusted, for messages only) -/
   entries : Option (Array (Array Int))
+  /-- the number of columns as evaluated by `whnf`, if that worked (untrusted, for messages only; needed when there are
+  no rows to read it from and `n` is not a numeral, e.g. `Matrix (Fin 0) (Fin (1 + 1)) ℤ`) -/
+  cols : Option Nat := none
 
 /-- The only axioms a `target` term (and the definitions it mentions) may depend on. -/
 def allowedTargetAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
@@ -301,7 +311,7 @@ def elabTarget (ts : Syntax) (pre : Bool) : TermElabM Target := do
       if e.hasMVar || mE.hasMVar || nE.hasMVar then
         throwError "#snf_cert: the target `{e}` still has metavariables; add type ascriptions, e.g. `(!![1, 2; 3, 4] : Matrix (Fin 2) (Fin 2) ℤ)`"
       checkTargetAxioms e
-      let entries ← try
+      let (entries, cols) ← try
           let m ← kNat mE
           let n ← kNat nE
           let finM := mkApp (mkConst ``Fin) mE
@@ -313,11 +323,11 @@ def elabTarget (ts : Syntax) (pre : Bool) : TermElabM Target := do
             mkAppM ``List.map #[rowFn, ← mkAppM ``List.finRange #[mE]]
           let rows ← kRows view
           unless rows.size == m && rows.all (·.size == n) do throwError "unexpected shape"
-          pure (some rows)
+          pure (some rows, some n)
         catch ex =>
           if pre then logWarning m!"#snf_cert: could not evaluate the target in the elaborator ({ex.toMessageData}); the kernel will decide"
-          pure none
-      return { isList := false, expr := e, mE, nE, entries }
+          pure (none, none)
+      return { isList := false, expr := e, mE, nE, entries, cols }
     | .error ex =>
       throwError "#snf_cert: the target must be a `Matrix (Fin m) (Fin n) ℤ` or a `List (List ℤ)` (dense rows; for sparse rows write `SparseMat.toMat m n rows`). Elaboration as a matrix failed with:\n{ex.toMessageData}"
 
@@ -326,8 +336,8 @@ differs.  The kernel repeats the comparison in the proof (`hM`). -/
 def checkTarget (c : Data) (t : Target) : Except String Unit := do
   let some rows := t.entries | return ()
   let m := rows.size
-  -- a `0 × n` matrix target has no rows to read `n` from: use the numeral in its type (elaborator side only)
-  let n := if rows.isEmpty then (t.nE.nat?).getD 0 else rows[0]!.size
+  -- a `0 × n` matrix target has no rows to read `n` from: use `n` as evaluated from its type (elaborator side only)
+  let n := if rows.isEmpty then (t.cols <|> t.nE.nat?).getD 0 else rows[0]!.size
   if t.isList then
     for h : i in [0:rows.size] do
       if rows[i].size != n then
@@ -358,10 +368,14 @@ With `target t` (task L6; `Target.lean`) the statement is about the user's matri
 and the kernel additionally proves that the matrix of the file equals `t` entry by entry; a certificate of another
 matrix is rejected.  With `strict` the kernel also checks that `d` is a Smith diagonal (`d₀ ∣ d₁ ∣ …`, all `≥ 0`) and the
 statement becomes `Nonempty (…) ∧ List.IsChain (· ∣ ·) T`. -/
+-- `" as "` is deliberately a reserved token (not `&" as "`): it is what ends the `target` term.  With a non-reserved
+-- `as`, `target M as name` parses `M as name` as an application (tried on 11 Nov 2026, audit finding A4).  The price is
+-- that `as` cannot be used as an identifier in files that import this command.
 syntax (name := snfCertCmd) "#snf_cert " str (&" block " (str <|> num))? (&" dense")? (&" strict")?
     (&" target " term)? " as " ident : command
 
 @[command_elab snfCertCmd] def elabSnfCert : CommandElab := fun stx => do
+  refuseKernelOff "#snf_cert"
   let some path := stx[1].isStrLit? | throwUnsupportedSyntax
   let sel : Option (Nat ⊕ String) :=
     if stx[2].isNone then none

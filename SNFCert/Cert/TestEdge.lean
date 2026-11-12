@@ -152,3 +152,10 @@ info: #snf_cert: E_zc_target : 2×0, free rank 0, torsion [] (matrix checked aga
 -/
 #guard_msgs in
 #snf_cert "SNFCert/Cert/testdata/edge_zero_cols.txt" target (0 : Matrix (Fin 2) (Fin 0) ℤ) as E_zc_target
+
+-- the same with a number of columns that is not a numeral (T2 of the Nov 2026 audit: it used to be read as `0×0`)
+/--
+info: #snf_cert: E_zr_target_nl : 0×2, free rank 2, torsion [] (matrix checked against the target)
+-/
+#guard_msgs in
+#snf_cert "SNFCert/Cert/testdata/edge_zero_rows.txt" target (0 : Matrix (Fin 0) (Fin (1 + 1)) ℤ) as E_zr_target_nl
