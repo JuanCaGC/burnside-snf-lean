@@ -74,6 +74,7 @@ Para (a) y (b) solo sirve reescribir historia (`git filter-repo` + force-push), 
 
 * Candidata de Lean (commit huérfano, 1 commit): `bash scripts/ci.sh` en una copia limpia → **14 de 14 gates PASS** (`lake build` en frío, 2334 s con la máquina compartida). 0 enlaces `.md` rotos.
 * Los informes de `docs/reports/` copiados siguen teniendo referencias internas a archivos que no están (avisado en su `README.md`).
-* Los scripts de Julia con `BC_DIR` no se ejecutaron (no hay Julia en esta sesión); el cambio es solo la ruta.
-* Candidata de Julia: no se ejecutó nada (no hay Julia/OSCAR); es solo un recorte del árbol más tres frases de `REPORT.md` y dos comentarios.
+* Julia 1.12.4 + OSCAR sí están en el Mac del estudiante (una primera versión de este informe decía lo contrario sin haberlo comprobado).
+* Rama `claude/clean-main` de Julia (historial conservado + 1 commit de limpieza): `julia --project=. validate.jl` → 48/48; `validate.jl all` → **88/88**, salida 0.
+* `scripts/gen_cert.jl` con `BC_DIR` apuntando a esa rama, S₃ n=2: matriz 10×7, `U·A·V = D`, grupo `ℤ/2`, coincide; salida en el scratchpad, nada escrito en el repositorio. Los demás scripts con `BC_DIR` (`gen_c2s3_cert.jl`, `export_direct_symbols.jl`, `direct_stats.jl`, `theta_check.jl`, `gen_more_certs.sh`) no se ejecutaron.
 * Nada subido, nada fusionado.
