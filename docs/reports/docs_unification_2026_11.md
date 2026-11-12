@@ -39,6 +39,33 @@ No se cambia ningún enunciado de Lean ni ninguna definición; en `.lean` solo c
 * No toca los informes históricos aunque contengan afirmaciones superadas.
 * No unifica el idioma: público y código en inglés, guías en español.
 
-## Resultado
+## Resultado (12 nov 2026)
 
-(pendiente)
+**Hecho (commits en `claude/review-fixes-2026-11`):**
+
+| clase | commit | qué |
+|---|---|---|
+| A | `0508ee3` | `paper/writeup.tex` reescrito: 8 páginas con `tectonic`; `make -C paper check`: 70 nombres citados, 0 sin resolver; quedan 11 `\todo` que son del estudiante y 4 avisos menores de `overfull hbox` |
+| F | `bd4624e` | comentarios en 16 `.lean` y 3 scripts (mismo número de líneas añadidas y borradas en cada `.lean`; ningún enunciado ni definición cambia) |
+| B | `443a3eb` | `README.md`, `TRUST.md`, `AGENTS.md`, `demo/README.md` |
+| C | `ade9ed8`, `a61c360` | guías `lean`, `library`, `pipeline`, `research` (en estas dos últimas: aviso de STATUS al inicio de cada archivo y solo las frases falsas corregidas; las tablas largas no se reescribieron) |
+| D | `bd756f9` | plan, diseño, spec, notas del artículo, experimentos |
+| E, I | siguiente commit | `docs/reports/README.md` (índice + aviso de histórico), sección en `NOTES.md`, línea «Sigue pendiente» de `review_fixes_2026_11.md` |
+| H | Julia `1060f1d` (rama local `claude/exact-arithmetic`, **sin subir**) | corrección M2 en `bc/gl_module_notes.md` §3 y `bc/REPORT.md`; «not committed» quitado |
+
+**Verificación:** `bash scripts/ci.sh` → 14 de 14 gates PASS (`lake build` 614 s en frío); `review_packet_check.py` 100 %;
+PDF compilado antes de los últimos commits de documentación (el `.tex` no cambió después).
+
+**Cómo se hizo de verdad (honesto):**
+
+* Los cuatro agentes de Codex se cortaron por límite de uso y dejaron ediciones parciales. Claude leyó cada diff,
+  comprobó contra el código los hechos citados (por `grep` de nombres y rutas, no leyendo cada prueba) y confirmó.
+  El agente de `pipeline`/`research` no dejó nada: esa parte la hizo Claude a mano. El de Julia tampoco.
+* **No hecho:** aviso en los `*_codex_report.md` de Julia; revisión completa README ↔ REPORT de Julia (solo se
+  buscaron las afirmaciones de inducción y de aritmética; no apareció contradicción); `results_table.md`,
+  `glossary.md` y los `overleaf_*.tex` solo tienen el aviso o una línea corregida, sus filas siguen siendo del 5–6 nov;
+  `CLAUDE.md` no se tocó (su tabla «Layout» está incompleta respecto del repo actual); `ci/github-actions-ci.yml`.
+* **No verificado:** la corrección M2 es matemática escrita por IA (contraejemplo 35 contra 7 comprobado a mano por
+  conteo, la fórmula general no); el contenido matemático del write-up nuevo.
+* **Pendiente del estudiante:** hacer suyo el write-up (primera persona, los 11 `\todo`), leer STATUS y los
+  comentarios cambiados dentro de bloques `REVIEW:`, decidir si se sube la rama de Julia y si se fusiona esta rama.
