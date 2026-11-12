@@ -39,5 +39,42 @@ Ningún enunciado congelado (regla 2 de `CLAUDE.md`) cambió. No se tocó `SNFCe
 * `SNFCert/Cert/TestTarget.lean` queda exento del gate ampliado; si alguien lo importa desde la biblioteca,
   `check_layers.py` solo lo detecta si el import está en `SNFCert.lean` directamente (no transitivamente).
 * `ci/github-actions-ci.yml` no se ejecutó (solo el CI local).
-* No hecho (tandas siguientes): comandos que rechacen `debug.skipKernelTC`, `&" as "`, target `0×n`, unidades de
-  RSS, `cert_b.py`, packet REVIEW, `TRUST.md`, rendimiento del build. Nada en `~/Groups` (Julia).
+* Lo que aquí quedaba como «no hecho» está en la sección «Tanda 2» de abajo (salvo el rendimiento del build).
+
+## Tanda 2 (11 nov 2026, misma rama)
+
+Commits `197c658..` de `claude/review-fixes-2026-11`. Ningún enunciado congelado cambió; ninguna definición ni teorema
+nuevo en Lean en esta tanda (solo código de comandos, scripts y documentación).
+
+### Qué cambió
+| ID | cambio | cómo se comprobó |
+|---|---|---|
+| D1 | Packet REVIEW al día (153 líneas `REVIEW:`), y `scripts/review_packet_check.py` es ahora un gate del CI. | El gate falló de verdad en el CI de esta tanda, porque mis ediciones movieron tres líneas; corregido y vuelve a dar «100% coverage». |
+| A5 | `TRUST.md`: cuatro frases desfasadas, conteos de axiomas, versión y convención del artículo (M1). | lectura; **texto mío, lo revisa el estudiante** |
+| A3 | `#snf_cert`, `#bc_cert`, `#bc_auto` se niegan a ejecutarse con `debug.skipKernelTC` (`refuseKernelOff` en `Cert/Cmd.lean`). El gate de tokens permite solo las dos líneas marcadas de ese guard. | `tests/lean/A3KernelOff.lean` (nuevo gate del CI): dos rechazos y un control aceptado. No se añadió el test con un certificado corrupto: el rechazo ocurre antes de leer el archivo. |
+| T2 | Target `0×n` con `n` no literal (`Fin (1 + 1)`): el número de columnas se toma del valor evaluado. | caso nuevo al final de `Cert/TestEdge.lean` |
+| A4 | **No se cambió.** Probé `&" as "`: `target M as nombre` pasa a leerse como la aplicación `M as nombre` y el comando deja de analizarse. `as` reservado es lo que termina el término de `target`. Queda un comentario en `Cmd.lean` que lo explica. | error de sintaxis reproducido; revertido |
+| T4 | `memtime.py`, `profile_build.py`: `ru_maxrss` en bytes (macOS) o KiB (Linux). | lectura; no volví a medir. Las cifras de memoria ya publicadas en R1/R9 no se recalcularon. |
+| T3 | `scripts/modcert/cert_b.py`: el verificador rechaza `p` o `ℓ` no primos. | `python3 -m scripts.modcert.check_all` sigue pasando; el contraejemplo `ℓ = 4` de Codex no lo ejecuté |
+| H1 | `test_lake_data_deps.py`: ya tenía `finally`; ahora SIGTERM/SIGHUP también restauran los archivos. | el gate pasa; no probé a interrumpirlo |
+| M2, R1 | Notas corregidas: fibra `ℤ[Sub(𝔽_p^{r−m})]` en la inducción parabólica (`docs/paper_notes/07_modulo_GL.md` §4, `open_questions.md`), idempotentes de Möbius (`research_theory_claude.md` §5). | M2: conteo 35 frente a 7 en `𝔽₂³`; R1: cadena `H < G` a mano. **Son matemáticas en prosa, sin Lean: las revisa el estudiante.** |
+| 09 | Tercer oráculo: `scripts/bc_direct_indep.py` + `scripts/third_oracle_check.py` (gate del CI, 11 casos, < 1 s). | pasa 11/11; con un valor esperado cambiado a propósito da FAIL |
+
+### CI
+`bash scripts/ci.sh`: 13 de 14 gates en verde en la ejecución completa (`lake build` 372 s en frío); el que falló fue
+el del packet por los tres números de línea, corregido después y comprobado solo (no repetí el CI completo tras ese
+cambio de documentación).
+
+### Julia (`~/Groups`, rama local `claude/exact-arithmetic`, **sin subir**)
+GitHub (`origin/main`) y el `main` local son el mismo commit `055d1b5`. Tres commits sobre él:
+* `0e170c2` J1: la eliminación de `cokernel_group` comprueba desbordamiento (`Base.Checked`); si una operación no cabe
+  en `Int64` se omite (el cociente no cambia) y la SNF final sobre `ZZ` es exacta. Prueba: 2000 matrices aleatorias
+  con entradas hasta `2^62`: 0 discrepancias con la SNF exacta (el código original: 415); `validate.jl all` 88/88.
+* `a1ddb91` J2: `validate.jl` termina con código 1 si algún caso falla (no probado con un fallo real).
+* `a79f5da` C4: errata `B₂(𝔽₅²)` en `REPORT.md`.
+No hecho: C2 (`verify_certificates.jl` no relee el archivo guardado), T5 (título `CERT 1`), M2 en
+`bc/gl_module_notes.md` y `bc/REPORT.md:201–208` (la corrección está solo en las notas del repositorio Lean).
+
+### Sigue pendiente
+`README.md:15, 22, 71` (D2), `ci/github-actions-ci.yml` (no incluye los gates nuevos), rendimiento del build (E1–E6),
+write-up, R2/R3 de Codex (no comprobados).

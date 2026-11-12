@@ -552,7 +552,7 @@ Cada entrada: ubicación (`archivo:línea` de la línea con `REVIEW`), nombre Le
 
 ### M12 · `#snf_cert … target`: comando y los cuatro enunciados `*_target`/`*_list`  (≈ 25 min, estimación)
 
-**R035 · `snfCertCmd`** (Cmd.lean) — [`SNFCert/Cert/Cmd.lean:346`](../../../SNFCert/Cert/Cmd.lean#L346) (declaración: línea 361) · tipo: comando  
+**R035 · `snfCertCmd`** (Cmd.lean) — [`SNFCert/Cert/Cmd.lean:356`](../../../SNFCert/Cert/Cmd.lean#L346) (declaración: línea 361) · tipo: comando  
 - *En matemáticas:* `#snf_cert "F" [block …] [dense] [strict] [target t] as nombre` añade `theorem nombre : Nonempty (Coker (SparseMat.toMat m n A') ≃+ (Fin f → ℤ) × Π i, ZMod (T i))`, donde `A'` es la matriz **del archivo** (o `t` si hay `target`), `f` = nº de ceros de la diagonal `d` de `D`, `T` = lista de `|d_j| > 1`.
 - *Corresponde a:* Proyecto P1 (no es del paper): Teoremas 1–2 de `Core.lean`/`Torsion.lean`; TRUST §3c–3d.
 - *Qué comprobar:* Sin `target`, el teorema habla de la matriz **del archivo** (un certificado coherente de otra matriz da un teorema verdadero sobre esa otra). Con `target`, el kernel comprueba `toMat A = t`. `f` y `T` los calcula el elaborador pero el kernel los compara con `d`. Mala lectura: creer que la matriz es la de `BC_n(G)`; eso solo lo dan `#bc_cert`/`#bc_auto`.
@@ -604,7 +604,7 @@ Cada entrada: ubicación (`archivo:línea` de la línea con `REVIEW`), nombre Le
 - *Veredicto:* ☐ revisado ☐ dudas: ______
 
 
-**R047 · `bcCertCmd`** (BCCert.lean) — [`SNFCert/Lib/BCCert.lean:274`](../../../SNFCert/Lib/BCCert.lean#L274) y [`SNFCert/Lib/BCCert.lean:281`](../../../SNFCert/Lib/BCCert.lean#L281) (declaración: línea 284) · tipo: comando  
+**R047 · `bcCertCmd`** (BCCert.lean) — [`SNFCert/Lib/BCCert.lean:275`](../../../SNFCert/Lib/BCCert.lean#L274) y [`SNFCert/Lib/BCCert.lean:282`](../../../SNFCert/Lib/BCCert.lean#L281) (declaración: línea 284) · tipo: comando  
 - *En matemáticas:* `#bc_cert group "g.txt" n k cert "c.txt" [dense] as T` declara `T.table` (tabla del archivo), `T.isGroup : IsGroupTab` y `T : Nonempty (BCModel n (enum T.table T.isGroup) ≃+ (Fin f → ℤ) × Π i, ZMod (L i))`. El kernel comprueba que el `A` del certificado es `denseRows (relationRows n)` calculada por el modelo.
 - *Corresponde a:* Tarea F4. Las dos líneas con `REVIEW` (274, 281) están en la misma docstring.
 - *Qué comprobar:* Que `f`, `L` salen de la diagonal `D` del certificado pero el kernel las valida; que `n` es el número escrito en el comando; que el orden de los elementos es el de la tabla. No cubierto: `n = 0`, independencia del orden de la tabla (hueco 2, parcialmente cerrado abstractamente).
@@ -1463,7 +1463,7 @@ Reproduce el recuento con el comando de la sección 1; `python3 scripts/review_p
 | R032 | `SNFCert/BC/SymbolFacts.lean:449` | `declB2aP` | definición | §5 SymbolFacts.lean |
 | R033 | `SNFCert/BC/SymbolFacts.lean:458` | `declB2bP` | definición | §5 SymbolFacts.lean |
 | R034 | `SNFCert/BC/SymbolFacts.lean:467` | `declRelsP` | definición | §5 SymbolFacts.lean |
-| R035 | `SNFCert/Cert/Cmd.lean:346` | `snfCertCmd` | comando | §4 M12 |
+| R035 | `SNFCert/Cert/Cmd.lean:356` | `snfCertCmd` | comando | §4 M12 |
 | R036 | `SNFCert/Cert/Lemmas.lean:26` | `sparse_group` | enunciado (teorema) | §5 Lemmas.lean |
 | R037 | `SNFCert/Cert/Lemmas.lean:46` | `dense_group` | enunciado (teorema) | §5 Lemmas.lean |
 | R038 | `SNFCert/Cert/Target.lean:34` | `SmithDiag` | definición | §5 Target.lean |
@@ -1475,7 +1475,7 @@ Reproduce el recuento con el comando de la sección 1; `python3 scripts/review_p
 | R044 | `SNFCert/Lib/BCAuto.lean:241` | `bcAutoCmd` | comando | §5 BCAuto.lean |
 | R045 | `SNFCert/Lib/BCCert.lean:45` | `bc_table_dense` | enunciado (teorema) | §4 M13 |
 | R046 | `SNFCert/Lib/BCCert.lean:61` | `bc_table_sparse` | enunciado (teorema) | §4 M13 |
-| R047 | `SNFCert/Lib/BCCert.lean:274`, `SNFCert/Lib/BCCert.lean:281` | `bcCertCmd` | comando | §4 M13 |
+| R047 | `SNFCert/Lib/BCCert.lean:275`, `SNFCert/Lib/BCCert.lean:282` | `bcCertCmd` | comando | §4 M13 |
 | R048 | `SNFCert/Lib/BCGeneric.lean:21` | `(comentario de módulo)` | solo menciona REVIEW | §5 BCGeneric.lean |
 | R049 | `SNFCert/Lib/BCGeneric.lean:31` | `bc_of_check` | enunciado (teorema) | §4 M13 |
 | R050 | `SNFCert/Lib/BCGeneric.lean:178` | `bc_of_table_data` | enunciado (teorema) | §4 M13 |
