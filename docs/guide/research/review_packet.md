@@ -6,8 +6,8 @@ Para Juan Camilo (progress check **25 nov 2026**, entrega **9 dic 2026**). Escri
 
 ## 1. Recuento y cómo reproducirlo
 
-* Líneas con `REVIEW` bajo `SNFCert/` (solo hay archivos `.lean` con esa palabra; en otras mayúsculas/minúsculas no aparece nada más): **134**.
-* Docstrings/comentarios distintos que las contienen: **133** (`SNFCert/Lib/BCCert.lean` tiene dos líneas con `REVIEW` en la misma docstring: 274 y 281). Cada uno tiene un identificador `R001`…`R133` en este paquete.
+* Líneas con `REVIEW` bajo `SNFCert/` (solo hay archivos `.lean` con esa palabra; en otras mayúsculas/minúsculas no aparece nada más): **153**. (Actualizado el 11 nov 2026; eran 134.)
+* Docstrings/comentarios distintos que las contienen: **151** (`SNFCert/Lib/BCCert.lean` tiene dos líneas con `REVIEW` en la misma docstring: 274 y 281). `SNFCert/DpCerts/Interior.lean` también: 7 y 8, la segunda por la palabra «UNREVIEWED»). Cada uno tiene un identificador `R001`…`R151` en este paquete; R134–R151 se añadieron el 11 nov 2026 (final de la sección 5).
 * Reproducir el recuento (entre comillas simples; en zsh los globs sin comillas fallan):
 
 ```bash
@@ -24,7 +24,7 @@ grep -rn --include='*.lean' 'REVIEW' SNFCert | cut -d: -f1 | sort | uniq -c
 python3 scripts/review_packet_check.py
 ```
 
-Por tipo: definición: 76, enunciado (teorema): 24, comando: 3, puente modelo↔R7: 27, solo menciona REVIEW: 3.
+Por tipo: definición: 81, enunciado (teorema): 35, comando: 3, puente modelo↔R7: 27, solo menciona REVIEW: 5.
 
 Por área:
 
@@ -35,6 +35,7 @@ Por área:
 | comandos y certificados (`Cert/`, `Lib/`, `Sparse/`) | 24 |
 | R7 (Teorema 5.2 abstracto) y B1 | 14 |
 | parte modular (R6/R8) | 9 |
+| añadidas el 11 nov 2026: corolarios abstractos, `theorem52_mk`, `DpCerts/`, `Thm52CrossMore` | 18 |
 
 **Siglas.** *Modelo* = `BCModel n E` (`SNFCert/BC/`), el grupo calculable que usan los certificados. *R7* = la formalización abstracta del paper (tarea R7, `SNFCert/Roadmap/Thm52*.lean`: símbolos con subgrupos de Mathlib y caracteres `G → Circle`; relaciones (C), (V), (4.1), (4.2) con `Θ₂`). *B1–B6c* = las tareas del puente modelo ↔ R7 (`SNFCert/Roadmap/…Bridge…`). *P1* = la parte «matriz + certificado ⇒ grupo». `tc` = `toCircle` (carácter del modelo ↦ función `G → Circle`). Dos nombres se repiten en archivos distintos (`Sym`, `Rel`, `relC`): el nombre de archivo entre paréntesis en cada entrada los distingue.
 
@@ -264,42 +265,42 @@ Cada entrada: ubicación (`archivo:línea` de la línea con `REVIEW`), nombre Le
 - *Veredicto:* ☐ revisado ☐ dudas: ______
 
 
-**R017 · `GroupEnum.tab`** (Group.lean) — [`SNFCert/BC/Group.lean:73`](../../../SNFCert/BC/Group.lean#L73) (declaración: línea 74) · tipo: definición  
+**R017 · `GroupEnum.tab`** (Group.lean) — [`SNFCert/BC/Group.lean:75`](../../../SNFCert/BC/Group.lean#L75) (declaración: línea 76) · tipo: definición  
 - *En matemáticas:* `E.tab`: tabla de multiplicación en índices: `tab[i][j]` = índice de `els[i]·els[j]`.
 - *Corresponde a:* Spec §2. Prueba de fidelidad: `GroupEnum.tab_spec` (`Group.lean:185`).
 - *Qué comprobar:* Fila = factor izquierdo, columna = factor derecho (`els[i] * els[j]`). Mala lectura: transponer cambiaría el grupo por su opuesto (isomorfo vía inversión, pero `conj` y `conjChr` lo notarían).
 - *Veredicto:* ☐ revisado ☐ dudas: ______
 
 
-**R018 · `exponent`** (Group.lean) — [`SNFCert/BC/Group.lean:103`](../../../SNFCert/BC/Group.lean#L103) (declaración: línea 105) · tipo: definición  
+**R018 · `exponent`** (Group.lean) — [`SNFCert/BC/Group.lean:105`](../../../SNFCert/BC/Group.lean#L105) (declaración: línea 107) · tipo: definición  
 - *En matemáticas:* `exponent T` = `D` = mínimo común múltiplo de los órdenes de los elementos de `G`; los caracteres toman valores en `ℤ/D` (valor `k` ↔ `ζ_D^k`).
 - *Corresponde a:* Spec §2 y decisión D3.
 - *Qué comprobar:* Que `D` = exponente de `G` (no `|G|`, no el máximo orden: para grupos como `C₂×S₃` el máximo orden no es el exponente). Hoy sabemos que basta (B3). `orderAux` usa combustible `size`.
 - *Veredicto:* ☐ revisado ☐ dudas: ______
 
 
-**R019 · `subgroups`** (Group.lean) — [`SNFCert/BC/Group.lean:148`](../../../SNFCert/BC/Group.lean#L148) (declaración: línea 152) · tipo: definición  
+**R019 · `subgroups`** (Group.lean) — [`SNFCert/BC/Group.lean:150`](../../../SNFCert/BC/Group.lean#L150) (declaración: línea 154) · tipo: definición  
 - *En matemáticas:* `subgroups T`: **todos** los subgroups de `G`, cada uno como lista ordenada de índices, ordenados lexicográficamente; se obtienen uniendo subgrupos cíclicos hasta un punto fijo.
 - *Corresponde a:* Spec §2 paso 2. Completitud: B4 `subgroups_complete` (R118); solidez: `exists_subgroup_of_mem_subgroups`.
 - *Qué comprobar:* Que *toda* lista de `T.subgroups` es un subgrupo y que *todo* subgrupo aparece (B4 lo prueba en general; tú verificas que el enunciado B4 R118 dice eso). Mala lectura: el subgrupo trivial se representa `[one]`, no `[]` (el `init` usa `([], [T.one])`).
 - *Veredicto:* ☐ revisado ☐ dudas: ______
 
 
-**R020 · `isAbelian`** (Group.lean) — [`SNFCert/BC/Group.lean:163`](../../../SNFCert/BC/Group.lean#L163) (declaración: línea 164) · tipo: definición  
+**R020 · `isAbelian`** (Group.lean) — [`SNFCert/BC/Group.lean:165`](../../../SNFCert/BC/Group.lean#L165) (declaración: línea 166) · tipo: definición  
 - *En matemáticas:* `isAbelian T H`: todos los pares de `H` conmutan.
 - *Corresponde a:* Paper §4: `H ⊆ G abeliano`; spec §1.
 - *Qué comprobar:* Trivial, pero comprueba que se usa `mul a b == mul b a` para **todos** los pares de `H`.
 - *Veredicto:* ☐ revisado ☐ dudas: ______
 
 
-**R021 · `cent`** (Group.lean) — [`SNFCert/BC/Group.lean:167`](../../../SNFCert/BC/Group.lean#L167) (declaración: línea 168) · tipo: definición  
+**R021 · `cent`** (Group.lean) — [`SNFCert/BC/Group.lean:169`](../../../SNFCert/BC/Group.lean#L169) (declaración: línea 170) · tipo: definición  
 - *En matemáticas:* `cent T H` = `Z_G(H) = {g | gh = hg ∀ h ∈ H}` (lista ordenada).
 - *Corresponde a:* Paper §4: `H ⊆ Y ⊆ Z_G(H)`.
 - *Qué comprobar:* Que es el centralizador del **subgrupo `H`** (elemento a elemento), no el normalizador ni el centro de `G`.
 - *Veredicto:* ☐ revisado ☐ dudas: ______
 
 
-**R022 · `ysOf`** (Group.lean) — [`SNFCert/BC/Group.lean:171`](../../../SNFCert/BC/Group.lean#L171) (declaración: línea 172) · tipo: definición  
+**R022 · `ysOf`** (Group.lean) — [`SNFCert/BC/Group.lean:173`](../../../SNFCert/BC/Group.lean#L173) (declaración: línea 174) · tipo: definición  
 - *En matemáticas:* `ysOf T H` = los subgrupos `Y` con `H ≤ Y ≤ Z_G(H)`.
 - *Corresponde a:* Paper §4 («`Y ⊆ G` subgrupo con `H ⊆ Y ⊆ Z_G(H)`»).
 - *Qué comprobar:* Que ambas inclusiones son no estrictas (`subsetB H K && subsetB K Z`): `Y = H` y `Y = Z_G(H)` están permitidos. Para `S₃` fuerza `Y = H`.
@@ -856,21 +857,21 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 
 ### `SNFCert/BC/SymbolFacts.lean`  (≈ 10 min, estimación)
 
-**R032 · `declB2aP`** (SymbolFacts.lean) — [`SNFCert/BC/SymbolFacts.lean:446`](../../../SNFCert/BC/SymbolFacts.lean#L446) (declaración: línea 448) · tipo: definición  
+**R032 · `declB2aP`** (SymbolFacts.lean) — [`SNFCert/BC/SymbolFacts.lean:449`](../../../SNFCert/BC/SymbolFacts.lean#L449) (declaración: línea 451) · tipo: definición  
 - *En matemáticas:* `declB2aP`: como R012, pero con la condición escrita como en el paper/spec: «`β|_{H̄}` tiene una entrada cero» (`H̄ = ker δ`).
 - *Corresponde a:* Paper (4.2) y Lema B (`01_prerequisitos.md`): `b ∈ ⟨δ⟩ ⇔ b|_{ker δ} = 0`.
 - *Qué comprobar:* Que «alguna restricción nula» es la lectura que prefieras de la condición. La equivalencia con `b_k ∈ ⟨δ⟩` está probada (`SideCondition.lean:436`, `mem_charSpan_iff`).
 - *Veredicto:* ☐ revisado ☐ dudas: ______
 
 
-**R033 · `declB2bP`** (SymbolFacts.lean) — [`SNFCert/BC/SymbolFacts.lean:455`](../../../SNFCert/BC/SymbolFacts.lean#L455) (declaración: línea 456) · tipo: definición  
+**R033 · `declB2bP`** (SymbolFacts.lean) — [`SNFCert/BC/SymbolFacts.lean:458`](../../../SNFCert/BC/SymbolFacts.lean#L458) (declaración: línea 459) · tipo: definición  
 - *En matemáticas:* `declB2bP`: `s − s₁ − s₂ − (H̄, Y, β|_{H̄})` si ninguna restricción `b_k|_{H̄}` es nula.
 - *Corresponde a:* Paper (4.2), segundo caso.
 - *Qué comprobar:* Mismo signo de `Θ₂` y misma conservación de `Y` que R013.
 - *Veredicto:* ☐ revisado ☐ dudas: ______
 
 
-**R034 · `declRelsP`** (SymbolFacts.lean) — [`SNFCert/BC/SymbolFacts.lean:464`](../../../SNFCert/BC/SymbolFacts.lean#L464) (declaración: línea 465) · tipo: definición  
+**R034 · `declRelsP`** (SymbolFacts.lean) — [`SNFCert/BC/SymbolFacts.lean:467`](../../../SNFCert/BC/SymbolFacts.lean#L467) (declaración: línea 468) · tipo: definición  
 - *En matemáticas:* `declRelsP`: unión de las relaciones declarativas usando la redacción «restricción nula» de la condición lateral (B2).
 - *Corresponde a:* Spec §1.
 - *Qué comprobar:* Que equivale a `declRels` (probado en `SymbolFacts.lean`); léelo solo si prefieres esa redacción.
@@ -1269,6 +1270,136 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 
 
 
+### Entradas añadidas el 11 nov 2026 (R134–R151)
+
+Añadidas al actualizar el paquete en la rama `claude/review-fixes-2026-11`: los seis corolarios abstractos y los dos lemas `theorem52_mk` son de esa rama; las de `DpCerts/` y `Thm52CrossMore.lean` ya estaban en `master` pero el paquete no las recogía. Mismas reglas que el resto: la columna «En matemáticas» es paráfrasis mía de la docstring, no una verificación.
+
+**R134 · `BC2_S4_abstract`** (AbstractExamples.lean) — [`SNFCert/AbstractExamples.lean:22`](../../../SNFCert/AbstractExamples.lean#L22) (declaración: línea 24) · tipo: enunciado (teorema)  
+- *En matemáticas:* `BC₂(S₄) ≅ (ℤ/2)³` para el grupo abstracto `Equiv.Perm (Fin 4)`: símbolos de R7 módulo (C), (V), (B2).
+- *Corresponde a:* Paper §6 (tabla). Prueba: `abstract_of_model s4E 2 BC2_S4`.
+- *Qué comprobar:* Que el grupo es `S₄`, que `relBC true` es (B2) y que el lado derecho es `(Fin 3 → ZMod 2)`. El riesgo real está en `FreeSym`/`relBC` (R123, R128) y en `bridge_general`, no aquí.
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R135 · `BCprime2_S4_abstract`** (AbstractExamples.lean) — [`SNFCert/AbstractExamples.lean:29`](../../../SNFCert/AbstractExamples.lean#L29) (declaración: línea 30) · tipo: enunciado (teorema)  
+- *En matemáticas:* `BC′₂(S₄) ≅ (ℤ/2)³`: lo mismo con (B2′) (`relBC false`).
+- *Corresponde a:* Paper §5 + §6. Prueba: `abstract_prime_of_model` (usa `theorem52`).
+- *Qué comprobar:* Que `false` selecciona (B2′).
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R136 · `BC2_C2S3_abstract`** (AbstractExamples.lean) — [`SNFCert/AbstractExamples.lean:35`](../../../SNFCert/AbstractExamples.lean#L35) (declaración: línea 37) · tipo: enunciado (teorema)  
+- *En matemáticas:* `BC₂(C₂ × S₃) ≅ (ℤ/2)⁵ × ℤ/4`, con `G = Multiplicative (ZMod 2) × Equiv.Perm (Fin 3)`.
+- *Corresponde a:* Paper §6.5 (`D₆ ≅ C₂ × S₃`).
+- *Qué comprobar:* Que `Multiplicative (ZMod 2)` es el grupo cíclico de orden 2 escrito multiplicativamente y que el lado derecho es `(Fin 5 → ZMod 2) × ZMod 4`.
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R137 · `BCprime2_C2S3_abstract`** (AbstractExamples.lean) — [`SNFCert/AbstractExamples.lean:43`](../../../SNFCert/AbstractExamples.lean#L43) (declaración: línea 44) · tipo: enunciado (teorema)  
+- *En matemáticas:* `BC′₂(C₂ × S₃) ≅ (ℤ/2)⁵ × ℤ/4`.
+- *Corresponde a:* Paper §5 + §6.5.
+- *Qué comprobar:* Igual que R136 con (B2′).
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R138 · `BC2_A5_abstract`** (AbstractExamples.lean) — [`SNFCert/AbstractExamples.lean:50`](../../../SNFCert/AbstractExamples.lean#L50) (declaración: línea 52) · tipo: enunciado (teorema)  
+- *En matemáticas:* `BC₂(A₅) ≅ (ℤ/2)³`, con `G = alternatingGroup (Fin 5)`.
+- *Corresponde a:* Paper §6 (tabla).
+- *Qué comprobar:* Que `alternatingGroup (Fin 5)` (un subgrupo de `Equiv.Perm (Fin 5)` visto como grupo) es `A₅`.
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R139 · `BCprime2_A5_abstract`** (AbstractExamples.lean) — [`SNFCert/AbstractExamples.lean:57`](../../../SNFCert/AbstractExamples.lean#L57) (declaración: línea 58) · tipo: enunciado (teorema)  
+- *En matemáticas:* `BC′₂(A₅) ≅ (ℤ/2)³`.
+- *Corresponde a:* Paper §5 + §6.
+- *Qué comprobar:* Igual que R138 con (B2′).
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R140 · (comentario de módulo de `Certs.lean`)** (Certs.lean) — [`SNFCert/DpCerts/Certs.lean:12`](../../../SNFCert/DpCerts/Certs.lean#L12) · tipo: solo menciona REVIEW  
+- *En matemáticas:* Explica qué prueban `dp5`…`dp31`: `FormulaStatement p` y cadena de divisibilidad para la presentación `Q_p`.
+- *Corresponde a:* Paper §6.2 (fórmula de `D_p`).
+- *Qué comprobar:* Lee el aviso: son teoremas sobre la presentación `Q_p`; que `Q_p = BC₂(D_p)` **no** está probado en general, ni la fórmula para todo `p`.
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R141 · `predRank`** (Formula.lean) — [`SNFCert/DpCerts/Formula.lean:10`](../../../SNFCert/DpCerts/Formula.lean#L10) (declaración: línea 13) · tipo: definición  
+- *En matemáticas:* Rango libre de la fórmula: `(p−5)(p−7)/24` (división natural).
+- *Corresponde a:* Paper §6.2.
+- *Qué comprobar:* Que la fórmula es la del artículo; para `p < 5` la resta natural trunca (solo se usa con primos `p ≥ 5`).
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R142 · `predTors`** (Formula.lean) — [`SNFCert/DpCerts/Formula.lean:15`](../../../SNFCert/DpCerts/Formula.lean#L15) (declaración: línea 20) · tipo: definición  
+- *En matemáticas:* Torsión de la fórmula `(ℤ/2)^{(p−3)/2} × ℤ/((p²−1)/12)` escrita como factores invariantes (`[2,…,2,m]` si `m` es par, `[2,…,2,2m]` con un 2 menos si `m` es impar).
+- *Corresponde a:* Paper §6.2 + teorema chino del resto.
+- *Qué comprobar:* El caso `m` impar: `ℤ/2 × ℤ/m ≅ ℤ/2m`; esa identificación **no** está formalizada, solo la forma de factores invariantes.
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R143 · `FormulaStatement`** (Formula.lean) — [`SNFCert/DpCerts/Formula.lean:24`](../../../SNFCert/DpCerts/Formula.lean#L24) (declaración: línea 26) · tipo: definición  
+- *En matemáticas:* «La fórmula vale para `Q_p`»: `Coker (interiorMat p) ≅ ℤ^{predRank p} × Π ℤ/(predTors p)ᵢ`.
+- *Corresponde a:* Paper §6.2.
+- *Qué comprobar:* Que habla de `interiorMat p` (la presentación), no de `BC₂(D_p)`.
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R144 · (comentario de módulo de `Interior.lean`)** (Interior.lean) — [`SNFCert/DpCerts/Interior.lean:7`](../../../SNFCert/DpCerts/Interior.lean#L7), [`SNFCert/DpCerts/Interior.lean:8`](../../../SNFCert/DpCerts/Interior.lean#L8) · tipo: solo menciona REVIEW  
+- *En matemáticas:* Describe `Q_p`: generadores `y_{a,b}` con `a, b ≠ 0`, `y_{a,b} = y_{b,a} = y_{−a,−b}`; (V) `y_{a,−a} = 0`; (B) `y_{a,b} = y_{a−b,b} + y_{a,b−a}`, incluido `b = −a`. (La línea 8 solo contiene la palabra «UNREVIEWED».)
+- *Corresponde a:* `docs/reports/research_theory_claude.md` §3.1 (informe sin revisar).
+- *Qué comprobar:* Que la presentación es la que quieres; el caso `b = −a` de (B).
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R145 · `interiorRows`** (Interior.lean) — [`SNFCert/DpCerts/Interior.lean:63`](../../../SNFCert/DpCerts/Interior.lean#L63) (declaración: línea 65) · tipo: definición  
+- *En matemáticas:* Todas las relaciones de `Q_p` como filas dispersas: primero (V), luego (B).
+- *Corresponde a:* Informe §3.1.
+- *Qué comprobar:* Que `vRows`/`bRows` (sin etiqueta, justo encima) implementan (V) y (B).
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R146 · `interiorMat`** (Interior.lean) — [`SNFCert/DpCerts/Interior.lean:73`](../../../SNFCert/DpCerts/Interior.lean#L73) (declaración: línea 76) · tipo: definición  
+- *En matemáticas:* Matriz de relaciones de `Q_p` (filas = relaciones, columnas = generadores).
+- *Corresponde a:* Informe §3.1.
+- *Qué comprobar:* Solo para `p` primo impar (para `N` compuesto la definición no implementa `gcd(a,b,N) = 1`).
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R147 · `theorem52_mk`** (Thm52Conj.lean) — [`SNFCert/Roadmap/Thm52Conj.lean:232`](../../../SNFCert/Roadmap/Thm52Conj.lean#L232) (declaración: línea 236) · tipo: enunciado (teorema)  
+- *En matemáticas:* `theorem52 [x] = [Ψ x]`: el isomorfismo del Teorema 5.2 es el inducido por `Ψ`.
+- *Corresponde a:* Paper §5.4. Prueba: `rfl`.
+- *Qué comprobar:* Que el lado izquierdo es la clase módulo `relBC true` y el derecho módulo `relBC false`. Depende de `Psi` (R130).
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R148 · `theorem52_symm_mk`** (Thm52Conj.lean) — [`SNFCert/Roadmap/Thm52Conj.lean:240`](../../../SNFCert/Roadmap/Thm52Conj.lean#L240) (declaración: línea 242) · tipo: enunciado (teorema)  
+- *En matemáticas:* `theorem52⁻¹ [y] = [Φ y]`.
+- *Corresponde a:* Paper §5.4. Prueba: `rfl`.
+- *Qué comprobar:* Depende de `Phi` (R131).
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R149 · `thm52_A5_iso_BCModel`** (Thm52CrossMore.lean) — [`SNFCert/Thm52CrossMore.lean:20`](../../../SNFCert/Thm52CrossMore.lean#L20) (declaración: línea 31) · tipo: enunciado (teorema)  
+- *En matemáticas:* El conúcleo de la matriz 45×26 de Julia para `A₅` es isomorfo (como grupo abstracto) a `BCModel 2 a5E`.
+- *Corresponde a:* Comparación Julia ↔ definición directa.
+- *Qué comprobar:* Lo que **no** dice: que el isomorfismo sea `Ψ`/`Φ` (pasa por el destino común `(ℤ/2)³`).
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R150 · `thm52_D5_iso_BCModel`** (Thm52CrossMore.lean) — [`SNFCert/Thm52CrossMore.lean:61`](../../../SNFCert/Thm52CrossMore.lean#L61) (declaración: línea 72) · tipo: enunciado (teorema)  
+- *En matemáticas:* Lo mismo para el grupo diédrico de orden 10 (tabla `data/crossmore/D5.group`): matriz 26×16 de Julia frente a la 74×24 del modelo.
+- *Corresponde a:* Comparación Julia ↔ definición directa.
+- *Qué comprobar:* El núcleo comprueba que la tabla es un grupo, no **cuál** (orden 10 y recuentos coinciden con `D₅`).
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R151 · `thm52_D7_iso_BCModel`** (Thm52CrossMore.lean) — [`SNFCert/Thm52CrossMore.lean:79`](../../../SNFCert/Thm52CrossMore.lean#L79) (declaración: línea 82) · tipo: enunciado (teorema)  
+- *En matemáticas:* Lo mismo para el diédrico de orden 14: 50×29 frente a 146×41, `(ℤ/2)² × ℤ/4`.
+- *Corresponde a:* Comparación Julia ↔ definición directa.
+- *Qué comprobar:* Mismas salvedades que R150.
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
 ## 6. Preguntas para los autores / el profesor donde el paper es ambiguo
 
 Reutiliza `docs/paper_notes/06_questions_for_authors_EN.md` (numeración «N» = esa lista). Aquí solo las que afectan a **lo que debes revisar** (orden de prioridad para este paquete).
@@ -1314,12 +1445,12 @@ Reproduce el recuento con el comando de la sección 1; `python3 scripts/review_p
 | R014 | `SNFCert/BC/Declarative.lean:117` | `declB2b` | definición | §5 Declarative.lean |
 | R015 | `SNFCert/BC/Declarative.lean:126` | `declRels` | definición | §5 Declarative.lean |
 | R016 | `SNFCert/BC/Group.lean:59` | `GroupEnum` | definición | §4 M5 |
-| R017 | `SNFCert/BC/Group.lean:73` | `GroupEnum.tab` | definición | §4 M5 |
-| R018 | `SNFCert/BC/Group.lean:103` | `exponent` | definición | §4 M5 |
-| R019 | `SNFCert/BC/Group.lean:148` | `subgroups` | definición | §4 M5 |
-| R020 | `SNFCert/BC/Group.lean:163` | `isAbelian` | definición | §4 M5 |
-| R021 | `SNFCert/BC/Group.lean:167` | `cent` | definición | §4 M5 |
-| R022 | `SNFCert/BC/Group.lean:171` | `ysOf` | definición | §4 M5 |
+| R017 | `SNFCert/BC/Group.lean:75` | `GroupEnum.tab` | definición | §4 M5 |
+| R018 | `SNFCert/BC/Group.lean:105` | `exponent` | definición | §4 M5 |
+| R019 | `SNFCert/BC/Group.lean:150` | `subgroups` | definición | §4 M5 |
+| R020 | `SNFCert/BC/Group.lean:165` | `isAbelian` | definición | §4 M5 |
+| R021 | `SNFCert/BC/Group.lean:169` | `cent` | definición | §4 M5 |
+| R022 | `SNFCert/BC/Group.lean:173` | `ysOf` | definición | §4 M5 |
 | R023 | `SNFCert/BC/Model.lean:21` | `Sym` | definición | §4 M1 |
 | R024 | `SNFCert/BC/Model.lean:54` | `generates` | definición | §4 M1 |
 | R025 | `SNFCert/BC/Model.lean:59` | `symbolsOfH` | definición | §4 M1 |
@@ -1329,9 +1460,9 @@ Reproduce el recuento con el comando de la sección 1; `python3 scripts/review_p
 | R029 | `SNFCert/BC/Model.lean:104` | `relB2` | definición | §4 M3 |
 | R030 | `SNFCert/BC/Model.lean:137` | `relationRows` | definición | §4 M4 |
 | R031 | `SNFCert/BC/Model.lean:147` | `BCModel` | definición | §4 M4 |
-| R032 | `SNFCert/BC/SymbolFacts.lean:446` | `declB2aP` | definición | §5 SymbolFacts.lean |
-| R033 | `SNFCert/BC/SymbolFacts.lean:455` | `declB2bP` | definición | §5 SymbolFacts.lean |
-| R034 | `SNFCert/BC/SymbolFacts.lean:464` | `declRelsP` | definición | §5 SymbolFacts.lean |
+| R032 | `SNFCert/BC/SymbolFacts.lean:449` | `declB2aP` | definición | §5 SymbolFacts.lean |
+| R033 | `SNFCert/BC/SymbolFacts.lean:458` | `declB2bP` | definición | §5 SymbolFacts.lean |
+| R034 | `SNFCert/BC/SymbolFacts.lean:467` | `declRelsP` | definición | §5 SymbolFacts.lean |
 | R035 | `SNFCert/Cert/Cmd.lean:346` | `snfCertCmd` | comando | §4 M12 |
 | R036 | `SNFCert/Cert/Lemmas.lean:26` | `sparse_group` | enunciado (teorema) | §5 Lemmas.lean |
 | R037 | `SNFCert/Cert/Lemmas.lean:46` | `dense_group` | enunciado (teorema) | §5 Lemmas.lean |
@@ -1431,11 +1562,30 @@ Reproduce el recuento con el comando de la sección 1; `python3 scripts/review_p
 | R131 | `SNFCert/Roadmap/Thm52Sym.lean:204` | `Phi` | definición | §5 Thm52Sym.lean |
 | R132 | `SNFCert/Sparse/Defs.lean:38` | `SparseMat.toMat` | definición | §4 M11 |
 | R133 | `SNFCert/Sparse/Soundness.lean:303` | `SparseCertificate` | definición | §4 M11 |
+| R134 | `SNFCert/AbstractExamples.lean:22` | `BC2_S4_abstract` | enunciado (teorema) | §5 añadidas 11 nov |
+| R135 | `SNFCert/AbstractExamples.lean:29` | `BCprime2_S4_abstract` | enunciado (teorema) | §5 añadidas 11 nov |
+| R136 | `SNFCert/AbstractExamples.lean:35` | `BC2_C2S3_abstract` | enunciado (teorema) | §5 añadidas 11 nov |
+| R137 | `SNFCert/AbstractExamples.lean:43` | `BCprime2_C2S3_abstract` | enunciado (teorema) | §5 añadidas 11 nov |
+| R138 | `SNFCert/AbstractExamples.lean:50` | `BC2_A5_abstract` | enunciado (teorema) | §5 añadidas 11 nov |
+| R139 | `SNFCert/AbstractExamples.lean:57` | `BCprime2_A5_abstract` | enunciado (teorema) | §5 añadidas 11 nov |
+| R140 | `SNFCert/DpCerts/Certs.lean:12` | (comentario de módulo de `Certs.lean`) | solo menciona REVIEW | §5 añadidas 11 nov |
+| R141 | `SNFCert/DpCerts/Formula.lean:10` | `predRank` | definición | §5 añadidas 11 nov |
+| R142 | `SNFCert/DpCerts/Formula.lean:15` | `predTors` | definición | §5 añadidas 11 nov |
+| R143 | `SNFCert/DpCerts/Formula.lean:24` | `FormulaStatement` | definición | §5 añadidas 11 nov |
+| R144 | `SNFCert/DpCerts/Interior.lean:7`, `SNFCert/DpCerts/Interior.lean:8` | (comentario de módulo de `Interior.lean`) | solo menciona REVIEW | §5 añadidas 11 nov |
+| R145 | `SNFCert/DpCerts/Interior.lean:63` | `interiorRows` | definición | §5 añadidas 11 nov |
+| R146 | `SNFCert/DpCerts/Interior.lean:73` | `interiorMat` | definición | §5 añadidas 11 nov |
+| R147 | `SNFCert/Roadmap/Thm52Conj.lean:232` | `theorem52_mk` | enunciado (teorema) | §5 añadidas 11 nov |
+| R148 | `SNFCert/Roadmap/Thm52Conj.lean:240` | `theorem52_symm_mk` | enunciado (teorema) | §5 añadidas 11 nov |
+| R149 | `SNFCert/Thm52CrossMore.lean:20` | `thm52_A5_iso_BCModel` | enunciado (teorema) | §5 añadidas 11 nov |
+| R150 | `SNFCert/Thm52CrossMore.lean:61` | `thm52_D5_iso_BCModel` | enunciado (teorema) | §5 añadidas 11 nov |
+| R151 | `SNFCert/Thm52CrossMore.lean:79` | `thm52_D7_iso_BCModel` | enunciado (teorema) | §5 añadidas 11 nov |
 
 ## 8. Límites de este paquete (honestidad)
 
 * **No es una revisión matemática.** Las columnas «En matemáticas» y «Corresponde a» son mi paráfrasis (LEÍDO), no una verificación. Un error mío en ellas es posible: confía en el código y en el paper, no en mi resumen, y corrígeme.
 * **El paper se leyó en el PDF de arXiv (pp. 4–6) y en las notas**; los pasajes de §5–§6 (Ψ, Φ, Teorema 5.2, ejemplos) los cité desde `docs/paper_notes/02_el_paper.md`, no re-leídos en el PDF hoy.
+* **Actualización del 11 nov 2026:** se corrigieron nueve números de línea que se habían movido (`BC/Group.lean`, `BC/SymbolFacts.lean`) y se añadieron R134–R151. Las entradas R001–R133 no se releyeron; solo se comprobó, con el script, que sus líneas siguen conteniendo `REVIEW`. Desde esta fecha `scripts/ci.sh` ejecuta el comprobador.
 * **No se corrió Lean** (ni `lake build`, ni `#eval`, ni `#print axioms`). Los números de línea son de `master` `103a96d`; si el código se mueve, `python3 scripts/review_packet_check.py` lo dice.
 * **Tiempos:** estimaciones mías sin medir.
 * Las entradas de la parte **modular** (R057–R065) y de **infraestructura de certificados** son menos críticas para `BC_n(G)`; las incluí para cubrir el 100 % de los hits, no porque dependa de ellas la definición.

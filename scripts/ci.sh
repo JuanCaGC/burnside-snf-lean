@@ -59,6 +59,8 @@ gate "forbidden tokens" forbidden
 if [ "${CI_SKIP_AXIOMS:-0}" = 1 ]; then results+=("SKIP  axioms gate"); else gate "axioms gate" axioms; fi
 gate "python suites" pytests
 gate "layer check" python3 scripts/check_layers.py
+# D1: every line with REVIEW under SNFCert/ has an entry in the review packet (and the packet's line numbers are current), <1 s
+gate "review packet coverage" python3 scripts/review_packet_check.py
 # A3: every data file read by #snf_cert/#bc_cert/#bc_auto is a Lake build input (static coverage check, <1 s)
 gate "data-file deps (static)" python3 scripts/check_data_deps.py
 # A6: tests that are not imported by SNFCert.lean (they write below .lake/ and start python): producer time-out / cache publication
