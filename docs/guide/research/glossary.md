@@ -1,5 +1,7 @@
 # Glosario matemático y técnico del proyecto
 
+> **Estado vigente (12 nov 2026):** la hoja canónica es [`docs/STATUS.md`](../../STATUS.md). Este archivo se escribió antes (5–6 nov) y conserva filas históricas; si dice otra cosa, vale STATUS.
+
 Para Juan Camilo. Cada entrada: definición corta y precisa + dónde aparece en el repo. Las fórmulas y los
 identificadores quedan en inglés/LaTeX; el texto va en español.
 

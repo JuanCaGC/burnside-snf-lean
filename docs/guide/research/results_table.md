@@ -1,5 +1,7 @@
 # Tabla de resultados del proyecto
 
+> **Estado vigente (12 nov 2026):** la hoja canónica es [`docs/STATUS.md`](../../STATUS.md). Este archivo se escribió antes (5–6 nov) y conserva filas históricas; si dice otra cosa, vale STATUS.
+
 Una sola tabla con todos los resultados de cabecera de `docs/reports/` (C1–C9, R1–R6), `NOTES.md` y el paper.
 Fecha de la revisión: 2026-11-05, rama `claude/gifted-turing-qe1yy7` sobre `master` (`8321a1f`).
 **Actualización D2 (misma fecha, `master` `9d5124f`):** se añadieron las filas RT-A10 a RT-A12, RT-C16, RT-C17, RT-H7 y la sección I (RT-I1 a RT-I6) para L6, A2, R9/A5, F4, R7, B1, B2, B3 y la auditoría GPT. Para esas filas "PROVED-Lean" significa: el informe de la tarea dice que el archivo compila con axiomas estándar **y** yo comprobé con `grep` (script `fq.py` del informe D2, ver V16) que el nombre existe en `master`. No corrí Lean (la tarea D2 lo prohíbe).

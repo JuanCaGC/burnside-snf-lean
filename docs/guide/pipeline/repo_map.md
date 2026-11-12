@@ -1,5 +1,7 @@
 # Mapa del repositorio
 
+> **Estado vigente (12 nov 2026):** la hoja canónica es [`docs/STATUS.md`](../../STATUS.md). Este archivo se escribió antes (5–6 nov) y conserva filas históricas; si dice otra cosa, vale STATUS.
+
 > **Actualización Docs-B6 (5–6 nov 2026, `master` `103a96d`).** Este mapa se escribió el 4 nov y **describe el repositorio de entonces** (C1–R6). Para el estado actual (qué está probado, qué no, un renglón por módulo Lean, carpetas que no son Lean, gates de CI) lee `docs/design/project_map.md`. Lo que sigue se corrigió donde se sabía obsoleto; la tabla de la §2 solo llega hasta R6 y la §2b añade las tareas posteriores. Los recuentos de abajo son de entonces: el 5 nov `project_map.md` mide 869 archivos versionados (yo conté 870 con `git ls-files` en `103a96d`), 252 `.lean` y 319 commits.
 
 Árbol anotado de las carpetas de primer nivel y de las subcarpetas que importan, y la tabla de cada tarea
@@ -87,8 +89,8 @@ burnside-snf-lean/
 │   ├── hexprobe/                   Proyecto Lean aislado de C3 (sonda de `hex`): su propio lakefile.
 │   ├── R1/, R4/                    Benchmarks Lean (R1) y esqueleto de R4.
 │
-├── paper/             LaTeX del borrador (C6, D2, Docs-B6): `writeup.tex` y `Makefile` (`make -C paper`). Nunca compilado (no hay TeX); `scripts/check_tex_names.py` y
-│                      `scripts/check_tex_syntax.py` son comprobaciones sin TeX.
+├── paper/             LaTeX del borrador (C6, D2, Docs-B6): `writeup.tex` y `Makefile` (`make -C paper`). Compila con `tectonic paper/writeup.tex` (8 páginas, 12 nov); `scripts/check_tex_names.py` y
+│                      `scripts/check_tex_syntax.py` son comprobaciones que no necesitan TeX.
 │
 └── tasks/             Briefs de las tareas iniciales (C1…C9, R0…R6; 15 archivos). Las tareas posteriores (L, F, A, B, D) se lanzaron con briefs que no están aquí; su rastro son los informes de `docs/reports/`.
 ```

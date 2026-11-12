@@ -1,5 +1,7 @@
 # Datos y certificados: qué hay, en qué formato, cómo se regenera
 
+> **Estado vigente (12 nov 2026):** la hoja canónica es [`docs/STATUS.md`](../../STATUS.md). Este archivo se escribió antes (5–6 nov) y conserva filas históricas; si dice otra cosa, vale STATUS.
+
 Esta guía cubre cada fichero de datos del repositorio: `certs/`, `data/`, los módulos Lean **generados**
 (`SNFCert/Data/`, `SNFCert/Modular/Data/`, `SNFCert/BC/Stage/`) y los ficheros de evidencia de `docs/reports/*_data/` y
 `*_evidence/`. Para cada uno: contenido, tamaño, cómo se regenera y **qué comprobé**.

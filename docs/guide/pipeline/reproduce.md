@@ -1,5 +1,7 @@
 # Reproducir todo desde un clon limpio
 
+> **Estado vigente (12 nov 2026):** la hoja canónica es [`docs/STATUS.md`](../../STATUS.md). Este archivo se escribió antes (5–6 nov) y conserva filas históricas; si dice otra cosa, vale STATUS.
+
 Receta para reproducir el proyecto desde cero: preparar el entorno, compilar, regenerar cada fichero generado y comprobar
 que el `git diff` queda limpio, y ejecutar las suites de Python. Al final, las trampas que encontré.
 

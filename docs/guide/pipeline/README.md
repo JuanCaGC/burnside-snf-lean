@@ -1,5 +1,7 @@
 # Guía del pipeline: de Julia al kernel de Lean
 
+> **Estado vigente (12 nov 2026):** la hoja canónica es [`docs/STATUS.md`](../../STATUS.md). Este archivo se escribió antes (5–6 nov) y conserva filas históricas; si dice otra cosa, vale STATUS.
+
 Esta guía explica **todo lo que no es código fuente de Lean** en el repositorio: los scripts (Julia, Python, shell), los
 ficheros intermedios de texto, los ficheros Lean *generados*, y cómo encajan. Está escrita para Juan Camilo, que tiene que
 poder defender cada paso.

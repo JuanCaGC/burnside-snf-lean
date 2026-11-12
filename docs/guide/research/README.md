@@ -1,5 +1,7 @@
 # Guía de matemática y resultados — panorama (≈2 páginas)
 
+> **Estado vigente (12 nov 2026):** la hoja canónica es [`docs/STATUS.md`](../../STATUS.md). Este archivo se escribió antes (5–6 nov) y conserva filas históricas; si dice otra cosa, vale STATUS.
+
 Para Juan Camilo, que defiende el proyecto en NYU Courant (progress check **25 nov 2026**, entrega **9 dic 2026**) y además explora la dirección de teoría de
 representaciones modulares. Estado del repo: `master` @ `8321a1f` (2026-11-05). Escrita por una sesión de IA; todo lo que afirma lleva su fuente o dice `NO VERIFICADO`.
 
@@ -33,7 +35,7 @@ Julia/OSCAR (no confiable) → certs/*.txt → exportadores Python (no confiable
 ```
 * **Capa 1 (cerrada):** dada una matriz `A` concreta, su grupo es el que dice el certificado. Teoremas de Lean, sin `sorry`, solo axiomas estándar *(según los informes; ver §4)*.
 * **Capa 2 (el hueco, ver `CLAUDE.md`):** que `A` sea de verdad la matriz de relaciones de `BC_n(G)`. Las tareas C2/C7/C9 la cierran **para `S₃`, `S₄`, `C₂×S₃` (n=2)**: definen `BCModel n E`
-  dentro de Lean y prueban `BC2_S3`, `BC2_S4`, `BC2_C2S3` *desde la definición*. Para `A₅, D₅, D₇, S₅, S₆` solo hay capa 1 (la matriz es la del Teorema 5.2 de Julia).
+  dentro de Lean y prueban `BC2_S3`, `BC2_S4`, `BC2_C2S3` *desde la definición*. *Actualización 12 nov:* también `BC2_A5` desde el modelo; las matrices de Julia de `A₅, D₅, D₇` están ligadas al modelo como isomorfismo de grupos (`thm52_*_iso_BCModel`); para `S₅, S₆` solo hay capa 1 (teorema sobre la matriz de Julia). «Desde la definición» aquí significa desde el **modelo** `BCModel`; `bridge_general` lo transfiere a la definición abstracta.
   Lo que ningún programa decide: que la definición de Lean *sea* la del paper — es tu lectura (los docstrings `REVIEW:`). Yo comprobé contra el PDF (4.1), (4.2) con su signo, (V), (O), (C) y los símbolos.
 
 ## 4. Qué está PROVED en Lean, qué COMPUTED, qué CONJECTURE

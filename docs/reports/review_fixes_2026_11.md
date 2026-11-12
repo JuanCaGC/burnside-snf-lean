@@ -76,5 +76,5 @@ No hecho: C2 (`verify_certificates.jl` no relee el archivo guardado), T5 (títul
 `bc/gl_module_notes.md` y `bc/REPORT.md:201–208` (la corrección está solo en las notas del repositorio Lean).
 
 ### Sigue pendiente
-`README.md:15, 22, 71` (D2), `ci/github-actions-ci.yml` (no incluye los gates nuevos), rendimiento del build (E1–E6),
-write-up, R2/R3 de Codex (no comprobados).
+`ci/github-actions-ci.yml` (no incluye los gates nuevos), rendimiento del build (E1–E6),
+R2/R3 de Codex (no comprobados). *(Corregido el 12 nov: las líneas de `README.md` (D2) y el borrador del write-up se trataron después en esta misma rama; ver `docs_unification_2026_11.md`. El write-up sigue siendo un borrador de IA pendiente del estudiante.)*

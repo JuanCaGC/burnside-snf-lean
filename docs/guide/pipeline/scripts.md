@@ -1,5 +1,8 @@
 # Scripts del repositorio
 
+> **Estado vigente (12 nov 2026):** la hoja canónica es [`docs/STATUS.md`](../../STATUS.md). Este archivo se escribió antes (5–6 nov) y conserva filas históricas; si dice otra cosa, vale STATUS.
+> Script posterior a esta guía: `scripts/bc_direct_indep.py` (oráculo independiente de la definición directa que corre en el CI, gate «tercer oráculo»); `audit_bc_py.py` es la implementación independiente de la auditoría C8.
+
 Tabla de **todos** los scripts que están en el repositorio (`scripts/`, `scripts/modcert/`, `scripts/r2/`, y los de
 `experiments/`). Para cada uno: qué hace, con qué lenguaje, qué lee y qué escribe, el comando exacto, cuánto tarda, si
 necesita Julia/OSCAR/GAP, qué tarea lo creó, si **Lean depende de su salida**, y qué comprobé yo.
