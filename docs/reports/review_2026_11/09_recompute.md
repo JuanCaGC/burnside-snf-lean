@@ -6,7 +6,8 @@ por el revisor principal **a partir del §4 del artículo únicamente**, sin lee
 subgrupo abeliano (valores en ℚ/ℤ), los símbolos `(H, Y, β)`, todas las relaciones (C), (V), (4.1), (4.2)+`Θ₂`,
 y calcula la forma normal de Smith con un algoritmo propio. No usa el Teorema 5.2: es la definición directa.
 
-Copia del programa: [`recompute/bc_direct_indep.py`](recompute/bc_direct_indep.py) (en este directorio).
+Programa: [`scripts/bc_direct_indep.py`](../../../scripts/bc_direct_indep.py) (movido a `scripts/` el 11 nov 2026; el CI lo ejecuta
+para los grupos pequeños con `scripts/third_oracle_check.py`).
 Uso: `python3 bc_direct_indep.py S3:2 S4:2 He3:3` (`grupo:n`).
 
 **Por qué importa.** Es un tercer camino (los otros dos son Julia y el modelo ejecutable de Lean). Si los tres

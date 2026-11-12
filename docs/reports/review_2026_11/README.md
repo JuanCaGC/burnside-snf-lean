@@ -33,7 +33,7 @@ Esto es la opinión de un modelo, no una revisión humana. Lo que se ejecutó di
 | [06_julia.md](06_julia.md) | `BurnsideC.jl`, validaciones, informe de Julia | subagente C | completo (familia `gl_*` solo en parte) |
 | 07 (documentación frente a código) | — | subagente D | **no hecho** (ver «Cobertura») |
 | [08_performance.md](08_performance.md) | rendimiento y optimización | subagente E | completo (sin mediciones nuevas); 6 hallazgos medios, ninguno de corrección |
-| [09_recompute.md](09_recompute.md) | recomputación independiente; script en [recompute/](recompute/bc_direct_indep.py) | principal | completo |
+| [09_recompute.md](09_recompute.md) | recomputación independiente; script en [`scripts/bc_direct_indep.py`](../../../scripts/bc_direct_indep.py) | principal | completo |
 
 ## Hallazgos verificados por el revisor principal
 
@@ -78,7 +78,7 @@ Lean, en los 23 casos comparables. `validate.jl quick` 48/48 y `crosscheck` 36/3
 4. **Sacar los archivos de prueba de la raíz** o declarar la excepción de `RmSorry` (T1).
 5. **Dos frases en el write-up** (D-c).
 6. Borrar las dos referencias rotas de docstrings (D-a, B7); `.DS_Store` en `.gitignore`; `finally` en el test (H1).
-7. Añadir el script de [recompute/](recompute/bc_direct_indep.py) como tercer oráculo en el CI (< 2 s para los
+7. Añadir el script de [`scripts/bc_direct_indep.py`](../../../scripts/bc_direct_indep.py) como tercer oráculo en el CI (< 2 s para los
    grupos pequeños).
 
 ### Si sobra tiempo antes de la entrega
