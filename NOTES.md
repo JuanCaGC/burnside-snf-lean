@@ -298,3 +298,6 @@ New `SNFCert/Thm52CrossMore.lean` (own lib `SNFCertCrossMore`, data in `data/cro
 
 ## Review fixes, Nov 2026 (branch `claude/review-fixes-2026-11`, report `docs/reports/review_fixes_2026_11.md`)
 AI-written (Claude). Axioms gate reads multi-line lists and fails on unparsed records; tests moved from `SNFCert.lean` to `SNFCertTests.lean` (the `sorryAx` fixture is no longer reachable from the root); new `REVIEW:` statements `BC2_{S4,C2S3,A5}_abstract`, `BCprime2_*_abstract` (`SNFCert/AbstractExamples.lean`) and `theorem52_mk`, `theorem52_symm_mk`: **not yet reviewed by the student**. Local CI 11/11.
+
+## Docs unification, Nov 12 2026 (branch `claude/review-fixes-2026-11`, report `docs/reports/docs_unification_2026_11.md`)
+AI-written (Claude; Codex agents did partial edits, each diff reviewed by Claude). New canonical status sheet `docs/STATUS.md`; `paper/writeup.tex` rewritten (8 pages, still an AI draft the student must make their own); README/TRUST/guides/comments aligned with STATUS; `docs/reports/README.md` marks the reports as historical. No Lean statement or definition changed (comment-only edits in `.lean`).
