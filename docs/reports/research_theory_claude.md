@@ -214,7 +214,7 @@ Dato: rango `(−)` = `p−1`= número de clases de frontera `(0,a)`, `(a,0)` co
 ## 5. Problema 6.1: reducción del anillo (C4)
 
 **Proposición 5.1 (PROBADO a partir de la Prop. 6.2 del paper).** Sea `G=𝔽_p^r`. Para `0≠H≤G` sea `R_H=⊕_{n≥1}B_n(H)` con el producto de concatenación `(β)·(β′)=(β∪β′)` (bien definido: (B) y (V) son compatibles con concatenar).
-Entonces `BC′_*(G)_{>0} ≅ ⊕_{0≠H≤G} ℤ[\mathrm{Sub}_{≥H}(G),∩] ⊗ R_H`, y como `ℤ[\mathrm{Sub}_{≥H},∩]` es el álgebra de un semirretículo con unidad `G`, por Solomon es `≅ ∏_{Y≥H}ℤ` (idempotentes `e_Y=Σ_{Y′≥Y}μ(Y,Y′)[Y′]`):
+Entonces `BC′_*(G)_{>0} ≅ ⊕_{0≠H≤G} ℤ[\mathrm{Sub}_{≥H}(G),∩] ⊗ R_H`, y como `ℤ[\mathrm{Sub}_{≥H},∩]` es el álgebra de un semirretículo con unidad `G`, por Solomon es `≅ ∏_{Y≥H}ℤ` (idempotentes `e_Y=Σ_{H≤Y′≤Y}μ(Y′,Y)[Y′]`, es decir `[Y]=Σ_{H≤Y′≤Y}e_{Y′}`; **corregido el 11 nov 2026**: la fórmula anterior, `Σ_{Y′≥Y}μ(Y,Y′)[Y′]`, no da idempotentes para el producto `∩`: en la cadena `H<G` daba `e_H=[H]−[G]` con `e_H²=−e_H`; la correcta da `e_H=[H]`, `e_G=[G]−[H]`):
 `BC′_*(G)_{>0} ≅ ⊕_{(H,Y):0≠H≤Y≤G} R_H` (suma directa de anillos). *Prueba:* fórmula de la Prop. 6.2 (`(H,Y,β)×(H′,Y′,β′)=0` si `H≠H′`, si no `(H,Y∩Y′,β∪β′)`) + (C) vacío para `G` abeliano + (O). ∎
 **Corolarios.** (a) `p=2`: `B_n(𝔽₂^m)=0` para `n>m` (R5 Teo. 2, PROBADO) ⇒ productos `B_a×B_b→B_{a+b}` con `a,b≥m` caen en grado `≥2m>m`: **`BC_{>0}((ℤ/2)^r)` tiene producto cero** (anillo `ℤ ⊕ I`, `I²=0`).
 (b) `r=1`: `R_{𝔽_p}=ℤ[X_a : a∈𝔽_p^×]/(X_aX_{−a},\ X_aX_b−X_{a−b}X_b−X_aX_{b−a}\ (a≠b),\ X_b²X_c−X_bX_c²)`; la última (cúbica) viene de (D): `(0,b,c)=(b,b,c)=(c,b,c)`. Ejemplo: `p=3`: `ℤ[x,y]/(xy,x²+y²)` con serie de Hilbert `1+2t+t²` (concuerda con `B₁=ℤ²`, `B₂=ℤ`, `B₃=0`).

@@ -124,7 +124,13 @@ distintos de la suma directa. `Γ` es la simetría que los identifica.
 ## 4. La pieza de dimensión `m` es un módulo inducido
 
 Fijemos la dimensión `m = dim(H'') sobre 𝔽_p` (con `H'=H''=G`, o sea la pieza de arriba de
-(6.1) en el caso `H''=G`, o más generalmente cualquier pieza con `H''` de dimensión `m` fija).
+(6.1) en el caso `H''=G`, o más generalmente la suma con **una sola copia** de `B_n(H'')` por cada
+`H''` de dimensión `m` fija).
+
+> **Corrección (11 nov 2026, hallazgo M2 de la auditoría de Codex; pendiente de revisión del estudiante).**
+> Lo que sigue (§4.1–§4.3) vale para `⊕_{H''} B_n(H'')` con una copia por `H''`. **No** vale tal cual para la
+> pieza de (6.1), que suma sobre los **pares** `(H', H'')` con `H''≤H'≤G`: el bloque `E` del parabólico fija `H''`
+> punto a punto pero **permuta** los `H'⊇H''`. Ver la nota al final de §4.3 para la fórmula correcta.
 
 ### 4.1 El subgrupo parabólico
 
@@ -186,6 +192,20 @@ verificar que las dimensiones de (6.1) cuadran (lo cual siempre es cierto, trivi
 subespacios) **no prueba nada** sobre la Proposición de arriba: solo la estructura del módulo
 en sí (no su dimensión) la distingue de cualquier otra cosa de la misma dimensión. Por eso hace
 falta calcular matrices explícitas (§6, §7), no solo contar.
+
+**Corrección: la fibra de los `H'` (11 nov 2026, M2; pendiente de revisión del estudiante).** Para la pieza completa
+de (6.1) con `dim H''=m`, la fibra sobre un `H''=W` fijo no es `B_n(W)` sino
+`B_n(W) ⊗ ℤ[{H' : W≤H'≤G}] = B_n(W) ⊗ ℤ[Sub(G/W)]`, y `P_m` actúa en el segundo factor a través del bloque
+`E∈GL_{r-m}(𝔽_p)` (que permuta los subespacios de `G/W ≅ 𝔽_p^{r-m}`); `U_m` sigue actuando trivialmente en los dos
+factores. La fórmula correcta es
+
+    ⊕_{dim H''=m, H''≤H'≤G} B_n(H'')  ≅  Ind_{P_m}^{Γ}( B_n(𝔽_p^m) ⊗ ℤ[Sub(𝔽_p^{r-m})] ),
+
+inflado desde el Levi `GL_m×GL_{r-m}`. *Por qué la versión sin la fibra es falsa:* `G=𝔽_2^3`, `n=1`, `m=1`: hay 7
+rectas `H''` y 5 subespacios `H'` que contienen a cada una (ella misma, 3 planos, `G`), y `B_1(𝔽_2)=ℤ`, así que la
+pieza tiene rango `35`; `Ind_{P_1}^Γ(B_1(𝔽_2))` tiene rango `7`. Y la acción en la fibra no es trivial: la matriz que
+intercambia `e_2` y `e_3` fija `⟨e_1⟩` e intercambia los planos `⟨e_1,e_2⟩` y `⟨e_1,e_3⟩`, así que tampoco sirve
+«multiplicar por 5». Los cálculos de §6–§7 son del bloque de arriba (`H''=H'=G`) y no dependen de esto.
 
 ---
 
