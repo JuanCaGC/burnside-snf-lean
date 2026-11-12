@@ -54,11 +54,18 @@ def dumps(c):
     return "\n".join(out) + "\n"
 
 
+def _is_prime(q):
+    return q >= 2 and all(q % t for t in range(2, int(q ** 0.5) + 1))
+
+
 def check(text):
     lines = iter(text.strip().split("\n"))
     tag, p, r, n, l = next(lines).split()
     assert tag == "certB"
     p, r, n, l = int(p), int(r), int(n), int(l)
+    # the linear algebra below (inverse of T, Norton's criterion) is over the FIELD F_l, and GL_r(F_p) needs p prime
+    assert _is_prime(p), f"p = {p} is not prime"
+    assert _is_prime(l), f"l = {l} is not prime"
     K = int(next(lines).split()[1])
     gens = []
     for _ in range(K):
