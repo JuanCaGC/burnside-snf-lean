@@ -129,3 +129,15 @@ Para generación se introduce el criterio finito «generan el dual si y solo si 
 ## Intercambio 16 — equivalencia de trivialidad comprendida
 
 El usuario dice explícitamente que entiende b|ker δ=1 si y solo si b∈⟨δ⟩ y pide continuar. Se registra comprensión de ese hecho matemático. Sigue la explicación del núcleo común Kβ={h: b(h)=1 para toda entrada b}; se distingue el teorema de dualidad finita que equivale Kβ={e} a generación del dual de su aplicación directa a restricciones. La revisión de la prueba Lean de dualidad y la aprobación global de B2 siguen pendientes.
+
+## Intercambio 17 — hipótesis del criterio y conservación del núcleo
+
+El usuario propone que la generación se conserva porque un subgrupo de un abeliano finito sigue siendo abeliano finito y se dispone del criterio. Se reconoce que eso justifica aplicar el criterio a Hbar, pero falta verificar su premisa: si x∈Hbar es anulado por todas las restricciones, los caracteres originales también valen 1 en x; como su núcleo común en H era trivial, x=e. La finitud y abelianidad por sí solas no dicen que una familia concreta genere el dual. Pendiente confirmar comprensión de esta conservación del núcleo, sin atribuir todavía aprobación completa de B2.
+
+## Intercambio 18 — precisar qué trivialidad se conserva
+
+El usuario reformula que al restringir no aparecen nuevos elementos que afecten la no trivialidad. Se precisa que se conserva la trivialidad del núcleo común, NO necesariamente la no trivialidad de cada carácter. Contraejemplo pedagógico: en C₂×C₂, al restringir χ₁(a,b)=(-1)^a a K={(0,b)}, χ₁ se vuelve trivial, mientras χ₂(a,b)=(-1)^b sigue detectando el elemento no identidad. Para el término Θ₂, la condición separada b∉⟨δ⟩ garantiza precisamente que ninguna entrada se vuelva trivial sobre ker δ. Pendiente confirmar esta distinción.
+
+## Intercambio 19 — distinción de los dos requisitos comprendida
+
+El usuario distingue que la generación del dual viene del núcleo común y la no trivialidad de la segunda condición. Se confirma, precisando que restringir es cambiar el dominio: la familia restringida genera por conservación del núcleo común trivial, mientras la condición de que ninguna entrada pertenezca a ⟨δ⟩ impide entradas triviales en ker δ. Se registra comprensión de esa separación tras el contraejemplo del intercambio 18. Se solicita a continuación un veredicto sobre la descripción matemática completa de B2; su aprobación explícita aún no se ha recibido. Las pruebas Lean y algoritmos permanecen fuera del alcance de esa solicitud.
