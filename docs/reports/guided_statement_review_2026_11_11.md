@@ -167,3 +167,15 @@ Fecha: 16 noviembre 2026. Respuesta literal: «se ve correcta la definicion», t
 **Fuera del alcance:** corrección de la enumeración y de la matriz concreta, pruebas Lean de los puentes y certificado SNF. Ejemplo x−y=x+y=0 resuelto por el usuario como C₂.
 
 Siguiente bloque: enunciado de `Certificate.sound`, identidad UAV=D, cambios de base enteros invertibles certificados por inversas derechas y lectura del cociente diagonal. Pendiente de discusión/aprobación. Aclarar que `check` exige diagonalización, mientras `checkSmith` añade divisibilidad.
+
+## Intercambio 21 — cero diagonal y factor libre
+
+Se presentó la identidad UAV=D y el papel de cambios de base enteros invertibles, con inversas derechas verificadas en `Certificate.check`. Para D=diag(1,2,0), el usuario responde ℤ/2: identifica la torsión, pero omite el factor libre. Se explica que las relaciones son x₁=0, 2x₂=0 y 0x₃=0; la última no restringe x₃, por lo que el cociente es ℤ/2⊕ℤ. Pendiente confirmar comprensión de cero diagonal frente a diagonal ±1; no se registra aprobación de `Certificate.sound`.
+
+## Intercambio 22 — lectura rectangular y enunciado sound
+
+El usuario pide «continua» tras la corrección del factor libre; no se interpreta como resolución de otro ejemplo ni aprobación de sound. Se leen `IsDiagRect`, `diagEntry`, `freeRank`, `torsionInvariants` en Core.lean. Se explica que `diagEntry` tiene una entrada por columna y añade ceros para columnas sin fila diagonal, que `freeRank` cuenta esos ceros y que `torsionInvariants` conserva valores absolutos mayores que uno. Ejemplo preparado: matriz 2×3 diagonal con valores 2,3, que da ℤ⊕ℤ/2⊕ℤ/3. Se distingue diagonalización (`check`) de cadena de divisibilidad (`checkSmith`): 2,3 no forman cadena, pero el cociente sigue correctamente descrito. Se presenta el alcance condicional de `Certificate.sound`, sin identificar por sí solo A con la matriz de BC. Comprensión/aprobación pendientes.
+
+## Intercambio 23 — matriz certificada frente a matriz de relaciones
+
+El usuario expresa que le queda claro cómo la diagonal describe el grupo y propone correctamente que certificar que A es la matriz de relaciones no depende de la diagonal. Se confirma la independencia lógica de las obligaciones: construcción de las relaciones desde los símbolos/definición; igualdad exacta hA entre c.A y la matriz construida; identidades del certificado que describen su cociente. Se muestra la hipótesis `(hA : c.A = relMatrix m n rows)` de `PresentedGroup.equiv_of_check`. La coincidencia de diagonales solo compara tipos de grupos, no identifica generadores/relaciones ni establece esa igualdad de matrices. Se registra comprensión expresada de la lectura diagonal y de esta separación; no se registra aún aprobación explícita de Certificate.sound ni de los puentes generales.
