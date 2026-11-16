@@ -111,3 +111,21 @@ Explicación siguiente: Θ₂ es cero si alguna entrada original de β pertenece
 El usuario responde «si queda clara» a la condición de omisión de Θ₂. Se registra comprensión de esa condición, no aprobación de toda B2.
 
 Siguiente ejemplo preparado: G=H=Y=C₃×C₃, n=2; χ₁(a,b)=ζ₃ᵃ, χ₂(a,b)=ζ₃ᵇ. Para β=[χ₁,χ₂], δ=χ₁χ₂⁻¹ y ninguna entrada pertenece a ⟨δ⟩. Hbar=ker δ={(a,a)}. Se conserva Y=H y se restringen ambas entradas, que se convierten en el mismo carácter η(a,a)=ζ₃ᵃ. El término es cl(Hbar,H,[η,η]), igual a cl(Hbar,H,[η]) por repetidos. Añadir este término no es afirmar que su clase sea no nula. Próxima comprobación de comprensión: distinguir Hbar de Y, que no se reemplaza. Implementación leída en `relB2`: filtrar por valor aditivo cero de δ, conservar `s.Y`, restringir todos los caracteres y añadir coeficiente −1 a la fila.
+
+## Intercambio 13 — papel de Θ₂ frente a validez del símbolo
+
+Al preguntar por qué se conserva Y, el usuario propone que Θ₂ es lo que falta sumar para completar. Se distingue esa descripción de su papel en B2 de la justificación de admisibilidad. La condición sobre subgrupos se conserva porque Hbar≤H≤Y y Y≤Z_G(H)≤Z_G(Hbar): quien conmuta con todo H conmuta con su subgrupo. En el ejemplo G abeliano, Z_G(Hbar)=G. Esto justifica mantener Y, sin demostrar por sí solo el resto de condiciones sobre los caracteres. No se registra aún comprensión confirmada de esta justificación ni aprobación completa de B2.
+
+## Intercambio 14 — comprensión de la conservación de Y
+
+El usuario reformula correctamente: «osea es porque sigue cumpliendo Hbar≤Y≤Z_G(Hbar)». Se registra comprensión de esta condición de admisibilidad del término de restricción. Siguen pendientes las condiciones sobre los caracteres restringidos (no trivialidad y generación del dual de Hbar), la no trivialidad de Hbar y la aprobación global de B2. La comprensión de estas inclusiones no se presenta como prueba completa de validez del símbolo.
+
+## Intercambio 15 — justificación general de la restricción
+
+Ante «continuemos», se presentan las obligaciones generales, bajo la condición de que ningún b de β pertenezca a ⟨δ⟩. Hecho explicado: b es trivial sobre ker δ si y solo si b∈⟨δ⟩; se justifica factorizando por H/ker δ≅im δ, un grupo cíclico finito cuyas funciones carácter son potencias de su inclusión en Circle. Esto asegura que las restricciones no sean triviales y, por β no vacía, que ker δ no sea trivial. La abelianidad se hereda y la longitud se conserva.
+
+Para generación se introduce el criterio finito «generan el dual si y solo si su núcleo común es trivial». Las restricciones tienen núcleo común trivial porque un elemento de ker δ anulado por todas ellas también es anulado por toda β en H. Se verificaron los nombres actuales `commonKernel_trivial_iff_closure_eq_top`, `gen_iff_closure_eq_top` en `Roadmap/Pontryagin.lean` y la explicación de `Sym.restr` en `Roadmap/Thm52Sym.lean`. Esto es lectura del enunciado/estructura y explicación matemática; no revisión por el usuario de las pruebas Lean de esos lemas. Comprensión de estos argumentos generales pendiente de respuesta.
+
+## Intercambio 16 — equivalencia de trivialidad comprendida
+
+El usuario dice explícitamente que entiende b|ker δ=1 si y solo si b∈⟨δ⟩ y pide continuar. Se registra comprensión de ese hecho matemático. Sigue la explicación del núcleo común Kβ={h: b(h)=1 para toda entrada b}; se distingue el teorema de dualidad finita que equivale Kβ={e} a generación del dual de su aplicación directa a restricciones. La revisión de la prueba Lean de dualidad y la aprobación global de B2 siguen pendientes.
