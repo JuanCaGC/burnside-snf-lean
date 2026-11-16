@@ -151,3 +151,19 @@ Fecha: 16 noviembre 2026. Respuesta literal del usuario a la recapitulación com
 **Fuera del alcance:** revisión de las pruebas Lean y algoritmos de enumeración/operaciones, aprobación global de los módulos, y contraste completo con versiones del artículo. No ampliar esta aprobación a esos puntos.
 
 Siguiente bloque: `relationRows` y `BCModel`, es decir, cómo las relaciones generan un submódulo entero y definen el cociente. Pendiente de explicación/discusión y aprobación.
+
+## Intercambio 20 — presentación entera y torsión
+
+Se explicó `BCModel=ℤ^N/rowSpan_ℤ(A)`: una columna por símbolo, una fila por relación y combinaciones enteras de filas. Se leyó `relationRows`, `BCModel` y `PresentedGroup` en Model.lean/Presentation.lean. Para dos generadores x,y y relaciones x−y=0, x+y=0, el usuario responde correctamente «ese el el grupo C_2».
+
+Seguimiento: y=x y 2x=0; el homomorfismo que envía ambos generadores a 1 mod 2 respeta las relaciones y prueba que la clase de x no es cero. Se destaca que dividir la suma de filas por 2 no es una operación permitida en el retículo entero. Respuesta correcta al ejemplo; aprobación explícita de la definición general del cociente todavía pendiente.
+
+## Aprobación explícita 3 — definición matemática del cociente
+
+Fecha: 16 noviembre 2026. Respuesta literal: «se ve correcta la definicion», tras preguntar por la definición matemática del cociente.
+
+**Aprobado por el usuario:** el grupo abeliano libre sobre los símbolos, cocientado por el subgrupo generado mediante combinaciones enteras por C,V,B2; representación como ℤ^N/rowSpan_ℤ(A), con símbolos en columnas y relaciones en filas.
+
+**Fuera del alcance:** corrección de la enumeración y de la matriz concreta, pruebas Lean de los puentes y certificado SNF. Ejemplo x−y=x+y=0 resuelto por el usuario como C₂.
+
+Siguiente bloque: enunciado de `Certificate.sound`, identidad UAV=D, cambios de base enteros invertibles certificados por inversas derechas y lectura del cociente diagonal. Pendiente de discusión/aprobación. Aclarar que `check` exige diagonalización, mientras `checkSmith` añade divisibilidad.
