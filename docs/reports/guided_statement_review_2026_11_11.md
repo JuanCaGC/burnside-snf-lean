@@ -141,3 +141,13 @@ El usuario reformula que al restringir no aparecen nuevos elementos que afecten 
 ## Intercambio 19 — distinción de los dos requisitos comprendida
 
 El usuario distingue que la generación del dual viene del núcleo común y la no trivialidad de la segunda condición. Se confirma, precisando que restringir es cambiar el dominio: la familia restringida genera por conservación del núcleo común trivial, mientras la condición de que ninguna entrada pertenezca a ⟨δ⟩ impide entradas triviales en ker δ. Se registra comprensión de esa separación tras el contraejemplo del intercambio 18. Se solicita a continuación un veredicto sobre la descripción matemática completa de B2; su aprobación explícita aún no se ha recibido. Las pruebas Lean y algoritmos permanecen fuera del alcance de esa solicitud.
+
+## Aprobación explícita 2 — descripción matemática de B2
+
+Fecha: 16 noviembre 2026. Respuesta literal del usuario a la recapitulación completa: «considero correcta la descripcion».
+
+**Aprobado por el usuario:** la descripción matemática de B2, incluida la eliminación de una ocurrencia cuando bi=bj; para bi≠bj, δ=bi bj⁻¹ y las dos sustituciones; el signo positivo del término Θ₂ en la igualdad; su omisión si alguna entrada original pertenece a ⟨δ⟩; y, en caso contrario, el símbolo (ker δ,Y,β|ker δ). Se discutieron las condiciones que hacen admisible ese símbolo y la distinción entre generación del dual y no trivialidad de cada entrada.
+
+**Fuera del alcance:** revisión de las pruebas Lean y algoritmos de enumeración/operaciones, aprobación global de los módulos, y contraste completo con versiones del artículo. No ampliar esta aprobación a esos puntos.
+
+Siguiente bloque: `relationRows` y `BCModel`, es decir, cómo las relaciones generan un submódulo entero y definen el cociente. Pendiente de explicación/discusión y aprobación.
