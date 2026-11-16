@@ -99,3 +99,15 @@ Siguiente explicación preparada: rama de caracteres iguales de `relB2` (4.1), q
 El usuario expresa que entiende la relación de repetidos y pregunta cuál se aplica primero, V o C. Se explica que el grupo es el cociente del grupo libre por el subgrupo generado simultáneamente por C,V,B2; `relC ++ relV ++ relB2` concatena filas, sin transformar secuencialmente el símbolo. C preserva V porque el transporte preserva la suma de caracteres. Ejemplo: para H=C₂ y n≥2, V mata [χ,χ] y (4.1) lo iguala a [χ], por tanto también esta última clase es cero. El usuario responde «entiendo continuamos». Se registra comprensión de repetidos y simultaneidad; no aprobación general del checker.
 
 Siguiente bloque preparado: rama bi≠bj de `relB2`. En notación multiplicativa δ=bi bj⁻¹; β₁ reemplaza bi por δ, β₂ reemplaza bj por δ⁻¹; la relación es s=s₁+s₂+Θ₂. Se comienza por los dos términos principales, aclarando que no se puede omitir Θ₂ en general. La condición exacta y restricción al núcleo se revisarán a continuación. Estado: pendiente de respuesta del usuario.
+
+## Intercambio 11 — sustituciones B2 y primer caso de Θ₂ (16 noviembre 2026)
+
+El usuario calcula correctamente δ=χ(χ²)⁻¹=χ² para χ de orden 3, y da β₁=[χ²,χ²], β₂=[χ,χ] (la notación del mensaje tiene escapes incompletos, pero las entradas son claras). Se registra comprensión de estas sustituciones.
+
+Explicación siguiente: Θ₂ es cero si alguna entrada original de β pertenece a ⟨δ⟩. Aquí ⟨χ²⟩={1,χ,χ²}, de modo que la condición se cumple. `charSpan D H [δ]` y `s.β.any span.contains` implementan esa prueba. Combinando B2, V y eliminación de repetidos se obtiene cl(H,Y,[χ²])+cl(H,Y,[χ])=0 para n≥2. No se concluye que ambas clases sean cero o iguales. El caso Θ₂ no nulo sigue pendiente, así como la revisión formal del algoritmo y la aprobación general de B2.
+
+## Intercambio 12 — comprensión de la condición y término de restricción
+
+El usuario responde «si queda clara» a la condición de omisión de Θ₂. Se registra comprensión de esa condición, no aprobación de toda B2.
+
+Siguiente ejemplo preparado: G=H=Y=C₃×C₃, n=2; χ₁(a,b)=ζ₃ᵃ, χ₂(a,b)=ζ₃ᵇ. Para β=[χ₁,χ₂], δ=χ₁χ₂⁻¹ y ninguna entrada pertenece a ⟨δ⟩. Hbar=ker δ={(a,a)}. Se conserva Y=H y se restringen ambas entradas, que se convierten en el mismo carácter η(a,a)=ζ₃ᵃ. El término es cl(Hbar,H,[η,η]), igual a cl(Hbar,H,[η]) por repetidos. Añadir este término no es afirmar que su clase sea no nula. Próxima comprobación de comprensión: distinguir Hbar de Y, que no se reemplaza. Implementación leída en `relB2`: filtrar por valor aditivo cero de δ, conservar `s.Y`, restringir todos los caracteres y añadir coeficiente −1 a la fila.
