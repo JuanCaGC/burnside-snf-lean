@@ -184,6 +184,24 @@ El usuario expresa que le queda claro cómo la diagonal describe el grupo y prop
 
 El usuario pregunta si verificar que A sea la matriz correcta implica volver a calcularla. Se verifica `Lib/BCCert.lean`: `bc_table_dense`/`bc_table_sparse` requieren igualdad de A con `denseRows (relationRows n)` y las dimensiones; el comando produce pruebas comprobadas por kernel. Respuesta: sí, ese camino reconstruye/evalúa la matriz desde la tabla de grupo y la definición; no vuelve a buscar la diagonalización SNF. Se distingue construir A de buscar U,V,D; Lean comprueba las transformaciones propuestas mediante productos e inversas enteras. No prometer que construir A sea barato: puede dominar. Un `#snf_cert` sin enlace a target/modelo solo certifica el cociente de la matriz suministrada. El teorema genérico admite también una prueba de igualdad por otros medios, sin exigir siempre una reconstrucción literal; se explica el camino concreto del comando.
 
+## Idea solicitada por el usuario — certificar sin reconstruir toda la matriz
+
+Fecha: 16 noviembre 2026. Petición literal: «entiendo, sigamos por ahora deja anotado en algun lado la idea de certificar sin calcular».
+
+**Objetivo exploratorio:** evitar la reconstrucción íntegra de `relationRows` en el kernel para enlazar un certificado externo con el BC abstracto, manteniendo una conclusión kernel-checked sin confiar en el productor. No confundir con omitir toda computación o aceptar una matriz por su hash. Estado: idea pendiente; no implementada, sin garantía de mejora de rendimiento.
+
+Posibles vías para estudiar posteriormente (propuestas del asistente, no decisiones del usuario):
+
+- Certificar enumeraciones de símbolos y relaciones mediante testigos de validez y completitud, evitando repetir la búsqueda que las produjo. Comprobar validez de cada fila por sí sola no asegura que no falten relaciones o generadores.
+- Certificar directamente que una presentación externa es equivalente al cociente abstracto: mapas sobre generadores, preservación de relaciones e inversas en el cociente. Esto podría evitar exigir igualdad literal de matrices.
+- Certificar cambios de presentación por bloques u operaciones elementales con una prueba genérica de preservación del retículo/cociente; evaluar si los testigos se verifican más barato que reconstruir todo.
+
+Antes de adoptar una vía: especificar formato de testigos, enunciado de soundness y cobertura/completitud; comparar costes medidos con el camino actual. El usuario pidió anotarlo para después y continuar la revisión, no implementarlo ahora.
+
+## Intercambio 25 — continuación hacia el puente general
+
+El usuario expresa comprensión de la reconstrucción de A y pide continuar. Siguiente enunciado a explicar: `Roadmap.BridgeGeneral.abstractEquivGeneral`, equivalencia entre el cociente abstracto `FreeSym G n / relBC true` y `BCModel n E` para una enumeración válida E. Diferenciar el tipo abstracto con condiciones incorporadas del registro de listas del modelo; el puente prueba correspondencia de símbolos y del submódulo de relaciones. Aprobación del puente pendiente.
+
 ## Idea pendiente solicitada por el usuario — certificar sin reconstrucción completa
 
 Fecha: 16 noviembre 2026. El usuario entiende el mecanismo actual y solicita conservar la idea de «certificar sin calcular», preguntando si ello supondría P=NP.
