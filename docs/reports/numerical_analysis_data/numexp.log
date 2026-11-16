@@ -1,0 +1,15 @@
+S3 thm5.2 n=2: Z/2
+S3 direct n=2: Z/2  0.6s
+S4 thm5.2 n=2: (Z/2)^3
+S4 direct n=2: (Z/2)^3  0.1s
+D5 thm5.2 n=2: (Z/2)^2
+D5 direct n=2: (Z/2)^2  0.0s
+D7 thm5.2 n=2: (Z/2)^2 × Z/4
+D7 direct n=2: (Z/2)^2 × Z/4  0.0s
+A5 thm5.2 n=2: (Z/2)^3
+A5 direct n=2: (Z/2)^3  0.1s
+C2xS3 thm5.2 n=2: (Z/2)^5 × Z/4
+C2xS3 direct n=2: (Z/2)^5 × Z/4  0.0s
+S5 thm5.2 n=2: (Z/2)^6 × Z/4
+S6 thm5.2: (Z/2)^31 × (Z/4)^3 × Z/8
+calls: 42  total skipped overflow ops: 0
