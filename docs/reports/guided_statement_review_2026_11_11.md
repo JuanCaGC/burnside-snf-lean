@@ -242,6 +242,24 @@ Ejemplo matemático preparado: H=C₂×C₄, caracteres χ_(u,v)(a,b)=(-1)^(ua)i
 
 El usuario solicita comparar el tamaño de A al crecer n y al crecer |G|. Se prepara [explicación y medición](guided_matrix_growth_2026_11_17/README.md), con veinte casos de C₃,C₄,C₂×C₂,S₃ para n=1,…,5. Probe Lean corregido exitoso; error inicial de inferencia de tipos conservado. Las columnas coinciden con las fórmulas combinatorias y las filas respetan la cota derivada. Se distingue matriz directa de presentaciones reducidas, dimensión de tiempo, y n de número de columnas. Ejemplos: S₃ n=2:26×11, n=5:112×35; para n=2 C₄:10×11 frente a C₂×C₂:15×15, mismo orden. La estructura de subgrupos y las opciones Y importan, no solo |G|. Material explicado por el asistente, sin aprobación adicional del usuario ni benchmark de tiempos.
 
+## Intercambio 33 — costes y representación densa/dispersa
+
+El usuario pregunta si la combinatoria es siempre lo más lento. Se distinguen enumeración, álgebra entera/SNF y comprobación kernel; las mediciones de dimensiones no identifican cuellos de botella. Se cita la medición puntual previa S₄ denso/disperso con importaciones, sin presentarla como benchmark general.
+
+Pregunta siguiente: cuándo una matriz es densa o dispersa. Se distingue propiedad matemática (proporción de entradas no nulas) de representación computacional (guardar todas las posiciones o solo coeficientes no nulos y sus índices). La misma A de S₃ puede usarse en ambos formatos sin cambiar sus valores ni el cociente. Se explica la fila [1,0,0,0,0,0,0,0,0,-1,0] como [(0,1),(9,-1)] con índices desde cero. No hay umbral universal; el coste depende también de tamaños y algoritmos. El significado conceptual queda pendiente de respuesta del usuario.
+
+## Intercambio 34 — procedencia del algoritmo
+
+El usuario pregunta si el algoritmo viene literalmente del artículo o es adaptación. Se distingue la definición matemática (símbolos y relaciones O,C,V,B2, con la convención no trivial revisada) de su implementación ejecutable: tablas de grupos, enumeradores, valores de caracteres mod D, listas ordenadas para O, filas enteras, limpieza y representación dispersa. El modelo directo construye la presentación de esas relaciones; Julia también dispone del camino de descomposición por pares (H,Y) motivado por el Teorema 5.2. No confundir sus matrices con las directas. La búsqueda de Smith mediante OSCAR/FLINT y los checkers Lean son infraestructura adicional, no pseudocódigo transcrito del artículo. Se enfatiza que la fidelidad de la traducción requiere revisión de definiciones y puentes, no se garantiza solamente por un build. No se atribuye aprobación nueva del usuario.
+
+## Intercambio 35 — bc frente a bc_direct y ejemplo ejecutado
+
+Se explicó que bc está diseñado para escalar mejor mediante Teorema 5.2, sin garantizar menor tiempo en todas las entradas. La comparación S₃ 10×7 frente a 26×11 era de tamaños, no de timings. El usuario pidió un ejemplo usando bc.
+
+Se crea [ejemplo por bloques para S₃,n=2](guided_bc_s3_2026_11_17/README.md) y se ejecuta `probe.jl` con OSCAR. Resultado exit 0: dos clases de pares, C₂/C₂ con presentación 2×2 y valor 0; C₃/C₃ con presentación 8×5 y valor ℤ/2. El bloque C₃ conserva la acción por inversión del normalizador. La matriz ensamblada 10×7 coincide exactamente con `certs/snf_certificates.txt`; total ℤ/2.
+
+Se distingue la representación con ceros de relleno de longitud exactamente n en `bn_quotient` de los símbolos directos sin entradas triviales; también se explica que `bc` calcula sumandos por separado y el ensamblado global es para exportar el certificado. No se atribuye a la equivalencia del Teorema 5.2 identidad sobre los generadores. El ejemplo queda presentado, no aprobado todavía por el usuario.
+
 ## Idea pendiente solicitada por el usuario — certificar sin reconstrucción completa
 
 Fecha: 16 noviembre 2026. El usuario entiende el mecanismo actual y solicita conservar la idea de «certificar sin calcular», preguntando si ello supondría P=NP.
