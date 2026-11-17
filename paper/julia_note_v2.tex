@@ -1,0 +1,584 @@
+% Updated version of the Overleaf working note (Nov 17 2026).
+% Written with AI assistance (Claude) from the previous Overleaf text, docs/STATUS.md,
+% docs/reports/numerical_analysis_julia_snf.md and bc/REPORT.md. The author must read and own it.
+% Every place that differs from the previous version is marked  % [NEW]  or  % [CHANGED].
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{2em}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+% Notation, as in Tschinkel--Yang--Zhang
+\newcommand{\BC}{\mathcal{BC}}   % combinatorial Burnside group  BC_n(G)
+\newcommand{\SC}{\mathcal{SC}}   % combinatorial symbols group    SC_n(G)
+\newcommand{\B}{\mathcal{B}}     % symbols group of Kontsevich--Pestun--Tschinkel B_n(H)
+\newcommand{\Sym}{\mathfrak{S}}  % symmetric group  S_m
+\newcommand{\Alt}{\mathfrak{A}}  % alternating group
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Cx}{\mathbb{C}^{\times}}
+\newcommand{\dual}[1]{#1^{\vee}}
+\newcommand{\Cen}[2]{Z_{#1}(#2)}  % centralizer  Z_G(H)
+\newcommand{\Nor}[2]{N_{#1}(#2)}  % normalizer   N_G(H)
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\Ind}{\mathrm{Ind}}
+\newcommand{\Coker}{\mathrm{Coker}}
+
+\title{Computing combinatorial Burnside groups $\BC_n(G)$ in Julia/OSCAR\\[2pt]
+       \large A working note, with a formal check of the certificates in Lean}
+\author{Juan Camilo Gonzalez}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+This is a report on a computer implementation, in Julia via the OSCAR system~\cite{OSCAR}
+(which calls GAP~\cite{GAP}), of the combinatorial Burnside groups $\BC_n(G)$ of
+Tschinkel--Yang--Zhang~\cite{TYZ} for finite groups $G$ given as permutation or matrix
+groups. The goal is to reproduce the published computations of~\cite{TYZ} and, where
+feasible, to extend them to further groups and values of $n$. We use the notation
+of~\cite{TYZ} throughout: symbols $(H,Y,\beta)\in\SC_n(G)$, the groups $\B_n(H)$, and the
+relations (O), (C), (V), (B2), and (B2$'$).
+
+Section~\ref{sec:method} describes the algorithm. Section~\ref{sec:results} gives every
+comparison against~\cite{TYZ} we ran, all of which match. Section~\ref{sec:scope} describes
+what does not yet work and why. % [NEW] two sections inserted here
+Section~\ref{sec:numerics} analyses the numerical behaviour of the computation (all
+arithmetic is exact; the questions are coefficient growth, fill-in and cost), and
+Section~\ref{sec:lean} describes a companion formalization in Lean~4/Mathlib that checks the
+Smith-normal-form certificates with the proof assistant's kernel and defines $\BC_n(G)$
+inside Lean. % end [NEW]
+Section~\ref{sec:beyond} gives a few computations not
+published in~\cite{TYZ}, building on \S\ref{sec:scope}'s discussion of large $\Sym_n$.
+Section~\ref{sec:questions} lists specific questions our reading of the paper left open.
+Section~\ref{sec:code} gives the source location.
+
+\section{Method}\label{sec:method}
+
+Let $G$ be a finite group and $n\ge 1$. By Theorem~5.2 of~\cite{TYZ} together with
+Lemma~5.1,
+\begin{equation}\label{eq:decomp}
+  \BC_n(G)\;\cong\;\bigoplus_{[H,Y]}\B_n([H,Y]),
+  \qquad
+  \B_n([H,Y])\;\cong\;\B_n(H)\big/(C_{(H,Y)}),
+\end{equation}
+where the sum runs over $G$-conjugacy classes of pairs $(H,Y)$ with $H\subseteq G$ abelian
+(and nontrivial) and $H\subseteq Y\subseteq \Cen{G}{H}$, and $(C_{(H,Y)})$ is the relation
+$\beta=\beta^g$ for $g\in \Nor{G}{H}\cap \Nor{G}{Y}$. The algorithm computes each summand
+explicitly and adds them up.
+
+\paragraph{Step 1: classes $[H,Y]$ (GAP).}
+We enumerate representatives $H$ of the conjugacy classes of nontrivial abelian subgroups
+of~$G$, via \texttt{ConjugacyClassesSubgroups}. For each $H$ we enumerate the subgroups
+$Y$ with $H\subseteq Y\subseteq \Cen{G}{H}$ and take their orbits under $\Nor{G}{H}$. Each
+orbit is one class $[H,Y]$, with stabilizer $\Nor{G}{H}\cap \Nor{G}{Y}$. Writing
+$H=\langle g_1\rangle\times\dots\times\langle g_k\rangle$, the action of the stabilizer on
+$H$, and hence on $\dual{H}$, is recorded as integer matrices (exponents of $g_j^{\,g}$ in
+terms of the $g_i$).
+
+For $G=\Sym_n$ with $n$ large, \texttt{ConjugacyClassesSubgroups} becomes the bottleneck
+(\S\ref{sec:scope}). We implemented an alternative that reads the abelian conjugacy
+classes directly out of GAP's Table of Marks library instead, keeping the rest of Step~1
+identical (\S\ref{sec:scope}).
+
+\paragraph{Step 2: the group $\B_n(H)$.}
+We write $\dual{H}$ additively. A generator of $\B_n(H)$ is an unordered $n$-tuple
+$\beta=(b_1,\dots,b_n)$ of characters, \emph{zeros allowed}, that generate $\dual{H}$. This
+is the zero-padded form used in the proof of Lemma~5.1 of~\cite{TYZ}, where a symbol
+$(H,Y,\beta)$ of length $r\le n$ corresponds to $\beta$ padded by $n-r$ zeros. This
+imposes~(O). The relations are the following, for each pair of positions $i<j$ with
+$a=b_i$, $b=b_j$:
+\begin{itemize}
+  \item (B): if $a\ne b$ and both are nonzero, $\beta=\beta_1+\beta_2$ with
+        $\beta_1=(\dots,a-b,\dots,b,\dots)$ and $\beta_2=(\dots,a,\dots,b-a,\dots)$.
+  \item if $a=b\neq 0$, $(b,b,\dots)=(0,b,\dots)$ (the case $b_1=b_2$ of (B2$'$)).
+  \item (V): if $a+b=0$ with $a,b\ne 0$, then $\beta=0$.
+  \item $(C_{(H,Y)})$: $\beta=\beta^g$ for $g$ in the (image of the) stabilizer.
+\end{itemize}
+We apply (B) to nonzero pairs only: applied literally to $b_1=b_2=0$ it would force
+$\beta=2\beta$. We take this to be the intended convention, matching the identities listed
+in the proof of Lemma~5.1 of~\cite{TYZ} (see Question~\ref{q:B} below).
+
+\paragraph{Step 3: the abelian group.}
+The relations form an integer matrix whose cokernel is $\B_n(H)/(C_{(H,Y)})$. We first
+eliminate generators using relations with a coefficient $\pm1$, and then compute the Smith
+normal form of the (small) remaining matrix over~$\Z$ (via Nemo/FLINT). This yields the
+invariant factors, which we convert to the primary decomposition (a product of groups
+$\Z/p^e$ and copies of $\Z$) used in~\cite{TYZ}. Summands are cached by the isomorphism
+type of $H$ and the image of the stabilizer in $\mathrm{Aut}(H)$.
+% [NEW] exactness and overflow handling of the elimination
+The elimination uses machine integers with checked arithmetic (\texttt{Base.Checked}): if a
+row operation would overflow it is \emph{not} performed and the pivot row is kept (the quotient
+is the same, only less reduced), and an invariant factor that does not fit in \texttt{Int}
+raises an error. The final Smith normal form is over arbitrary-precision integers.
+Section~\ref{sec:numerics} reports what these safeguards actually did.
+
+% [CHANGED] the earlier version spoke of two certificates checked in Python; there are now eight, checked in Lean.
+We additionally provide, for a claimed relation matrix $A$, an independently-checkable
+\emph{certificate}: unimodular integer matrices $U,V$ with $U A V=D$ diagonal. Given only
+$A,U,V,D$ (and integer inverses of $U,V$), one can check $U A V=D$ and $\det U,\det V=\pm1$
+by hand or in any other system, without trusting our elimination code or Nemo/FLINT's
+Smith-normal-form routine. This certifies that $D$ is the correct Smith normal form of the
+given $A$. It does not certify that $A$ correctly encodes the intended presentation; that is
+what the independent check below, and the Lean formalization of \S\ref{sec:lean}, address.
+Certificates are produced by a separate routine that runs Nemo's \texttt{snf\_with\_transform}
+on the \emph{full} matrix, without the elimination step.
+Certificates were first computed for the combined relation matrices of all $[H,Y]$-blocks of
+$\BC_2(\Sym_3)$ (2 blocks) and $\BC_2(\Sym_4)$ (11 blocks) and checked with a from-scratch
+integer determinant and matrix product (fraction-free Gaussian elimination). There are now
+eight certificates, for $\Sym_3,\Sym_4,\mathfrak D_5,\mathfrak D_7,\Alt_5,C_2\times\Sym_3,
+\Sym_5,\Sym_6$ at $n=2$ (matrix sizes from $10\times7$ for $\Sym_3$ to $591\times259$ for
+$\Sym_6$), and all eight are checked by the Lean kernel (\S\ref{sec:lean}).
+
+\paragraph{Step 4: assembly.}
+Summing the groups over all classes $[H,Y]$ as in~\eqref{eq:decomp} gives $\BC_n(G)$.
+
+\paragraph{Independent check.}
+As a check that does not rely on Theorem~5.2 at all, we also implemented $\BC_n(G)$
+directly from the definition: generators $(H,Y,\beta)$ over \emph{all} abelian $H$ and
+\emph{all} $Y$ (not up to conjugacy), with the relations (O), (C), (V) and (B2), including
+the term $\Theta_2=(\bar H,Y,\bar\beta)$, $\bar H=\ker(b_1-b_2)$, $\bar\beta=\beta|_{\bar
+H}$. This is only practical for small groups. The relation matrix it builds is constructed
+by a genuinely different route from the Theorem-5.2-based implementation (no $[H,Y]$
+decomposition, no caching by isomorphism type). Both ultimately pass their matrix to the
+same cokernel/Smith-normal-form routine, so the check is independent at the level of
+\emph{how the relations are generated}, not at the level of the final linear algebra. That
+is exactly where we found the one bug described below. It agrees with the
+Theorem-5.2-based implementation in every case we tried: $\Sym_3$, $\Sym_4$, $\Sym_5$,
+$\Sym_6$, the dihedral groups $\mathfrak D_4$ and $\mathfrak D_5$, $C_2\times \Sym_3$,
+$\Alt_5$, $\mathfrak D_4\times C_3$, $C_6\times C_6$, and $\Sym_3\times \Sym_3$, 31
+$(G,n)$ pairs altogether, for $n$ up to~4 where feasible.
+% [NEW] third, independent implementation
+A third implementation of the same definition, written in Python with arbitrary-precision
+integers and sharing no code with the Julia one, agrees on 23 of 23 values (up to $\Alt_6$);
+the Lean model of \S\ref{sec:lean} is a fourth, written from the definition again.
+
+This cross-check caught one real bug during development: the two implementations
+initially disagreed on $\BC_1(C_2\times\Sym_3)$ ($\Z^{10}$ vs $\Z^{11}$), traced to an
+incorrect shortcut in the Theorem-5.2-based route (``$\B_n(H)=0$ if $H$ has more than $n$
+primary factors'', false for $H=\Z/6$, which needs only one generator). It did not change
+any value in Section~\ref{sec:results}, but would have affected groups containing an
+abelian subgroup like $V_4\times C_3$.
+
+\section{Results}\label{sec:results}
+
+Every value below was checked programmatically against the string printed in~\cite{TYZ},
+comparing abelian groups structurally (so $\Z/10$ and $\Z/2\times\Z/5$ count as equal),
+not as text. \textbf{All 52 comparisons against a value actually printed in~\cite{TYZ}
+matched exactly. None disagreed.} (A further 36 checks, reported in \S\ref{sec:method}, are
+internal cross-checks between our two implementations and are not comparisons against the
+paper.)
+
+\subsection{Symmetric groups (\S 6.3, and $C_3$ from \S 4)}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{|c|c|l|c|}
+\hline
+$G$ & $n$ & Value (matches~\cite{TYZ}) & \\
+\hline
+$C_3$ & 2 & $\Z$ & \checkmark \\
+$\Sym_3$ & 2, 3 & $\Z/2$,\quad $0$ & \checkmark \\
+$\Sym_4$ & 2, 3 & $(\Z/2)^3$,\quad $0$ & \checkmark \\
+$\Sym_5$ & 2, 3 & $(\Z/2)^6\times\Z/4$,\quad $0$ & \checkmark \\
+$\Sym_6$ & 2, 3 & $(\Z/2)^{31}\times(\Z/4)^3\times\Z/8$,\quad $(\Z/2)^5\times\Z/4$ & \checkmark \\
+$\Sym_7$ & 2, 3 & $(\Z/2)^{57}\times(\Z/4)^{12}\times(\Z/8)^2\times\Z/3$,\quad $(\Z/2)^{16}\times\Z/4$ & \checkmark \\
+$\Sym_8$ & 2, 3 & $(\Z/2)^{290}\times(\Z/4)^{30}\times(\Z/8)^6\times\Z/16\times(\Z/3)^2\times\Z$, & \checkmark \\
+ & & \quad$(\Z/2)^{122}\times(\Z/4)^4\times\Z/8\times\Z$ & \\
+\hline
+\end{tabular}
+\caption{$G=\Sym_m$: matches the table of \cite[\S 6.3]{TYZ} for $m=3,\dots,8$
+(each column entry separated by a comma is $n=2$ then $n=3$). For $\Sym_4$ the three
+nontrivial classes $(C_3,C_3),(K_4,K_4),(C_4,C_4)$, each contributing $\Z/2$, also match
+\cite[\S 6.3]{TYZ} exactly.}
+\end{table}
+
+\subsection{$\Alt_5$ and the geometric example $C_2\times\Sym_3$ (\S 6.4--6.5)}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{|c|c|l|c|}
+\hline
+$G$ & $n$ & Value & \\
+\hline
+$\Alt_5$ & 2 & $(\Z/2)^3$ & \checkmark \\
+$\Alt_5$ & $3,\dots,9$ & $0$ & \checkmark (\cite{TYZ} asserts this for all $n\ge3$) \\
+$C_2\times\Sym_3=\mathfrak D_6$ & 2 & $(\Z/2)^5\times\Z/4$ & \checkmark \\
+$C_2\times\Sym_3$ & 3 & $0$ & \checkmark \\
+\hline
+\end{tabular}
+\caption{$\Alt_5$: contributing classes $\B_2([(C_3,C_3)])=\Z/2$,
+$\B_2([(C_5,C_5)])=(\Z/2)^2$, matching \cite[\S 6.4]{TYZ}. $\Alt_5$ vanishing for $n\ge3$
+is also \emph{provable} here, not just observed up to $n=9$: from the proof of
+\cite[Prop.~4.1]{TYZ}, $\BC_n(G)=0$ once $n\ge \ell(G)+a(G)-1$, with $\ell$ the largest
+element order and $a$ the largest abelian subgroup order. For $\Alt_5$, $\ell=a=5$, giving
+$n\ge9$, exactly the range checked.
+$C_2\times\Sym_3$: the four nontrivial classes are $\B_2([H_1,H_1])=\Z/2$,
+$\B_2([H_2,H_2])=(\Z/2)^2$, $\B_2([H_1,H_3])=\Z/2$, $\B_2([H_3,H_3])=\Z/2\times\Z/4$ with
+$H_1=C_3,H_2=C_2^2,H_3=C_6$ as in \cite[\S 6.5]{TYZ}, matching exactly.}
+\end{table}
+
+\subsection{The dihedral family $\mathfrak D_p$ (\S 6.2)}
+
+\cite[\S 6.2]{TYZ} states, as an experimental observation (no proof is given there),
+\[
+  \BC_2(\mathfrak D_p) = \Z^{(p-5)(p-7)/24}\times(\Z/2)^{(p-3)/2}\times\Z/\tfrac{p^2-1}{12},
+  \qquad p\ge5 \text{ prime}.
+\]
+We confirmed this for all nine primes in Table~\ref{tab:dp}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{|c|l|c|}
+\hline
+$p$ & $\BC_2(\mathfrak D_p)$ & matches formula \\
+\hline
+5  & $(\Z/2)^2$ & \checkmark \\
+7  & $(\Z/2)^2\times\Z/4$ & \checkmark \\
+11 & $(\Z/2)^5\times\Z/5\times\Z$ & \checkmark \\
+13 & $(\Z/2)^6\times\Z/7\times\Z^2$ & \checkmark \\
+17 & $(\Z/2)^7\times\Z/8\times\Z/3\times\Z^5$ & \checkmark \\
+19 & $(\Z/2)^9\times\Z/3\times\Z/5\times\Z^7$ & \checkmark \\
+23 & $(\Z/2)^{10}\times\Z/4\times\Z/11\times\Z^{12}$ & \checkmark \\
+31 & $(\Z/2)^{14}\times\Z/16\times\Z/5\times\Z^{26}$ & \checkmark \\
+101 & $(\Z/2)^{50}\times\Z/25\times\Z/17\times\Z^{376}$ & \checkmark \\
+\hline
+\end{tabular}
+\caption{Every entry matches the formula of \cite[\S 6.2]{TYZ} exactly.}
+\label{tab:dp}
+\end{table}
+
+\subsection{Central extensions of abelian groups (\S 6.2)}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{|c|c|l|c|}
+\hline
+$G$ & $n$ & Value & \\
+\hline
+$\mathfrak D_4$ & 2 & $(\Z/2)^3$ & \checkmark \\
+$\mathfrak{He}_3$ & 2, 3 & $\Z^{26}$,\quad $\Z^4$ & \checkmark \\
+$\mathfrak{He}_5$ & 2, 3 & $\Z^{124}$,\quad $(\Z/2)^{36}\times\Z^{36}$ & \checkmark \\
+\hline
+\end{tabular}
+\caption{$\mathfrak{He}_p$: the Heisenberg group of order $p^3$. We also checked the class
+counts of \cite[\S 6.2]{TYZ}, $\BC_n(\mathfrak{He}_p)=\B_n([\Z/p,\Z/p])^{3p+5}\oplus
+\B_n([(\Z/p)^2,(\Z/p)^2])^{p+1}$: for $p=3$ we found $14=3\cdot3+5$ and $4=3+1$ classes, and for
+$p=5$, $20=3\cdot5+5$ and $6=5+1$. Both exact.}
+\end{table}
+
+\subsection{Primitive subgroups of the plane Cremona group (\S 6.4)}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{|c|c|l|c|}
+\hline
+$G$ & $n$ & Value & \\
+\hline
+$\mathrm{ASL}_2(\mathbb F_3)$ & 2, 3, 4, 5 & $(\Z/2)^7\times\Z^{13}$,\ $\Z/2\times\Z$,\ $0$,\ $0$ & \checkmark \\
+$\mathrm{PSL}_2(\mathbb F_7)$ & 2, 3, 4 & $(\Z/2)^3\times\Z$,\ $\Z/2$,\ $0$ & \checkmark \\
+$\Alt_6$ & 2, 3, 4 & $(\Z/2)^7\times\Z/4\times\Z$,\ $\Z/2\times\Z$,\ $0$ & \checkmark \\
+\hline
+\end{tabular}
+\caption{All match \cite[\S 6.4]{TYZ}. The paper also lists individual $[H,Y]$-class
+contributions for $\mathrm{PSL}_2(\mathbb F_7)$ (three classes, each $\Z/2$ or
+$\Z/2\times\Z$), which we reproduce. It gives only the total groups for
+$\mathrm{ASL}_2(\mathbb F_3)$, without a class breakdown.}
+\end{table}
+
+\section{Scope and limitations}\label{sec:scope}
+
+\paragraph{What is fast.} $\Sym_3$ through $\Sym_8$, and every other group in
+Section~\ref{sec:results}, complete in well under a second for the linear algebra, and at
+most a few seconds for the GAP subgroup-class enumeration ($\Sym_8$: 587 classes $[H,Y]$,
+about 5s).
+
+\paragraph{$\Sym_9$ and beyond.} GAP's general-purpose \texttt{ConjugacyClassesSubgroups}
+takes about 51s for $\Sym_9$ and does not finish within 10 minutes for $\Sym_{10}$. A
+from-scratch combinatorial classification of abelian subgroups of $\Sym_n$ (partition of
+$n$ into orbits, one abelian group acting regularly per orbit) turned out to be
+\emph{incomplete}: in $\Sym_4$, $\langle(1,2)(3,4)\rangle$ (order 2) and
+$\langle(1,2),(3,4)\rangle$ (order 4) have identical orbit data but are not conjugate,
+since a subgroup need only \emph{embed} in the product of its orbit images, as a possibly
+proper subdirect product (Goursat's lemma), which can happen even across orbits of
+non-isomorphic type. We instead read the classes of abelian $H$ directly out of GAP's
+precomputed Table of Marks library, cross-checked exactly against
+\texttt{ConjugacyClassesSubgroups} for $\Sym_4,\dots,\Sym_8$: this reduces
+$H$-enumeration to under $0.1$s even for $\Sym_{11}$. The \emph{total} time for $\Sym_9$
+barely changed, however (51--140s, machine-dependent): the remaining cost is the per-$H$
+work (centralizer, normalizer, and especially enumerating $Y$ with
+$H\subseteq Y\subseteq \Cen{G}{H}$), not yet profiled down to a single call.
+$\Sym_{10},\Sym_{11}$: $H$-enumeration is fast, but the full computation did not finish
+within a few minutes, so we have no $\BC_2$ value for either.
+
+\paragraph{Size of $\B_n(H)$.} The algorithm enumerates all $\binom{|H|+n-1}{n}$ unordered
+$n$-tuples of characters of $H$ and filters down to those that generate $\dual H$: e.g.\
+for $H=C_3,n=2$, 5 of the 6 tuples generate. This filtering step, not the (smaller) final
+generator count, is what becomes impractical past roughly $10^5$ candidate tuples: the
+Heisenberg group of order $11^3$ at $n=3$ has $\binom{51}{3}=20{,}825$ candidates
+(20,160 of which generate) and did not finish in 8 minutes. At $n=2$ it took under a
+second.
+
+\paragraph{The independent (definition-level) implementation} is slower still, and was
+only used up to $|G|\lesssim 700$ and small $n$ (\S\ref{sec:method}).
+
+\paragraph{Not implemented:} the restriction maps $\mathrm{res}^G_{G'}$, the ring structure
+on $\BC_*(G)$, and the map $\mathrm{Burn}_n(G)\to\BC_n(G)$ used in~\cite[\S6.5]{TYZ} to
+produce the actual class distinguishing $X$ from $\mathbb P^2$ (we verified the group
+$\BC_2(C_2\times\Sym_3)$ that class lives in, and its decomposition, but not the class
+itself).
+
+% ====================================================================== [NEW]
+\section{Numerical behaviour of the computation}\label{sec:numerics}
+
+No floating-point arithmetic is used anywhere in the computation of the groups, so there is
+no rounding error and no condition number. The relevant questions are the growth of
+coefficients, the fill-in of the sparse matrix, integer overflow, the cost of the final Smith
+normal form, and how much one trusts the library. We instrumented the elimination of
+\S\ref{sec:method} (Step~3) and ran it on 42 calls, namely the Theorem-5.2 route and the
+direct-definition route for $\Sym_3$, $\Sym_4$, $\mathfrak D_5$, $\mathfrak D_7$, $\Alt_5$,
+$C_2\times\Sym_3$, $\Sym_5$ at $n=2$, plus $\Sym_6$ by the Theorem-5.2 route. Both routes
+gave the same group in the six cases where both were run. Julia~1.12.4 with the OSCAR/Nemo
+versions of the repository's manifest.
+
+\paragraph{Structure of the matrices.} Generators are the multisets of $n$ characters that
+generate $\dual H$; each relation row has between 1 and 4 nonzero entries, all $\pm1$
+(about 2 on average).
+
+\paragraph{Coefficient growth and fill-in.} In these cases both are essentially absent:
+the longest row reached 4 entries (starting from 3 in two cases, $\mathfrak D_7$ and
+$\Sym_6$; unchanged in the others), and the largest absolute value of any entry reached
+during elimination was 2 for the direct matrices of $\Alt_5$, $\Sym_4$ and $C_2\times\Sym_3$,
+and 8 for $\Sym_6$, which is the largest invariant factor of $\BC_2(\Sym_6)$.
+The elimination removes between 78\,\% and 99\,\% of the generators, and the dense matrix
+passed to the Smith normal form has at most $22\times3$ entries (the direct matrix of
+$\Alt_5$). No overflow-skip occurred in any of the 42 calls. The saved certificates
+($\Alt_5$ through $\Sym_6$) have all entries of $U,V$ and of their inverses of absolute value
+at most 8. This is an observation on eight groups at $n=2$, \emph{not} a guarantee: unit-pivot
+elimination without pivot control can in principle produce exponential coefficient growth, and
+we did not instrument $n\ge3$, $\Sym_7$, $\Sym_8$, or the groups of the scaling runs.
+
+\paragraph{The choice of algorithm matters more than precision.} On the direct matrix of
+$\Sym_5$ ($2063\times749$, 0.28\,\% nonzero), Nemo's plain \texttt{snf} takes
+$111.7\,\mathrm{s}$; \texttt{snf\_with\_transform} on the same matrix, which also returns $U$
+and $V$, takes $0.53\,\mathrm{s}$; the elimination followed by the dense \texttt{snf} on the
+remainder takes under $0.01\,\mathrm{s}$. All three give $(\Z/2)^6\times\Z/4$. The two library
+routines are different algorithms (we did not determine which FLINT branch the installed
+version uses), so changing the library call changes the cost, not the answer.
+
+\paragraph{Cross-check by rank modulo $p$.} For a matrix $A$ with $N$ columns,
+$N-\mathrm{rank}_p(A)$ equals the free rank plus the number of invariant factors divisible
+by $p$. This uses linear algebra over $\F_p$ and not the Smith normal form. It held for
+$p\in\{2,3,5,7\}$ on the direct matrices of $\Sym_4$, $\Alt_5$, $C_2\times\Sym_3$, $\Sym_5$
+and $\mathfrak D_7$ ($n=2$): 20 of 20 checks. It does not determine the exponents (it cannot
+distinguish $\Z/4\times\Z/2$ from $(\Z/2)^3$ except through the total count).
+
+\paragraph{What is and is not certified.} The eight matrices of \S\ref{sec:method} have an
+exact certificate, checked by the Lean kernel. The fast route used for every other entry of
+Section~\ref{sec:results} has \emph{no} certificate: it rests on Nemo/FLINT, on the agreement
+between the independent implementations (88 of 88 in the validation script), and on the
+modulo-$p$ check above where it was run.
+
+\paragraph{The bottleneck is combinatorial.} The number of generators of $\B_n(H)$ grows like
+$|H|^n/n!$ (cf.\ \S\ref{sec:scope}). The matrix storing the character addition table is
+$|H|\times|H|$ in \texttt{Int32}, and the list of multisets is materialized before filtering.
+None of these limits yields a wrong answer: the computation either finishes or it does not.
+To go further in $n$ or $|H|$ the generation of the rows, for instance grouping by orbits
+of $\Aut(H)$, is what should be reduced, not the Smith normal form.
+
+% ====================================================================== [NEW]
+\section{A companion formalization in Lean}\label{sec:lean}
+
+The certificates of \S\ref{sec:method} are checked in a separate project in Lean~4
+(v4.35.0) with Mathlib. The pipeline is: Julia/OSCAR (untrusted) $\to$ plain-text
+certificate $\to$ Python exporter (untrusted) $\to$ Lean data file $\to$ the Lean kernel. The
+project is organised in three layers.
+
+\paragraph{Layer 1: certificates.} Theorem~1: if $A$ is an integer matrix and $U,V$ have
+integer right inverses with $UAV=D$ diagonal, then $\Coker A=\Z^N/\mathrm{rowspan}(A)$ is
+isomorphic to $\prod_i\Z/d_i$, where $d_i$ are the diagonal entries of $D$ (a zero entry giving
+a factor $\Z$). Theorem~2 rewrites this as $\Z^{r}\times\prod\Z/d_i$ with $d_i\ne0$. A checker
+that decides $UAV=D$ and $UU^{-1}=1=VV^{-1}$ (dense and sparse versions) is proved sound.
+Unimodularity is established by the integer inverses, not by evaluating a determinant.
+The eight matrices of \S\ref{sec:method} are accepted by the kernel with \texttt{decide +kernel}.
+
+\paragraph{Layer 2: the group computed from the definition.} A Lean model builds $\BC_n(G)$
+from the multiplication table of $G$, with all symbols $(H,Y,\beta)$ and relation (C) for
+every $g\in G$ (no decomposition into classes), and the resulting matrix is certified as in
+Layer~1. This is done for $n=2$ and $G=\Sym_3,\ C_2\times\Sym_3,\ \Sym_4,\ \Alt_5$ (e.g.\
+$107$ symbols and $542$ relations for $\Sym_4$), and for $C_3$ generically.
+
+\paragraph{Layer 3: the abstract definition and a bridge.} $\BC_n(G)$ is defined as a quotient
+of the free abelian group on symbols (subgroups from Mathlib, characters in the circle
+group) by the relations of the paper. Proved in Lean: Theorem~5.2 in the form
+$\BC_n(G)\cong\BC'_n(G)$ (a weak form of the decomposition (5.2) by classes $[H,Y]$ for
+$\BC'$ is also proved), and a general bridge between this abstract definition and the
+executable model of Layer~2 for any finite group presented by its table and any $n$. As
+corollaries, $\BC_2(\Sym_3)$, $\BC_2(\Sym_4)$, $\BC_2(C_2\times\Sym_3)$ and $\BC_2(\Alt_5)$
+are proved from the abstract definition. For $\mathfrak D_5$ and $\mathfrak D_7$ and the
+Theorem-5.2 matrices the corresponding statements are isomorphisms of the two separately
+computed groups.
+
+\paragraph{What is \emph{not} proved.}
+\begin{enumerate}
+\item That the Lean definition is the one of~\cite{TYZ}. This is a human reading, line by line,
+and is pending the author's review. We follow the arXiv v1 version, degree $n\ge1$ and $H\ne1$;
+$n=0$ and a possible sector of the trivial $H$ in the 2024 version are out of scope.
+\item Lemma~5.1 and the strong form of (5.2) (blocks $\B_n(H)/(C_{(H,Y)})$). Hence for
+$\Sym_5$ and $\Sym_6$ the Lean statements concern the Julia matrices (the group is the
+cokernel of that matrix) and are \emph{not} linked to the definition of $\BC_n(G)$.
+\item The formula for $\mathfrak D_p$ for all $p$, or for $\BC_2(\mathfrak D_p)$ itself
+(Lean proves the formula only for the presentation used in Julia, for $p\in\{5,\dots,31\}$
+primes), and the other values of \S\ref{sec:results}, the ring structure, and the modular
+computations of \S\ref{sec:gl-module} beyond numerical validation.
+\item That the matrix produced by Julia does not depend on the enumeration order: only the group does.
+\end{enumerate}
+The project builds without \texttt{sorry}, \texttt{native\_decide} or new axioms, and the final
+theorems depend only on \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+\emph{This note should not be read as ``$\BC_2(\Sym_5)$ is proved in Lean''.}
+
+\section{Beyond the paper}\label{sec:beyond}
+
+These values are \emph{not} in~\cite{TYZ}. They are new output of the implementation
+above, cross-checked internally (Table~\ref{tab:s9} was obtained by the two
+subgroup-enumeration routes of \S\ref{sec:scope}, which agree exactly).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{|c|l|}
+\hline
+$G$ & $\BC_2(G)$, new/unverified \\
+\hline
+$\Sym_9$ & $(\Z/2)^{529}\times(\Z/4)^{80}\times(\Z/8)^{17}\times(\Z/16)^2\times(\Z/3)^{11}\times\Z^{11}$ \\
+\hline
+\end{tabular}
+\caption{Not in \cite{TYZ}. Obtained twice, via the two subgroup-enumeration routes of
+\S\ref{sec:scope}, with identical results.}
+\label{tab:s9}
+\end{table}
+
+\subsection{A first step toward Problem 6.1: $\BC_n(\F_p^r)$ as a $\GL_r(\F_p)$-module}
+\label{sec:gl-module}
+
+For $G=\F_p^r$ elementary abelian, conjugation is trivial, so the symmetry that acts on
+$\BC_n(G)$ is $\Aut(G)=\GL_r(\F_p)$, by automorphisms, the setting of the open
+Problem~6.1 in~\cite{TYZ}. We checked that $\GL_r(\F_p)$ acts on all of $\BC_n(G)$, not
+summand-by-summand: it preserves the defining relations (O), (V), (B2) and permutes the
+$[H,Y]$-classes of Theorem~5.2. For fixed subspace dimension $m$, $\GL_r(\F_p)$ acts
+transitively on $m$-dimensional $H\le G$ with stabilizer a parabolic $P_m$ whose unipotent
+radical fixes $H$ pointwise.
+% [CHANGED] the previous text said the whole degree-m piece of (6.1) is induced from GL_m. That was wrong.
+Consequently $\bigoplus_{\dim H''=m}\B_n(H'')$, with one copy of $\B_n(H'')$ per subspace
+$H''$, is an induced module $\Ind_{P_m}^{\GL_r(\F_p)}$ of one inflated from $\GL_m(\F_p)$.
+The full degree-$m$ piece of formula~(6.1) of~\cite{TYZ}, which sums over pairs
+$H''\le H'\le G$, is not of this form, because $P_m$ permutes the $H'\supseteq H''$; it is
+$\Ind_{P_m}^{\GL_r(\F_p)}\bigl(\B_n(\F_p^m)\otimes\Z[\mathrm{Sub}(\F_p^{r-m})]\bigr)$
+(for $\F_2^3$, $n=1$, $m=1$ the ranks are 35 versus 7). Only the $m=r$ case below was
+verified computationally.
+
+As a first computational test, we tracked the existing
+generator-elimination/Smith-normal-form pipeline through group automorphisms for
+$p=2,3$, $r=2$, $n=2$, where $\BC_2(\F_2^2)=(\Z/2)^2$ is entirely the top piece $H=Y=G$. For
+$p=2$ we found an explicit invertible intertwiner $W=\left(\begin{smallmatrix}1&1\\1&0
+\end{smallmatrix}\right)$ over $\F_2$ with $R_gW=W(g^{-T})^T$ for all $g\in\GL_2(\F_2)$,
+i.e.\ this piece is isomorphic, \emph{as a $\GL_2(\F_2)$-module}, to the contragredient of
+the natural module. For $p=3$ (rank~7) the analogous action was computed and its integer
+certificate checked. Comparing the resulting ordinary character against the character table
+of $\GL_2(\F_3)$ (order 48, computed directly) shows the module splits as exactly two
+irreducible constituents of multiplicities 1, of dimensions 3 and 4, matching the standard
+classification of $\GL_2(\F_q)$'s ordinary irreducibles as one of the two twisted-Steinberg
+representations (dimension $q$) together with the unique principal series representation
+(dimension $q+1$). A dimension scan against $\mathrm{Sym}^k$, $\Lambda^k$, and the Steinberg
+dimension found no coherent pattern beyond low rank.
+
+A third case, $p=5$, extends the same computation directly (the pipeline is already
+parametrized by $p$): $\GL_2(\F_5)$ has order $480$, and the construction finished in under
+five seconds with every certificate check passing.
+% [CHANGED] BC_2 -> B_2: the rank-46 group is the top piece, not the whole BC_2(F_5^2) = (Z/5)^2 x Z^70.
+Here the top piece is not free: $\B_2(\F_5^2)=(\Z/5)^2\times\Z^{46}$ (the whole group is
+$\BC_2(\F_5^2)=(\Z/5)^2\times\Z^{70}$, of which this is the summand for $H=Y=G$), and a
+direct check of the action matrices
+shows $(\Z/5)^2$ is an invariant submodule, but the extension does not split, so $\Z^{46}$ is
+only a well-defined quotient, not a submodule sitting inside $\B_2(\F_5^2)$. We classified
+each piece separately. Reduced mod~5, the submodule's action was checked against all $480$ group
+elements. It factors exactly through the quadratic-residue character of $\det(g)$, trivial
+when $\det(g)$ is a nonzero square mod~5 and a fixed involution otherwise. Unlike the
+$p=2,3$ cases, the action here is not faithful. The free quotient
+$\Z^{46}$, classified the same way as the $p=3$ case, decomposes as two distinct
+twisted-Steinberg representations (multiplicity 1 each) plus five distinct principal series
+representations (one with multiplicity 2, four with multiplicity 1), and the general degree
+classification of $\GL_2(\F_q)$'s ordinary irreducibles used for $p=3$ checks out again at
+$q=5$. With three primes computed, no pattern across $p$ is visible yet.
+
+% [CHANGED] file names: the raw agent reports are no longer in the repository tree.
+Full data for all three primes are in the repository (\texttt{bc/gl\_module\_notes.md},
+\texttt{bc/REPORT.md}, \texttt{gl\_classify\_p3.jl},
+\texttt{gl\_action\_p5.jl}, \texttt{gl\_classify\_p5.jl} and their \texttt{*\_output.txt}
+files). These computations give only
+initial cases and do not resolve Problem~6.1.
+
+\section{Questions}\label{sec:questions}
+
+Places where our reading of~\cite{TYZ} left a genuine question, roughly in order of how
+much we would like to know the answer.
+
+\begin{enumerate}
+\item \textbf{Conjecture 4.2.} As printed, $\mathrm{cd}(G)\le\log_2|H|$ (no floor/ceiling)
+appears to conflict with values printed elsewhere in the same paper: $\BC_2(C_3)=\Z$ and
+$\BC_2(\Sym_3)=\Z/2$ (both in \S4) force $\mathrm{cd}\ge2$, while $\log_2 3\approx1.58$. We
+also computed (not in the paper) $\BC_3(C_7)=\Z/2$, which similarly forces
+$\mathrm{cd}(C_7)\ge3>\log_2 7\approx2.81$. Is this a typo (a ceiling? a $+1$?), or is there
+an implicit hypothesis on $H$? The rational form $\mathrm{cd}_\Q(G)\le\log_3|H|+1$ held,
+with equality at $C_3$, in every group and range of $n$ we computed (necessarily a finite
+check, since $\mathrm{cd}_\Q$ quantifies over all $n$).
+\item \label{q:B} \textbf{Definition of $\B_n(G)$, \S 3.} Relation (B), read literally,
+does not quite match the identities listed in the proof of Lemma~5.1: applied to two zero
+entries it forces $\beta=2\beta$. Applied to two \emph{equal nonzero} entries $b_1=b_2=b$
+it gives $\beta_1=\beta_2=(0,b,\dots)$, hence $\beta=2(0,b,\dots)$, whereas the proof of
+Lemma~5.1 lists $(b,b,\dots)=(0,b,\dots)$ with coefficient~1. We used the convention
+implied by Lemma~5.1's identities (\S\ref{sec:method}), treating the equal-entries case
+as a separate rule rather than a special case of (B). Can you confirm that is intended?
+\item \textbf{The $\mathfrak D_p$ formula (\S 6.2).} Is a proof known, or does it remain
+experimental? Is there a similarly clean formula for the torsion of $\B_2(\Z/p)$ itself
+(before quotienting by $-1$)? We found $\Z/2,\Z/5,\Z/7,\Z/24,\Z/15,\Z/22$ for
+$p=7,11,13,17,19,23$ with no pattern visible to us, while the free rank does match
+$(p-1)/2$ plus the genus of $X_1(p)$.
+% [NEW]
+\item \textbf{Which version of the definition.} We formalize the arXiv v1 symbols
+$(H,Y,\beta)$ with $H\ne1$ and $n\ge1$. Is the sector of the trivial subgroup in the later
+version (and degree $n=0$) meant to change $\BC_n(G)$ for $n\ge1$? (We did not check this
+ourselves.)
+\end{enumerate}
+
+\section{Code availability}\label{sec:code}
+
+Julia 1.12.4, OSCAR 1.8.2. Source:
+\url{https://github.com/JuanCaGC/combinatorial-burnside-groups}. Every value in
+Section~\ref{sec:results} is reproduced by
+\texttt{validate.jl} in that repository. The certificate of \S\ref{sec:method} is
+reproduced by \texttt{verify\_certificates.jl}, and the
+Table-of-Marks-based enumeration of \S\ref{sec:scope} by \texttt{bc\_structure\_tom.g} and
+\texttt{tomlib.jl}.
+% [NEW] the Lean project; keep the placeholder until the repository is public
+The Lean project of \S\ref{sec:lean} (Lean v4.35.0, Mathlib v4.35.0) is at
+\texttt{[URL TO BE FILLED IN WHEN THE REPOSITORY IS PUBLIC]}; \texttt{lake build} and the
+script \texttt{scripts/ci.sh} (14 checks) reproduce its statements.
+
+\begin{thebibliography}{9}
+\bibitem{TYZ} Yuri Tschinkel, Kaiqi Yang, and Zhijia Zhang,
+  \emph{Combinatorial Burnside groups}, arXiv:2112.12801,
+  \url{https://arxiv.org/abs/2112.12801}.
+\bibitem{OSCAR} The OSCAR team, \emph{OSCAR: Open Source Computer Algebra Research system},
+  \url{https://www.oscar-system.org}.
+\bibitem{GAP} The GAP Group, \emph{GAP: Groups, Algorithms, and Programming},
+  \url{https://www.gap-system.org}.
+\bibitem{EBGLA} Yuri Tschinkel, Kaiqi Yang, and Zhijia Zhang, \emph{Equivariant birational
+  geometry of linear actions}, arXiv:2302.02296, \url{https://arxiv.org/abs/2302.02296}.
+\end{thebibliography}
+
+\end{document}
