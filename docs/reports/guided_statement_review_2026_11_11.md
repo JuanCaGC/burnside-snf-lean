@@ -202,6 +202,12 @@ Antes de adoptar una vía: especificar formato de testigos, enunciado de soundne
 
 El usuario expresa comprensión de la reconstrucción de A y pide continuar. Siguiente enunciado a explicar: `Roadmap.BridgeGeneral.abstractEquivGeneral`, equivalencia entre el cociente abstracto `FreeSym G n / relBC true` y `BCModel n E` para una enumeración válida E. Diferenciar el tipo abstracto con condiciones incorporadas del registro de listas del modelo; el puente prueba correspondencia de símbolos y del submódulo de relaciones. Aprobación del puente pendiente.
 
+## Intercambio 26 — ejemplo completo solicitado: A para S₃
+
+El usuario solicita el ejemplo más sencillo, posiblemente S₃, de todo el proceso de creación de A. Se prepara [el ejemplo de BC₂(S₃)](guided_s3_n2_2026_11_16/README.md): cuatro subgrupos abelianos no triviales, Y=H en cada caso, caracteres mod 6, once símbolos con diccionario exacto de columnas, procedencia de las 26 filas (C=16, V=4, B2=6), matriz completa y resolución del cociente como ℤ/2. No hay Θ₂ adicional en este ejemplo. Se distingue la matriz original de una presentación reducida posterior.
+
+Verificación ejecutada: probe Lean corregido finaliza con exit 0, imprime la traza e incluye igualdad de la matriz por `decide +kernel`. El primer intento falló por nombres sin cualificar en la traza; se conserva su log. Python verifica las 11 columnas, las 26 filas en orden y una aplicación no nula del cociente a ℤ/2. Todo queda en la carpeta del ejemplo; no se modificó producción. Este material está presentado para revisión del usuario, no aprobado todavía. La pregunta sobre completitud del puente se retoma después del ejemplo si hace falta.
+
 ## Idea pendiente solicitada por el usuario — certificar sin reconstrucción completa
 
 Fecha: 16 noviembre 2026. El usuario entiende el mecanismo actual y solicita conservar la idea de «certificar sin calcular», preguntando si ello supondría P=NP.
