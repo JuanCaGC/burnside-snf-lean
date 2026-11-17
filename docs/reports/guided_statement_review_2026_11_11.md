@@ -220,6 +220,16 @@ Tras distinguir A del cociente y recapitular el estado de revisión, el usuario 
 
 El usuario pregunta si Lean reconocerá una matriz ordenada de otra manera. Se distingue reordenamiento interno de β de permutación de filas/columnas. Matemáticamente, permutar filas conserva el retículo y permutar columnas da un cambio de coordenadas y un cociente isomorfo. El camino concreto `#bc_cert` compara matrices en el orden del modelo, sin buscar automáticamente equivalencia por permutaciones. Una matriz distinta entrada a entrada no pasa esa igualdad aunque presente un grupo isomorfo. Se puede reordenar a la convención del modelo ajustando el certificado, o proporcionar/probar un transporte mediante las permutaciones. `#snf_cert` sin target comprueba el certificado para su propia A, pero no establece el enlace semántico con BC. Explicación presentada; comprensión del usuario pendiente.
 
+## Intercambio 29 — cómo se fija el orden; mejora propuesta
+
+El usuario pregunta si se podría arreglar y cómo se decide el orden. Se consulta `Groups.s3els`, `GroupEnum`, `joinStep`, `symbolsOfH` y `symbols`: el orden inicial de elementos es una elección explícita; en S₃ se usa orden lexicográfico de listas de imágenes. Los subgrupos se ordenan lexicográficamente como listas de índices, los caracteres por sus tablas de valores; para cada H se recorren longitudes crecientes de β, multisets en el orden generado y después Y. Las columnas siguen esa lista de símbolos. Para cada símbolo las filas se concatenan C,V,B2 y se conservan primeras apariciones tras limpieza. No es un orden intrínseco del grupo.
+
+Mejora pendiente anotada: aceptar testigos de permutación de filas y columnas y comprobar A_ext=P A_model Q, con P,Q permutaciones válidas, transportando el cociente/certificado. No se implementa ahora ni se afirma que cubra presentaciones con distintas cantidades de filas o relaciones redundantes; esas requieren una equivalencia más general de retículos/presentaciones. La independencia de enumeración del grupo ya está formalizada como isomorfismo abstracto; no implica que el comando actual busque permutaciones automáticamente.
+
+## Intercambio 30 — signo frente a caracteres de K=C₃
+
+El usuario pregunta por qué se usa χ y no el signo en K=⟨(123)⟩. Se explica que χ es un nombre convencional para un carácter, mientras signo es una función específica. Todos los elementos de K son permutaciones pares, por lo que la restricción del signo es trivial y no puede ser una entrada de β. Si r=(123), un carácter debe satisfacer χ(r)³=1; sus posibilidades son 1,ζ₃,ζ₃². Los dos no triviales se denominan χ y χ². En un subgrupo de orden 2 generado por una transposición, en cambio, la restricción del signo sí es el carácter no trivial. Comprensión del usuario pendiente; no se registra aprobación adicional.
+
 ## Idea pendiente solicitada por el usuario — certificar sin reconstrucción completa
 
 Fecha: 16 noviembre 2026. El usuario entiende el mecanismo actual y solicita conservar la idea de «certificar sin calcular», preguntando si ello supondría P=NP.
