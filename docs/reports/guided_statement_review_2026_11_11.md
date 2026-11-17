@@ -214,6 +214,12 @@ El usuario pidió ver A explícitamente y se mostraron las 26×11 entradas del c
 
 Ahora pide la diagonalización. Se lee D del certificado: 26×11, diez unos y un 2 en la diagonal, quince filas finales cero. Se presenta D en bloques y se enfatiza que las filas cero adicionales no generan factores libres: las once columnas tienen pivote. El cambio UAV=D usa U de 26×26 y V de 11×11 invertibles sobre ℤ; los generadores diagonales son coordenadas transformadas por V y no deben identificarse automáticamente con las columnas originales. Comprensión/aprobación de este paso pendientes.
 
+## Intercambio 28 — O y orden de la matriz
+
+Tras distinguir A del cociente y recapitular el estado de revisión, el usuario pregunta por (O). Se explica que reordenar β no cambia la clase, sin signo, conservando multiplicidades; el modelo incorpora O mediante listas ordenadas y la definición abstracta mediante Multiset. Por ello no hay filas O separadas en A; eliminar repetidos pertenece a B2, no a O.
+
+El usuario pregunta si Lean reconocerá una matriz ordenada de otra manera. Se distingue reordenamiento interno de β de permutación de filas/columnas. Matemáticamente, permutar filas conserva el retículo y permutar columnas da un cambio de coordenadas y un cociente isomorfo. El camino concreto `#bc_cert` compara matrices en el orden del modelo, sin buscar automáticamente equivalencia por permutaciones. Una matriz distinta entrada a entrada no pasa esa igualdad aunque presente un grupo isomorfo. Se puede reordenar a la convención del modelo ajustando el certificado, o proporcionar/probar un transporte mediante las permutaciones. `#snf_cert` sin target comprueba el certificado para su propia A, pero no establece el enlace semántico con BC. Explicación presentada; comprensión del usuario pendiente.
+
 ## Idea pendiente solicitada por el usuario — certificar sin reconstrucción completa
 
 Fecha: 16 noviembre 2026. El usuario entiende el mecanismo actual y solicita conservar la idea de «certificar sin calcular», preguntando si ello supondría P=NP.
