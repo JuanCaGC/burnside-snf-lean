@@ -230,6 +230,18 @@ Mejora pendiente anotada: aceptar testigos de permutación de filas y columnas y
 
 El usuario pregunta por qué se usa χ y no el signo en K=⟨(123)⟩. Se explica que χ es un nombre convencional para un carácter, mientras signo es una función específica. Todos los elementos de K son permutaciones pares, por lo que la restricción del signo es trivial y no puede ser una entrada de β. Si r=(123), un carácter debe satisfacer χ(r)³=1; sus posibilidades son 1,ζ₃,ζ₃². Los dos no triviales se denominan χ y χ². En un subgrupo de orden 2 generado por una transposición, en cambio, la restricción del signo sí es el carácter no trivial. Comprensión del usuario pendiente; no se registra aprobación adicional.
 
+## Intercambio 31 — caracteres para un grupo finito general
+
+El usuario pregunta cómo comprobar los caracteres y cuáles usar para un grupo arbitrario. Se mantiene el alcance de grupos finitos: G puede no ser abeliano, pero los caracteres de los símbolos son homomorfismos unidimensionales de los subgrupos abelianos H, no caracteres irreducibles generales de G.
+
+Se relee `BC/Char.lean`: `greedyGens` escoge generadores de H; `valueTuples` enumera sus valores mod D sujetos a ord(g)v=0 mod D; `extendVals` extiende candidatos; `isHom` comprueba longitud, rango y ley de homomorfismo para todos los pares; `chars` filtra, ordena y elimina duplicados. D es el exponente de G. Las restricciones de orden por sí solas no bastan: las relaciones entre generadores también importan, y el filtro `isHom` las controla. Después se excluye el carácter trivial y se enumeran multisets de longitudes 1,…,n que generan todo el dual.
+
+Ejemplo matemático preparado: H=C₂×C₄, caracteres χ_(u,v)(a,b)=(-1)^(ua)i^(vb), u∈{0,1}, v∈{0,1,2,3}; ocho caracteres, siete no triviales. β=[χ_(1,0),χ_(0,1)] genera el dual, mientras [χ_(1,0),χ_(0,2)] no lo genera. Explicación del algoritmo y criterio, sin atribuir al usuario revisión de las pruebas de completitud.
+
+## Intercambio 32 — crecimiento con n frente al orden del grupo
+
+El usuario solicita comparar el tamaño de A al crecer n y al crecer |G|. Se prepara [explicación y medición](guided_matrix_growth_2026_11_17/README.md), con veinte casos de C₃,C₄,C₂×C₂,S₃ para n=1,…,5. Probe Lean corregido exitoso; error inicial de inferencia de tipos conservado. Las columnas coinciden con las fórmulas combinatorias y las filas respetan la cota derivada. Se distingue matriz directa de presentaciones reducidas, dimensión de tiempo, y n de número de columnas. Ejemplos: S₃ n=2:26×11, n=5:112×35; para n=2 C₄:10×11 frente a C₂×C₂:15×15, mismo orden. La estructura de subgrupos y las opciones Y importan, no solo |G|. Material explicado por el asistente, sin aprobación adicional del usuario ni benchmark de tiempos.
+
 ## Idea pendiente solicitada por el usuario — certificar sin reconstrucción completa
 
 Fecha: 16 noviembre 2026. El usuario entiende el mecanismo actual y solicita conservar la idea de «certificar sin calcular», preguntando si ello supondría P=NP.
