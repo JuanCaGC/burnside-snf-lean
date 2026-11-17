@@ -208,6 +208,12 @@ El usuario solicita el ejemplo más sencillo, posiblemente S₃, de todo el proc
 
 Verificación ejecutada: probe Lean corregido finaliza con exit 0, imprime la traza e incluye igualdad de la matriz por `decide +kernel`. El primer intento falló por nombres sin cualificar en la traza; se conserva su log. Python verifica las 11 columnas, las 26 filas en orden y una aplicación no nula del cociente a ℤ/2. Todo queda en la carpeta del ejemplo; no se modificó producción. Este material está presentado para revisión del usuario, no aprobado todavía. La pregunta sobre completitud del puente se retoma después del ejemplo si hace falta.
 
+## Intercambio 27 — matriz explícita, redundancia y diagonalización (17 noviembre 2026)
+
+El usuario pidió ver A explícitamente y se mostraron las 26×11 entradas del certificado, con el orden de columnas t23,u23,t12,u12,a,b,c,d,e,t13,u13. Preguntó después por filas repetidas: se explicó que repetir una relación no cambia el retículo, que `dropTrivialRows` elimina duplicados idénticos pero no toda dependencia y que reemplazar dos copias de r por una sola fila 2r no es equivalente en general.
+
+Ahora pide la diagonalización. Se lee D del certificado: 26×11, diez unos y un 2 en la diagonal, quince filas finales cero. Se presenta D en bloques y se enfatiza que las filas cero adicionales no generan factores libres: las once columnas tienen pivote. El cambio UAV=D usa U de 26×26 y V de 11×11 invertibles sobre ℤ; los generadores diagonales son coordenadas transformadas por V y no deben identificarse automáticamente con las columnas originales. Comprensión/aprobación de este paso pendientes.
+
 ## Idea pendiente solicitada por el usuario — certificar sin reconstrucción completa
 
 Fecha: 16 noviembre 2026. El usuario entiende el mecanismo actual y solicita conservar la idea de «certificar sin calcular», preguntando si ello supondría P=NP.
