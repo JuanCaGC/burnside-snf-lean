@@ -1,0 +1,9 @@
+C3xC3 n=2    |G|=9  Thm 5.2: Z^15   direct: Z^15   symbols=64   AGREE
+C3xC3 n=3    |G|=9  Thm 5.2: Z^3   direct: Z^3   symbols=200   AGREE
+C2xC4 n=2    |G|=8  Thm 5.2: (Z/2)^7 × Z^6   direct: (Z/2)^7 × Z^6   symbols=68   AGREE
+C2xC4 n=3    |G|=8  Thm 5.2: (Z/2)^3   direct: (Z/2)^3   symbols=185   AGREE
+C2xC2 n=2    |G|=4  Thm 5.2: (Z/2)^2   direct: (Z/2)^2   symbols=15   AGREE
+C2xC2 n=3    |G|=4  Thm 5.2: 0   direct: 0   symbols=28   AGREE
+C2xC6 n=2    |G|=12  Thm 5.2: (Z/2)^14 × Z/4 × Z^20   direct: (Z/2)^14 × Z/4 × Z^20   symbols=157   AGREE
+C2xC6 n=3    |G|=12  Thm 5.2: (Z/2)^9   direct: (Z/2)^9   symbols=565   AGREE
+julia --project=/Users/juancagc/Groups/bc scripts/theta_check.jl  14.26s user 1.57s system 82% cpu 19.163 total
