@@ -12,7 +12,7 @@ Paper, Lemma 5.1: `B_n([H,Y]) ≃ B_n(H)/(C_{(H,Y)})`.  This file defines the ri
 * `strip β = β.filter (· ≠ 1)`              (the inverse: remove the zeros).
 
 Everything here is definitions and elementary multiset facts; the maps between the quotients are in `Lemma51Maps.lean`.
-No `sorry`.
+Fully proved.
 -/
 
 namespace SNFCert.Roadmap.Thm52

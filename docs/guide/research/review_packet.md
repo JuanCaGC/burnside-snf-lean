@@ -1400,6 +1400,72 @@ Añadidas al actualizar el paquete en la rama `claude/review-fixes-2026-11`: los
 - *Veredicto:* ☐ revisado ☐ dudas: ______
 
 
+
+### Añadidas el 22 nov 2026 (Lema 5.1, `Roadmap/Lemma51*.lean`)
+
+**R152 · `BnOK`** (Lemma51Def.lean) — [`SNFCert/Roadmap/Lemma51Def.lean:26`](../../../SNFCert/Roadmap/Lemma51Def.lean#L26) · tipo: definición  
+- *En matemáticas:* Una `n`-tupla (multiconjunto) `β` de caracteres de `H` (funciones `G → Circle` extendidas por 1; el «cero» es `1`) con `card β = n`, que generan `H^∨` en el sentido «ningún `x ≠ 1` de `H` es anulado por todas las entradas».
+- *Corresponde a:* Paper §3 (`S_n(G)`: `n`-tuplas con ceros permitidos que generan `G^∨`; (O) está incorporada por usar `Multiset`).
+- *Qué comprobar:* Que los ceros SÍ están permitidos (a diferencia de `Sym`, donde las entradas son no triviales) y que `card = n` exactamente; el criterio de generación es el de `Sym.gen` (dualidad de Pontryagin en `Roadmap/Pontryagin.lean`).
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R153 · `BnGen`** (Lemma51Def.lean) — [`SNFCert/Roadmap/Lemma51Def.lean:33`](../../../SNFCert/Roadmap/Lemma51Def.lean#L33) · tipo: definición  
+- *En matemáticas:* El tipo de las tuplas anteriores: los generadores de `S_n(H)`.
+- *Corresponde a:* Paper §3.
+- *Qué comprobar:* Nada nuevo sobre `BnOK`.
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R154 · `RelB`** (Lemma51Def.lean) — [`SNFCert/Roadmap/Lemma51Def.lean:39`](../../../SNFCert/Roadmap/Lemma51Def.lean#L39) · tipo: definición  
+- *En matemáticas:* Relaciones **operativas** de `B_n(H)` para entradas NO nulas: (V) `(b,b',…)=0` si `b·b'=1`; (D) `(b,b,…)=(0,b,…)`; (B) `(b₁,b₂,…)=(b₁−b₂,b₂,…)+(b₁,b₂−b₁,…)` si `b₁≠b₂`.
+- *Corresponde a:* Prueba del Lema 5.1 (paper p. 10: las tres «identidades en `B_n(H)` por definición») y `bn_quotient` de Julia (`BurnsideC.jl`). **No** es el (B) impreso en §3 del paper.
+- *Qué comprobar:* **Decisión de lectura que te corresponde:** el (B) impreso, leído literalmente, da `β=2β` con dos ceros y `(b,b,…)=2(0,b,…)` (informe R4 E1, E2; pregunta 2 de `docs/paper_notes/06_questions_for_authors_EN.md`, sin respuesta). Aquí se usa la versión de la prueba del Lema 5.1.
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R155 · `relCHY`** (Lemma51Def.lean) — [`SNFCert/Roadmap/Lemma51Def.lean:61`](../../../SNFCert/Roadmap/Lemma51Def.lean#L61) · tipo: definición  
+- *En matemáticas:* `(C_{(H,Y)})`: `β − β^g` para `β ∈ S_n(H)` y `g` con `gHg⁻¹=H`, `gYg⁻¹=Y`.
+- *Corresponde a:* Paper §5, `(C_{(H,Y)})`.
+- *Qué comprobar:* Que `g` recorre exactamente `N_G(H) ∩ N_G(Y)` y que `β^g = β.map (cF g)` es la misma conjugación que `Sym.conj` (R121).
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R156 · `BnQuot`** (Lemma51Def.lean) — [`SNFCert/Roadmap/Lemma51Def.lean:67`](../../../SNFCert/Roadmap/Lemma51Def.lean#L67) · tipo: definición  
+- *En matemáticas:* `B_n(H)/(C_{(H,Y)}) = (BnFree H n) ⧸ (relB ⊔ relCHY)`.
+- *Corresponde a:* Paper (5.3), lado derecho.
+- *Qué comprobar:* Que el cociente es por la suma de `RelB` y `(C_{(H,Y)})`, sin nada más.
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R157 · `Blk`** (Lemma51.lean) — [`SNFCert/Roadmap/Lemma51.lean:22`](../../../SNFCert/Roadmap/Lemma51.lean#L22) · tipo: definición  
+- *En matemáticas:* El sumando de la clase `i` en `BCprime_decomp`: grupo libre sobre los símbolos de la clase módulo las relaciones de `BC′` que caen en ella.
+- *Corresponde a:* Paper (5.2), `B_n([H,Y])`.
+- *Qué comprobar:* Que coincide con el sumando de `BCprime_decomp` (R7): es una abreviatura del tipo que ya aparece ahí.
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R158 · `lemma51`** (Lemma51.lean) — [`SNFCert/Roadmap/Lemma51.lean:248`](../../../SNFCert/Roadmap/Lemma51.lean#L248) · tipo: enunciado (teorema)  
+- *En matemáticas:* Para `H ≤ Y ≤ C_G(H)`, `H ≠ 1`: `Blk n [H,Y] ≃ₗ[ℤ] B_n(H)/(C_{(H,Y)})`. La ida es (5.4) (conjugar a `(H,Y)` y rellenar con ceros), la vuelta quita los ceros.
+- *Corresponde a:* Paper, Lema 5.1.
+- *Qué comprobar:* `H ≠ ⊥` es hipótesis necesaria (si no, la tupla de ceros sobreviviría); depende de R154 (qué es `B_n(H)`). Axiomas: solo `propext`, `Classical.choice`, `Quot.sound`.
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R159 · `BCprime_strong`** (Lemma51Assembly.lean) — [`SNFCert/Roadmap/Lemma51Assembly.lean:81`](../../../SNFCert/Roadmap/Lemma51Assembly.lean#L81) · tipo: enunciado (teorema)  
+- *En matemáticas:* `BC′_n(G) ≃ ∏_{[H,Y]} B_n(H)/(C_{(H,Y)})` sobre las clases con algún símbolo, con representante `Quot.out`.
+- *Corresponde a:* Paper (5.2)+(5.3).
+- *Qué comprobar:* Que el producto es sobre clases con símbolos (las demás tienen bloque 0 y `B_n(1)` no sería 0).
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
+**R160 · `BC_strong`** (Lemma51Assembly.lean) — [`SNFCert/Roadmap/Lemma51Assembly.lean:92`](../../../SNFCert/Roadmap/Lemma51Assembly.lean#L92) · tipo: enunciado (teorema)  
+- *En matemáticas:* `BC_n(G) ≃ ∏_{[H,Y]} B_n(H)/(C_{(H,Y)})`: `theorem52` seguido de `BCprime_strong`.
+- *Corresponde a:* Paper, Teorema 5.2 + (5.2) + Lema 5.1.
+- *Qué comprobar:* Depende de R7 (`theorem52`, ya en el packet) y de R154.
+- *Veredicto:* ☐ revisado ☐ dudas: ______
+
+
 ## 6. Preguntas para los autores / el profesor donde el paper es ambiguo
 
 Reutiliza `docs/paper_notes/06_questions_for_authors_EN.md` (numeración «N» = esa lista). Aquí solo las que afectan a **lo que debes revisar** (orden de prioridad para este paquete).
@@ -1580,6 +1646,15 @@ Reproduce el recuento con el comando de la sección 1; `python3 scripts/review_p
 | R149 | `SNFCert/Thm52CrossMore.lean:20` | `thm52_A5_iso_BCModel` | enunciado (teorema) | §5 añadidas 11 nov |
 | R150 | `SNFCert/Thm52CrossMore.lean:61` | `thm52_D5_iso_BCModel` | enunciado (teorema) | §5 añadidas 11 nov |
 | R151 | `SNFCert/Thm52CrossMore.lean:79` | `thm52_D7_iso_BCModel` | enunciado (teorema) | §5 añadidas 11 nov |
+| R152 | `SNFCert/Roadmap/Lemma51Def.lean:26` | `BnOK` | definición | §5 añadidas 22 nov |
+| R153 | `SNFCert/Roadmap/Lemma51Def.lean:33` | `BnGen` | definición | §5 añadidas 22 nov |
+| R154 | `SNFCert/Roadmap/Lemma51Def.lean:39` | `RelB` | definición | §5 añadidas 22 nov |
+| R155 | `SNFCert/Roadmap/Lemma51Def.lean:61` | `relCHY` | definición | §5 añadidas 22 nov |
+| R156 | `SNFCert/Roadmap/Lemma51Def.lean:67` | `BnQuot` | definición | §5 añadidas 22 nov |
+| R157 | `SNFCert/Roadmap/Lemma51.lean:22` | `Blk` | definición | §5 añadidas 22 nov |
+| R158 | `SNFCert/Roadmap/Lemma51.lean:248` | `lemma51` | enunciado (teorema) | §5 añadidas 22 nov |
+| R159 | `SNFCert/Roadmap/Lemma51Assembly.lean:81` | `BCprime_strong` | enunciado (teorema) | §5 añadidas 22 nov |
+| R160 | `SNFCert/Roadmap/Lemma51Assembly.lean:92` | `BC_strong` | enunciado (teorema) | §5 añadidas 22 nov |
 
 ## 8. Límites de este paquete (honestidad)
 

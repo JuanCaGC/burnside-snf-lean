@@ -245,7 +245,7 @@ theorem Gquot_Fblk : Gquot (n := n) hHY hY hbot ∘ₗ Fblk H Y (n := n) = Linea
   · rw [← neg_sub]
     exact neg_mem (relC_le_relBC (relC_mem g t))
 
-/-- **Lemma 5.1** (paper §5, (5.3)): `B_n([H,Y]) ≃ B_n(H)/(C_{(H,Y)})`, for a pair with `H ≤ Y ≤ C_G(H)`, `H ≠ 1`.
+/-- **REVIEW: Lemma 5.1** (paper §5, (5.3)): `B_n([H,Y]) ≃ B_n(H)/(C_{(H,Y)})`, for a pair with `H ≤ Y ≤ C_G(H)`, `H ≠ 1`.
 The left side is the summand of `BCprime_decomp` for the class `[H,Y]`; the map from left to right is (5.4) (conjugate to `(H,Y)`, pad with
 zeros), its inverse removes the zeros.  Here `B_n(H)` is the *operational* one of `Lemma51Def.lean` (`RelB`). -/
 noncomputable def lemma51 : Blk n (clsOf H Y) ≃ₗ[ℤ] BnQuot H Y n :=
