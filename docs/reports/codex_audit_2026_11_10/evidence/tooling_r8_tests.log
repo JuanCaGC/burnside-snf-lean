@@ -1,0 +1,21 @@
+test_hessenberg_cayley_hamilton (scripts.modcert.tests.test_r8.TestBrauer.test_hessenberg_cayley_hamilton) ... ok
+test_not_a_combination_is_rejected (scripts.modcert.tests.test_r8.TestBrauer.test_not_a_combination_is_rejected) ... ok
+test_p3_defining_characteristic (scripts.modcert.tests.test_r8.TestBrauer.test_p3_defining_characteristic) ... ok
+test_crosscheck_detects_a_wrong_character (scripts.modcert.tests.test_r8.TestCross.test_crosscheck_detects_a_wrong_character) ... ok
+test_reduction_of_ordinary_character_equals_brauer_character (scripts.modcert.tests.test_r8.TestCross.test_reduction_of_ordinary_character_equals_brauer_character) ... ok
+test_models_are_homomorphisms (scripts.modcert.tests.test_r8.TestIdentify.test_models_are_homomorphisms) ... ok
+test_ordinary_blocks_p3 (scripts.modcert.tests.test_r8.TestIdentify.test_ordinary_blocks_p3) ... ok
+test_p3_blocks (scripts.modcert.tests.test_r8.TestIdentify.test_p3_blocks) ... ok
+test_wrong_twist_has_no_intertwiner (scripts.modcert.tests.test_r8.TestIdentify.test_wrong_twist_has_no_intertwiner) ... ok
+test_c_cprime_identities (scripts.modcert.tests.test_r8.TestNortonData.test_c_cprime_identities)
+the matrices C, C' that the Lean file re-checks: C a = 1 - v e_j^T, a C' = 1 - e_j' w^T, a v = 0, w a = 0. ... ok
+test_p3 (scripts.modcert.tests.test_r8.TestOrdinary.test_p3) ... ok
+test_p5_p7_norm_and_dimension (scripts.modcert.tests.test_r8.TestOrdinary.test_p5_p7_norm_and_dimension) ... ok
+test_wrong_prime_torsion_is_not_silent (scripts.modcert.tests.test_r8.TestOrdinary.test_wrong_prime_torsion_is_not_silent) ... ok
+test_corrupted_table_is_detected (scripts.modcert.tests.test_r8.TestTable.test_corrupted_table_is_detected) ... ok
+test_orthonormal (scripts.modcert.tests.test_r8.TestTable.test_orthonormal) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.618s
+
+OK

@@ -1,0 +1,5 @@
+PASS: 11 symbols agree with the stated column dictionary.
+PASS: trace deduplication reproduces all 26 rows in exact order.
+Relation types: {'C': 16, 'V': 4, 'B2': 6}
+PASS: map a,b,c,e -> 1 mod 2, remaining generators -> 0 respects every row.
+Lean probe completed with exit 0; includes decide +kernel comparison with Data.BCModelS3.A.

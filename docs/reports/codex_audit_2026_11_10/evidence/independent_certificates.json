@@ -1,0 +1,365 @@
+[
+  {
+    "file": "certs/a5_n2.txt",
+    "label": "A5 n=2; all 5 [H,Y] blocks",
+    "m": 45,
+    "n": 26,
+    "free_rank": 0,
+    "torsion": [
+      2,
+      2,
+      2
+    ],
+    "elapsed_seconds": 0.0008,
+    "checks": "UAV, both inverses or exact determinants, shape, diagonal, positivity, chain, A mutation"
+  },
+  {
+    "file": "certs/bc_model_c2xs3_n2.txt",
+    "label": "BCModelC2xS3 n=2; produced by scripts/snf_py.py (untrusted; Lean re-checks)",
+    "m": 163,
+    "n": 68,
+    "free_rank": 0,
+    "torsion": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      4
+    ],
+    "elapsed_seconds": 0.0038,
+    "checks": "UAV, both inverses or exact determinants, shape, diagonal, positivity, chain, A mutation"
+  },
+  {
+    "file": "certs/bc_model_s3_n2.txt",
+    "label": "BCModelS3 n=2; produced by scripts/snf_py.py (untrusted; Lean re-checks)",
+    "m": 26,
+    "n": 11,
+    "free_rank": 0,
+    "torsion": [
+      2
+    ],
+    "elapsed_seconds": 0.0002,
+    "checks": "UAV, both inverses or exact determinants, shape, diagonal, positivity, chain, A mutation"
+  },
+  {
+    "file": "certs/bc_model_s4_n2.txt",
+    "label": "BCModelS4 n=2; produced by scripts/snf_py.py (untrusted; Lean re-checks)",
+    "m": 542,
+    "n": 107,
+    "free_rank": 0,
+    "torsion": [
+      2,
+      2,
+      2
+    ],
+    "elapsed_seconds": 0.0366,
+    "checks": "UAV, both inverses or exact determinants, shape, diagonal, positivity, chain, A mutation"
+  },
+  {
+    "file": "certs/c2s3_certificate.txt",
+    "label": "C2xS3 n=2; all 12 [H,Y] blocks",
+    "m": 59,
+    "n": 42,
+    "free_rank": 0,
+    "torsion": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      4
+    ],
+    "elapsed_seconds": 0.0014,
+    "checks": "UAV, both inverses or exact determinants, shape, diagonal, positivity, chain, A mutation"
+  },
+  {
+    "file": "certs/d5_n2.txt",
+    "label": "D5 n=2; all 2 [H,Y] blocks",
+    "m": 26,
+    "n": 16,
+    "free_rank": 0,
+    "torsion": [
+      2,
+      2
+    ],
+    "elapsed_seconds": 0.0002,
+    "checks": "UAV, both inverses or exact determinants, shape, diagonal, positivity, chain, A mutation"
+  },
+  {
+    "file": "certs/d7_n2.txt",
+    "label": "D7 n=2; all 2 [H,Y] blocks",
+    "m": 50,
+    "n": 29,
+    "free_rank": 0,
+    "torsion": [
+      2,
+      2,
+      4
+    ],
+    "elapsed_seconds": 0.0006,
+    "checks": "UAV, both inverses or exact determinants, shape, diagonal, positivity, chain, A mutation"
+  },
+  {
+    "file": "certs/s5_n2.txt",
+    "label": "S5 n=2; all 16 [H,Y] blocks",
+    "m": 142,
+    "n": 68,
+    "free_rank": 0,
+    "torsion": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4
+    ],
+    "elapsed_seconds": 0.0035,
+    "checks": "UAV, both inverses or exact determinants, shape, diagonal, positivity, chain, A mutation"
+  },
+  {
+    "file": "certs/s6_n2.txt",
+    "label": "S6 n=2; all 70 [H,Y] blocks",
+    "m": 591,
+    "n": 259,
+    "free_rank": 0,
+    "torsion": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      4,
+      4,
+      8
+    ],
+    "elapsed_seconds": 0.0902,
+    "checks": "UAV, both inverses or exact determinants, shape, diagonal, positivity, chain, A mutation"
+  },
+  {
+    "file": "certs/snf_certificates.txt",
+    "label": "S_3 n=2; all 2 [H,Y] blocks",
+    "m": 10,
+    "n": 7,
+    "free_rank": 0,
+    "torsion": [
+      2
+    ],
+    "elapsed_seconds": 0.0023,
+    "checks": "UAV, both inverses or exact determinants, shape, diagonal, positivity, chain, A mutation"
+  },
+  {
+    "file": "certs/snf_certificates.txt",
+    "label": "S_4 n=2; all 11 [H,Y] blocks",
+    "m": 54,
+    "n": 32,
+    "free_rank": 0,
+    "torsion": [
+      2,
+      2,
+      2
+    ],
+    "elapsed_seconds": 0.0076,
+    "checks": "UAV, both inverses or exact determinants, shape, diagonal, positivity, chain, A mutation"
+  },
+  {
+    "file": "certs/dp/dp11_interior.txt",
+    "label": "Q11 n=2; produced by scripts/snf_py.py (untrusted; Lean re-checks)",
+    "m": 30,
+    "n": 30,
+    "free_rank": 1,
+    "torsion": [
+      2,
+      2,
+      2,
+      2,
+      10
+    ],
+    "elapsed_seconds": 0.001,
+    "checks": "UAV, both inverses or exact determinants, shape, diagonal, positivity, chain, A mutation"
+  },
+  {
+    "file": "certs/dp/dp13_interior.txt",
+    "label": "Q13 n=2; produced by scripts/snf_py.py (untrusted; Lean re-checks)",
+    "m": 42,
+    "n": 42,
+    "free_rank": 2,
+    "torsion": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      14
+    ],
+    "elapsed_seconds": 0.0009,
+    "checks": "UAV, both inverses or exact determinants, shape, diagonal, positivity, chain, A mutation"
+  },
+  {
+    "file": "certs/dp/dp17_interior.txt",
+    "label": "Q17 n=2; produced by scripts/snf_py.py (untrusted; Lean re-checks)",
+    "m": 72,
+    "n": 72,
+    "free_rank": 5,
+    "torsion": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      24
+    ],
+    "elapsed_seconds": 0.0035,
+    "checks": "UAV, both inverses or exact determinants, shape, diagonal, positivity, chain, A mutation"
+  },
+  {
+    "file": "certs/dp/dp19_interior.txt",
+    "label": "Q19 n=2; produced by scripts/snf_py.py (untrusted; Lean re-checks)",
+    "m": 90,
+    "n": 90,
+    "free_rank": 7,
+    "torsion": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      30
+    ],
+    "elapsed_seconds": 0.0078,
+    "checks": "UAV, both inverses or exact determinants, shape, diagonal, positivity, chain, A mutation"
+  },
+  {
+    "file": "certs/dp/dp23_interior.txt",
+    "label": "Q23 n=2; produced by scripts/snf_py.py (untrusted; Lean re-checks)",
+    "m": 132,
+    "n": 132,
+    "free_rank": 12,
+    "torsion": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      44
+    ],
+    "elapsed_seconds": 0.0123,
+    "checks": "UAV, both inverses or exact determinants, shape, diagonal, positivity, chain, A mutation"
+  },
+  {
+    "file": "certs/dp/dp29_interior.txt",
+    "label": "Q29 n=2; produced by scripts/snf_py.py (untrusted; Lean re-checks)",
+    "m": 210,
+    "n": 210,
+    "free_rank": 22,
+    "torsion": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      70
+    ],
+    "elapsed_seconds": 0.0173,
+    "checks": "UAV, both inverses or exact determinants, shape, diagonal, positivity, chain, A mutation"
+  },
+  {
+    "file": "certs/dp/dp31_interior.txt",
+    "label": "Q31 n=2; produced by scripts/snf_py.py (untrusted; Lean re-checks)",
+    "m": 240,
+    "n": 240,
+    "free_rank": 26,
+    "torsion": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      80
+    ],
+    "elapsed_seconds": 0.02,
+    "checks": "UAV, both inverses or exact determinants, shape, diagonal, positivity, chain, A mutation"
+  },
+  {
+    "file": "certs/dp/dp5_interior.txt",
+    "label": "Q5 n=2; produced by scripts/snf_py.py (untrusted; Lean re-checks)",
+    "m": 6,
+    "n": 6,
+    "free_rank": 0,
+    "torsion": [
+      2,
+      2
+    ],
+    "elapsed_seconds": 0.0003,
+    "checks": "UAV, both inverses or exact determinants, shape, diagonal, positivity, chain, A mutation"
+  },
+  {
+    "file": "certs/dp/dp7_interior.txt",
+    "label": "Q7 n=2; produced by scripts/snf_py.py (untrusted; Lean re-checks)",
+    "m": 12,
+    "n": 12,
+    "free_rank": 0,
+    "torsion": [
+      2,
+      2,
+      4
+    ],
+    "elapsed_seconds": 0.0001,
+    "checks": "UAV, both inverses or exact determinants, shape, diagonal, positivity, chain, A mutation"
+  }
+]

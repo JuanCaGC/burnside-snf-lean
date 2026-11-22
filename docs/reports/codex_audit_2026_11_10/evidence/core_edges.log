@@ -1,0 +1,3 @@
+'SNFCert.Certificate.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SNFCert.Sparse.SparseCertificate.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SNFCert.rowLattice_dropTrivialRows' depends on axioms: [propext, Classical.choice, Quot.sound]

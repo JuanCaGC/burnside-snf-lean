@@ -1,0 +1,5 @@
+#snf_cert: auditLiteral : 0×2, free rank 2, torsion [] (matrix checked against the target)
+docs/reports/codex_audit_2026_11_10/probes/tooling_empty_target.lean:13:0: error: #snf_cert: SNFCert/Cert/testdata/edge_zero_rows.txt: the certificate is not for the target matrix: the target is 0×0 but the certificate's A is 0×2
+#snf_cert: auditNamedKernel : 0×2, free rank 2, torsion [] (matrix checked against the target)
+'auditLiteral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'auditNamedKernel' depends on axioms: [propext, Classical.choice, Quot.sound]

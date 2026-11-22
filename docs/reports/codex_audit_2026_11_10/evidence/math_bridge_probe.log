@@ -1,0 +1,14 @@
+abstract_of_model s4E 2
+  BC2_S4 : Nonempty (Roadmap.Thm52.FreeSym (Equiv.Perm (Fin 4)) 2 ⧸ relBC true ≃+ (Fin 3 → ZMod 2))
+abstract_of_model c2s3E 2
+  BC2_C2S3 : Nonempty
+  (Roadmap.Thm52.FreeSym (Multiplicative (ZMod 2) × Equiv.Perm (Fin 3)) 2 ⧸ relBC true ≃+ (Fin 5 → ZMod 2) × ZMod 4)
+abstract_of_model a5E 2
+  BC2_A5 : Nonempty (Roadmap.Thm52.FreeSym (↥(alternatingGroup (Fin 5))) 2 ⧸ relBC true ≃+ (Fin 3 → ZMod 2))
+'SNFCert.Roadmap.BridgeGeneral.abstractEquivGeneral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SNFCert.Roadmap.Thm52.theorem52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SNFCert.Roadmap.RelBridge.map_relBC_eq_rowSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SNFCert.Roadmap.Pontryagin.commonKernel_trivial_iff_closure_eq_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SNFCert.BC.BC2_A5' depends on axioms: [propext, Classical.choice, Quot.sound]

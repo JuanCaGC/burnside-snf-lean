@@ -1,0 +1,4 @@
+{"r": 2, "bases": 3, "flags": 3, "relations": 3, "relation_rank": 1, "quotient_dimension": 2, "apartment_rank": 2, "triangular_rank": 2, "expected": 2}
+{"r": 3, "bases": 28, "flags": 21, "relations": 84, "relation_rank": 20, "quotient_dimension": 8, "apartment_rank": 8, "triangular_rank": 8, "expected": 8}
+{"r": 4, "bases": 840, "flags": 315, "relations": 5040, "relation_rank": 776, "quotient_dimension": 64, "apartment_rank": 64, "triangular_rank": 64, "expected": 64}
+PASS: all apartment identities and ranks, r=2,3,4; no general theorem inferred from these tests

@@ -301,3 +301,6 @@ AI-written (Claude). Axioms gate reads multi-line lists and fails on unparsed re
 
 ## Docs unification, Nov 12 2026 (branch `claude/review-fixes-2026-11`, report `docs/reports/docs_unification_2026_11.md`)
 AI-written (Claude; Codex agents did partial edits, each diff reviewed by Claude). New canonical status sheet `docs/STATUS.md`; `paper/writeup.tex` rewritten (8 pages, still an AI draft the student must make their own); README/TRUST/guides/comments aligned with STATUS; `docs/reports/README.md` marks the reports as historical. No Lean statement or definition changed (comment-only edits in `.lean`).
+
+## Independent Codex audit — 2026-11-10 (branch `codex/audit-2026-11-10`)
+Reports, reproducible probes, evidence and continuation checkpoint: [audit index](docs/reports/codex_audit_2026_11_10/README.md). AI-written review of Lean, Julia, mathematical claims and documentation; no production code changed. Official CI passes, but an expanded axiom scan finds the imported negative-test fixture `RmSorry`; other confirmed findings include Julia integer overflow and errors in the documented GL/Möbius formulas. Scope and unresolved research checks are explicit in the reports; this does not record student approval of statements.

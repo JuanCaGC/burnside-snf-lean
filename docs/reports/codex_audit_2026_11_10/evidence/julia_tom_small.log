@@ -1,0 +1,42 @@
+STEP 1: S4-S8 H-class comparison
+S4 old H=6 new H=6
+  old d multiplicities: [2] => 2; [2, 2] => 2; [3] => 1; [4] => 1
+  new d multiplicities: [2] => 2; [2, 2] => 2; [3] => 1; [4] => 1
+  exact conjugacy bijection: PASS; pairs old=11 new=11; structure seconds old=0.085464 new=0.134817
+S5 old H=8 new H=8
+  old d multiplicities: [2] => 2; [2, 2] => 2; [2, 3] => 1; [3] => 1; [4] => 1; [5] => 1
+  new d multiplicities: [2] => 2; [2, 2] => 2; [2, 3] => 1; [3] => 1; [4] => 1; [5] => 1
+  exact conjugacy bijection: PASS; pairs old=16 new=16; structure seconds old=0.083852 new=0.026510
+S6 old H=19 new H=19
+  old d multiplicities: [2] => 3; [2, 2] => 5; [2, 2, 2] => 2; [2, 3] => 2; [2, 4] => 1; [3] => 2; [3, 3] => 1; [4] => 2; [5] => 1
+  new d multiplicities: [2] => 3; [2, 2] => 5; [2, 2, 2] => 2; [2, 3] => 2; [2, 4] => 1; [3] => 2; [3, 3] => 1; [4] => 2; [5] => 1
+  exact conjugacy bijection: PASS; pairs old=70 new=70; structure seconds old=0.586637 new=0.146573
+S7 old H=25 new H=25
+  old d multiplicities: [2] => 3; [2, 2] => 5; [2, 2, 2] => 2; [2, 2, 3] => 2; [2, 3] => 3; [2, 4] => 1; [2, 5] => 1; [3] => 2; [3, 3] => 1; [3, 4] => 1; [4] => 2; [5] => 1; [7] => 1
+  new d multiplicities: [2] => 3; [2, 2] => 5; [2, 2, 2] => 2; [2, 2, 3] => 2; [2, 3] => 3; [2, 4] => 1; [2, 5] => 1; [3] => 2; [3, 3] => 1; [3, 4] => 1; [4] => 2; [5] => 1; [7] => 1
+  exact conjugacy bijection: PASS; pairs old=119 new=119; structure seconds old=0.629149 new=0.373035
+S8 old H=60 new H=60
+  old d multiplicities: [2] => 4; [2, 2] => 11; [2, 2, 2] => 10; [2, 2, 2, 2] => 3; [2, 2, 3] => 3; [2, 2, 4] => 2; [2, 3] => 5; [2, 3, 3] => 1; [2, 4] => 7; [2, 5] => 1; [3] => 2; [3, 3] => 1; [3, 4] => 1; [3, 5] => 1; [4] => 4; [4, 4] => 1; [5] => 1; [7] => 1; [8] => 1
+  new d multiplicities: [2] => 4; [2, 2] => 11; [2, 2, 2] => 10; [2, 2, 2, 2] => 3; [2, 2, 3] => 3; [2, 2, 4] => 2; [2, 3] => 5; [2, 3, 3] => 1; [2, 4] => 7; [2, 5] => 1; [3] => 2; [3, 3] => 1; [3, 4] => 1; [3, 5] => 1; [4] => 4; [4, 4] => 1; [5] => 1; [7] => 1; [8] => 1
+  exact conjugacy bijection: PASS; pairs old=587 new=587; structure seconds old=5.420893 new=3.916025
+STEP 2: old AND TomLib structures through unchanged bc(st,2)
+S4 expected: (Z/2)^3
+  old: (Z/2)^3
+  TomLib: (Z/2)^3
+  PASS; bc seconds old=0.607849 new=0.000056
+S5 expected: (Z/2)^6 × Z/4
+  old: (Z/2)^6 × Z/4
+  TomLib: (Z/2)^6 × Z/4
+  PASS; bc seconds old=0.003909 new=0.000369
+S6 expected: (Z/2)^31 × (Z/4)^3 × Z/8
+  old: (Z/2)^31 × (Z/4)^3 × Z/8
+  TomLib: (Z/2)^31 × (Z/4)^3 × Z/8
+  PASS; bc seconds old=0.006558 new=0.000409
+S7 expected: (Z/2)^57 × (Z/4)^12 × (Z/8)^2 × Z/3
+  old: (Z/2)^57 × (Z/4)^12 × (Z/8)^2 × Z/3
+  TomLib: (Z/2)^57 × (Z/4)^12 × (Z/8)^2 × Z/3
+  PASS; bc seconds old=0.001083 new=0.001158
+S8 expected: (Z/2)^290 × (Z/4)^30 × (Z/8)^6 × Z/16 × (Z/3)^2 × Z
+  old: (Z/2)^290 × (Z/4)^30 × (Z/8)^6 × Z/16 × (Z/3)^2 × Z
+  TomLib: (Z/2)^290 × (Z/4)^30 × (Z/8)^6 × Z/16 × (Z/3)^2 × Z
+  PASS; bc seconds old=0.006005 new=0.003423

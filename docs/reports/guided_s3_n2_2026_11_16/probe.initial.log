@@ -1,0 +1,27 @@
+[[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]
+docs/reports/guided_s3_n2_2026_11_16/probe.lean:13:13: error(lean.unknownIdentifier): Unknown identifier `relV`
+docs/reports/guided_s3_n2_2026_11_16/probe.lean:14:45: error(lean.invalidField): Invalid field notation: Type of
+  r
+is not known; cannot resolve field `dense`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `AbstractCompletion.dense`
+  • `DenselyOrdered.dense`
+  • `IsDenseInducing.dense`
+  • `IsOpen.dense`
+  • `CategoryTheory.GrothendieckTopology.dense`
+  • `SparseRow.dense`
+  • `MeasureTheory.Lp.simpleFunc.dense`
+docs/reports/guided_s3_n2_2026_11_16/probe.lean:15:13: error(lean.unknownIdentifier): Unknown identifier `relB2`
+docs/reports/guided_s3_n2_2026_11_16/probe.lean:16:46: error(lean.invalidField): Invalid field notation: Type of
+  r
+is not known; cannot resolve field `dense`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `AbstractCompletion.dense`
+  • `DenselyOrdered.dense`
+  • `IsDenseInducing.dense`
+  • `IsOpen.dense`
+  • `CategoryTheory.GrothendieckTopology.dense`
+  • `SparseRow.dense`
+  • `MeasureTheory.Lp.simpleFunc.dense`

@@ -1,0 +1,17 @@
+[
+  {
+    "name": "tyz_arxiv2021",
+    "url": "https://arxiv.org/pdf/2112.12801",
+    "sha256": "5cbac8066cb4ed5401b9486f0fdbe294642a2e1ee1310ae999923b06d5600f3f"
+  },
+  {
+    "name": "tyz_yang2022",
+    "url": "https://kaiqi-yang1994.github.io/files/bcn/bcn.pdf",
+    "sha256": "7e523ffce7c4bfdd85ea0e25a0eeaf77bfe8ff7f1ed2c6e550c51f451d3eaede"
+  },
+  {
+    "name": "tyz_zhang2024",
+    "url": "https://zhijiazhangz.github.io/bcn.pdf",
+    "sha256": "1a395277ea2801f7187f564e122dd35cc520ea226ad7e8fc09b618c9c15f398f"
+  }
+]

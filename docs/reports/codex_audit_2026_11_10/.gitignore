@@ -1,0 +1,5 @@
+__pycache__/
+evidence/sources/
+evidence/tex/
+evidence/render/
+.venv/

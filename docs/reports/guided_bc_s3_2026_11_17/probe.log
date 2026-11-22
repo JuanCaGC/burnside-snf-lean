@@ -1,0 +1,12 @@
+PAIR_CLASSES=2
+BLOCK H=C2 Y=C2 invariants=[2] H_conjugates=3 action=Vector{Int64}[] shape=(2, 2)
+CHARACTERS=[[0], [1]]
+GENERATORS=[[1, 2], [2, 2]]
+BLOCK H=C3 Y=C3 invariants=[3] H_conjugates=1 action=[[1, 2, 3], [1, 3, 2]] shape=(8, 5)
+CHARACTERS=[[0], [1], [2]]
+GENERATORS=[[1, 2], [1, 3], [2, 2], [2, 3], [3, 3]]
+A=[[-1, 1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0], [0, 0, 1, -1, 0, 0, 0], [0, 0, -1, 1, 0, 0, 0], [0, 0, -1, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0, -1], [0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, -1, 1, -1], [0, 0, 0, -1, 0, 0, 1], [0, 0, 0, 0, -1, 0, 1]]
+EXACT_MATRIX_MATCH=PASS
+SUMMAND H=C2 Y=C2 value=0
+SUMMAND H=C3 Y=C3 value=Z/2
+TOTAL=Z/2

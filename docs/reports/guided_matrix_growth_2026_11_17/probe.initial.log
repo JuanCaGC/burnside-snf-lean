@@ -1,0 +1,115 @@
+docs/reports/guided_matrix_growth_2026_11_17/probe.lean:14:18: error(lean.invalidField): Invalid field notation: Type of
+  T
+is not known; cannot resolve field `symbols`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `FreeAddMonoid.symbols`
+  • `FreeMonoid.symbols`
+  • `GTab.symbols`
+  • `Std.Time.DateFormat.symbols`
+  • `Lean.Meta.Grind.EMatchTheorem.symbols`
+  • `Lean.Meta.Grind.InjectiveTheorem.symbols`
+  • `Lean.Meta.Grind.NormalizePattern.State.symbols`
+docs/reports/guided_matrix_growth_2026_11_17/probe.lean:15:18: error(lean.invalidField): Invalid field notation: Type of
+  T
+is not known; cannot resolve field `relationRows`
+
+Hint: Consider replacing the field projection `.relationRows` with a call to the function `GTab.relationRows`.
+docs/reports/guided_matrix_growth_2026_11_17/probe.lean:16:55: error(lean.invalidField): Invalid field notation: Type of
+  rows
+is not known; cannot resolve field `length`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `Composition.length`
+  • `CompositionAsSet.length`
+  • `Computation.length`
+  • `CoxeterSystem.length`
+  • `Cycle.length`
+  • `FreeAddMagma.length`
+  • `FreeAddMonoid.length`
+  • `FreeAddSemigroup.length`
+  • `FreeMagma.length`
+  • `FreeMonoid.length`
+  • `FreeSemigroup.length`
+  • `Interval.length`
+  • `List.length`
+  • `Module.length`
+  • `NonemptyInterval.length`
+  • `OrderedFinpartition.length`
+  • `RelSeries.length`
+  • `StieltjesFunction.length`
+  • `String.length`
+  • `Traversable.length`
+  • `Batteries.AssocList.length`
+  • `Computation.Results.length`
+  • `FreeAddGroup.Red.length`
+  • `FreeGroup.Red.length`
+  • `List.Ico.length`
+  • `List.Vector.length`
+  • `Quiver.Path.length`
+  • `SimpleGraph.Walk.length`
+  • `Std.Iter.length`
+  • `Std.IterM.length`
+  • `Stream'.Seq.length`
+  • `Stream'.WSeq.length`
+  • `String.Internal.length`
+  • `String.Slice.length`
+  • `FreeAddGroup.Red.Step.length`
+  • `FreeGroup.Red.Step.length`
+  • `Lean.Omega.Coeffs.length`
+  • `Batteries.BinomialHeap.Imp.Heap.length`
+  • `Lean.Grind.AC.Seq.length`
+  • `Lean.Grind.CommRing.Mon.length`
+  • `Lean.Grind.CommRing.Poly.length`
+  • `Mathlib.Tactic.ClickSuggestions.Premise.length`
+  • `Std.DHashMap.Internal.AssocList.length`
+  • `Std.Http.Header.ContentLength.length`
+docs/reports/guided_matrix_growth_2026_11_17/probe.lean:16:74: error(lean.invalidField): Invalid field notation: Type of
+  syms
+is not known; cannot resolve field `length`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `Composition.length`
+  • `CompositionAsSet.length`
+  • `Computation.length`
+  • `CoxeterSystem.length`
+  • `Cycle.length`
+  • `FreeAddMagma.length`
+  • `FreeAddMonoid.length`
+  • `FreeAddSemigroup.length`
+  • `FreeMagma.length`
+  • `FreeMonoid.length`
+  • `FreeSemigroup.length`
+  • `Interval.length`
+  • `List.length`
+  • `Module.length`
+  • `NonemptyInterval.length`
+  • `OrderedFinpartition.length`
+  • `RelSeries.length`
+  • `StieltjesFunction.length`
+  • `String.length`
+  • `Traversable.length`
+  • `Batteries.AssocList.length`
+  • `Computation.Results.length`
+  • `FreeAddGroup.Red.length`
+  • `FreeGroup.Red.length`
+  • `List.Ico.length`
+  • `List.Vector.length`
+  • `Quiver.Path.length`
+  • `SimpleGraph.Walk.length`
+  • `Std.Iter.length`
+  • `Std.IterM.length`
+  • `Stream'.Seq.length`
+  • `Stream'.WSeq.length`
+  • `String.Internal.length`
+  • `String.Slice.length`
+  • `FreeAddGroup.Red.Step.length`
+  • `FreeGroup.Red.Step.length`
+  • `Lean.Omega.Coeffs.length`
+  • `Batteries.BinomialHeap.Imp.Heap.length`
+  • `Lean.Grind.AC.Seq.length`
+  • `Lean.Grind.CommRing.Mon.length`
+  • `Lean.Grind.CommRing.Poly.length`
+  • `Mathlib.Tactic.ClickSuggestions.Premise.length`
+  • `Std.DHashMap.Internal.AssocList.length`
+  • `Std.Http.Header.ContentLength.length`

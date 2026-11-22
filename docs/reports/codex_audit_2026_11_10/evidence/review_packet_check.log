@@ -1,0 +1,56 @@
+lines with REVIEW under SNFCert/: 145
+mentioned in the packet:          125
+listed in the coverage index:     125
+NOT mentioned in the packet:
+  SNFCert/BC/Group.lean:75
+  SNFCert/BC/Group.lean:105
+  SNFCert/BC/Group.lean:150
+  SNFCert/BC/Group.lean:165
+  SNFCert/BC/Group.lean:169
+  SNFCert/BC/Group.lean:173
+  SNFCert/BC/SymbolFacts.lean:449
+  SNFCert/BC/SymbolFacts.lean:458
+  SNFCert/BC/SymbolFacts.lean:467
+  SNFCert/DpCerts/Certs.lean:12
+  SNFCert/DpCerts/Formula.lean:10
+  SNFCert/DpCerts/Formula.lean:15
+  SNFCert/DpCerts/Formula.lean:24
+  SNFCert/DpCerts/Interior.lean:7
+  SNFCert/DpCerts/Interior.lean:8
+  SNFCert/DpCerts/Interior.lean:63
+  SNFCert/DpCerts/Interior.lean:73
+  SNFCert/Thm52CrossMore.lean:20
+  SNFCert/Thm52CrossMore.lean:61
+  SNFCert/Thm52CrossMore.lean:79
+NOT in the coverage index (section 7):
+  SNFCert/BC/Group.lean:75
+  SNFCert/BC/Group.lean:105
+  SNFCert/BC/Group.lean:150
+  SNFCert/BC/Group.lean:165
+  SNFCert/BC/Group.lean:169
+  SNFCert/BC/Group.lean:173
+  SNFCert/BC/SymbolFacts.lean:449
+  SNFCert/BC/SymbolFacts.lean:458
+  SNFCert/BC/SymbolFacts.lean:467
+  SNFCert/DpCerts/Certs.lean:12
+  SNFCert/DpCerts/Formula.lean:10
+  SNFCert/DpCerts/Formula.lean:15
+  SNFCert/DpCerts/Formula.lean:24
+  SNFCert/DpCerts/Interior.lean:7
+  SNFCert/DpCerts/Interior.lean:8
+  SNFCert/DpCerts/Interior.lean:63
+  SNFCert/DpCerts/Interior.lean:73
+  SNFCert/Thm52CrossMore.lean:20
+  SNFCert/Thm52CrossMore.lean:61
+  SNFCert/Thm52CrossMore.lean:79
+index entries that no longer point at a REVIEW line:
+  SNFCert/BC/Group.lean:73
+  SNFCert/BC/Group.lean:103
+  SNFCert/BC/Group.lean:148
+  SNFCert/BC/Group.lean:163
+  SNFCert/BC/Group.lean:167
+  SNFCert/BC/Group.lean:171
+  SNFCert/BC/SymbolFacts.lean:446
+  SNFCert/BC/SymbolFacts.lean:455
+  SNFCert/BC/SymbolFacts.lean:464
+FAIL
