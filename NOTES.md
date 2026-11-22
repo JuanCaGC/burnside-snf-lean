@@ -304,3 +304,7 @@ AI-written (Claude; Codex agents did partial edits, each diff reviewed by Claude
 
 ## Independent Codex audit — 2026-11-10 (branch `codex/audit-2026-11-10`)
 Reports, reproducible probes, evidence and continuation checkpoint: [audit index](docs/reports/codex_audit_2026_11_10/README.md). AI-written review of Lean, Julia, mathematical claims and documentation; no production code changed. Official CI passes, but an expanded axiom scan finds the imported negative-test fixture `RmSorry`; other confirmed findings include Julia integer overflow and errors in the documented GL/Möbius formulas. Scope and unresolved research checks are explicit in the reports; this does not record student approval of statements.
+
+## Lemma 5.1 and strong (5.2) in Lean, Nov 22 2026 (branch `claude/lemma51-2026-11-22`, plan and result in `docs/reports/lemma51_plan.md`)
+AI-written (Claude). New `SNFCert/Roadmap/Lemma51{Def,Maps,}.lean` and `Lemma51Assembly.lean`: `lemma51` (`B_n([H,Y]) ≃ B_n(H)/(C_{(H,Y)})`), `BCprime_strong`, `BC_strong`; axioms `propext`, `Classical.choice`, `Quot.sound`.
+New `REVIEW:` definitions/statements R152–R160 in `docs/guide/research/review_packet.md`; **the choice of the operational `B_n(H)` (`RelB`) is a reading the student must approve**. Not covered: the identification of Julia's block matrices with these quotients (L12), `n = 0`, any group-specific instance.

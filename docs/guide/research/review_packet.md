@@ -1419,7 +1419,7 @@ Añadidas al actualizar el paquete en la rama `claude/review-fixes-2026-11`: los
 
 **R154 · `RelB`** (Lemma51Def.lean) — [`SNFCert/Roadmap/Lemma51Def.lean:39`](../../../SNFCert/Roadmap/Lemma51Def.lean#L39) · tipo: definición  
 - *En matemáticas:* Relaciones **operativas** de `B_n(H)` para entradas NO nulas: (V) `(b,b',…)=0` si `b·b'=1`; (D) `(b,b,…)=(0,b,…)`; (B) `(b₁,b₂,…)=(b₁−b₂,b₂,…)+(b₁,b₂−b₁,…)` si `b₁≠b₂`.
-- *Corresponde a:* Prueba del Lema 5.1 (paper p. 10: las tres «identidades en `B_n(H)` por definición») y `bn_quotient` de Julia (`BurnsideC.jl`). **No** es el (B) impreso en §3 del paper.
+- *Corresponde a:* Prueba del Lema 5.1 (paper p. 10: las tres «identidades en `B_n(H)` por definición») y `bn_quotient` de Julia (`BurnsideC.jl`). **No** es el (B) impreso en §3 del paper. Comprobado leyendo `bn_quotient` (líneas 440–483 de `BurnsideC.jl`, commit `055d1b5`): las relaciones coinciden una a una.
 - *Qué comprobar:* **Decisión de lectura que te corresponde:** el (B) impreso, leído literalmente, da `β=2β` con dos ceros y `(b,b,…)=2(0,b,…)` (informe R4 E1, E2; pregunta 2 de `docs/paper_notes/06_questions_for_authors_EN.md`, sin respuesta). Aquí se usa la versión de la prueba del Lema 5.1.
 - *Veredicto:* ☐ revisado ☐ dudas: ______
 

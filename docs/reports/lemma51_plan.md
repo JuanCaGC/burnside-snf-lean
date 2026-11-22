@@ -74,5 +74,29 @@ Con `lemma51` y `theorem52`: `BC₂(G) ≃ ⨁_{[H,Y]} B₂(H)/C`. Para que el c
 las clases `[H,Y]`, los estabilizadores `N(H) ∩ N(Y)` y su acción sobre `Ĥ` (los calcula GAP en `bc_structure.g`) se darían como **datos con comprobación en el kernel** (que son subgrupos, que las clases cubren, etc.).
 Es trabajo por grupo y de volumen: se decide tras M5 con la medida del costo de S₃.
 
-## Resultado
-(pendiente)
+## Resultado (22 nov 2026)
+
+**Hecho (probado en Lean, solo axiomas `propext`, `Classical.choice`, `Quot.sound`; CI 14/14, 248 declaraciones auditadas por el gate de axiomas):**
+
+| hito | archivo | resultado |
+|---|---|---|
+| M1 | `SNFCert/Roadmap/Lemma51Def.lean` | `BnOK`, `BnGen`, `RelB`, `relB`, `relCHY`, `BnQuot`; `padOf`, `strip`, `symOfPad` y sus lemas |
+| M2 | `Lemma51Maps.lean` | `F` (paper (5.4)): independencia de `g` (`eP_indep`), `Fmap_relBC` (respeta (C), (V), (4.1), (B2′)) |
+| M3–M4 | `Lemma51.lean` | `G` respeta (V), (D), (B) y `(C_{(H,Y)})`; composites identidad; **`lemma51`** |
+| M5 | `Lemma51Assembly.lean` | **`BCprime_strong`** y **`BC_strong : BC_n(G) ≃ ∏_{[H,Y]} B_n(H)/(C_{(H,Y)})`** |
+
+Tamaño real: ≈ 640 líneas en 4 archivos (mi estimación del plan era 450–750). Lo delicado, como se previó, fue la plomería (cociente por `comap`, multiconjuntos); no hubo matemática nueva.
+Wiring: `SNFCert.lean` importa `Lemma51Assembly`; entradas R152–R160 en `docs/guide/research/review_packet.md` (el gate de cobertura pasa).
+
+**Comprobaciones hechas (aparte de la compilación):**
+* `RelB` coincide relación a relación con `bn_quotient` de Julia (`bc/BurnsideC.jl`, líneas 440–483 del commit local `055d1b5`): generadores = multiconjuntos de tamaño `n` que generan todo `Ĥ`
+  (ceros permitidos); para cada par de posiciones: par de ceros se omite; iguales no nulos: `(b,b,…)=(0,b,…)` y, si `2b=0`, también (V); distintos no nulos: (V) si suman 0 y (B) con
+  `β₁[i]=a−b`, `β₂[j]=b−a`; entradas distintas con un cero: ninguna relación. `(C_{(H,Y)})` por los generadores de la imagen del estabilizador (generan lo mismo que todos los `g`).
+* A mano, `C₃` (`n=2`): `RelB` da `ℤ` (`BC₂(C₃)=ℤ`, valor del paper); `S₃`: la clase `[C₃,C₃]` da `ℤ/2` y `[C₂,C₂]` da `0` (coincide con los bloques de Julia, `guided_bc_s3_2026_11_17`).
+
+**Lo que NO está hecho / NO se afirma:**
+* L12: la identificación de las matrices por bloques de Julia (S₅, S₆) con `BnQuot`. Hace falta, por grupo: la lista de clases `[H,Y]` y que es completa, los estabilizadores `N(H) ∩ N(Y)` y su acción sobre `Ĥ`, y el iso de `BnGen H n` con la lista de generadores de Julia (caracteres explícitos).
+  Con la maquinaria de `bridge_general` (B3, B4) es el trabajo de «un modelo reducido por representantes» (OQ-A11), de días a semanas por grupo; no se intentó.
+* Que `RelB` sea el `B_n(H)` que el paper tiene en mente: coincide con la prueba del Lema 5.1 y con Julia, pero el (B) impreso en §3 dice otra cosa (R4 E1–E2). Es una **decisión de lectura del estudiante** (packet R154) y una pregunta a los autores.
+* `n = 0`; ninguna instancia concreta; nada sobre `H = 1` (excluido por hipótesis en `lemma51`).
+* Nada de esto fue revisado por una persona ni auditado por otra IA.

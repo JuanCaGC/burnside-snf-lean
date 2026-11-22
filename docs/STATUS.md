@@ -67,6 +67,10 @@ No prueban el **signo** de `Θ₂` (no hay oráculo de Julia para esos dos grupo
 * **Teorema 5.2**: `theorem52 : FreeSym ⧸ relBC true ≃ₗ[ℤ] FreeSym ⧸ relBC false` (BC ≅ BC′), inducido por `Ψ`
   (`theorem52_mk`, `theorem52_symm_mk`).
 * `BCprime_decomp`: descomposición de `BC′` por clases `[H, Y]` (**forma débil** de (5.2)).
+* **Lema 5.1 y forma fuerte de (5.2)** (22 nov, `SNFCert/Roadmap/Lemma51*.lean`, solo axiomas estándar): `lemma51 : Blk n [H,Y] ≃ₗ[ℤ] B_n(H)/(C_{(H,Y)})`
+  (para `H ≤ Y ≤ C_G(H)`, `H ≠ 1`), `BCprime_strong : BC′_n(G) ≃ ∏_{[H,Y]} B_n(H)/(C_{(H,Y)})` y `BC_strong : BC_n(G) ≃ ∏_{[H,Y]} B_n(H)/(C_{(H,Y)})`
+  (producto sobre las clases que contienen símbolos, finito). **Con el `B_n(H)` operativo** (`RelB`: (V), (D), (B) para entradas no nulas; la prueba del Lema 5.1 y
+  `bn_quotient` de Julia, no el (B) impreso del paper: informe R4 E1–E2). Esa elección es una lectura que debe aprobar el estudiante (packet R154).
 * Dualidad de Pontryagin para «β genera H^∨»; completitud de caracteres (B3) y subgrupos (B4) del modelo.
 * **Puente general** `bridge_general`: `FreeSym G n ⧸ relBC true ≃+ BCModel n E` para todo `GroupEnum E` y todo `n`;
   `bridge_general_prime`, `abstract_of_model`, `BCModel_enum_independent`.
@@ -85,8 +89,9 @@ No prueban el **signo** de `Θ₂` (no hay oráculo de Julia para esos dos grupo
    (c) la definición del cociente `ℤᴺ/rowSpan` (16 nov); (C), (V) y (4.1) están **entendidas pero sin aprobación explícita registrada**;
    quedan sin revisar: corrección de los enumeradores (`chars`, `ysOf`, `charSpan`), `Certificate.sound`, el puente general y la
    formalización R7 (`Thm52Sym/Rel/Conj.lean`). Esas aprobaciones son sobre descripciones matemáticas, **no** sobre las pruebas de Lean.
-2. **Lema 5.1 y la forma fuerte de (5.2)** (bloques `B_n(H)/C_{(H,Y)}`): por eso S₅ y S₆ son solo teoremas sobre
-   matrices de Julia.
+2. **Ligar las matrices por bloques de Julia a `B_n(H)/C_{(H,Y)}`** (L12): el Lema 5.1 y la forma fuerte de (5.2) están probados en abstracto desde el 22 nov,
+   pero no se ha dado, para ningún grupo, la identificación de las matrices de Julia (clases `[H,Y]`, estabilizadores y su acción sobre `Ĥ`) con `BnQuot`.
+   Por eso S₅ y S₆ siguen siendo solo teoremas sobre matrices de Julia.
 3. La fórmula de `D_p` para todo `p` y para `BC₂(D_p)`; el resto de la tabla del §6; Prop. 6.2, (6.1), la estructura
    de anillo.
 4. `n = 0` y el sector trivial de 2024 (§1).
