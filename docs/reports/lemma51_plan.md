@@ -85,7 +85,7 @@ Es trabajo por grupo y de volumen: se decide tras M5 con la medida del costo de 
 | M3–M4 | `Lemma51.lean` | `G` respeta (V), (D), (B) y `(C_{(H,Y)})`; composites identidad; **`lemma51`** |
 | M5 | `Lemma51Assembly.lean` | **`BCprime_strong`** y **`BC_strong : BC_n(G) ≃ ∏_{[H,Y]} B_n(H)/(C_{(H,Y)})`** |
 
-Tamaño real: ≈ 640 líneas en 4 archivos (mi estimación del plan era 450–750). Lo delicado, como se previó, fue la plomería (cociente por `comap`, multiconjuntos); no hubo matemática nueva.
+Tamaño real: 775 líneas en 4 archivos (mi estimación del plan sumaba 450–750). Lo delicado, como se previó, fue la plomería (cociente por `comap`, multiconjuntos); no hubo matemática nueva.
 Wiring: `SNFCert.lean` importa `Lemma51Assembly`; entradas R152–R160 en `docs/guide/research/review_packet.md` (el gate de cobertura pasa).
 
 **Comprobaciones hechas (aparte de la compilación):**
