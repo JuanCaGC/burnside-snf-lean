@@ -1429,14 +1429,14 @@ Añadidas al actualizar el paquete en la rama `claude/review-fixes-2026-11`: los
 - *En matemáticas:* `(C_{(H,Y)})`: `β − β^g` para `β ∈ S_n(H)` y `g` con `gHg⁻¹=H`, `gYg⁻¹=Y`.
 - *Corresponde a:* Paper §5, `(C_{(H,Y)})`.
 - *Qué comprobar:* Que `g` recorre exactamente `N_G(H) ∩ N_G(Y)` y que `β^g = β.map (cF g)` es la misma conjugación que `Sym.conj` (R121).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 22 nov 2026** ☐ dudas: ninguna
 
 
 **R156 · `BnQuot`** (Lemma51Def.lean) — [`SNFCert/Roadmap/Lemma51Def.lean:67`](../../../SNFCert/Roadmap/Lemma51Def.lean#L67) · tipo: definición  
 - *En matemáticas:* `B_n(H)/(C_{(H,Y)}) = (BnFree H n) ⧸ (relB ⊔ relCHY)`.
 - *Corresponde a:* Paper (5.3), lado derecho.
 - *Qué comprobar:* Que el cociente es por la suma de `RelB` y `(C_{(H,Y)})`, sin nada más.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 22 nov 2026** ☐ dudas: ninguna
 
 
 **R157 · `Blk`** (Lemma51.lean) — [`SNFCert/Roadmap/Lemma51.lean:22`](../../../SNFCert/Roadmap/Lemma51.lean#L22) · tipo: definición  
