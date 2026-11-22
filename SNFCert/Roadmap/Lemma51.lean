@@ -153,6 +153,107 @@ theorem Gmap_relCHY : relCHY H Y n ≤ LinearMap.ker (Gmap hHY hY hbot) := by
   rw [hs]
   exact relC_le_relBC (relC_mem g _)
 
+
+theorem Gmap_ker : relB H n ⊔ relCHY H Y n ≤ LinearMap.ker (Gmap hHY hY hbot) :=
+  sup_le (Gmap_relB hHY hY hbot) (Gmap_relCHY hHY hY hbot)
+
+/-- `G`, descended to `B_n(H)/(C_{(H,Y)})`. -/
+noncomputable def Gquot : BnQuot H Y n →ₗ[ℤ] Blk n (clsOf H Y) :=
+  Submodule.liftQ _ (Gmap hHY hY hbot) (Gmap_ker hHY hY hbot)
+
+end
+
+/-! ## `F` on the block, and the two composites -/
+
+section
+
+variable (H Y : Subgroup G)
+
+/-- `F`, descended to the block. -/
+noncomputable def Fblk : Blk n (clsOf H Y) →ₗ[ℤ] BnQuot H Y n :=
+  Submodule.liftQ _ ((Fmap H Y).comp (embed (symClass (G := G) (n := n)) (clsOf H Y)))
+    (fun x hx => by
+      rw [LinearMap.mem_ker, LinearMap.comp_apply]
+      exact Fmap_relBC H Y (Submodule.mem_comap.1 hx))
+
+theorem Fblk_bk (t : Sym G n) (h : symClass t = clsOf H Y) :
+    Fblk H Y (bk t h) = Fsym H Y t := by
+  unfold bk Fblk
+  rw [Submodule.liftQ_apply, LinearMap.comp_apply, embed_single, Fmap_single]
+
+/-- A symbol of the class `[H, Y]` is conjugate to `(H, Y)`. -/
+theorem inCls_of_symClass {t : Sym G n} (h : symClass t = clsOf H Y) : InCls H Y t := by
+  have hE : Equivalence (ClsRel (G := G)) :=
+    ⟨fun p => ⟨1, by simp [cSub_one]⟩,
+     fun {p q} ⟨g, hg⟩ => ⟨g⁻¹, by rw [hg]; simp [cSub_cSub, cSub_one]⟩,
+     fun {p q r} ⟨g, hg⟩ ⟨g', hg'⟩ => ⟨g' * g, by rw [hg', hg]; simp [cSub_cSub]⟩⟩
+  have := (hE.eqvGen_iff).1 (Quot.eqvGen_exact h)
+  obtain ⟨g, hg⟩ := this
+  exact ⟨g, congrArg Prod.fst hg.symm, congrArg Prod.snd hg.symm⟩
+
+end
+
+section
+
+variable {H Y : Subgroup G} (hHY : H ≤ Y) (hY : Y ≤ Subgroup.centralizer (H : Set G)) (hbot : H ≠ ⊥)
+
+theorem symOfPad_padOf (t : Sym G n) (hH : t.H = H) (hY' : t.Y = Y) :
+    symOfPad H Y hHY hY hbot ⟨padOf t, padOf_ok t hH⟩ = t := by
+  ext1
+  · exact hH.symm
+  · exact hY'.symm
+  · show strip (padOf t) = t.β
+    exact strip_padOf t
+
+theorem Fblk_Gquot : Fblk H Y (n := n) ∘ₗ Gquot (n := n) hHY hY hbot = LinearMap.id := by
+  refine Submodule.linearMap_qext _ (Finsupp.lhom_ext fun β a => ?_)
+  have h1 : (Finsupp.single β a : BnFree H n) = a • Finsupp.single β 1 := by simp
+  simp only [LinearMap.comp_apply, Submodule.mkQ_apply, LinearMap.id_apply]
+  rw [h1]
+  simp only [Submodule.Quotient.mk_smul, map_smul]
+  congr 1
+  rw [Gquot, Submodule.liftQ_apply, Gmap_single]
+  unfold Gsym
+  rw [Fblk_bk]
+  have hg : Cj H Y (symOfPad H Y hHY hY hbot β) 1 := ⟨cSub_one _, cSub_one _⟩
+  rw [Fsym_of hg]
+  have e : (symOfPad H Y hHY hY hbot β).conj 1 = symOfPad H Y hHY hY hbot β := Sym.conj_one _
+  rw [eP_congr e hg.1 rfl]
+  unfold eP
+  congr 1
+  congr 1
+  exact Subtype.ext (padOf_symOfPad (hHY := hHY) (hY := hY) (hbot := hbot) β)
+
+theorem Gquot_Fblk : Gquot (n := n) hHY hY hbot ∘ₗ Fblk H Y (n := n) = LinearMap.id := by
+  refine Submodule.linearMap_qext _ (Finsupp.lhom_ext fun t a => ?_)
+  have h1 : (Finsupp.single t a : {s : Sym G n // symClass s = clsOf H Y} →₀ ℤ) = a • Finsupp.single t 1 := by simp
+  simp only [LinearMap.comp_apply, Submodule.mkQ_apply, LinearMap.id_apply]
+  rw [h1]
+  simp only [Submodule.Quotient.mk_smul, map_smul]
+  congr 1
+  obtain ⟨t, ht⟩ := t
+  change Gquot hHY hY hbot (Fblk H Y (bk t ht)) = bk t ht
+  obtain ⟨g, hg⟩ := inCls_of_symClass H Y ht
+  rw [Fblk_bk, Fsym_of hg]
+  unfold eP Gquot
+  rw [Submodule.liftQ_apply, Gmap_single]
+  unfold Gsym
+  have e := symOfPad_padOf hHY hY hbot (t.conj g) hg.1 hg.2
+  have ht' : symClass (t.conj g) = clsOf H Y := by rw [symClass_conj]; exact ht
+  refine (bk_eq _ (t.conj g) _ ht' ?_).trans (bk_eq (t.conj g) t ht' ht ?_)
+  · rw [e, sub_self]; exact zero_mem _
+  · rw [← neg_sub]
+    exact neg_mem (relC_le_relBC (relC_mem g t))
+
+/-- **Lemma 5.1** (paper §5, (5.3)): `B_n([H,Y]) ≃ B_n(H)/(C_{(H,Y)})`, for a pair with `H ≤ Y ≤ C_G(H)`, `H ≠ 1`.
+The left side is the summand of `BCprime_decomp` for the class `[H,Y]`; the map from left to right is (5.4) (conjugate to `(H,Y)`, pad with
+zeros), its inverse removes the zeros.  Here `B_n(H)` is the *operational* one of `Lemma51Def.lean` (`RelB`). -/
+noncomputable def lemma51 : Blk n (clsOf H Y) ≃ₗ[ℤ] BnQuot H Y n :=
+  LinearEquiv.ofLinearMap (Fblk H Y (n := n)) (Gquot (n := n) hHY hY hbot) (Fblk_Gquot (n := n) hHY hY hbot)
+    (Gquot_Fblk (n := n) hHY hY hbot)
+
 end
 
 end SNFCert.Roadmap.Thm52
+
+#print axioms SNFCert.Roadmap.Thm52.lemma51
