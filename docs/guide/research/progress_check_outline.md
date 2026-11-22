@@ -2,6 +2,22 @@
 
 > **Estado vigente (12 nov 2026):** la hoja canónica es [`docs/STATUS.md`](../../STATUS.md). Este archivo se escribió antes (5–6 nov) y conserva filas históricas; si dice otra cosa, vale STATUS.
 
+**Actualización 22 nov 2026 (rama `claude/integration-2026-11-22`; escrita por Claude, IA).** Lo que cambió desde el 12 nov y cómo afecta a la charla:
+
+* **Revisión de enunciados (tuya, con asistencia de Codex):** hay constancia escrita de tres aprobaciones con fecha: descripción matemática de los símbolos (11 nov), de (B2) con `Θ₂` (16 nov) y del cociente `ℤᴺ/rowSpan` (16 nov); (C), (V), (4.1) las entendiste pero **no hay aprobación explícita registrada**. Registro: `docs/reports/guided_statement_review_2026_11_11.md`. En la diapositiva 9 («qué falta») di el estado real: *tres de los bloques de definición revisados; faltan (C)/(V)/(4.1) formales, los enumeradores, `Certificate.sound`, el puente y R7*. Esas aprobaciones son sobre descripciones matemáticas, no sobre las pruebas de Lean.
+* **Ejemplos preparados y ejecutados** que sirven de pizarra: `docs/reports/guided_s3_n2_2026_11_16/README.md` (la matriz 26×11 de S₃ entera, con 11 símbolos y 26 filas: C=16, V=4, B2=6), `guided_bc_s3_2026_11_17/README.md` (la misma S₃ por bloques del Teorema 5.2: 10×7) y `guided_matrix_growth_2026_11_17/README.md` (tamaño de `A` al crecer `n` y `|G|`). Para la diapositiva 1 usa el primero.
+* **Julia:** `main` del repositorio público ya contiene la aritmética exacta y la limpieza (17 nov). Para una pregunta de «¿y si Julia se equivoca?»: medida del comportamiento numérico (`docs/reports/numerical_analysis_julia_snf.md`: sin desbordamientos en 42 llamadas, comprobación módulo `p` 20 de 20) y que la ruta con certificado cubre las 8 matrices del Teorema 5.2.
+* **Pruebas nuevas:** C₃×C₃ y C₂×C₄ (`n=2`) en `SNFCert/BC/AuditC8.lean` (hallazgo F1 de C8). No prueban el signo de `Θ₂`; no digas «Θ₂ está validado» para esos grupos.
+* **Checklist redatado (hoy es 22 nov; quedan 3 días):**
+
+| día | qué | ref. |
+|---|---|---|
+| dom 22 nov | `lake build` y `lake env lean SNFCert/Axioms.lean` **en tu máquina** sobre `claude/integration-2026-11-22`; anota tiempos | OQ-A2 |
+| dom 22 – lun 23 | Responder (sí/no/matiz) por escrito a la aprobación de (C), (V), (4.1) y decidir qué más cubres antes del 25 (`Certificate.sound`: ya lo entendiste en el intercambio 22–24) | OQ-A1 |
+| lun 23 nov | Ensayo cronometrado #1 con `demo/run_all.sh` (re-medir tiempos en tu Mac); decidir qué diapositivas recortas | D3 |
+| mar 24 nov | Ensayo #2; repasar `docs/guide/research/defensa_preguntas.md` P4–P9; leer lo que dices sobre IA en voz alta (regla del curso) | – |
+| mié 25 nov | Progress check | – |
+
 Principio: **solo se afirma lo que está probado en Lean (y compilado por ti), o computado con el comando a la mano, y se dice cuál de las dos es.**
 Cada viñeta lleva el id de `results_table.md` (`RT-A1`, `RT-B3`, …) o de `open_questions.md` (`OQ-A1`, …) para que puedas abrir la fuente si te preguntan.
 Todo lo "PROVED-Lean" depende de que corras tú `lake build` antes (ver §0): yo no pude en esta sesión.
