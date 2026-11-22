@@ -76,4 +76,22 @@ def c2c4Labels : List (List ℕ) :=
   (List.range 2).flatMap fun a => (List.range 4).map fun b =>
     (List.range 2).map (fun i => (i + a) % 2 + 1) ++ (List.range 4).map (fun j => 2 + (j + b) % 4 + 1)
 
+/-! ### Kernel tests for the two groups where `Θ₂` is not redundant (C8 finding F1, OQ-A4)
+
+These are *tests of the executable model*, not new statements about `BC_n(G)`: they check, by `decide +kernel`, that the
+tables are groups, that `chars` has the right count on every abelian subgroup, the number of symbols at `n = 2`
+(`C₃×C₃`: 64, `C₂×C₄`: 68), that the two descriptions of the `Θ₂` side condition agree on every symbol and pair
+(`thetaEquivOK`), and that no row mentions a column outside the symbol list.  They do **not** check the sign of `Θ₂`
+(that needs an independent oracle for these groups; see `docs/reports/audit_2026_11_22.md`). -/
+theorem c3c3_group : isGroupTable c3c3E.tab = true := by decide +kernel
+theorem c3c3_chars : charsCountOK c3c3E.tab = true := by decide +kernel
+theorem c3c3_symbols2 : (c3c3E.tab.symbols 2).length = 64 := by decide +kernel
+theorem c3c3_theta2 : thetaEquivOK c3c3E.tab 2 = true := by decide +kernel
+theorem c3c3_inRange2 : rowsInRangeOK c3c3E.tab 2 = true := by decide +kernel
+theorem c2c4_group : isGroupTable c2c4E.tab = true := by decide +kernel
+theorem c2c4_chars : charsCountOK c2c4E.tab = true := by decide +kernel
+theorem c2c4_symbols2 : (c2c4E.tab.symbols 2).length = 68 := by decide +kernel
+theorem c2c4_theta2 : thetaEquivOK c2c4E.tab 2 = true := by decide +kernel
+theorem c2c4_inRange2 : rowsInRangeOK c2c4E.tab 2 = true := by decide +kernel
+
 end SNFCert.BC

@@ -1,6 +1,6 @@
 # STATUS — hoja canónica de estado (qué está probado y qué no)
 
-**Fecha:** 12 nov 2026, rama `claude/review-fixes-2026-11`. Escrita por Claude (IA) leyendo el código; el estudiante
+**Fecha:** 22 nov 2026 (actualiza la del 12 nov), rama `claude/integration-2026-11-22` (fusión local de `claude/review-fixes-2026-11` y `codex/review-statements-2026-11-11`; sin subir). Escrita por Claude (IA) leyendo el código; el estudiante
 la revisa. **Regla:** todo documento vivo (`README.md`, `TRUST.md`, `docs/guide/`, `paper/writeup.tex`, comentarios)
 debe coincidir con esta hoja. Si el código cambia, se cambia primero aquí. Los informes de `docs/reports/` son
 históricos y pueden decir otra cosa: vale esta hoja.
@@ -57,6 +57,10 @@ no hay un teorema general que conecte la matriz de Julia con `BCModel`.
 | `BC2_A5` | (ℤ/2)³ | 209 × 2939 |
 | `BC2_C3_generic` | ℤ | 5 símbolos |
 
+Pruebas del modelo (no son enunciados sobre `BC_n(G)`): para C₃×C₃ y C₂×C₄ (`n = 2`, 64 y 68 símbolos) el kernel comprueba tabla de grupo,
+conteo de caracteres, equivalencia de las dos descripciones de la condición de `Θ₂` y filas en rango (`SNFCert/BC/AuditC8.lean`, 22 nov).
+No prueban el **signo** de `Θ₂` (no hay oráculo de Julia para esos dos grupos; ver `docs/reports/audit_2026_11_22.md`).
+
 **Capa 3.**
 * Definición abstracta `Sym`, `FreeSym`, `relBC` para todo `G` finito y todo `n` (`Roadmap/Thm52Sym/Rel/Conj.lean`).
 * Lema de Weisner (`lemma_2_1`, `lemma_2_1'`), inversión de Möbius (`Psi_Phi`, `Phi_Psi`), `lemmaB`.
@@ -75,8 +79,12 @@ no hay un teorema general que conecte la matriz de Julia con `BCModel`.
 
 ## 4. Qué NO está probado
 
-1. Que la definición abstracta de Lean (`Sym`, `relBC`, `theta`) es la del artículo: es lectura humana (`REVIEW:`),
-   **pendiente del estudiante**.
+1. Que la definición abstracta de Lean (`Sym`, `relBC`, `theta`) es la del artículo: es lectura humana (`REVIEW:`).
+   **Revisión guiada del estudiante en curso** (`docs/reports/guided_statement_review_2026_11_11.md`, rama `codex/review-statements-2026-11-11`):
+   aprobó por escrito, con fecha, (a) la descripción matemática de los símbolos (11 nov), (b) la de la relación (B2) con `Θ₂` (16 nov) y
+   (c) la definición del cociente `ℤᴺ/rowSpan` (16 nov); (C), (V) y (4.1) están **entendidas pero sin aprobación explícita registrada**;
+   quedan sin revisar: corrección de los enumeradores (`chars`, `ysOf`, `charSpan`), `Certificate.sound`, el puente general y la
+   formalización R7 (`Thm52Sym/Rel/Conj.lean`). Esas aprobaciones son sobre descripciones matemáticas, **no** sobre las pruebas de Lean.
 2. **Lema 5.1 y la forma fuerte de (5.2)** (bloques `B_n(H)/C_{(H,Y)}`): por eso S₅ y S₆ son solo teoremas sobre
    matrices de Julia.
 3. La fórmula de `D_p` para todo `p` y para `BC₂(D_p)`; el resto de la tabla del §6; Prop. 6.2, (6.1), la estructura
@@ -103,8 +111,9 @@ Idea guardada para atacar 2 sin el Lema 5.1: OQ-A11 en `docs/guide/research/open
   caché de `#bc_auto`, test de axiomas de `target`, test de kernel desactivado, proyecto downstream, test negativo
   del gate downstream, test de recompilación por archivos de datos).
 * Toolchain: Lean `v4.35.0`, Mathlib `v4.35.0`.
-* Julia: `JuanCaGC/combinatorial-burnside-groups`, commit `055d1b5` (rama local `claude/exact-arithmetic` con
-  aritmética exacta en `cokernel_group`, sin subir).
+* Julia: `JuanCaGC/combinatorial-burnside-groups`; `main` de origen en `b13a14c` (17 nov: aritmética exacta en `cokernel_group`, corrección M2 en
+  `bc/REPORT.md`, registros crudos de agentes fuera del árbol). Los certificados de `certs/` se generaron con `055d1b5`; el grupo que
+  presentan no depende de las mejoras posteriores. Medidas de comportamiento numérico: `docs/reports/numerical_analysis_julia_snf.md`.
 
 ## 7. Vocabulario fijo
 
