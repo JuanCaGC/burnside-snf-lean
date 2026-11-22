@@ -97,6 +97,6 @@ Wiring: `SNFCert.lean` importa `Lemma51Assembly`; entradas R152–R160 en `docs/
 **Lo que NO está hecho / NO se afirma:**
 * L12: la identificación de las matrices por bloques de Julia (S₅, S₆) con `BnQuot`. Hace falta, por grupo: la lista de clases `[H,Y]` y que es completa, los estabilizadores `N(H) ∩ N(Y)` y su acción sobre `Ĥ`, y el iso de `BnGen H n` con la lista de generadores de Julia (caracteres explícitos).
   Con la maquinaria de `bridge_general` (B3, B4) es el trabajo de «un modelo reducido por representantes» (OQ-A11), de días a semanas por grupo; no se intentó.
-* Que `RelB` sea el `B_n(H)` que el paper tiene en mente: coincide con la prueba del Lema 5.1 y con Julia, pero el (B) impreso en §3 dice otra cosa (R4 E1–E2). Es una **decisión de lectura del estudiante** (packet R154) y una pregunta a los autores.
+* Que `RelB` sea el `B_n(H)` que el paper tiene en mente: coincide con la prueba del Lema 5.1 y con Julia, pero el (B) impreso en §3 dice otra cosa (R4 E1–E2). Es una **decisión de lectura del estudiante** (packet R154; **aprobada el 22 nov 2026**) y una pregunta a los autores. Contraste con KPT [7]: `RelB` = su subsistema `k = 2`; no se comparó con sus relaciones `k ≥ 3`.
 * `n = 0`; ninguna instancia concreta; nada sobre `H = 1` (excluido por hipótesis en `lemma51`).
 * Nada de esto fue revisado por una persona ni auditado por otra IA.

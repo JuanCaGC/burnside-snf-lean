@@ -70,7 +70,7 @@ No prueban el **signo** de `Θ₂` (no hay oráculo de Julia para esos dos grupo
 * **Lema 5.1 y forma fuerte de (5.2)** (22 nov, `SNFCert/Roadmap/Lemma51*.lean`, solo axiomas estándar): `lemma51 : Blk n [H,Y] ≃ₗ[ℤ] B_n(H)/(C_{(H,Y)})`
   (para `H ≤ Y ≤ C_G(H)`, `H ≠ 1`), `BCprime_strong : BC′_n(G) ≃ ∏_{[H,Y]} B_n(H)/(C_{(H,Y)})` y `BC_strong : BC_n(G) ≃ ∏_{[H,Y]} B_n(H)/(C_{(H,Y)})`
   (producto sobre las clases que contienen símbolos, finito). **Con el `B_n(H)` operativo** (`RelB`: (V), (D), (B) para entradas no nulas; la prueba del Lema 5.1 y
-  `bn_quotient` de Julia, no el (B) impreso del paper: informe R4 E1–E2). Esa elección es una lectura que debe aprobar el estudiante (packet R154).
+  `bn_quotient` de Julia, no el (B) impreso del paper: informe R4 E1–E2). Esa elección fue **aprobada por el estudiante el 22 nov 2026** (packet R154); contrastada con KPT [7]: coincide con su subsistema `k = 2`; las relaciones `k ≥ 3` de KPT para `B_n` quedan sin comparar.
 * Dualidad de Pontryagin para «β genera H^∨»; completitud de caracteres (B3) y subgrupos (B4) del modelo.
 * **Puente general** `bridge_general`: `FreeSym G n ⧸ relBC true ≃+ BCModel n E` para todo `GroupEnum E` y todo `n`;
   `bridge_general_prime`, `abstract_of_model`, `BCModel_enum_independent`.
