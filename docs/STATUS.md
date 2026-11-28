@@ -96,7 +96,7 @@ No prueban el **signo** de `Θ₂` (no hay oráculo de Julia para esos dos grupo
    de anillo.
 4. `n = 0` (excluido por decisión del estudiante, 28 nov 2026) y el sector trivial de 2024 (§1).
 5. Independencia de la **matriz** o del certificado respecto del orden de enumeración (solo del grupo).
-6. Unicidad de los factores invariantes (con `strict` se prueba la cadena de divisibilidad, no la unicidad).
+6. Unicidad de los factores invariantes (con `strict` se prueba la cadena de divisibilidad, no la unicidad). **Decisión del estudiante, 28 nov 2026:** se mantiene `strict` como está y se declara la diferencia: Lean garantiza `Coker A ≃ ℤ^r × Π ℤ/dᵢ` con `d₀ ∣ d₁ ∣ …`, pero no que esa lista sea *la* forma normal de Smith canónica (otra lista con la misma cadena no queda excluida por el teorema).
 7. Para un grupo leído de un archivo (`#bc_cert`, `#bc_auto`): que la tabla es la del grupo que el usuario quiere.
 8. Modular: que la matriz de Python es `B_n(𝔽_p^r)` (solo validación numérica).
 
