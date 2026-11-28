@@ -12,7 +12,7 @@ históricos y pueden decir otra cosa: vale esta hoja.
 
 * Artículo: Tschinkel–Yang–Zhang, *Combinatorial Burnside groups*, arXiv:2112.12801. El objeto de Lean es el grupo
   de la **versión v1 de arXiv (dic. 2021), en grado `n ≥ 1`**, con símbolos `(H, Y, β)` donde `H ≠ 1`.
-* Fuera de alcance: `n = 0` (el cociente de Lean es `0`; el artículo trata el grado cero aparte) y el sector de `H`
+* Fuera de alcance: `n = 0` (el cociente de Lean es `0`; el artículo trata el grado cero aparte; **decisión del estudiante, 28 nov 2026: se deja fuera y se declara como límite**) y el sector de `H`
   trivial de la versión de 2024 (según la auditoría de Codex del 10 nov; no comprobado por Claude).
 * Relaciones: (C) conjugación, (V) anulación (leída por **posiciones**), (4.1), (4.2) con el término `Θ₂`.
   La relación (4.3) del artículo no se impone (el artículo la da como consecuencia; nadie lo ha comprobado aquí).
@@ -94,7 +94,7 @@ No prueban el **signo** de `Θ₂` (no hay oráculo de Julia para esos dos grupo
    Por eso S₅ y S₆ siguen siendo solo teoremas sobre matrices de Julia.
 3. La fórmula de `D_p` para todo `p` y para `BC₂(D_p)`; el resto de la tabla del §6; Prop. 6.2, (6.1), la estructura
    de anillo.
-4. `n = 0` y el sector trivial de 2024 (§1).
+4. `n = 0` (excluido por decisión del estudiante, 28 nov 2026) y el sector trivial de 2024 (§1).
 5. Independencia de la **matriz** o del certificado respecto del orden de enumeración (solo del grupo).
 6. Unicidad de los factores invariantes (con `strict` se prueba la cadena de divisibilidad, no la unicidad).
 7. Para un grupo leído de un archivo (`#bc_cert`, `#bc_auto`): que la tabla es la del grupo que el usuario quiere.
