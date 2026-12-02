@@ -1,7 +1,7 @@
 # REVIEWING.md — a guide for whoever reviews this project
 
 Written on 2 Dec 2026 by an AI assistant (Claude) at the author's request, from the state of the repository; the facts were checked
-against the tree on that date (Lean sources equal to commit `4e4174f` of `master`). The author is Juan Camilo González C. (NYU Courant, MATH-GA 2650).
+against the tree on that date (`master` at `a6182d0`; its Lean sources are those of `4e4174f` plus four comment-only edits). The author is Juan Camilo González C. (NYU Courant, MATH-GA 2650).
 Where a number was not re-measured, this file says so. The canonical status sheet is [`docs/STATUS.md`](docs/STATUS.md) (Spanish).
 
 ## 1. What this is, in one paragraph
@@ -34,7 +34,7 @@ bash demo/run_all.sh      # 5 demos, ≈ 20 s: three end with "exit 1" ON PURPOS
 bash scripts/ci.sh        # 14 gates; expect "CI: ALL GATES PASSED" (tens of minutes; the last gate rebuilds modules)
 ```
 
-What was run on 2 Dec 2026 on the author's Mac: all of the above, with a warm cache (`lake build` took 3 s, so it is **not** a cold build; a cold build was last measured at about 6 minutes on a 4-core machine and was not
+What was run on 2 Dec 2026 on the author's Mac, on `master` `a6182d0` with the machine otherwise idle: `bash scripts/ci.sh`, which includes `lake build` (9070 jobs, 199 s: it recompiled the modules touched by the comment edits and reused the rest of the cache, so it is **not** a cold build; a cold build was last measured at about 6 minutes on a 4-core machine and was not re-measured), the axioms gate (248 declarations: 236 with exactly the three standard axioms, 12 with a subset) and the other 12 gates; result `CI: ALL GATES PASSED`, 332 s in all. A clean-clone cold build of GitHub's `master` was not completed.
 re-measured on 2 Dec). `lake build` prints about 7000 warnings and no error: 6539 are "line exceeds 100 characters" (style), 91 are `maxHeartbeats` notices (88 of the 94 `set_option maxHeartbeats` lines of the library are in generated data and stage files, on purpose), the rest are style or deprecation notices.
 The axioms gate audits 248 declarations: 236 with exactly the three standard axioms and 12 with a subset.
 

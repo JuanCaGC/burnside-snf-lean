@@ -1,6 +1,6 @@
 # STATUS — hoja canónica de estado (qué está probado y qué no)
 
-**Fecha:** 2 dic 2026 (actualiza la del 22 nov). El código Lean es el de `master` de GitHub (`4e4174f`, subido el 28 nov); la rama local `claude/lemma51-2026-11-22` añade solo documentación y la reescritura del informe, aún sin subir. Escrita por Claude (IA) leyendo el código; el estudiante
+**Fecha:** 2 dic 2026 (actualiza la del 22 nov). `master` de GitHub está en `a6182d0` (subido el 2 dic): las fuentes Lean son las de `4e4174f` más cuatro ediciones solo de comentarios; el resto de lo añadido es documentación y la reescritura del informe. Escrita por Claude (IA) leyendo el código; el estudiante
 la revisa. **Regla:** todo documento vivo (`README.md`, `TRUST.md`, `docs/guide/`, `paper/writeup.tex`, comentarios)
 debe coincidir con esta hoja. Si el código cambia, se cambia primero aquí. Los informes de `docs/reports/` son
 históricos y pueden decir otra cosa: vale esta hoja.
@@ -119,8 +119,8 @@ Idea guardada para atacar 2 sin el Lema 5.1: OQ-A11 en `docs/guide/research/open
   axiomas, suites de Python, capas, cobertura del packet REVIEW, tercer oráculo, dependencias de datos, tests de
   caché de `#bc_auto`, test de axiomas de `target`, test de kernel desactivado, proyecto downstream, test negativo
   del gate downstream, test de recompilación por archivos de datos).
-* 2 dic 2026, en la máquina del estudiante, sobre las fuentes Lean de `master` `4e4174f`: `lake build` termina con éxito (9253 trabajos, 0 errores, 0 `sorry`; con caché, 3 s, no es una compilación en frío) y `lake env lean SNFCert/Axioms.lean` pasa (28 s); el gate de axiomas audita 248 declaraciones (236 con exactamente los tres axiomas estándar, 12 con un subconjunto).
-* 2 dic 2026: `bash scripts/ci.sh` termina con **ALL GATES PASSED (14 de 14)**, ejecutada sobre el commit local `ec2263d` (mismas fuentes Lean que `master` `4e4174f`; los commits posteriores tocan solo documentación e informe, y el gate de cobertura del packet se repitió después). El último gate tardó 1811 s porque corrió a la vez que una compilación en frío que se detuvo; no es una medida de tiempo.
+* 2 dic 2026, en la máquina del estudiante, sobre `master` `a6182d0` (con la máquina libre): `bash scripts/ci.sh` termina con **ALL GATES PASSED (14 de 14)** en 332 s en total: `lake build` con éxito (9070 trabajos, 199 s; recompiló los módulos afectados por las ediciones de comentarios y reutilizó el resto de la caché, así que **no** es una compilación en frío), gate de axiomas 248 declaraciones (236 con exactamente los tres axiomas estándar, 12 con un subconjunto), y los otros 12 gates (palabras prohibidas, suites de Python, capas, cobertura del packet, tercer oráculo, dependencias de datos, `bc_auto`, `target-axiom`, `kernel-off`, proyecto downstream y su prueba negativa, reconstrucción por datos).
+  Antes, el mismo día, sobre las fuentes anteriores (`4e4174f`): `lake build` con éxito y `lake env lean SNFCert/Axioms.lean` (28 s), y una primera CI de 14 de 14. No se ha comprobado una compilación en frío desde un clon limpio de GitHub.
 * Toolchain: Lean `v4.35.0`, Mathlib `v4.35.0`.
 * Julia: `JuanCaGC/combinatorial-burnside-groups`; `main` de origen en `b13a14c` (17 nov: aritmética exacta en `cokernel_group`, corrección M2 en
   `bc/REPORT.md`, registros crudos de agentes fuera del árbol). Los certificados de `certs/` se generaron con `055d1b5`; el grupo que
