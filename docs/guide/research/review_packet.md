@@ -338,42 +338,42 @@ Cada entrada: ubicación (`archivo:línea` de la línea con `REVIEW`), nombre Le
 - *En matemáticas:* `Sym.conj g s = (gHg⁻¹, gYg⁻¹, β^g)` con `β^g = β.map (cF g)` y `cF g b x = b(g⁻¹ x g)`.
 - *Corresponde a:* Paper (C).
 - *Qué comprobar:* Misma dirección de conjugación que el modelo (R004/R027); la prueba de que es un símbolo (`hHY`, `hY`, …) no se revisa.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R121 a R126»): la conjugación de un símbolo `Sym.conj` (`(gHg⁻¹, gYg⁻¹, β^g)`, `β^g(x) = b(g⁻¹ x g)`; misma dirección que el modelo) (M7). Alcance: solo la descripción matemática; no cubre las pruebas de Lean (p. ej. que `Sym.conj` sea un símbolo), `lemmaB`, ni que este `Rel` y el `relB2`/`relV` del modelo generen el mismo retículo (puente, M8–M10). Contrastado a mano y con el modelo en S₃, n=2, con el símbolo `[χ,χ²]` de `C₃`. ☐ dudas: ninguna registrada
 
 
 **R122 · `relC`** (Thm52Conj.lean) — [`SNFCert/Roadmap/Thm52Conj.lean:133`](../../../SNFCert/Roadmap/Thm52Conj.lean#L133) (declaración: línea 134) · tipo: definición  
 - *En matemáticas:* `relC` (R7): el submódulo generado por `single s 1 − single (s.conj g) 1` para todo símbolo `s` y todo `g ∈ G`.
 - *Corresponde a:* Paper (C).
 - *Qué comprobar:* Que `g` recorre todo `G`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R121 a R126»): la relación (C) abstracta `relC` (`s − s^g` para todo símbolo y todo `g ∈ G`) (M7). Alcance: solo la descripción matemática; no cubre las pruebas de Lean (p. ej. que `Sym.conj` sea un símbolo), `lemmaB`, ni que este `Rel` y el `relB2`/`relV` del modelo generen el mismo retículo (puente, M8–M10). Contrastado a mano y con el modelo en S₃, n=2, con el símbolo `[χ,χ²]` de `C₃`. ☐ dudas: ninguna registrada
 
 
 **R123 · `relBC`** (Thm52Conj.lean) — [`SNFCert/Roadmap/Thm52Conj.lean:137`](../../../SNFCert/Roadmap/Thm52Conj.lean#L137) (declaración: línea 139) · tipo: definición  
 - *En matemáticas:* `relBC θ = relCore θ ⊔ relC`: `BC_n(G) = FreeSym ⧸ relBC true` (relaciones (C), (V), (4.1), (4.2) con `Θ₂`) y `BC′_n(G) = FreeSym ⧸ relBC false` ((B2′) sin `Θ₂`).
 - *Corresponde a:* Paper §4 (`BC`) y §5.1 (`BC′`).
 - *Qué comprobar:* Que `true` ↔ con `Θ₂` y que (O) está incorporado (multiconjuntos).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R121 a R126»): `relBC θ = relCore θ ⊔ relC` (`true` = `BC_n(G)` con `Θ₂`, `false` = `BC′_n(G)`; (O) incorporada por los multiconjuntos) (M7). Alcance: solo la descripción matemática; no cubre las pruebas de Lean (p. ej. que `Sym.conj` sea un símbolo), `lemmaB`, ni que este `Rel` y el `relB2`/`relV` del modelo generen el mismo retículo (puente, M8–M10). Contrastado a mano y con el modelo en S₃, n=2, con el símbolo `[χ,χ²]` de `C₃`. ☐ dudas: ninguna registrada
 
 
 **R124 · `theta`** (Thm52Rel.lean) — [`SNFCert/Roadmap/Thm52Rel.lean:31`](../../../SNFCert/Roadmap/Thm52Rel.lean#L31) (declaración: línea 35) · tipo: definición  
 - *En matemáticas:* `theta θ s δ Hb`: el término de corrección de (4.2). Para `θ = true`: `0` si algún `c ∈ β` es `δ^m` (`m ∈ ℤ`); en otro caso el símbolo `(H̄, Y, β|_{H̄})` (`rF s Hb`). Para `θ = false`: `0` (relación (B2′)).
 - *Corresponde a:* Paper (4.2) segundo caso; (B2′) del §5.1.
 - *Qué comprobar:* (i) «`c ∈ ⟨δ⟩`» = `∃ m : ℤ, c = δ^m` (potencias enteras de `δ`); (ii) `Θ₂ = rF s Hb` (restricción a `ker δ`, cero si la restricción tiene un cero). Ver §3.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R121 a R126»): el término de corrección `theta` de (4.2) (0 si algún `c ∈ β` es `δ^m`; si no, `(H̄, Y, β|_{H̄})`; 0 para `θ = false`) (M7). Alcance: solo la descripción matemática; no cubre las pruebas de Lean (p. ej. que `Sym.conj` sea un símbolo), `lemmaB`, ni que este `Rel` y el `relB2`/`relV` del modelo generen el mismo retículo (puente, M8–M10). Contrastado a mano y con el modelo en S₃, n=2, con el símbolo `[χ,χ²]` de `C₃`. ☐ dudas: ninguna registrada
 
 
 **R125 · `B2Ctx`** (Thm52Rel.lean) — [`SNFCert/Roadmap/Thm52Rel.lean:38`](../../../SNFCert/Roadmap/Thm52Rel.lean#L38) (declaración: línea 40) · tipo: definición  
 - *En matemáticas:* `B2Ctx s s₁ s₂ b₁ b₂ rest Hb`: los datos de una instancia de (4.2): `β = (b₁,b₂,rest)`, `b₁≠b₂`, `β₁ = (b₁b₂⁻¹, b₂, rest)`, `β₂ = (b₁, b₂b₁⁻¹, rest)` (mismos `H`, `Y`), `Hb = {x ∈ H | b₁(x) = b₂(x)} = ker(b₁b₂⁻¹)`.
 - *Corresponde a:* Paper (4.2): `β₁ := (b₁−b₂, b₂, …)`, `β₂ := (b₁, b₂−b₁, …)`, `H̄ := ker(⟨b₁−b₂⟩)`.
 - *Qué comprobar:* Es la transcripción más directa del paper: `b₁−b₂ ↔ b₁ b₂⁻¹` (notación aditiva → multiplicativa) y la posición de cada diferencia. Aquí **no** hay orden de posiciones: se usa el multiconjunto `b₁ ::ₘ b₂ ::ₘ rest` (cualquier par). Ver §3.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R121 a R126»): los datos de una instancia de (4.2), `B2Ctx` (`β₁`, `β₂`, `H̄ = ker(b₁b₂⁻¹)`; sin orden de posiciones) (M7). Alcance: solo la descripción matemática; no cubre las pruebas de Lean (p. ej. que `Sym.conj` sea un símbolo), `lemmaB`, ni que este `Rel` y el `relB2`/`relV` del modelo generen el mismo retículo (puente, M8–M10). Contrastado a mano y con el modelo en S₃, n=2, con el símbolo `[χ,χ²]` de `C₃`. ☐ dudas: ninguna registrada
 
 
 **R126 · `Rel`** (Thm52Rel.lean) — [`SNFCert/Roadmap/Thm52Rel.lean:52`](../../../SNFCert/Roadmap/Thm52Rel.lean#L52) (declaración: línea 56) · tipo: definición  
 - *En matemáticas:* `Thm52.Rel θ` (inductivo): generadores de la relación (sin (C)): (V) `s = 0` si dos entradas multiplican a `1`; (4.1) `s − s'` si hay dos entradas iguales y `s'` quita una; (4.2) `s − s₁ − s₂ − theta θ s (b₁b₂⁻¹) Hb`.
 - *Corresponde a:* Paper (V), (4.1), (4.2).
 - *Qué comprobar:* Que `Rel.b2` lleva el signo `−theta` (⇒ `s = s₁ + s₂ + Θ₂` para `θ = true`) y que no hay más constructores. Ver §3.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R121 a R126»): las relaciones generadoras `Rel θ` ((V), (4.1), (4.2) con signo `−theta`, sin más constructores) (M7). Alcance: solo la descripción matemática; no cubre las pruebas de Lean (p. ej. que `Sym.conj` sea un símbolo), `lemmaB`, ni que este `Rel` y el `relB2`/`relV` del modelo generen el mismo retículo (puente, M8–M10). Contrastado a mano y con el modelo en S₃, n=2, con el símbolo `[χ,χ²]` de `C₃`. ☐ dudas: ninguna registrada
 
 
 
