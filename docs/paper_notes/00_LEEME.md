@@ -18,7 +18,6 @@ haber visto geometría birracional equivariante.
 | 2 | `02_el_paper.md` | el paper sección por sección: **todas** las definiciones, relaciones, lemas, proposiciones, teoremas y conjeturas, con las pruebas que hace falta entender | 3–4 h |
 | 3 | `03_ejemplos_y_resultados.md` | cálculos a mano (S₃, S₄, D₅, C₂×S₃…), las tablas de resultados, qué verificamos y cómo | 2 h |
 | 4 | `04_el_codigo.md` | arquitectura del código, cada función, por qué es correcta, límites, cómo extenderlo | 2 h |
-| 5 | `05_ejercicios_y_preguntas.md` | ejercicios (con pistas/soluciones), experimentos con el código, preguntas para los autores | a gusto |
 | 7 | `07_modulo_GL.md` | material **posterior** a los demás (no está en el paper): la acción de `GL_r(𝔽_p)` sobre `BC_n(𝔽_p^r)`, Problema 6.1, teoría de representaciones no abelianas desde cero, los casos `p=2,3` resueltos | 2–3 h |
 | 8 | `08_ejemplo_paso_a_paso.md` | un solo ejemplo (`BC_2(𝔖_3)`) resuelto de principio a fin, organizado exactamente por las 4 etapas del algoritmo, con las matrices de la Etapa 3 explícitas. Para visualizar el mecanismo, no para aprender teoría nueva | 30–45 min |
 

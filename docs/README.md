@@ -39,12 +39,11 @@ guides) that was true on the day it was written and was kept as a record. This p
 | [`guide/research/review_packet.md`](guide/research/review_packet.md) | Spanish | **current** | one entry per `REVIEW:` statement (R001–R160) plus appendix A, each with its verdict line |
 | [`guide/lean/`](guide/lean/README.md) | Spanish | study guide | walk through the Lean files, with defence questions. `trust_map.md` is marked historical |
 | [`guide/pipeline/`](guide/pipeline/README.md) | Spanish | study guide | Julia → certificate → Lean: every script, data file and generated file. The banner at the top of each file says what is outdated |
-| [`guide/research/`](guide/research/README.md) | Spanish | study guide | the mathematics, the results table, open questions, a glossary. `defensa_preguntas.md`, `progress_check_outline.md` and `results_table.md` are marked historical. The `.tex` files are AI drafts of sections of an Overleaf note, superseded by `paper/writeup.tex`; `verify_certs.py` re-checks `certs/*.txt` without Lean; the `.g` files are GAP scripts for the modular computations |
+| [`guide/research/`](guide/research/README.md) | Spanish | study guide | the mathematics, the results table, open questions, a glossary. `results_table.md` is marked historical. The `.tex` files are AI drafts of sections of an Overleaf note, superseded by `paper/writeup.tex`; `verify_certs.py` re-checks `certs/*.txt` without Lean; the `.g` files are GAP scripts for the modular computations |
 | [`design/`](design/) | Spanish | historical | the 5 Nov design of the library, a map of the project of that day (`project_map.md`) and the plan of next steps. `decisions.md` is the log of the library decisions D-L1…D-L8 (provisional as of 5 Nov) |
 | [`paper_notes/`](paper_notes/README.md) | Spanish (one English file) | study guide | the author's own notes on the paper, with provenance labels; links to the Julia code point to the pinned commit of the public Julia repository |
 | [`related_work.md`](related_work.md) | English | reference | is Smith normal form for group presentations already done? Checked on 4 Nov 2026; mentions the unreleased `hex` libraries |
 | [`patches/julia/`](patches/julia/README.md) | English | historical | six diffs proposed against the Julia repository (`055d1b5`). They were not applied by this repository |
-| [`PLAN.md`](PLAN.md) | Spanish | historical | the plan of 4 Nov for the course project |
 | [`reports/`](reports/README.md) | mixed | historical + evidence | about 60 reports (one per task or audit) at the top level and their data folders, about 250 files in all. See below |
 
 ### The reports in `docs/reports/`
@@ -88,7 +87,13 @@ The report, `README.md`, `REVIEWING.md`, `TRUST.md` and `STATUS.md` are in Engli
 because the author's working language is Spanish; identifiers and code inside them are in English. A Spanish file is not less reliable than an English
 one: use the labels above, not the language, to decide how much weight to give it.
 
-## 6. What was and was not checked in this tidy-up
+## 6. Removed from the tree
+
+On 2 Dec 2026 the author's personal study material was removed from the working tree: `docs/PLAN.md` (the course plan of 4 Nov), `docs/guide/research/defensa_preguntas.md`,
+`docs/guide/lean/defense_questions.md`, `docs/guide/research/progress_check_outline.md` and `docs/paper_notes/05_ejercicios_y_preguntas.md`. They remain in the git history
+(for example `git show de48992:docs/PLAN.md`); some historical reports still mention them by name.
+
+## 7. What was and was not checked in this tidy-up
 
 Checked on 2 Dec 2026: every relative link in the Markdown files resolves (apart from two false positives in mathematical text). The 14 gates of
 `scripts/ci.sh` passed on `a6182d0`, whose Lean sources are those of the current tree except for this tidy-up (documentation only; the gates are re-run at the end). Not checked: that every historical report is free of typos or old numbers, because they are

@@ -19,7 +19,6 @@ Estado canónico: [docs/STATUS.md](../../STATUS.md); prevalece sobre las notas h
 | [e_modular.md](e_modular.md) | (e) `Modular/*`: certificados de estructura modular |
 | [f_audit_tests_spikes.md](f_audit_tests_spikes.md) | (f) `Axioms`, `NegativeTests`, `Toy`, `Spike/*` |
 | [trust_map.md](trust_map.md) | qué se confía exactamente para cada teorema principal y qué encontró cada auditoría |
-| [defense_questions.md](defense_questions.md) | 36 preguntas de examen con respuesta corta y puntero a la declaración |
 
 ## 1. El proyecto en cinco líneas
 
@@ -216,14 +215,14 @@ Notas sobre el diagrama (comprobadas con las líneas `import` de cada archivo):
 1. Este README §1 y [trust_map.md](trust_map.md) §0–1 (15 min).
 2. `Core.lean:26-52` (definiciones) y `:142-165` (Teorema 1); `Checker.lean:48-97` (15 min). Explica en voz alta la prueba de [a_core.md](a_core.md).
 3. `Instances.lean:183-208` y `SparseSmall.lean:28-60` (patrón de una instancia) (10 min).
-4. [defense_questions.md](defense_questions.md) preguntas 1–11 y 17 (15 min). Las dos ideas a llevarte: *el kernel verifica una igualdad de matrices; los enunciados no dicen nada de `BC_n(G)`.*
+4. Las dos ideas a llevarte (15 min): *el kernel verifica una igualdad de matrices; los enunciados no dicen nada de `BC_n(G)`.*
 
 **Si tienes 1 día.** Lo anterior más:
 1. `Sparse/Defs.lean` y `Sparse/Soundness.lean:300-406` (`REVIEW:` incluidos) — [b](b_certificates.md).
 2. **Todo `BC/Model.lean`** (151 líneas) con el paper §4 al lado, `BC/Char.lean:70-101`, los `REVIEW:` de `BC/Group.lean`. Esta es la lectura más importante: es la única parte donde un error silencioso falsea el significado ([c](c_bc_definition.md)).
 3. `BC/BC2S3.lean` entero; `PresentedLattice.lean:184`; los enunciados (no las pruebas) de `Declarative.lean` y `SymbolFacts.lean:423`.
 4. `NegativeTests.lean:74-133` y [f](f_audit_tests_spikes.md).
-5. [trust_map.md](trust_map.md) completo y [defense_questions.md](defense_questions.md) completo. Los informes `docs/reports/C8_bc_audit.md` §0, §7, §8 y `C9_bc_foundations.md` "Honest list".
+5. [trust_map.md](trust_map.md) completo. Los informes `docs/reports/C8_bc_audit.md` §0, §7, §8 y `C9_bc_foundations.md` "Honest list".
 
 **Si tienes 1 semana.** Además:
 1. Las pruebas: `Torsion.lean` (contabilidad de índices), `Sparse/Soundness.lean:20-300` (`val_addRowF`, `get_ofList`, `toMat_mulS`), `SideCondition.lean:58-130` (`zmod_graph`) y `:436-516`, `SymbolFacts.lean:35-330`.
