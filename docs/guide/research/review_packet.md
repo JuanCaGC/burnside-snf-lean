@@ -556,35 +556,35 @@ Cada entrada: ubicación (`archivo:línea` de la línea con `REVIEW`), nombre Le
 - *En matemáticas:* `#snf_cert "F" [block …] [dense] [strict] [target t] as nombre` añade `theorem nombre : Nonempty (Coker (SparseMat.toMat m n A') ≃+ (Fin f → ℤ) × Π i, ZMod (T i))`, donde `A'` es la matriz **del archivo** (o `t` si hay `target`), `f` = nº de ceros de la diagonal `d` de `D`, `T` = lista de `|d_j| > 1`.
 - *Corresponde a:* Proyecto P1 (no es del paper): Teoremas 1–2 de `Core.lean`/`Torsion.lean`; TRUST §3c–3d.
 - *Qué comprobar:* Sin `target`, el teorema habla de la matriz **del archivo** (un certificado coherente de otra matriz da un teorema verdadero sobre esa otra). Con `target`, el kernel comprueba `toMat A = t`. `f` y `T` los calcula el elaborador pero el kernel los compara con `d`. Mala lectura: creer que la matriz es la de `BC_n(G)`; eso solo lo dan `#bc_cert`/`#bc_auto`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de M12 a M14»): `snfCertCmd`: `#snf_cert … [target t]` añade `Nonempty (Coker M ≃+ ℤ^f × Π ℤ/Tᵢ)` con `M` la matriz del archivo (o `t` con `target`); no dice que sea la de `BC_n(G)` (M12). Alcance: solo qué afirma el comando o teorema, con la ejecución de `demo/Demo2_target.lean` (aceptado: `S3_t : 10×7`, rango libre 0, torsión `[2]`; rechazado: «first differing entry (0,0): the certificate's A has 1, the target has 2»; `strict`: acepta `[2,4]` y rechaza `[2,3]`); no cubre las pruebas de Lean, el código del elaborador (parseo, caché, procesos externos), `#bc_auto`, ni que la matriz sea la de `BC_n(G)`. ☐ dudas: ninguna registrada
 
 
 **R040 · `sparse_group_target`** (Target.lean) — [`SNFCert/Cert/Target.lean:71`](../../../SNFCert/Cert/Target.lean#L71) (declaración: línea 75) · tipo: enunciado (teorema)  
 - *En matemáticas:* `sparse_group_target`: dado `M : Matrix (Fin m) (Fin n) ℤ` del usuario, si `SparseMat.toMat m n A = M` (decidido por el kernel) y el certificado pasa los cinco chequeos, entonces `Coker M ≃+ ℤ^f × Π ℤ/T_i`. `A` solo aparece en hipótesis.
 - *Corresponde a:* Tarea L6 (cierra el hueco «el archivo decide la matriz»); TRUST §3c.
 - *Qué comprobar:* Que la conclusión menciona `M` y no `A`; que `hM` es igualdad de matrices entera (entrada a entrada). Mala lectura: que `target` verifique que `M` sea la matriz de `BC_n(G)` (no lo hace).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de M12 a M14»): `sparse_group_target`: la conclusión habla de `M` del usuario; `A` solo aparece en hipótesis (`hM : toMat A = M`) (M12). Alcance: solo qué afirma el comando o teorema, con la ejecución de `demo/Demo2_target.lean` (aceptado: `S3_t : 10×7`, rango libre 0, torsión `[2]`; rechazado: «first differing entry (0,0): the certificate's A has 1, the target has 2»; `strict`: acepta `[2,4]` y rechaza `[2,3]`); no cubre las pruebas de Lean, el código del elaborador (parseo, caché, procesos externos), `#bc_auto`, ni que la matriz sea la de `BC_n(G)`. ☐ dudas: ninguna registrada
 
 
 **R041 · `dense_group_target`** (Target.lean) — [`SNFCert/Cert/Target.lean:89`](../../../SNFCert/Cert/Target.lean#L89) (declaración: línea 92) · tipo: enunciado (teorema)  
 - *En matemáticas:* `dense_group_target`: como R040 para el verificador denso; además `A` debe tener exactamente `m` filas de longitud `n` (`WF m n A`), para que el relleno/truncado de `toMat` no permita un certificado de otra forma.
 - *Corresponde a:* Tarea L6.
 - *Qué comprobar:* Que `WF` es la condición de forma exacta (si falta, `toMat` podría igualar entradas con padding).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de M12 a M14»): `dense_group_target`: como R040 para el verificador denso, más `WF m n A` (forma exacta) (M12). Alcance: solo qué afirma el comando o teorema, con la ejecución de `demo/Demo2_target.lean` (aceptado: `S3_t : 10×7`, rango libre 0, torsión `[2]`; rechazado: «first differing entry (0,0): the certificate's A has 1, the target has 2»; `strict`: acepta `[2,4]` y rechaza `[2,3]`); no cubre las pruebas de Lean, el código del elaborador (parseo, caché, procesos externos), `#bc_auto`, ni que la matriz sea la de `BC_n(G)`. ☐ dudas: ninguna registrada
 
 
 **R042 · `sparse_group_list`** (Target.lean) — [`SNFCert/Cert/Target.lean:105`](../../../SNFCert/Cert/Target.lean#L105) (declaración: línea 108) · tipo: enunciado (teorema)  
 - *En matemáticas:* `sparse_group_list`: objetivo dado como lista densa `Td` (con `WF m n Td`); el teorema habla de `toMat m n Td` y el kernel prueba que es la matriz `A` del archivo.
 - *Corresponde a:* Tarea L6.
 - *Qué comprobar:* Que la forma de `Td` (`m` filas de `n`) se lee de la lista: no puede expresar `0×n` (TRUST §3d).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de M12 a M14»): `sparse_group_list`: objetivo como lista densa `Td` con `WF`; no puede expresar `0×n` (M12). Alcance: solo qué afirma el comando o teorema, con la ejecución de `demo/Demo2_target.lean` (aceptado: `S3_t : 10×7`, rango libre 0, torsión `[2]`; rechazado: «first differing entry (0,0): the certificate's A has 1, the target has 2»; `strict`: acepta `[2,4]` y rechaza `[2,3]`); no cubre las pruebas de Lean, el código del elaborador (parseo, caché, procesos externos), `#bc_auto`, ni que la matriz sea la de `BC_n(G)`. ☐ dudas: ninguna registrada
 
 
 **R043 · `dense_group_list`** (Target.lean) — [`SNFCert/Cert/Target.lean:121`](../../../SNFCert/Cert/Target.lean#L121) (declaración: línea 123) · tipo: enunciado (teorema)  
 - *En matemáticas:* `dense_group_list`: verificador denso con objetivo lista densa; `Td` y `A` tienen ambos `m` filas de `n`.
 - *Corresponde a:* Tarea L6.
 - *Qué comprobar:* Igual que R042.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de M12 a M14»): `dense_group_list`: verificador denso con objetivo lista densa; `Td` y `A` con `m` filas de `n` (M12). Alcance: solo qué afirma el comando o teorema, con la ejecución de `demo/Demo2_target.lean` (aceptado: `S3_t : 10×7`, rango libre 0, torsión `[2]`; rechazado: «first differing entry (0,0): the certificate's A has 1, the target has 2»; `strict`: acepta `[2,4]` y rechaza `[2,3]`); no cubre las pruebas de Lean, el código del elaborador (parseo, caché, procesos externos), `#bc_auto`, ni que la matriz sea la de `BC_n(G)`. ☐ dudas: ninguna registrada
 
 
 
@@ -594,35 +594,35 @@ Cada entrada: ubicación (`archivo:línea` de la línea con `REVIEW`), nombre Le
 - *En matemáticas:* `bc_table_dense`: para el grupo `Carrier T hT` de una tabla de Cayley y `n`: si la lista densa `A` **es** la matriz de relaciones que calcula el modelo (`hA`) y `U A V = D`, `U Uinv = 1`, `V Vinv = 1`, `D` diagonal, entonces `BCModel n (enum T hT) ≃+ ℤ^f × Π ℤ/L_i`.
 - *Corresponde a:* Tarea F4; modelo de `BC/Model.lean`.
 - *Qué comprobar:* `hA : denseRows k (relationRows n) = A`: la matriz sale del modelo, no del archivo. `hm`, `hk` son los tamaños que el modelo calcula. Para `n = 0` el enunciado es trivial (fuera de la spec).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de M12 a M14»): `bc_table_dense`: si `A` es la matriz que calcula el modelo (`hA`) y el certificado denso pasa, `BCModel n (enum T hT) ≃+ ℤ^f × Π ℤ/Lᵢ` (M13). Alcance: solo qué afirma el comando o teorema, con la ejecución de `demo/Demo3_bc_cert.lean` (aceptado: `BC_2(S3) ≃+ ℤ^0 × Π ℤ/dᵢ` con `d = [2]`, `A` de 26×11; rechazado un `A` manipulado: «entry (0,0) is 1 in the model's matrix and 2 in the certificate's A», sin declaración residual); no cubre las pruebas de Lean, el código del elaborador, `#bc_auto`, `n = 0`, ni que el archivo de la tabla sea el grupo que se nombra. ☐ dudas: ninguna registrada
 
 
 **R046 · `bc_table_sparse`** (BCCert.lean) — [`SNFCert/Lib/BCCert.lean:61`](../../../SNFCert/Lib/BCCert.lean#L61) (declaración: línea 64) · tipo: enunciado (teorema)  
 - *En matemáticas:* `bc_table_sparse`: lo mismo con certificado disperso (`SparseCertificate`).
 - *Corresponde a:* Tarea F4.
 - *Qué comprobar:* Que `hA` compara la vista densa del `A` disperso con `denseRows k (relationRows n)`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de M12 a M14»): `bc_table_sparse`: lo mismo con certificado disperso (M13). Alcance: solo qué afirma el comando o teorema, con la ejecución de `demo/Demo3_bc_cert.lean` (aceptado: `BC_2(S3) ≃+ ℤ^0 × Π ℤ/dᵢ` con `d = [2]`, `A` de 26×11; rechazado un `A` manipulado: «entry (0,0) is 1 in the model's matrix and 2 in the certificate's A», sin declaración residual); no cubre las pruebas de Lean, el código del elaborador, `#bc_auto`, `n = 0`, ni que el archivo de la tabla sea el grupo que se nombra. ☐ dudas: ninguna registrada
 
 
 **R047 · `bcCertCmd`** (BCCert.lean) — [`SNFCert/Lib/BCCert.lean:275`](../../../SNFCert/Lib/BCCert.lean#L274) y [`SNFCert/Lib/BCCert.lean:282`](../../../SNFCert/Lib/BCCert.lean#L281) (declaración: línea 284) · tipo: comando  
 - *En matemáticas:* `#bc_cert group "g.txt" n k cert "c.txt" [dense] as T` declara `T.table` (tabla del archivo), `T.isGroup : IsGroupTab` y `T : Nonempty (BCModel n (enum T.table T.isGroup) ≃+ (Fin f → ℤ) × Π i, ZMod (L i))`. El kernel comprueba que el `A` del certificado es `denseRows (relationRows n)` calculada por el modelo.
 - *Corresponde a:* Tarea F4. Las dos líneas con `REVIEW` (274, 281) están en la misma docstring.
 - *Qué comprobar:* Que `f`, `L` salen de la diagonal `D` del certificado pero el kernel las valida; que `n` es el número escrito en el comando; que el orden de los elementos es el de la tabla. No cubierto: `n = 0`, independencia del orden de la tabla (hueco 2, parcialmente cerrado abstractamente).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de M12 a M14»): `bcCertCmd`: `#bc_cert group "g" n k cert "c" as T` declara `T.table`, `T.isGroup` y el teorema; el kernel recalcula la matriz del modelo (M13). Alcance: solo qué afirma el comando o teorema, con la ejecución de `demo/Demo3_bc_cert.lean` (aceptado: `BC_2(S3) ≃+ ℤ^0 × Π ℤ/dᵢ` con `d = [2]`, `A` de 26×11; rechazado un `A` manipulado: «entry (0,0) is 1 in the model's matrix and 2 in the certificate's A», sin declaración residual); no cubre las pruebas de Lean, el código del elaborador, `#bc_auto`, `n = 0`, ni que el archivo de la tabla sea el grupo que se nombra. ☐ dudas: ninguna registrada
 
 
 **R049 · `bc_of_check`** (BCGeneric.lean) — [`SNFCert/Lib/BCGeneric.lean:31`](../../../SNFCert/Lib/BCGeneric.lean#L31) (declaración: línea 44) · tipo: enunciado (teorema)  
 - *En matemáticas:* `bc_of_check`: para **cualquier** `E : GroupEnum G` y `n`, si `c` es un certificado denso `m × k` cuya `A` es la matriz del modelo (`hA`, con `hm`, `hk` los tamaños) y `c.check = true`, entonces `BCModel n E ≃+ ℤ^f × Π ℤ/dᵢ` con `f`, `d` leídos de la diagonal de `D`.
 - *Corresponde a:* Tarea L4; usa `PresentedGroup.equiv_of_check` + `Certificate.sound`.
 - *Qué comprobar:* Que el alcance es `n : ℕ` cualquiera pero la spec solo cubre `n ≥ 1` (para `n = 0` el modelo es trivial y **no** es `BC₀(G) = ℤ` del paper); que no hay hipótesis `n ≥ 1`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de M12 a M14»): `bc_of_check`: para cualquier `GroupEnum E` y `n` con `A` = matriz del modelo; sin hipótesis `n ≥ 1` (M13). Alcance: solo qué afirma el comando o teorema, con la ejecución de `demo/Demo3_bc_cert.lean` (aceptado: `BC_2(S3) ≃+ ℤ^0 × Π ℤ/dᵢ` con `d = [2]`, `A` de 26×11; rechazado un `A` manipulado: «entry (0,0) is 1 in the model's matrix and 2 in the certificate's A», sin declaración residual); no cubre las pruebas de Lean, el código del elaborador, `#bc_auto`, `n = 0`, ni que el archivo de la tabla sea el grupo que se nombra. ☐ dudas: ninguna registrada
 
 
 **R050 · `bc_of_table_data`** (BCGeneric.lean) — [`SNFCert/Lib/BCGeneric.lean:178`](../../../SNFCert/Lib/BCGeneric.lean#L178) (declaración: línea 181) · tipo: enunciado (teorema)  
 - *En matemáticas:* `bc_of_table_data`: para el grupo `Carrier T hT` de una tabla de Cayley, las hipótesis se enuncian para `T.toGTab` (la tabla *como la escribió el usuario*), porque `enum_tab` prueba que el modelo calcula exactamente esa tabla.
 - *Corresponde a:* Tarea L4.
 - *Qué comprobar:* Que `enum_tab` es lo que identifica la tabla del usuario con la que ve el modelo.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de M12 a M14»): `bc_of_table_data`: hipótesis enunciadas para la tabla del usuario (`T.toGTab`), por `enum_tab` (M13). Alcance: solo qué afirma el comando o teorema, con la ejecución de `demo/Demo3_bc_cert.lean` (aceptado: `BC_2(S3) ≃+ ℤ^0 × Π ℤ/dᵢ` con `d = [2]`, `A` de 26×11; rechazado un `A` manipulado: «entry (0,0) is 1 in the model's matrix and 2 in the certificate's A», sin declaración residual); no cubre las pruebas de Lean, el código del elaborador, `#bc_auto`, `n = 0`, ni que el archivo de la tabla sea el grupo que se nombra. ☐ dudas: ninguna registrada
 
 
 
@@ -632,35 +632,35 @@ Cada entrada: ubicación (`archivo:línea` de la línea con `REVIEW`), nombre Le
 - *En matemáticas:* `FinGroupTable`: los datos de una tabla de Cayley: `size = k`, `rows[i][j]` = índice de `i·j` (fila = factor izquierdo), `one` = el índice que se afirma es el neutro. Aún no es un grupo.
 - *Corresponde a:* Tarea L3; spec formats.
 - *Qué comprobar:* Fila = izquierdo, columna = derecho (igual que R017). Nada se afirma aún.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de M12 a M14»): `FinGroupTable`: `size`, `rows[i][j]` = índice de `i·j` (fila = factor izquierdo), `one`; aún no es un grupo (M14). Alcance: solo qué afirma cada definición, con la ejecución del comando sobre `tests/golden/bad_nonassoc.group` (rechazada: «element 2 has no left inverse») y `bad_truncated.group` (rechazada: «the table has 3 rows, `order 6` requires 6»); `IsGroupTab` solo verifica que la tabla es un grupo, no que sea el grupo que se quiere; no cubre las pruebas de Lean. ☐ dudas: ninguna registrada
 
 
 **R052 · `IsGroupTab`** (GroupTab.lean) — [`SNFCert/Lib/GroupTab.lean:107`](../../../SNFCert/Lib/GroupTab.lean#L107) (declaración: línea 114) · tipo: definición  
 - *En matemáticas:* `IsGroupTab T`: la tabla es `size×size` con índices `< size` (cerrado), `one` es neutro bilátero, todo `x` tiene inverso por la izquierda, y `(a·b)·c = a·(b·c)` para todos los índices.
 - *Corresponde a:* Axiomas de grupo.
 - *Qué comprobar:* Que los axiomas son los de grupo (inverso izquierdo + neutro izquierdo + asociatividad bastan). Un grupo *distinto del que piensas* también pasa: lo que se verifica es solo que la tabla es un grupo.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de M12 a M14»): `IsGroupTab`: forma `size×size`, clausura, neutro bilátero, inverso por la izquierda y asociatividad (M14). Alcance: solo qué afirma cada definición, con la ejecución del comando sobre `tests/golden/bad_nonassoc.group` (rechazada: «element 2 has no left inverse») y `bad_truncated.group` (rechazada: «the table has 3 rows, `order 6` requires 6»); `IsGroupTab` solo verifica que la tabla es un grupo, no que sea el grupo que se quiere; no cubre las pruebas de Lean. ☐ dudas: ninguna registrada
 
 
 **R054 · `Carrier`** (GroupTab.lean) — [`SNFCert/Lib/GroupTab.lean:246`](../../../SNFCert/Lib/GroupTab.lean#L246) (declaración: línea 249) · tipo: definición  
 - *En matemáticas:* `Carrier T hT`: los elementos del grupo de una tabla; una envoltura de `Fin T.size`.
 - *Corresponde a:* Tarea L3.
 - *Qué comprobar:* Solo ingeniería (evitar las instancias de `Mul`/`Group` de Mathlib sobre `Fin`).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de M12 a M14»): `Carrier`: los elementos del grupo de una tabla, envoltura de `Fin T.size` (M14). Alcance: solo qué afirma cada definición, con la ejecución del comando sobre `tests/golden/bad_nonassoc.group` (rechazada: «element 2 has no left inverse») y `bad_truncated.group` (rechazada: «the table has 3 rows, `order 6` requires 6»); `IsGroupTab` solo verifica que la tabla es un grupo, no que sea el grupo que se quiere; no cubre las pruebas de Lean. ☐ dudas: ninguna registrada
 
 
 **R055 · `instance instGroup`** (GroupTab.lean) — [`SNFCert/Lib/GroupTab.lean:274`](../../../SNFCert/Lib/GroupTab.lean#L274) (declaración: línea 277) · tipo: definición  
 - *En matemáticas:* `instGroup : Group (Carrier T hT)` construida con `Group.ofLeftAxioms`; la multiplicación es, por `rfl`, `T.mul` en índices.
 - *Corresponde a:* Axiomas de grupo.
 - *Qué comprobar:* Que cada axioma es el campo correspondiente de `IsGroupTab` y que `mul_val` es `rfl` (la multiplicación del grupo *es* la tabla).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de M12 a M14»): `instGroup`: `Group (Carrier T hT)` con `Group.ofLeftAxioms`; la multiplicación es `T.mul` por `rfl` (M14). Alcance: solo qué afirma cada definición, con la ejecución del comando sobre `tests/golden/bad_nonassoc.group` (rechazada: «element 2 has no left inverse») y `bad_truncated.group` (rechazada: «the table has 3 rows, `order 6` requires 6»); `IsGroupTab` solo verifica que la tabla es un grupo, no que sea el grupo que se quiere; no cubre las pruebas de Lean. ☐ dudas: ninguna registrada
 
 
 **R056 · `enum`** (GroupTab.lean) — [`SNFCert/Lib/GroupTab.lean:284`](../../../SNFCert/Lib/GroupTab.lean#L284) (declaración: línea 286) · tipo: definición  
 - *En matemáticas:* `enum T hT : GroupEnum (Carrier T hT)`: enumeración por `0, 1, …, size−1`; `nodup` y `complete` se prueban una vez (`List.finRange`).
 - *Corresponde a:* Tarea L3.
 - *Qué comprobar:* Que el orden de enumeración es el de la tabla del usuario.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de M12 a M14»): `enum`: `GroupEnum (Carrier T hT)` por `0, …, size−1`, en el orden de la tabla del usuario (M14). Alcance: solo qué afirma cada definición, con la ejecución del comando sobre `tests/golden/bad_nonassoc.group` (rechazada: «element 2 has no left inverse») y `bad_truncated.group` (rechazada: «the table has 3 rows, `order 6` requires 6»); `IsGroupTab` solo verifica que la tabla es un grupo, no que sea el grupo que se quiere; no cubre las pruebas de Lean. ☐ dudas: ninguna registrada
 
 
 
