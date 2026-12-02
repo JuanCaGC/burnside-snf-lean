@@ -501,35 +501,35 @@ Cada entrada: ubicación (`archivo:línea` de la línea con `REVIEW`), nombre Le
 - *En matemáticas:* `abstractEquivGeneral E n`: el isomorfismo de `ℤ`-módulos `(FreeSym G n ⧸ relBC true) ≃ BCModel n E`, inducido por `colEquiv`: el símbolo abstracto `t` va al vector básico de la posición de su pareja del modelo.
 - *Corresponde a:* Pista B (B6c). Une el `BC_n(G)` abstracto de R7 (paper) con el modelo ejecutable.
 - *Qué comprobar:* Que el lado izquierdo es **el** `BC_n(G)` del paper (eso es lo que revisas en R122–R128) y que el isomorfismo es la identificación columna ↔ símbolo, no otra.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R066, R067, R068, R095 y R096»): `abstractEquivGeneral`: isomorfismo de `ℤ`-módulos `(FreeSym G n ⧸ relBC true) ≃ BCModel n E` inducido por `colEquiv` (M10). Alcance: solo qué afirma el puente (lado izquierdo = `BC_n(G)` abstracto de M6–M7, lado derecho = `BCModel` de M1–M4, isomorfismo = identificación columna ↔ símbolo); no cubre las pruebas de Lean de la cadena intermedia (`colEquiv`, lemas de (4.2), `symbolsEquiv`; M8, M9), ni que `GroupEnum` y `tab` representen bien el grupo (M5), ni `n = 0`. Axiomas comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`. ☐ dudas: ninguna registrada
 
 
 **R067 · `bridge_general`** (BridgeGeneral.lean) — [`SNFCert/Roadmap/BridgeGeneral.lean:44`](../../../SNFCert/Roadmap/BridgeGeneral.lean#L44) (declaración: línea 46) · tipo: puente modelo↔R7  
 - *En matemáticas:* `bridge_general E n`: `Nonempty ((FreeSym G n ⧸ relBC true) ≃+ BCModel n E)` para todo `E` y todo `n` (con `n = 0` incluido: ambos lados triviales).
 - *Corresponde a:* Teorema principal de la pista B.
 - *Qué comprobar:* El **lado izquierdo** es lo que defines tú: símbolos, `Rel`, `theta`, `relC`. El teorema no dice que R7 sea el paper. Aviso del propio docstring: `n = 0` es cierto pero no es sobre el paper.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R066, R067, R068, R095 y R096»): `bridge_general`: `Nonempty ((FreeSym G n ⧸ relBC true) ≃+ BCModel n E)` para todo `E` y todo `n` (M10). Alcance: solo qué afirma el puente (lado izquierdo = `BC_n(G)` abstracto de M6–M7, lado derecho = `BCModel` de M1–M4, isomorfismo = identificación columna ↔ símbolo); no cubre las pruebas de Lean de la cadena intermedia (`colEquiv`, lemas de (4.2), `symbolsEquiv`; M8, M9), ni que `GroupEnum` y `tab` representen bien el grupo (M5), ni `n = 0`. Axiomas comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`. ☐ dudas: ninguna registrada
 
 
 **R068 · `bridge_general_prime`** (BridgeGeneral.lean) — [`SNFCert/Roadmap/BridgeGeneral.lean:57`](../../../SNFCert/Roadmap/BridgeGeneral.lean#L57) (declaración: línea 59) · tipo: puente modelo↔R7  
 - *En matemáticas:* `bridge_general_prime E n`: `Nonempty (BCModel n E ≃+ (FreeSym G n ⧸ relBC false))`: el modelo ≅ `BC′_n(G)` (relación (4.2) sin `Θ₂`), vía `theorem52 : BC ≃ BC′` de R7.
 - *Corresponde a:* Paper Teorema 5.2 (formalizado por R7).
 - *Qué comprobar:* Que `relBC false` es `BC′_n(G)` (paper §5.1: (C), (V), (B2′) sin `Θ₂`). `theorem52` es un enunciado de R7, no del puente.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R066, R067, R068, R095 y R096»): `bridge_general_prime`: `BCModel n E ≃+ BC′_n(G)` vía `theorem52` (M10). Alcance: solo qué afirma el puente (lado izquierdo = `BC_n(G)` abstracto de M6–M7, lado derecho = `BCModel` de M1–M4, isomorfismo = identificación columna ↔ símbolo); no cubre las pruebas de Lean de la cadena intermedia (`colEquiv`, lemas de (4.2), `symbolsEquiv`; M8, M9), ni que `GroupEnum` y `tab` representen bien el grupo (M5), ni `n = 0`. Axiomas comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`. ☐ dudas: ninguna registrada
 
 
 **R095 · `map_relBC_eq_rowLattice`** (RelBridgeAssembly.lean) — [`SNFCert/Roadmap/RelBridgeAssembly.lean:195`](../../../SNFCert/Roadmap/RelBridgeAssembly.lean#L195) (declaración: línea 198) · tipo: puente modelo↔R7  
 - *En matemáticas:* `map_relBC_eq_rowLattice`: bajo `colEquiv`, el retículo `relBC true` de R7 ((C), (V), (4.1), (4.2) con `Θ₂`) es exactamente el retículo generado por las filas del modelo (antes de limpiar).
 - *Corresponde a:* B6c; enunciado central del puente.
 - *Qué comprobar:* Que el lado izquierdo es `relBC true` (con `Θ₂`) y el derecho `rawRows`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R066, R067, R068, R095 y R096»): `map_relBC_eq_rowLattice`: bajo `colEquiv`, `relBC true` es el retículo de las filas del modelo antes de limpiar (M10). Alcance: solo qué afirma el puente (lado izquierdo = `BC_n(G)` abstracto de M6–M7, lado derecho = `BCModel` de M1–M4, isomorfismo = identificación columna ↔ símbolo); no cubre las pruebas de Lean de la cadena intermedia (`colEquiv`, lemas de (4.2), `symbolsEquiv`; M8, M9), ni que `GroupEnum` y `tab` representen bien el grupo (M5), ni `n = 0`. Axiomas comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`. ☐ dudas: ninguna registrada
 
 
 **R096 · `map_relBC_eq_rowSpan`** (RelBridgeAssembly.lean) — [`SNFCert/Roadmap/RelBridgeAssembly.lean:203`](../../../SNFCert/Roadmap/RelBridgeAssembly.lean#L203) (declaración: línea 205) · tipo: puente modelo↔R7  
 - *En matemáticas:* `map_relBC_eq_rowSpan`: el mismo retículo es el espacio fila de `relMatrix #filas #símbolos relationRows`: la matriz cuya forma de Smith certifican los archivos de datos.
 - *Corresponde a:* B6c.
 - *Qué comprobar:* Que la matriz es la que usan `BC2_S3`, `bc_of_check`, etc. (`relationRows` limpia).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R066, R067, R068, R095 y R096»): `map_relBC_eq_rowSpan`: ese retículo es el espacio fila de `relMatrix … relationRows`, la matriz certificada por los datos (M10). Alcance: solo qué afirma el puente (lado izquierdo = `BC_n(G)` abstracto de M6–M7, lado derecho = `BCModel` de M1–M4, isomorfismo = identificación columna ↔ símbolo); no cubre las pruebas de Lean de la cadena intermedia (`colEquiv`, lemas de (4.2), `symbolsEquiv`; M8, M9), ni que `GroupEnum` y `tab` representen bien el grupo (M5), ni `n = 0`. Axiomas comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`. ☐ dudas: ninguna registrada
 
 
 
