@@ -383,21 +383,21 @@ Cada entrada: ubicación (`archivo:línea` de la línea con `REVIEW`), nombre Le
 - *En matemáticas:* `SymBridge2.Rel E n s t`: el símbolo del modelo `s = (H,Y,β)` *corresponde* al abstracto `t` sii `IsListOf E s.H t.H`, `IsListOf E s.Y t.Y` y `t.β = {toCircle χ | χ ∈ s.β}` (como multiconjunto).
 - *Corresponde a:* B6a. **El diccionario modelo ↔ R7.**
 - *Qué comprobar:* Que son exactamente las tres condiciones: mismos subgrupos `H`, `Y` y mismo multiconjunto de caracteres vía `toCircle`. (Nombre a no confundir con `Thm52.Rel`, R126.)
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R119, R120, R093 y symbolsEquiv»): `SymBridge2.Rel`: el símbolo del modelo `(H,Y,β)` corresponde al abstracto `t` sii `IsListOf` para `H` y `Y` y `t.β = {toCircle χ | χ ∈ β}` (M8). Alcance: solo qué dice el diccionario (mismo `H`, mismo `Y`, mismo multiconjunto de caracteres vía `toCircle`; `symbolsEquiv` es la biyección símbolos del modelo ↔ símbolos abstractos), con el ejemplo de S₃ (símbolo 4 ↔ `(C₃, C₃, {χ})`, símbolo 7 ↔ `{χ, χ²}`) y axiomas comprobados el 2 dic 2026 (solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean (`exists_rel`, `exists_model`, `rel_inj`), ni la completitud de subgrupos y caracteres (M15), ni B3/B4. ☐ dudas: ninguna registrada
 
 
 **R120 · `symOfModel`** (SymBridge2.lean) — [`SNFCert/Roadmap/SymBridge2.lean:206`](../../../SNFCert/Roadmap/SymBridge2.lean#L206) (declaración: línea 208) · tipo: puente modelo↔R7  
 - *En matemáticas:* `symOfModel hs`: el símbolo abstracto (R7) correspondiente al `j`-ésimo símbolo del modelo (elección de `exists_rel`, única por `rel_fun`).
 - *Corresponde a:* B6a. `symbolsEquiv` (`SymBridge2.lean:216`, **sin** etiqueta `REVIEW`) es la biyección `{s // s ∈ symbols} ≃ Thm52.Sym G n` que induce.
 - *Qué comprobar:* Que `symbolsEquiv` es biyección (inyectividad `rel_inj`, sobreyectividad `exists_model`).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R119, R120, R093 y symbolsEquiv»): `symOfModel`: el símbolo abstracto correspondiente al `j`-ésimo del modelo (único por `rel_fun`) (M8). Alcance: solo qué dice el diccionario (mismo `H`, mismo `Y`, mismo multiconjunto de caracteres vía `toCircle`; `symbolsEquiv` es la biyección símbolos del modelo ↔ símbolos abstractos), con el ejemplo de S₃ (símbolo 4 ↔ `(C₃, C₃, {χ})`, símbolo 7 ↔ `{χ, χ²}`) y axiomas comprobados el 2 dic 2026 (solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean (`exists_rel`, `exists_model`, `rel_inj`), ni la completitud de subgrupos y caracteres (M15), ni B3/B4. ☐ dudas: ninguna registrada
 
 
 **R093 · `colEquiv`** (RelBridge.lean) — [`SNFCert/Roadmap/RelBridge.lean:66`](../../../SNFCert/Roadmap/RelBridge.lean#L66) (declaración: línea 69) · tipo: puente modelo↔R7  
 - *En matemáticas:* `colEquiv E n`: `FreeSym G n = (Sym G n →₀ ℤ) ≃ₗ ℤ^{#símbolos}`: se transporta por `symbolsEquiv.symm`, luego por `symIdx`, y se olvida el soporte finito.
 - *Corresponde a:* B6b-1/B6c; depende de `symbolsEquiv` (R119/§2 M9).
 - *Qué comprobar:* Que es *la* identificación columna ↔ símbolo abstracto y que `symbolsEquiv` es biyección (B6a).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R119, R120, R093 y symbolsEquiv»): `colEquiv`: `FreeSym G n ≃ ℤ^{#símbolos}` por `symbolsEquiv.symm`, luego `symIdx`, olvidando el soporte finito (M8). Alcance: solo qué dice el diccionario (mismo `H`, mismo `Y`, mismo multiconjunto de caracteres vía `toCircle`; `symbolsEquiv` es la biyección símbolos del modelo ↔ símbolos abstractos), con el ejemplo de S₃ (símbolo 4 ↔ `(C₃, C₃, {χ})`, símbolo 7 ↔ `{χ, χ²}`) y axiomas comprobados el 2 dic 2026 (solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean (`exists_rel`, `exists_model`, `rel_inj`), ni la completitud de subgrupos y caracteres (M15), ni B3/B4. ☐ dudas: ninguna registrada
 
 
 
@@ -720,7 +720,7 @@ El grep de `REVIEW` no las ve, pero un error ahí tendría el mismo efecto que u
 | `Certificate.check`, `Certificate.sound` | `SNFCert/Checker.lean:57,91` | **el** teorema de verificación; la regla 2 prohíbe cambiarlo | ☑ aprobado por el estudiante, 2 dic 2026 («Sí, apruebo R132, R133 y las cuatro filas»); Alcance: solo la descripción matemática; no cubre las pruebas (Teoremas 1 y 2), los comandos (M12–M14), los archivos de datos ni el exportador, ni que la matriz de un certificado sea la de `BC_n(G)`. |
 | `toMat`, `WF` | `SNFCert/Checker.lean:22,26` | de `List (List ℤ)` a matriz (rellena/trunca; `WF` fija la forma) | ☑ aprobado por el estudiante, 2 dic 2026 («Sí, apruebo R132, R133 y las cuatro filas»); Alcance: solo la descripción matemática; no cubre las pruebas (Teoremas 1 y 2), los comandos (M12–M14), los archivos de datos ni el exportador, ni que la matriz de un certificado sea la de `BC_n(G)`. |
 | `PresentedGroup`, `relMatrix`, `dropTrivialRows` | `SNFCert/Presentation.lean:33,39,53` | `BCModel` es `PresentedGroup …`; `dropTrivialRows` no cambia el retículo | ☐ |
-| `symbolsEquiv` | `SNFCert/Roadmap/SymBridge2.lean:216` | **la** biyección entre símbolos del modelo y símbolos abstractos (M8); los 3 campos de R119 | ☐ |
+| `symbolsEquiv` | `SNFCert/Roadmap/SymBridge2.lean:216` | **la** biyección entre símbolos del modelo y símbolos abstractos (M8); los 3 campos de R119 | ☑ aprobado por el estudiante, 2 dic 2026 («Sí, apruebo R119, R120, R093 y symbolsEquiv»); Alcance: solo qué dice el diccionario (mismo `H`, mismo `Y`, mismo multiconjunto de caracteres vía `toCircle`; `symbolsEquiv` es la biyección símbolos del modelo ↔ símbolos abstractos), con el ejemplo de S₃ (símbolo 4 ↔ `(C₃, C₃, {χ})`, símbolo 7 ↔ `{χ, χ²}`) y axiomas comprobados el 2 dic 2026 (solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean (`exists_rel`, `exists_model`, `rel_inj`), ni la completitud de subgrupos y caracteres (M15), ni B3/B4. |
 | `theta_inv_eq`, `theta_b2_kernel`, `theta_b2_pos`, `theta_b2_neg` | `SNFCert/Roadmap/RelBridgeOrd.lean:133,147,179,190` | el cierre de (4.2) con `Θ₂` (sección 3.4) | ☐ |
 | `side_iff_theta`, `theta_row_eq` | `SNFCert/Roadmap/RelBridgeTheta.lean:224,307` | condición lateral modelo ⇔ R7 y contribución de `Θ₂` | ☐ |
 | `mem_charSpan_iff` | `SNFCert/BC/SideCondition.lean:436` | `charSpan` = múltiplos de `δ` | ☐ |
