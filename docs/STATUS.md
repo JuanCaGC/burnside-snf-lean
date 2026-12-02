@@ -117,6 +117,7 @@ Idea guardada para atacar 2 sin el Lema 5.1: OQ-A11 en `docs/guide/research/open
   caché de `#bc_auto`, test de axiomas de `target`, test de kernel desactivado, proyecto downstream, test negativo
   del gate downstream, test de recompilación por archivos de datos).
 * 2 dic 2026, en la máquina del estudiante, sobre las fuentes Lean de `master` `4e4174f`: `lake build` termina con éxito (9253 trabajos, 0 errores, 0 `sorry`; con caché, 3 s, no es una compilación en frío) y `lake env lean SNFCert/Axioms.lean` pasa (28 s); el gate de axiomas audita 248 declaraciones (236 con exactamente los tres axiomas estándar, 12 con un subconjunto).
+* 2 dic 2026: `bash scripts/ci.sh` termina con **ALL GATES PASSED (14 de 14)**, ejecutada sobre el commit local `ec2263d` (mismas fuentes Lean que `master` `4e4174f`; los commits posteriores tocan solo documentación e informe, y el gate de cobertura del packet se repitió después). El último gate tardó 1811 s porque corrió a la vez que una compilación en frío que se detuvo; no es una medida de tiempo.
 * Toolchain: Lean `v4.35.0`, Mathlib `v4.35.0`.
 * Julia: `JuanCaGC/combinatorial-burnside-groups`; `main` de origen en `b13a14c` (17 nov: aritmética exacta en `cokernel_group`, corrección M2 en
   `bc/REPORT.md`, registros crudos de agentes fuera del árbol). Los certificados de `certs/` se generaron con `055d1b5`; el grupo que
