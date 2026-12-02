@@ -1,5 +1,6 @@
 # Mapa de confianza — ¿qué se confía exactamente para cada teorema principal?
 
+> **Estado (2 dic 2026): documento histórico.** Los punteros `archivo:línea` de este mapa vienen de la rama citada y **no se re-comprobaron**; el mapa de confianza vigente es [`TRUST.md`](../../../TRUST.md) y la hoja canónica es [`docs/STATUS.md`](../../STATUS.md). No recoge el Lema 5.1 (22 nov).
 > Guía en español. Todo lo marcado con `archivo:línea` fue leído en el código de la rama `claude/fervent-edison-6xfg1x` (sobre `master` = `8321a1f`).
 > Las afirmaciones sobre axiomas de módulos que **no** compilé yo se atribuyen a su fuente y se marcan así. Mapa general: [README.md](README.md).
 > Para la parte de Julia/Python/exportadores, ver también la guía del pipeline (`docs/guide/pipeline/`, escrita por otra sesión; **no verificada aquí**).

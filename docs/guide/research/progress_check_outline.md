@@ -1,6 +1,6 @@
 # Guion: progress check (25 nov 2026, 10 min) y write-up (9 dic 2026, 3 páginas)
 
-> **Estado vigente (12 nov 2026):** la hoja canónica es [`docs/STATUS.md`](../../STATUS.md). Este archivo se escribió antes (5–6 nov) y conserva filas históricas; si dice otra cosa, vale STATUS.
+> **Estado (2 dic 2026): documento histórico.** La hoja canónica es [`docs/STATUS.md`](../../STATUS.md). Este archivo se escribió el 5–6 nov y se tocó por última vez el 12 nov: **no recoge el Lema 5.1 y la forma fuerte de (5.2) (22 nov) ni las decisiones del 22–28 nov** (`B_n(H)` operativo, `n = 0`, `strict`) y conserva filas históricas; si dice otra cosa, vale STATUS.
 
 **Actualización 22 nov 2026 (rama `claude/integration-2026-11-22`; escrita por Claude, IA).** Lo que cambió desde el 12 nov y cómo afecta a la charla:
 

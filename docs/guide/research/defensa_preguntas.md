@@ -1,6 +1,6 @@
 # Defensa: las 15 preguntas más probables (y dónde está la respuesta)
 
-> **Estado vigente (12 nov 2026):** la hoja canónica es [`docs/STATUS.md`](../../STATUS.md). Este archivo se escribió antes (5–6 nov) y conserva filas históricas; si dice otra cosa, vale STATUS.
+> **Estado (2 dic 2026): documento histórico.** La hoja canónica es [`docs/STATUS.md`](../../STATUS.md). Este archivo se escribió el 5–6 nov y se tocó por última vez el 12 nov: **no recoge el Lema 5.1 y la forma fuerte de (5.2) (22 nov) ni las decisiones del 22–28 nov** (`B_n(H)` operativo, `n = 0`, `strict`) y conserva filas históricas; si dice otra cosa, vale STATUS.
 
 Escrito por la sesión D2 (IA) el 5 nov 2026 sobre `master` `9d5124f`, **solo desde el repositorio** (no corrí Lean ni LaTeX). Cada respuesta es un punto de partida: dila con tus palabras y ábrete el archivo citado antes del 25 nov.
 Regla de oro: *solo se afirma lo probado en Lean y compilado por ti, o computado con el comando a la mano, y se dice cuál de las dos es.* Ids `RT-*` = `results_table.md`, `OQ-*` = `open_questions.md`.
