@@ -241,70 +241,70 @@ Cada entrada: ubicación (`archivo:línea` de la línea con `REVIEW`), nombre Le
 - *En matemáticas:* `Chr.val H χ x` = el valor (un entero mod `D`) del carácter `χ` en el elemento `x ∈ H`: la entrada de la lista `χ` en la posición de `x` dentro de la lista `H` (0 si `x ∉ H`).
 - *Corresponde a:* Spec §2 (carácter = función `H → ℤ/D`, guardada como lista de valores en el orden de `H`).
 - *Qué comprobar:* Que el orden de la lista de valores es el de la lista **ordenada** `H` (`posOf x H = H.idxOf x`) y no otro. Mala lectura: `x ∉ H` devuelve `0` en silencio (= «valor trivial»); solo es inocuo si todos los usos mantienen `x ∈ H` (así lo usan `isHom`, `kernel`, `restrictChr`).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R001, R002, R003 y R016 a R022»): `Chr.val`: valor del carácter en `x` por posición en la lista ordenada `H` (0 en silencio si `x ∉ H`, inocuo en sus usos) (M5). Alcance: solo que la definición es lo que dice ser, comprobado ejecutándola en S₃ (tabla 6×6, `D = 6`, 6 subgrupos, centralizadores, `|H^∨| = |H|` con el trivial primero); no cubre las pruebas de Lean, los teoremas de completitud (`subgroups_complete`, `chars_bridge`; bloque M15), que `GroupEnum.tab_spec` pruebe que la tabla es la del grupo, ni los helpers sin etiqueta (`mul`, `one`, `inv`, `conj`, `closure`; Apéndice A). ☐ dudas: ninguna registrada
 
 
 **R002 · `isHom`** (Char.lean) — [`SNFCert/BC/Char.lean:74`](../../../SNFCert/BC/Char.lean#L74) (declaración: línea 76) · tipo: definición  
 - *En matemáticas:* `isHom T D H χ`: la lista `χ` tiene `|H|` entradas, todas `< D`, y `χ(ab) ≡ χ(a)+χ(b) (mod D)` para todos `a,b ∈ H`: es decir `χ` es un homomorfismo `H → ℤ/D`.
 - *Corresponde a:* Spec §2 y paper §3–4 (`H^∨ = Hom(H, ℂ^×)`, aquí con `ℤ/D ≅ μ_D`).
 - *Qué comprobar:* Que se pide la ecuación para **todos** los pares de `H` (no solo los generadores) y que `D` es el exponente de `G` (R018). Mala lectura: usar `D` demasiado pequeño perdería caracteres; demasiado grande los duplicaría (se evita por la cota `< D` y el orden `ord(g)·v ≡ 0`, ver R003).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R001, R002, R003 y R016 a R022»): `isHom`: `|H|` entradas `< D` y `χ(ab) = χ(a) + χ(b) mod D` para todos los pares de `H` (M5). Alcance: solo que la definición es lo que dice ser, comprobado ejecutándola en S₃ (tabla 6×6, `D = 6`, 6 subgrupos, centralizadores, `|H^∨| = |H|` con el trivial primero); no cubre las pruebas de Lean, los teoremas de completitud (`subgroups_complete`, `chars_bridge`; bloque M15), que `GroupEnum.tab_spec` pruebe que la tabla es la del grupo, ni los helpers sin etiqueta (`mul`, `one`, `inv`, `conj`, `closure`; Apéndice A). ☐ dudas: ninguna registrada
 
 
 **R003 · `chars`** (Char.lean) — [`SNFCert/BC/Char.lean:81`](../../../SNFCert/BC/Char.lean#L81) (declaración: línea 85) · tipo: definición  
 - *En matemáticas:* `chars T D H` = `H^∨`: la lista ordenada lexicográficamente de **todos** los homomorfismos `H → ℤ/D`, enumerados por sus valores en un conjunto generador (valores `v` con `ord(g)·v ≡ 0 mod D`), extendidos y luego filtrados por `isHom`; se espera `|H^∨| = |H|`.
 - *Corresponde a:* Spec §2, paso 3; paper §3 (caracteres de un abeliano finito). Completitud: B3 `toCircle_surjective` (R084), `card_chars_eq_length` (R087).
 - *Qué comprobar:* Que *todos* los caracteres aparecen (hoy probado en general por B3, pero el enunciado «es `H^∨`» es la lectura tuya) y que el orden lexicográfico pone el trivial primero (`czero`). Mala lectura: que falte algún carácter por una extensión «el primero gana» inconsistente — el filtro `isHom` solo descarta, nunca añade.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R001, R002, R003 y R016 a R022»): `chars`: todos los homomorfismos `H → ℤ/D` por valores en generadores, verificados con `isHom`, ordenados (trivial primero) (M5). Alcance: solo que la definición es lo que dice ser, comprobado ejecutándola en S₃ (tabla 6×6, `D = 6`, 6 subgrupos, centralizadores, `|H^∨| = |H|` con el trivial primero); no cubre las pruebas de Lean, los teoremas de completitud (`subgroups_complete`, `chars_bridge`; bloque M15), que `GroupEnum.tab_spec` pruebe que la tabla es la del grupo, ni los helpers sin etiqueta (`mul`, `one`, `inv`, `conj`, `closure`; Apéndice A). ☐ dudas: ninguna registrada
 
 
 **R016 · `GroupEnum`** (Group.lean) — [`SNFCert/BC/Group.lean:59`](../../../SNFCert/BC/Group.lean#L59) (declaración: línea 63) · tipo: definición  
 - *En matemáticas:* `GroupEnum G`: una lista `els` de elementos de `G` sin repeticiones y que contiene a todos. El modelo solo usa el *índice* de un elemento en `els`.
 - *Corresponde a:* Spec §2 paso 1 y decisión D1. No es del paper: es el puente Mathlib ↔ cálculo.
 - *Qué comprobar:* Que `nodup` + `complete` bastan para decir «`els` enumera `G`». Lo que **no** se afirma: que el grupo presentado sea independiente del orden como *matrices* (como grupo sí: `BCModel_enum_independent`, ver R067 y `BridgeGeneral.lean:83`).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R001, R002, R003 y R016 a R022»): `GroupEnum`: lista `els` sin repetidos y completa; el modelo usa solo el índice (M5). Alcance: solo que la definición es lo que dice ser, comprobado ejecutándola en S₃ (tabla 6×6, `D = 6`, 6 subgrupos, centralizadores, `|H^∨| = |H|` con el trivial primero); no cubre las pruebas de Lean, los teoremas de completitud (`subgroups_complete`, `chars_bridge`; bloque M15), que `GroupEnum.tab_spec` pruebe que la tabla es la del grupo, ni los helpers sin etiqueta (`mul`, `one`, `inv`, `conj`, `closure`; Apéndice A). ☐ dudas: ninguna registrada
 
 
 **R017 · `GroupEnum.tab`** (Group.lean) — [`SNFCert/BC/Group.lean:75`](../../../SNFCert/BC/Group.lean#L75) (declaración: línea 76) · tipo: definición  
 - *En matemáticas:* `E.tab`: tabla de multiplicación en índices: `tab[i][j]` = índice de `els[i]·els[j]`.
 - *Corresponde a:* Spec §2. Prueba de fidelidad: `GroupEnum.tab_spec` (`Group.lean:185`).
 - *Qué comprobar:* Fila = factor izquierdo, columna = factor derecho (`els[i] * els[j]`). Mala lectura: transponer cambiaría el grupo por su opuesto (isomorfo vía inversión, pero `conj` y `conjChr` lo notarían).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R001, R002, R003 y R016 a R022»): `GroupEnum.tab`: `tab[i][j]` = índice de `els[i] * els[j]` (fila = factor izquierdo) (M5). Alcance: solo que la definición es lo que dice ser, comprobado ejecutándola en S₃ (tabla 6×6, `D = 6`, 6 subgrupos, centralizadores, `|H^∨| = |H|` con el trivial primero); no cubre las pruebas de Lean, los teoremas de completitud (`subgroups_complete`, `chars_bridge`; bloque M15), que `GroupEnum.tab_spec` pruebe que la tabla es la del grupo, ni los helpers sin etiqueta (`mul`, `one`, `inv`, `conj`, `closure`; Apéndice A). ☐ dudas: ninguna registrada
 
 
 **R018 · `exponent`** (Group.lean) — [`SNFCert/BC/Group.lean:105`](../../../SNFCert/BC/Group.lean#L105) (declaración: línea 107) · tipo: definición  
 - *En matemáticas:* `exponent T` = `D` = mínimo común múltiplo de los órdenes de los elementos de `G`; los caracteres toman valores en `ℤ/D` (valor `k` ↔ `ζ_D^k`).
 - *Corresponde a:* Spec §2 y decisión D3.
 - *Qué comprobar:* Que `D` = exponente de `G` (no `|G|`, no el máximo orden: para grupos como `C₂×S₃` el máximo orden no es el exponente). Hoy sabemos que basta (B3). `orderAux` usa combustible `size`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R001, R002, R003 y R016 a R022»): `exponent`: `D` = mínimo común múltiplo de los órdenes de los elementos (M5). Alcance: solo que la definición es lo que dice ser, comprobado ejecutándola en S₃ (tabla 6×6, `D = 6`, 6 subgrupos, centralizadores, `|H^∨| = |H|` con el trivial primero); no cubre las pruebas de Lean, los teoremas de completitud (`subgroups_complete`, `chars_bridge`; bloque M15), que `GroupEnum.tab_spec` pruebe que la tabla es la del grupo, ni los helpers sin etiqueta (`mul`, `one`, `inv`, `conj`, `closure`; Apéndice A). ☐ dudas: ninguna registrada
 
 
 **R019 · `subgroups`** (Group.lean) — [`SNFCert/BC/Group.lean:150`](../../../SNFCert/BC/Group.lean#L150) (declaración: línea 154) · tipo: definición  
 - *En matemáticas:* `subgroups T`: **todos** los subgroups de `G`, cada uno como lista ordenada de índices, ordenados lexicográficamente; se obtienen uniendo subgrupos cíclicos hasta un punto fijo.
 - *Corresponde a:* Spec §2 paso 2. Completitud: B4 `subgroups_complete` (R118); solidez: `exists_subgroup_of_mem_subgroups`.
 - *Qué comprobar:* Que *toda* lista de `T.subgroups` es un subgrupo y que *todo* subgrupo aparece (B4 lo prueba en general; tú verificas que el enunciado B4 R118 dice eso). Mala lectura: el subgrupo trivial se representa `[one]`, no `[]` (el `init` usa `([], [T.one])`).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R001, R002, R003 y R016 a R022»): `subgroups`: todos los subgrupos como listas ordenadas de índices (el trivial es `[one]`) (M5). Alcance: solo que la definición es lo que dice ser, comprobado ejecutándola en S₃ (tabla 6×6, `D = 6`, 6 subgrupos, centralizadores, `|H^∨| = |H|` con el trivial primero); no cubre las pruebas de Lean, los teoremas de completitud (`subgroups_complete`, `chars_bridge`; bloque M15), que `GroupEnum.tab_spec` pruebe que la tabla es la del grupo, ni los helpers sin etiqueta (`mul`, `one`, `inv`, `conj`, `closure`; Apéndice A). ☐ dudas: ninguna registrada
 
 
 **R020 · `isAbelian`** (Group.lean) — [`SNFCert/BC/Group.lean:165`](../../../SNFCert/BC/Group.lean#L165) (declaración: línea 166) · tipo: definición  
 - *En matemáticas:* `isAbelian T H`: todos los pares de `H` conmutan.
 - *Corresponde a:* Paper §4: `H ⊆ G abeliano`; spec §1.
 - *Qué comprobar:* Trivial, pero comprueba que se usa `mul a b == mul b a` para **todos** los pares de `H`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R001, R002, R003 y R016 a R022»): `isAbelian`: todos los pares de `H` conmutan (M5). Alcance: solo que la definición es lo que dice ser, comprobado ejecutándola en S₃ (tabla 6×6, `D = 6`, 6 subgrupos, centralizadores, `|H^∨| = |H|` con el trivial primero); no cubre las pruebas de Lean, los teoremas de completitud (`subgroups_complete`, `chars_bridge`; bloque M15), que `GroupEnum.tab_spec` pruebe que la tabla es la del grupo, ni los helpers sin etiqueta (`mul`, `one`, `inv`, `conj`, `closure`; Apéndice A). ☐ dudas: ninguna registrada
 
 
 **R021 · `cent`** (Group.lean) — [`SNFCert/BC/Group.lean:169`](../../../SNFCert/BC/Group.lean#L169) (declaración: línea 170) · tipo: definición  
 - *En matemáticas:* `cent T H` = `Z_G(H) = {g | gh = hg ∀ h ∈ H}` (lista ordenada).
 - *Corresponde a:* Paper §4: `H ⊆ Y ⊆ Z_G(H)`.
 - *Qué comprobar:* Que es el centralizador del **subgrupo `H`** (elemento a elemento), no el normalizador ni el centro de `G`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R001, R002, R003 y R016 a R022»): `cent`: `Z_G(H)` elemento a elemento (M5). Alcance: solo que la definición es lo que dice ser, comprobado ejecutándola en S₃ (tabla 6×6, `D = 6`, 6 subgrupos, centralizadores, `|H^∨| = |H|` con el trivial primero); no cubre las pruebas de Lean, los teoremas de completitud (`subgroups_complete`, `chars_bridge`; bloque M15), que `GroupEnum.tab_spec` pruebe que la tabla es la del grupo, ni los helpers sin etiqueta (`mul`, `one`, `inv`, `conj`, `closure`; Apéndice A). ☐ dudas: ninguna registrada
 
 
 **R022 · `ysOf`** (Group.lean) — [`SNFCert/BC/Group.lean:173`](../../../SNFCert/BC/Group.lean#L173) (declaración: línea 174) · tipo: definición  
 - *En matemáticas:* `ysOf T H` = los subgrupos `Y` con `H ≤ Y ≤ Z_G(H)`.
 - *Corresponde a:* Paper §4 («`Y ⊆ G` subgrupo con `H ⊆ Y ⊆ Z_G(H)`»).
 - *Qué comprobar:* Que ambas inclusiones son no estrictas (`subsetB H K && subsetB K Z`): `Y = H` y `Y = Z_G(H)` están permitidos. Para `S₃` fuerza `Y = H`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R001, R002, R003 y R016 a R022»): `ysOf`: los `Y` con `H ≤ Y ≤ Z_G(H)`, ambas inclusiones no estrictas (M5). Alcance: solo que la definición es lo que dice ser, comprobado ejecutándola en S₃ (tabla 6×6, `D = 6`, 6 subgrupos, centralizadores, `|H^∨| = |H|` con el trivial primero); no cubre las pruebas de Lean, los teoremas de completitud (`subgroups_complete`, `chars_bridge`; bloque M15), que `GroupEnum.tab_spec` pruebe que la tabla es la del grupo, ni los helpers sin etiqueta (`mul`, `one`, `inv`, `conj`, `closure`; Apéndice A). ☐ dudas: ninguna registrada
 
 
 
