@@ -1099,42 +1099,42 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 - *En matemáticas:* Comentario de módulo de `CharBridge.lean` (B3): describe `toCircle`, `toCircle_isChr`, `_injective`, `_surjective`, `card_chars_eq_length`, `chars_bridge`; y dice «`IsListOf E H Hs` es el enlace **REVIEW'd** entre una lista de índices y un subgrupo de Lean».
 - *Corresponde a:* B3. **Solo menciona** `REVIEW`; el enunciado está en R080 (`IsListOf`).
 - *Qué comprobar:* Nada propio. Útil como mapa de lo que prueba B3.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 9 entradas de este lote»): comentario de módulo de `CharBridge.lean`: solo menciona `REVIEW`; mapa de B3 y recordatorio de que `IsListOf` es el enlace revisado. Alcance: solo qué afirma cada definición o teorema (anclados en `IsChr`, `IsListOf` y `Sym.gen`, ya aprobados; axiomas de `toCircle_isChr`, `toCircle_injective`, `card_chars_eq_natCard`, `card_chars_eq_length` y `gen_iff_closure_eq_top` comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean (dualidad de Pontryagin incluida) ni la corrección de los resultados de Mathlib que usan (`AddChar.card_eq`, `AddChar.exists_apply_ne_zero`). ☐ dudas: ninguna registrada
 
 
 **R082 · `toCircle_isChr`** (CharBridge.lean) — [`SNFCert/Roadmap/CharBridge.lean:733`](../../../SNFCert/Roadmap/CharBridge.lean#L733) (declaración: línea 736) · tipo: puente modelo↔R7  
 - *En matemáticas:* (a) `toCircle_isChr`: un carácter del modelo (`isHom`) es, vía `toCircle`, un `IsChr Hs`: 1 fuera de `Hs`, multiplicativo en `Hs`.
 - *Corresponde a:* B3.
 - *Qué comprobar:* Que `IsChr` (R127) es la noción correcta de carácter de `Hs`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 9 entradas de este lote»): `toCircle_isChr`: un carácter del modelo es, vía `toCircle`, un `IsChr Hs`. Alcance: solo qué afirma cada definición o teorema (anclados en `IsChr`, `IsListOf` y `Sym.gen`, ya aprobados; axiomas de `toCircle_isChr`, `toCircle_injective`, `card_chars_eq_natCard`, `card_chars_eq_length` y `gen_iff_closure_eq_top` comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean (dualidad de Pontryagin incluida) ni la corrección de los resultados de Mathlib que usan (`AddChar.card_eq`, `AddChar.exists_apply_ne_zero`). ☐ dudas: ninguna registrada
 
 
 **R083 · `toCircle_injective`** (CharBridge.lean) — [`SNFCert/Roadmap/CharBridge.lean:752`](../../../SNFCert/Roadmap/CharBridge.lean#L752) (declaración: línea 754) · tipo: puente modelo↔R7  
 - *En matemáticas:* (b) `toCircle_injective`: dos caracteres del modelo con la misma `toCircle` son iguales como listas.
 - *Corresponde a:* B3.
 - *Qué comprobar:* Que la hipótesis `isHom` (entradas `< D`) basta para inyectividad.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 9 entradas de este lote»): `toCircle_injective`: dos caracteres del modelo con la misma `toCircle` son iguales como listas. Alcance: solo qué afirma cada definición o teorema (anclados en `IsChr`, `IsListOf` y `Sym.gen`, ya aprobados; axiomas de `toCircle_isChr`, `toCircle_injective`, `card_chars_eq_natCard`, `card_chars_eq_length` y `gen_iff_closure_eq_top` comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean (dualidad de Pontryagin incluida) ni la corrección de los resultados de Mathlib que usan (`AddChar.card_eq`, `AddChar.exists_apply_ne_zero`). ☐ dudas: ninguna registrada
 
 
 **R085 · `extHom`** (CharBridge.lean) — [`SNFCert/Roadmap/CharBridge.lean:854`](../../../SNFCert/Roadmap/CharBridge.lean#L854) (declaración: línea 856) · tipo: definición  
 - *En matemáticas:* `extHom Hs f`: la extensión por `1` de un homomorfismo `f : Hs →* Circle` a una función `G → Circle`.
 - *Corresponde a:* B3 (auxiliar de conteo).
 - *Qué comprobar:* Que fuera de `Hs` vale 1.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 9 entradas de este lote»): `extHom`: extensión por `1` de un homomorfismo `Hs →* Circle` a `G → Circle`. Alcance: solo qué afirma cada definición o teorema (anclados en `IsChr`, `IsListOf` y `Sym.gen`, ya aprobados; axiomas de `toCircle_isChr`, `toCircle_injective`, `card_chars_eq_natCard`, `card_chars_eq_length` y `gen_iff_closure_eq_top` comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean (dualidad de Pontryagin incluida) ni la corrección de los resultados de Mathlib que usan (`AddChar.card_eq`, `AddChar.exists_apply_ne_zero`). ☐ dudas: ninguna registrada
 
 
 **R086 · `card_chars_eq_natCard`** (CharBridge.lean) — [`SNFCert/Roadmap/CharBridge.lean:889`](../../../SNFCert/Roadmap/CharBridge.lean#L889) (declaración: línea 892) · tipo: enunciado (teorema)  
 - *En matemáticas:* `card_chars_eq_natCard`: `(T.chars D H).toFinset.card = Nat.card (Hs →* Circle)`.
 - *Corresponde a:* B3.
 - *Qué comprobar:* Que habla de `Hom(Hs, Circle)` y no de otra cosa (vale para todo subgrupo).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 9 entradas de este lote»): `card_chars_eq_natCard`: `(T.chars D H)` tiene tantos elementos como `Hom(Hs, Circle)`. Alcance: solo qué afirma cada definición o teorema (anclados en `IsChr`, `IsListOf` y `Sym.gen`, ya aprobados; axiomas de `toCircle_isChr`, `toCircle_injective`, `card_chars_eq_natCard`, `card_chars_eq_length` y `gen_iff_closure_eq_top` comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean (dualidad de Pontryagin incluida) ni la corrección de los resultados de Mathlib que usan (`AddChar.card_eq`, `AddChar.exists_apply_ne_zero`). ☐ dudas: ninguna registrada
 
 
 **R087 · `card_chars_eq_length`** (CharBridge.lean) — [`SNFCert/Roadmap/CharBridge.lean:936`](../../../SNFCert/Roadmap/CharBridge.lean#L936) (declaración: línea 939) · tipo: enunciado (teorema)  
 - *En matemáticas:* `card_chars_eq_length`: para `H` abeliano, el modelo tiene exactamente `|H|` caracteres distintos.
 - *Corresponde a:* Spec §2 (`|H^∨| = |H|`); usa B1 (dualidad de Pontryagin).
 - *Qué comprobar:* Que es el hecho estándar `|Hom(H, ℂ^×)| = |H|` para `H` abeliano finito.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 9 entradas de este lote»): `card_chars_eq_length`: para `H` abeliano, el modelo tiene exactamente `|H|` caracteres distintos. Alcance: solo qué afirma cada definición o teorema (anclados en `IsChr`, `IsListOf` y `Sym.gen`, ya aprobados; axiomas de `toCircle_isChr`, `toCircle_injective`, `card_chars_eq_natCard`, `card_chars_eq_length` y `gen_iff_closure_eq_top` comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean (dualidad de Pontryagin incluida) ni la corrección de los resultados de Mathlib que usan (`AddChar.card_eq`, `AddChar.exists_apply_ne_zero`). ☐ dudas: ninguna registrada
 
 
 
@@ -1144,7 +1144,7 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 - *En matemáticas:* Comentario de módulo de `Mobius.lean`: lista lo que Mathlib ya tiene (`IncidenceAlgebra.mu`, inversión) y lo que se prueba (`psi`, `phi`, Weisner, `lemma_2_1`). Contiene la frase «Nothing here is a `REVIEW:` definition».
 - *Corresponde a:* R4 paso 4; paper §2 (Möbius). **Es una mención negativa**: dice que ahí no hay definición para revisar.
 - *Qué comprobar:* Nada que revisar. (Los `Ψ`, `Φ` sobre símbolos sí son `REVIEW`: R130, R131.)
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 9 entradas de este lote»): comentario de módulo de `Mobius.lean`: mención negativa («Nothing here is a `REVIEW:` definition»); sin nada que revisar. Alcance: solo qué afirma cada definición o teorema (anclados en `IsChr`, `IsListOf` y `Sym.gen`, ya aprobados; axiomas de `toCircle_isChr`, `toCircle_injective`, `card_chars_eq_natCard`, `card_chars_eq_length` y `gen_iff_closure_eq_top` comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean (dualidad de Pontryagin incluida) ni la corrección de los resultados de Mathlib que usan (`AddChar.card_eq`, `AddChar.exists_apply_ne_zero`). ☐ dudas: ninguna registrada
 
 
 
@@ -1154,14 +1154,14 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 - *En matemáticas:* `charSet H β hβ`: el conjunto de caracteres de `H` dados por las restricciones a `H` de los miembros de `β` (como homs `H →* Circle`).
 - *Corresponde a:* B1 (Pontryagin); paper §4 «`β` genera `H^∨`».
 - *Qué comprobar:* Que solo importa el conjunto subyacente de `β` para «generar».
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 9 entradas de este lote»): `charSet`: caracteres de `H` dados por las restricciones a `H` de los miembros de `β`. Alcance: solo qué afirma cada definición o teorema (anclados en `IsChr`, `IsListOf` y `Sym.gen`, ya aprobados; axiomas de `toCircle_isChr`, `toCircle_injective`, `card_chars_eq_natCard`, `card_chars_eq_length` y `gen_iff_closure_eq_top` comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean (dualidad de Pontryagin incluida) ni la corrección de los resultados de Mathlib que usan (`AddChar.card_eq`, `AddChar.exists_apply_ne_zero`). ☐ dudas: ninguna registrada
 
 
 **R091 · `gen_iff_closure_eq_top`** (Pontryagin.lean) — [`SNFCert/Roadmap/Pontryagin.lean:152`](../../../SNFCert/Roadmap/Pontryagin.lean#L152) (declaración: línea 165) · tipo: enunciado (teorema)  
 - *En matemáticas:* `gen_iff_closure_eq_top`: para `H` finito conmutativo, «ningún `x ≠ 1` de `H` es anulado por todos los `b ∈ β`» ⇔ `Subgroup.closure (charSet H β) = ⊤` («`β` genera `H^∨`»).
 - *Corresponde a:* Paper §4 («generating `H^∨`»); R7 la usa como `Sym.gen` (R128).
 - *Qué comprobar:* Que el lado derecho es generación como **grupo** bajo producto puntual (la suma del paper) y el izquierdo es la forma de R7 (núcleo común trivial). Esto justifica que R7 no mencione dualidad.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 9 entradas de este lote»): `gen_iff_closure_eq_top`: «ningún `x ≠ 1` anulado por todos» ⇔ «`β` genera `H^∨` como grupo» para `H` finito conmutativo. Alcance: solo qué afirma cada definición o teorema (anclados en `IsChr`, `IsListOf` y `Sym.gen`, ya aprobados; axiomas de `toCircle_isChr`, `toCircle_injective`, `card_chars_eq_natCard`, `card_chars_eq_length` y `gen_iff_closure_eq_top` comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean (dualidad de Pontryagin incluida) ni la corrección de los resultados de Mathlib que usan (`AddChar.card_eq`, `AddChar.exists_apply_ne_zero`). ☐ dudas: ninguna registrada
 
 
 
