@@ -774,84 +774,84 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 - *En matemáticas:* `conj T g s` = `s^g = (gHg⁻¹, gYg⁻¹, β^g)`, con `b^g(h') = b(g⁻¹h'g)` para `h' ∈ gHg⁻¹`; el multiconjunto `β^g` se re-ordena.
 - *Corresponde a:* Paper §4 relación (C); spec §1 (C).
 - *Qué comprobar:* La **dirección** de la conjugación: `gHg⁻¹` (subgrupo) y `b(g⁻¹ h' g)` (carácter) deben ser coherentes (si `H ↦ gHg⁻¹`, el carácter transportado es `b∘c_{g⁻¹}`). Mala lectura: usar `b(g h' g⁻¹)` con `gHg⁻¹` daría un símbolo sobre otro subgrupo. Pero como (C) corre sobre *todo* `g`, un error global `g ↔ g⁻¹` cambiaría solo la parametrización.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de este lote»): `conj`: `s^g = (gHg⁻¹, gYg⁻¹, β^g)` con `b^g(h') = b(g⁻¹ h' g)`, reordenado (Declarative.lean / SymbolFacts.lean). Alcance: solo qué afirma cada definición (lectura declarativa de las relaciones del modelo, anclada en `relC`, `relV` y `relB2`, ya aprobadas; `lattice_decl` comprobado con axiomas estándar el 2 dic 2026); no cubre las pruebas de Lean (`decl_le_raw`, `raw_le_decl`), ni que la lectura de (4.2) coincida con el paper (M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R005 · `dropAt`** (Declarative.lean) — [`SNFCert/BC/Declarative.lean:51`](../../../SNFCert/BC/Declarative.lean#L51) (declaración: línea 52) · tipo: definición  
 - *En matemáticas:* `dropAt s j` = `(H, Y, β ∖ {b_j})`: borrar la entrada de la posición `j`.
 - *Corresponde a:* Paper (4.1): `(H,Y,(b₁,…,b_r)) = (H,Y,(b₂,…,b_r))` si `b₁=b₂`.
 - *Qué comprobar:* Que se borra **una** copia (la posición `j`) y no todas las copias. Mala lectura: borrar todas las apariciones de `b_j` cambiaría `r` en más de 1.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de este lote»): `dropAt`: borra una entrada (la posición `j`) (Declarative.lean / SymbolFacts.lean). Alcance: solo qué afirma cada definición (lectura declarativa de las relaciones del modelo, anclada en `relC`, `relV` y `relB2`, ya aprobadas; `lattice_decl` comprobado con axiomas estándar el 2 dic 2026); no cubre las pruebas de Lean (`decl_le_raw`, `raw_le_decl`), ni que la lectura de (4.2) coincida con el paper (M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R006 · `diff`** (Declarative.lean) — [`SNFCert/BC/Declarative.lean:54`](../../../SNFCert/BC/Declarative.lean#L54) (declaración: línea 55) · tipo: definición  
 - *En matemáticas:* `diff D s i j` = `b_i − b_j`: diferencia punto a punto de las listas de valores, mod `D`.
 - *Corresponde a:* Paper (4.2): `β₁ = (b₁−b₂, …)`.
 - *Qué comprobar:* El **signo/orden**: `csub D (β[i]) (β[j])` es `b_i − b_j` (primero menos segundo). Mala lectura: `b_j − b_i` (= `δ⁻¹`); no cambia ni `⟨δ⟩` ni `ker δ`, pero sí qué símbolo es `β₁`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de este lote»): `diff`: `b_i − b_j` = `csub β[i] β[j]` (Declarative.lean / SymbolFacts.lean). Alcance: solo qué afirma cada definición (lectura declarativa de las relaciones del modelo, anclada en `relC`, `relV` y `relB2`, ya aprobadas; `lattice_decl` comprobado con axiomas estándar el 2 dic 2026); no cubre las pruebas de Lean (`decl_le_raw`, `raw_le_decl`), ni que la lectura de (4.2) coincida con el paper (M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R007 · `setAt`** (Declarative.lean) — [`SNFCert/BC/Declarative.lean:57`](../../../SNFCert/BC/Declarative.lean#L57) (declaración: línea 59) · tipo: definición  
 - *En matemáticas:* `setAt s i c` = `(H, Y, β[i := c])`: sustituir la entrada de la posición `i` por `c` y re-ordenar.
 - *Corresponde a:* Paper (4.2), construcción de `β₁`, `β₂`.
 - *Qué comprobar:* Que la sustitución se hace en la posición `i` (no `i` y `j` a la vez) y que se re-ordena (un multiconjunto). Ojo: es el `setAt` de `Declarative.lean`, distinto del `setAt` de `Model.lean` (que opera sobre `List α` y no ordena).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de este lote»): `setAt`: sustituye la posición `i` por `c` y reordena (Declarative.lean / SymbolFacts.lean). Alcance: solo qué afirma cada definición (lectura declarativa de las relaciones del modelo, anclada en `relC`, `relV` y `relB2`, ya aprobadas; `lattice_decl` comprobado con axiomas estándar el 2 dic 2026); no cubre las pruebas de Lean (`decl_le_raw`, `raw_le_decl`), ni que la lectura de (4.2) coincida con el paper (M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R008 · `restrict`** (Declarative.lean) — [`SNFCert/BC/Declarative.lean:61`](../../../SNFCert/BC/Declarative.lean#L61) (declaración: línea 63) · tipo: definición  
 - *En matemáticas:* `restrict s K` = `(K, Y, β|_K)` para `K ≤ H`: cada carácter se restringe a los elementos de `K`; `Y` no cambia.
 - *Corresponde a:* Paper (4.2), `β̄ := β|_{H̄}`; paper (3.2) `β|_H`.
 - *Qué comprobar:* Que `Y` se conserva (no se sustituye por `Y ∩ K` ni por `K`). En el paper, `Θ₂ = (H̄, Y, β̄)` conserva `Y`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de este lote»): `restrict`: `(K, Y, β|_K)` con `Y` sin cambiar (Declarative.lean / SymbolFacts.lean). Alcance: solo qué afirma cada definición (lectura declarativa de las relaciones del modelo, anclada en `relC`, `relV` y `relB2`, ya aprobadas; `lattice_decl` comprobado con axiomas estándar el 2 dic 2026); no cubre las pruebas de Lean (`decl_le_raw`, `raw_le_decl`), ni que la lectura de (4.2) coincida con el paper (M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R009 · `kernelOf`** (Declarative.lean) — [`SNFCert/BC/Declarative.lean:68`](../../../SNFCert/BC/Declarative.lean#L68) (declaración: línea 69) · tipo: definición  
 - *En matemáticas:* `kernelOf H δ = {x ∈ H | δ(x) = 0}`: el núcleo del carácter `δ` como sublista de `H`.
 - *Corresponde a:* Paper (4.2), `H̄ := ker(⟨b₁−b₂⟩)`.
 - *Qué comprobar:* Que el «núcleo del subgrupo `⟨b₁−b₂⟩`» del paper se lee como el núcleo del **carácter** `δ = b₁−b₂` (equivalente: lo que anulan todos los múltiplos de `δ`). Es la errata señalada en `docs/paper_notes/02_el_paper.md` §7 ítem 5.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de este lote»): `kernelOf`: `{x ∈ H | δ(x) = 0}`, el núcleo del carácter `δ` (Declarative.lean / SymbolFacts.lean). Alcance: solo qué afirma cada definición (lectura declarativa de las relaciones del modelo, anclada en `relC`, `relV` y `relB2`, ya aprobadas; `lattice_decl` comprobado con axiomas estándar el 2 dic 2026); no cubre las pruebas de Lean (`decl_le_raw`, `raw_le_decl`), ni que la lectura de (4.2) coincida con el paper (M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R010 · `declC`** (Declarative.lean) — [`SNFCert/BC/Declarative.lean:91`](../../../SNFCert/BC/Declarative.lean#L91) (declaración: línea 93) · tipo: definición  
 - *En matemáticas:* `declC T n`: el conjunto de vectores `s − s^g` de `ℤ^{símbolos}` para cada símbolo `s` y **cada** `g ∈ G`.
 - *Corresponde a:* Spec §1 (C); paper (C). Versión «declarativa» (conjuntos, sin bucles) de lo que calcula `relC` (R027).
 - *Qué comprobar:* Que `g` recorre **todo** `G`, no solo generadores (decisión D2 del spec). Esta versión existe para comparar con el código ejecutable (`relationRows`); si lees R027 no hace falta releerla.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de este lote»): `declC`: `s − s^g` para cada símbolo y cada `g ∈ G` (Declarative.lean / SymbolFacts.lean). Alcance: solo qué afirma cada definición (lectura declarativa de las relaciones del modelo, anclada en `relC`, `relV` y `relB2`, ya aprobadas; `lattice_decl` comprobado con axiomas estándar el 2 dic 2026); no cubre las pruebas de Lean (`decl_le_raw`, `raw_le_decl`), ni que la lectura de (4.2) coincida con el paper (M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R011 · `declV`** (Declarative.lean) — [`SNFCert/BC/Declarative.lean:96`](../../../SNFCert/BC/Declarative.lean#L96) (declaración: línea 98) · tipo: definición  
 - *En matemáticas:* `declV T n`: el vector `s` (el símbolo mismo) para cada símbolo cuyo `β` tiene dos **posiciones** `i<j` con `b_i + b_j = 0`.
 - *Corresponde a:* Paper (V): «`b₁+b₂=0` para algunos caracteres `b₁,b₂` de `β`»; spec §1 (V).
 - *Qué comprobar:* **Posiciones, no valores**: si `b` tiene orden 2 y aparece dos veces, `b_i+b_j = 0` con `i≠j` → el símbolo se anula; con una sola copia (`b+b=0` pero una posición) no. Es el punto E3/F3 de las auditorías y la pregunta 6 de `06_questions_for_authors_EN.md`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de este lote»): `declV`: `s` si hay posiciones `i<j` con `b_i + b_j = 0` (por posiciones) (Declarative.lean / SymbolFacts.lean). Alcance: solo qué afirma cada definición (lectura declarativa de las relaciones del modelo, anclada en `relC`, `relV` y `relB2`, ya aprobadas; `lattice_decl` comprobado con axiomas estándar el 2 dic 2026); no cubre las pruebas de Lean (`decl_le_raw`, `raw_le_decl`), ni que la lectura de (4.2) coincida con el paper (M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R012 · `declB2eq`** (Declarative.lean) — [`SNFCert/BC/Declarative.lean:102`](../../../SNFCert/BC/Declarative.lean#L102) (declaración: línea 104) · tipo: definición  
 - *En matemáticas:* `declB2eq T n`: `s − (H,Y,β∖{b_j})` para cada par de posiciones `i<j` con `b_i = b_j`.
 - *Corresponde a:* Paper (4.1); spec §1 (B2) primer caso.
 - *Qué comprobar:* Que se aplica a *cualquier* par de posiciones iguales (el paper la escribe con las dos primeras; (O) permite reordenar).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de este lote»): `declB2eq`: `s − (H,Y,β∖{b_j})` para `i<j` con `b_i = b_j` (Declarative.lean / SymbolFacts.lean). Alcance: solo qué afirma cada definición (lectura declarativa de las relaciones del modelo, anclada en `relC`, `relV` y `relB2`, ya aprobadas; `lattice_decl` comprobado con axiomas estándar el 2 dic 2026); no cubre las pruebas de Lean (`decl_le_raw`, `raw_le_decl`), ni que la lectura de (4.2) coincida con el paper (M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R013 · `declB2a`** (Declarative.lean) — [`SNFCert/BC/Declarative.lean:108`](../../../SNFCert/BC/Declarative.lean#L108) (declaración: línea 111) · tipo: definición  
 - *En matemáticas:* `declB2a T n`: `s − s₁ − s₂` para `i<j`, `b_i ≠ b_j`, si **algún** `b_k ∈ ⟨δ⟩`, con `δ = b_i − b_j`, `s₁ = (H,Y,β[i := b_i−b_j])`, `s₂ = (H,Y,β[j := b_j−b_i])`, `⟨δ⟩ = charSpan D H [δ]`.
 - *Corresponde a:* Paper (4.2), primer caso («`b_i ∈ ⟨b₁−b₂⟩` para algún `i`»).
 - *Qué comprobar:* (a) `δ` vs `δ⁻¹`; (b) qué posición recibe qué diferencia; (c) que «algún `b_k`» recorre **todas** las posiciones (incluidas `i` y `j`). Ver §3 de este paquete.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de este lote»): `declB2a`: `s − s₁ − s₂` si algún `b_k ∈ ⟨δ⟩` (todas las posiciones) (Declarative.lean / SymbolFacts.lean). Alcance: solo qué afirma cada definición (lectura declarativa de las relaciones del modelo, anclada en `relC`, `relV` y `relB2`, ya aprobadas; `lattice_decl` comprobado con axiomas estándar el 2 dic 2026); no cubre las pruebas de Lean (`decl_le_raw`, `raw_le_decl`), ni que la lectura de (4.2) coincida con el paper (M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R014 · `declB2b`** (Declarative.lean) — [`SNFCert/BC/Declarative.lean:117`](../../../SNFCert/BC/Declarative.lean#L117) (declaración: línea 119) · tipo: definición  
 - *En matemáticas:* `declB2b T n`: `s − s₁ − s₂ − (H̄, Y, β|_{H̄})` si **ningún** `b_k ∈ ⟨δ⟩`, con `H̄ = ker δ`.
 - *Corresponde a:* Paper (4.2), segundo caso (término `Θ₂`).
 - *Qué comprobar:* El **signo** de `Θ₂` (`+Θ₂` en el miembro derecho ⇒ `−` en la fila `s − s₁ − s₂ − s₃`), que `Y` se conserva y la condición «ningún». Ver §3.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de este lote»): `declB2b`: `s − s₁ − s₂ − (H̄, Y, β|_{H̄})` si ningún `b_k ∈ ⟨δ⟩` (`Θ₂` de signo positivo) (Declarative.lean / SymbolFacts.lean). Alcance: solo qué afirma cada definición (lectura declarativa de las relaciones del modelo, anclada en `relC`, `relV` y `relB2`, ya aprobadas; `lattice_decl` comprobado con axiomas estándar el 2 dic 2026); no cubre las pruebas de Lean (`decl_le_raw`, `raw_le_decl`), ni que la lectura de (4.2) coincida con el paper (M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R015 · `declRels`** (Declarative.lean) — [`SNFCert/BC/Declarative.lean:126`](../../../SNFCert/BC/Declarative.lean#L126) (declaración: línea 127) · tipo: definición  
 - *En matemáticas:* `declRels T n`: la unión de `declC`, `declV`, `declB2eq`, `declB2a`, `declB2b`.
 - *Corresponde a:* Spec §1 «Relations».
 - *Qué comprobar:* Que no falta ni sobra ninguna familia (la relación (O) está incorporada: los multiconjuntos son listas ordenadas).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de este lote»): `declRels`: la unión de las cinco familias (Declarative.lean / SymbolFacts.lean). Alcance: solo qué afirma cada definición (lectura declarativa de las relaciones del modelo, anclada en `relC`, `relV` y `relB2`, ya aprobadas; `lattice_decl` comprobado con axiomas estándar el 2 dic 2026); no cubre las pruebas de Lean (`decl_le_raw`, `raw_le_decl`), ni que la lectura de (4.2) coincida con el paper (M3 y M7). ☐ dudas: ninguna registrada
 
 
 
@@ -861,21 +861,21 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 - *En matemáticas:* `declB2aP`: como R012, pero con la condición escrita como en el paper/spec: «`β|_{H̄}` tiene una entrada cero» (`H̄ = ker δ`).
 - *Corresponde a:* Paper (4.2) y Lema B (`01_prerequisitos.md`): `b ∈ ⟨δ⟩ ⇔ b|_{ker δ} = 0`.
 - *Qué comprobar:* Que «alguna restricción nula» es la lectura que prefieras de la condición. La equivalencia con `b_k ∈ ⟨δ⟩` está probada (`SideCondition.lean:436`, `mem_charSpan_iff`).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de este lote»): `declB2aP`: como `declB2a` con la condición «`β|_{H̄}` tiene un cero» (Declarative.lean / SymbolFacts.lean). Alcance: solo qué afirma cada definición (lectura declarativa de las relaciones del modelo, anclada en `relC`, `relV` y `relB2`, ya aprobadas; `lattice_decl` comprobado con axiomas estándar el 2 dic 2026); no cubre las pruebas de Lean (`decl_le_raw`, `raw_le_decl`), ni que la lectura de (4.2) coincida con el paper (M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R033 · `declB2bP`** (SymbolFacts.lean) — [`SNFCert/BC/SymbolFacts.lean:458`](../../../SNFCert/BC/SymbolFacts.lean#L458) (declaración: línea 459) · tipo: definición  
 - *En matemáticas:* `declB2bP`: `s − s₁ − s₂ − (H̄, Y, β|_{H̄})` si ninguna restricción `b_k|_{H̄}` es nula.
 - *Corresponde a:* Paper (4.2), segundo caso.
 - *Qué comprobar:* Mismo signo de `Θ₂` y misma conservación de `Y` que R013.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de este lote»): `declB2bP`: como `declB2b` con la condición «ninguna restricción es nula» (Declarative.lean / SymbolFacts.lean). Alcance: solo qué afirma cada definición (lectura declarativa de las relaciones del modelo, anclada en `relC`, `relV` y `relB2`, ya aprobadas; `lattice_decl` comprobado con axiomas estándar el 2 dic 2026); no cubre las pruebas de Lean (`decl_le_raw`, `raw_le_decl`), ni que la lectura de (4.2) coincida con el paper (M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R034 · `declRelsP`** (SymbolFacts.lean) — [`SNFCert/BC/SymbolFacts.lean:467`](../../../SNFCert/BC/SymbolFacts.lean#L467) (declaración: línea 468) · tipo: definición  
 - *En matemáticas:* `declRelsP`: unión de las relaciones declarativas usando la redacción «restricción nula» de la condición lateral (B2).
 - *Corresponde a:* Spec §1.
 - *Qué comprobar:* Que equivale a `declRels` (probado en `SymbolFacts.lean`); léelo solo si prefieres esa redacción.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 15 entradas de este lote»): `declRelsP`: unión de las relaciones declarativas con la redacción «restricción nula» (Declarative.lean / SymbolFacts.lean). Alcance: solo qué afirma cada definición (lectura declarativa de las relaciones del modelo, anclada en `relC`, `relV` y `relB2`, ya aprobadas; `lattice_decl` comprobado con axiomas estándar el 2 dic 2026); no cubre las pruebas de Lean (`decl_le_raw`, `raw_le_decl`), ni que la lectura de (4.2) coincida con el paper (M3 y M7). ☐ dudas: ninguna registrada
 
 
 
