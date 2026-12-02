@@ -407,91 +407,91 @@ Cada entrada: ubicación (`archivo:línea` de la línea con `REVIEW`), nombre Le
 - *En matemáticas:* `toCircle_cneg`: `toCircle` convierte la negación `cneg` en inversión en `Circle`.
 - *Corresponde a:* B6b-1.
 - *Qué comprobar:* Que `−b` (modelo) ↔ `b⁻¹` (R7). Base de la lectura de `δ = b_i − b_j` como `b₁ b₂⁻¹`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 13 entradas de M9 y las 4 filas»): `toCircle_cneg`: `−b` del modelo ↔ `b⁻¹` en `Circle` (M9). Alcance: solo qué afirma cada lema (diccionario de signos `a − b` ↔ `b₁·b₂⁻¹`; `H̄ = ker(b₁b₂⁻¹)` y restricciones; `s₁`, `s₂`, `s₃` de `relB2`; las dos direcciones modelo ↔ abstracto y el orden `δ ↔ δ⁻¹`), con el ejemplo ejecutado de `C₃×C₃`, `β = ((1,0),(0,1))` (`δ = (1,2)`, `s₁ = {(1,2),(0,1)}`, `s₂ = {(1,0),(2,1)}`, `Θ₂` con `H̄ = {(0,0),(1,1),(2,2)}` y `β|_{H̄} = (ψ,ψ)`, signo positivo de `Θ₂`); no cubre las pruebas de Lean, ni la relación (4.3) del paper (que el modelo no impone), ni que el paper y la formalización lean igual (4.2) (eso es M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R098 · `toCircle_csub`** (RelBridgeB2.lean) — [`SNFCert/Roadmap/RelBridgeB2.lean:56`](../../../SNFCert/Roadmap/RelBridgeB2.lean#L56) (declaración: línea 57) · tipo: puente modelo↔R7  
 - *En matemáticas:* `toCircle_csub`: `toCircle (csub a b) = toCircle a · (toCircle b)⁻¹` (caracteres de la misma longitud).
 - *Corresponde a:* B6b-1.
 - *Qué comprobar:* Que `csub a b` es `a − b` (no `b − a`): primer punto donde un `δ ↔ δ⁻¹` se manifestaría. Ver §3.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 13 entradas de M9 y las 4 filas»): `toCircle_csub`: `toCircle (csub a b) = toCircle a · (toCircle b)⁻¹` (`a − b`, no `b − a`) (M9). Alcance: solo qué afirma cada lema (diccionario de signos `a − b` ↔ `b₁·b₂⁻¹`; `H̄ = ker(b₁b₂⁻¹)` y restricciones; `s₁`, `s₂`, `s₃` de `relB2`; las dos direcciones modelo ↔ abstracto y el orden `δ ↔ δ⁻¹`), con el ejemplo ejecutado de `C₃×C₃`, `β = ((1,0),(0,1))` (`δ = (1,2)`, `s₁ = {(1,2),(0,1)}`, `s₂ = {(1,0),(2,1)}`, `Θ₂` con `H̄ = {(0,0),(1,1),(2,2)}` y `β|_{H̄} = (ψ,ψ)`, signo positivo de `Θ₂`); no cubre las pruebas de Lean, ni la relación (4.3) del paper (que el modelo no impone), ni que el paper y la formalización lean igual (4.2) (eso es M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R099 · `eqSub`** (RelBridgeB2.lean) — [`SNFCert/Roadmap/RelBridgeB2.lean:128`](../../../SNFCert/Roadmap/RelBridgeB2.lean#L128) (declaración: línea 129) · tipo: definición  
 - *En matemáticas:* `eqSub H b₁ b₂`: `H̄ = {x ∈ H | b₁ x = b₂ x} = ker(b₁ b₂⁻¹)` como subgrupo de `G`.
 - *Corresponde a:* Paper (4.2): `H̄ := ker(⟨b₁−b₂⟩)`.
 - *Qué comprobar:* Que `H̄ ⊆ H` y que «`b₁(x) = b₂(x)`» equivale a «`(b₁−b₂)(x) = 0`».
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 13 entradas de M9 y las 4 filas»): `eqSub`: `H̄ = {x ∈ H | b₁ x = b₂ x} = ker(b₁b₂⁻¹)` (M9). Alcance: solo qué afirma cada lema (diccionario de signos `a − b` ↔ `b₁·b₂⁻¹`; `H̄ = ker(b₁b₂⁻¹)` y restricciones; `s₁`, `s₂`, `s₃` de `relB2`; las dos direcciones modelo ↔ abstracto y el orden `δ ↔ δ⁻¹`), con el ejemplo ejecutado de `C₃×C₃`, `β = ((1,0),(0,1))` (`δ = (1,2)`, `s₁ = {(1,2),(0,1)}`, `s₂ = {(1,0),(2,1)}`, `Θ₂` con `H̄ = {(0,0),(1,1),(2,2)}` y `β|_{H̄} = (ψ,ψ)`, signo positivo de `Θ₂`); no cubre las pruebas de Lean, ni la relación (4.3) del paper (que el modelo no impone), ni que el paper y la formalización lean igual (4.2) (eso es M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R100 · `exists_B2Ctx`** (RelBridgeB2.lean) — [`SNFCert/Roadmap/RelBridgeB2.lean:145`](../../../SNFCert/Roadmap/RelBridgeB2.lean#L145) (declaración: línea 147) · tipo: enunciado (teorema)  
 - *En matemáticas:* `exists_B2Ctx`: si `t.β = b₁ ::ₘ b₂ ::ₘ rest` con `b₁ ≠ b₂`, entonces `t₁ = (b₁b₂⁻¹, b₂, rest)` y `t₂ = (b₁, b₂b₁⁻¹, rest)` son símbolos, y `H̄ = {b₁ = b₂}` es subgrupo, es decir `B2Ctx t t₁ t₂ b₁ b₂ rest H̄`.
 - *Corresponde a:* Paper (4.2); R7 `B2Ctx` (R125).
 - *Qué comprobar:* Que `t₁`, `t₂` conservan `H`, `Y` y que son símbolos legales (no triviales, generadores).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 13 entradas de M9 y las 4 filas»): `exists_B2Ctx`: dado `b₁ ≠ b₂`, `t₁`, `t₂` son símbolos legales con los mismos `H`, `Y` y `H̄` es subgrupo (M9). Alcance: solo qué afirma cada lema (diccionario de signos `a − b` ↔ `b₁·b₂⁻¹`; `H̄ = ker(b₁b₂⁻¹)` y restricciones; `s₁`, `s₂`, `s₃` de `relB2`; las dos direcciones modelo ↔ abstracto y el orden `δ ↔ δ⁻¹`), con el ejemplo ejecutado de `C₃×C₃`, `β = ((1,0),(0,1))` (`δ = (1,2)`, `s₁ = {(1,2),(0,1)}`, `s₂ = {(1,0),(2,1)}`, `Θ₂` con `H̄ = {(0,0),(1,1),(2,2)}` y `β|_{H̄} = (ψ,ψ)`, signo positivo de `Θ₂`); no cubre las pruebas de Lean, ni la relación (4.3) del paper (que el modelo no impone), ni que el paper y la formalización lean igual (4.2) (eso es M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R102 · `b2s1`** (RelBridgeB2b.lean) — [`SNFCert/Roadmap/RelBridgeB2b.lean:29`](../../../SNFCert/Roadmap/RelBridgeB2b.lean#L29) (declaración: línea 30) · tipo: definición  
 - *En matemáticas:* `b2s1 D s i j = (H, Y, sort(β[i ↦ b_i − b_j]))`: el `s₁` de (B2) (copia del `s1` de `relB2`, con `getD`).
 - *Corresponde a:* Paper (4.2) `β₁`.
 - *Qué comprobar:* Que es literalmente el `s1` de R029 (`relB2`): `setAt s.β i (csub bi bj)`. Ver §3.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 13 entradas de M9 y las 4 filas»): `b2s1`: `(H, Y, sort(β[i ↦ b_i − b_j]))`, el `s1` de `relB2` (M9). Alcance: solo qué afirma cada lema (diccionario de signos `a − b` ↔ `b₁·b₂⁻¹`; `H̄ = ker(b₁b₂⁻¹)` y restricciones; `s₁`, `s₂`, `s₃` de `relB2`; las dos direcciones modelo ↔ abstracto y el orden `δ ↔ δ⁻¹`), con el ejemplo ejecutado de `C₃×C₃`, `β = ((1,0),(0,1))` (`δ = (1,2)`, `s₁ = {(1,2),(0,1)}`, `s₂ = {(1,0),(2,1)}`, `Θ₂` con `H̄ = {(0,0),(1,1),(2,2)}` y `β|_{H̄} = (ψ,ψ)`, signo positivo de `Θ₂`); no cubre las pruebas de Lean, ni la relación (4.3) del paper (que el modelo no impone), ni que el paper y la formalización lean igual (4.2) (eso es M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R103 · `b2s2`** (RelBridgeB2b.lean) — [`SNFCert/Roadmap/RelBridgeB2b.lean:33`](../../../SNFCert/Roadmap/RelBridgeB2b.lean#L33) (declaración: línea 34) · tipo: definición  
 - *En matemáticas:* `b2s2 D s i j = (H, Y, sort(β[j ↦ b_j − b_i]))`: el `s₂` de (B2) (copia del `s2` de `relB2`).
 - *Corresponde a:* Paper (4.2) `β₂ := (b₁, b₂−b₁, …)`.
 - *Qué comprobar:* Que `s₂` pone `b_j − b_i` en la posición **`j`** y deja `b_i` en `i` (con `(b₁,b₂) = (b_i,b_j)`). Ver §3.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 13 entradas de M9 y las 4 filas»): `b2s2`: `(H, Y, sort(β[j ↦ b_j − b_i]))`, el `s2` de `relB2` (M9). Alcance: solo qué afirma cada lema (diccionario de signos `a − b` ↔ `b₁·b₂⁻¹`; `H̄ = ker(b₁b₂⁻¹)` y restricciones; `s₁`, `s₂`, `s₃` de `relB2`; las dos direcciones modelo ↔ abstracto y el orden `δ ↔ δ⁻¹`), con el ejemplo ejecutado de `C₃×C₃`, `β = ((1,0),(0,1))` (`δ = (1,2)`, `s₁ = {(1,2),(0,1)}`, `s₂ = {(1,0),(2,1)}`, `Θ₂` con `H̄ = {(0,0),(1,1),(2,2)}` y `β|_{H̄} = (ψ,ψ)`, signo positivo de `Θ₂`); no cubre las pruebas de Lean, ni la relación (4.3) del paper (que el modelo no impone), ni que el paper y la formalización lean igual (4.2) (eso es M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R104 · `mem_relB2`** (RelBridgeB2b.lean) — [`SNFCert/Roadmap/RelBridgeB2b.lean:51`](../../../SNFCert/Roadmap/RelBridgeB2b.lean#L51) (declaración: línea 54) · tipo: puente modelo↔R7  
 - *En matemáticas:* `mem_relB2`: una fila está en `relB2 D syms s` ⇔ para unas posiciones `i<j`: (iguales y fila (4.1)) o (distintas y, si algún `b_k ∈ ⟨δ⟩`, la fila base `s − s₁ − s₂`; si ninguno, la fila base seguida del término `Θ₂`: `−s₃`).
 - *Corresponde a:* B6b-1; descripción exacta de `relB2` (R029).
 - *Qué comprobar:* Que la división en casos del enunciado es la de `relB2` línea por línea: es el lema que te permite leer el código de `relB2` como un enunciado matemático. Ver §3.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 13 entradas de M9 y las 4 filas»): `mem_relB2`: descripción exacta de las filas de `relB2` (iguales → (4.1); distintas → base, más `−s₃` si ningún `b_k ∈ ⟨δ⟩`) (M9). Alcance: solo qué afirma cada lema (diccionario de signos `a − b` ↔ `b₁·b₂⁻¹`; `H̄ = ker(b₁b₂⁻¹)` y restricciones; `s₁`, `s₂`, `s₃` de `relB2`; las dos direcciones modelo ↔ abstracto y el orden `δ ↔ δ⁻¹`), con el ejemplo ejecutado de `C₃×C₃`, `β = ((1,0),(0,1))` (`δ = (1,2)`, `s₁ = {(1,2),(0,1)}`, `s₂ = {(1,0),(2,1)}`, `Θ₂` con `H̄ = {(0,0),(1,1),(2,2)}` y `β|_{H̄} = (ψ,ψ)`, signo positivo de `Θ₂`); no cubre las pruebas de Lean, ni la relación (4.3) del paper (que el modelo no impone), ni que el paper y la formalización lean igual (4.2) (eso es M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R105 · `B2_model_to_abs`** (RelBridgeB2b.lean) — [`SNFCert/Roadmap/RelBridgeB2b.lean:254`](../../../SNFCert/Roadmap/RelBridgeB2b.lean#L254) (declaración: línea 257) · tipo: puente modelo↔R7  
 - *En matemáticas:* `B2_model_to_abs`: toda fila base `s − s₁ − s₂` del modelo (posiciones `i<j`, entradas distintas) es `colEquiv (t − t₁ − t₂)` con `B2Ctx t t₁ t₂ b₁ b₂ rest H̄` una instancia de (4.2) de R7; luego `t − t₁ − t₂ − Θ₂` es un generador abstracto (`Rel.b2`) tanto para `θ = true` como `false`.
 - *Corresponde a:* B6b-1.
 - *Qué comprobar:* Que los `b₁, b₂` son `tc β[i]`, `tc β[j]` (en este orden) y que `s₁`, `s₂` corresponden a `t₁`, `t₂`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 13 entradas de M9 y las 4 filas»): `B2_model_to_abs`: toda fila base del modelo es `colEquiv` de un generador abstracto `Rel.b2` (M9). Alcance: solo qué afirma cada lema (diccionario de signos `a − b` ↔ `b₁·b₂⁻¹`; `H̄ = ker(b₁b₂⁻¹)` y restricciones; `s₁`, `s₂`, `s₃` de `relB2`; las dos direcciones modelo ↔ abstracto y el orden `δ ↔ δ⁻¹`), con el ejemplo ejecutado de `C₃×C₃`, `β = ((1,0),(0,1))` (`δ = (1,2)`, `s₁ = {(1,2),(0,1)}`, `s₂ = {(1,0),(2,1)}`, `Θ₂` con `H̄ = {(0,0),(1,1),(2,2)}` y `β|_{H̄} = (ψ,ψ)`, signo positivo de `Θ₂`); no cubre las pruebas de Lean, ni la relación (4.3) del paper (que el modelo no impone), ni que el paper y la formalización lean igual (4.2) (eso es M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R106 · `B2_abs_to_model`** (RelBridgeB2b.lean) — [`SNFCert/Roadmap/RelBridgeB2b.lean:270`](../../../SNFCert/Roadmap/RelBridgeB2b.lean#L270) (declaración: línea 274) · tipo: puente modelo↔R7  
 - *En matemáticas:* `B2_abs_to_model`: toda instancia `B2Ctx t' t₁' t₂' b₁ b₂ rest H̄` de (4.2) surge de una fila base del modelo: hay `i<j` (entradas distintas) con `s₁`, `s₂` correspondiendo a `t₁'`, `t₂'` (o a `t₂'`, `t₁'`: la fila base es simétrica).
 - *Corresponde a:* B6b-1.
 - *Qué comprobar:* Atención al «o intercambiados»: es el origen del `δ ↔ δ⁻¹` de §3; lo cierra R111 (`_ord`).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 13 entradas de M9 y las 4 filas»): `B2_abs_to_model`: toda instancia abstracta de (4.2) sale de una fila del modelo, quizá con `b₁`, `b₂` intercambiados (M9). Alcance: solo qué afirma cada lema (diccionario de signos `a − b` ↔ `b₁·b₂⁻¹`; `H̄ = ker(b₁b₂⁻¹)` y restricciones; `s₁`, `s₂`, `s₃` de `relB2`; las dos direcciones modelo ↔ abstracto y el orden `δ ↔ δ⁻¹`), con el ejemplo ejecutado de `C₃×C₃`, `β = ((1,0),(0,1))` (`δ = (1,2)`, `s₁ = {(1,2),(0,1)}`, `s₂ = {(1,0),(2,1)}`, `Θ₂` con `H̄ = {(0,0),(1,1),(2,2)}` y `β|_{H̄} = (ψ,ψ)`, signo positivo de `Θ₂`); no cubre las pruebas de Lean, ni la relación (4.3) del paper (que el modelo no impone), ni que el paper y la formalización lean igual (4.2) (eso es M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R111 · `B2_abs_to_model_ord`** (RelBridgeOrd.lean) — [`SNFCert/Roadmap/RelBridgeOrd.lean:42`](../../../SNFCert/Roadmap/RelBridgeOrd.lean#L42) (declaración: línea 44) · tipo: puente modelo↔R7  
 - *En matemáticas:* `B2_abs_to_model_ord`: como `B2_abs_to_model`, y además los caracteres `b₁, b₂` de la instancia abstracta son `tc` de las entradas en las posiciones `i<j` encontradas, **en este orden o intercambiados**.
 - *Corresponde a:* B6c (parte 1). Necesario para el término `Θ₂` (que depende de `δ = b_i − b_j` frente a `b₁ b₂⁻¹`).
 - *Qué comprobar:* Es el lema que dice exactamente en qué orden están `b₁, b₂` respecto de `β[i], β[j]`. La disyunción es la que absorbe `δ ↔ δ⁻¹` (ver `theta_inv_eq`). Ver §3.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 13 entradas de M9 y las 4 filas»): `B2_abs_to_model_ord`: el orden de `b₁`, `b₂` respecto de `β[i]`, `β[j]` (la disyunción absorbe `δ ↔ δ⁻¹`) (M9). Alcance: solo qué afirma cada lema (diccionario de signos `a − b` ↔ `b₁·b₂⁻¹`; `H̄ = ker(b₁b₂⁻¹)` y restricciones; `s₁`, `s₂`, `s₃` de `relB2`; las dos direcciones modelo ↔ abstracto y el orden `δ ↔ δ⁻¹`), con el ejemplo ejecutado de `C₃×C₃`, `β = ((1,0),(0,1))` (`δ = (1,2)`, `s₁ = {(1,2),(0,1)}`, `s₂ = {(1,0),(2,1)}`, `Θ₂` con `H̄ = {(0,0),(1,1),(2,2)}` y `β|_{H̄} = (ψ,ψ)`, signo positivo de `Θ₂`); no cubre las pruebas de Lean, ni la relación (4.3) del paper (que el modelo no impone), ni que el paper y la formalización lean igual (4.2) (eso es M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R112 · `kerChr`** (RelBridgeTheta.lean) — [`SNFCert/Roadmap/RelBridgeTheta.lean:52`](../../../SNFCert/Roadmap/RelBridgeTheta.lean#L52) (declaración: línea 54) · tipo: definición  
 - *En matemáticas:* `kerChr hL hδ`: `ker δ = {x ∈ t.H | d x = 1}` (`d = toCircle δ`) como subgrupo de `G`; para `δ = b₁ − b₂` es `{x ∈ H | b₁ x = b₂ x}` (`B2Ctx.hHb`).
 - *Corresponde a:* Paper (4.2) `H̄`.
 - *Qué comprobar:* Que es un subgrupo de `t.H` y coincide con `eqSub` (R099) para `δ = b₁b₂⁻¹`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 13 entradas de M9 y las 4 filas»): `kerChr`: `ker δ = {x ∈ t.H | d x = 1}` como subgrupo; coincide con `eqSub` para `δ = b₁b₂⁻¹` (M9). Alcance: solo qué afirma cada lema (diccionario de signos `a − b` ↔ `b₁·b₂⁻¹`; `H̄ = ker(b₁b₂⁻¹)` y restricciones; `s₁`, `s₂`, `s₃` de `relB2`; las dos direcciones modelo ↔ abstracto y el orden `δ ↔ δ⁻¹`), con el ejemplo ejecutado de `C₃×C₃`, `β = ((1,0),(0,1))` (`δ = (1,2)`, `s₁ = {(1,2),(0,1)}`, `s₂ = {(1,0),(2,1)}`, `Θ₂` con `H̄ = {(0,0),(1,1),(2,2)}` y `β|_{H̄} = (ψ,ψ)`, signo positivo de `Θ₂`); no cubre las pruebas de Lean, ni la relación (4.3) del paper (que el modelo no impone), ni que el paper y la formalización lean igual (4.2) (eso es M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R113 · `tc_restrictChr`** (RelBridgeTheta.lean) — [`SNFCert/Roadmap/RelBridgeTheta.lean:101`](../../../SNFCert/Roadmap/RelBridgeTheta.lean#L101) (declaración: línea 104) · tipo: puente modelo↔R7  
 - *En matemáticas:* `tc_restrictChr`: para `K ⊆ H`, `toCircle K (restrictChr H K b) = res Ks (toCircle H b)`: el modelo restringe la lista de valores a las entradas en `K`; R7 restringe la función por `Set.mulIndicator Ks`.
 - *Corresponde a:* B6b-2; paper (3.2) `β|_H`.
 - *Qué comprobar:* Que «restringir» = «mirar los valores en `K`» en ambos mundos (1 fuera de `K` en R7).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 13 entradas de M9 y las 4 filas»): `tc_restrictChr`: restringir es mirar los valores en `K` en ambos mundos (1 fuera de `K` en R7) (M9). Alcance: solo qué afirma cada lema (diccionario de signos `a − b` ↔ `b₁·b₂⁻¹`; `H̄ = ker(b₁b₂⁻¹)` y restricciones; `s₁`, `s₂`, `s₃` de `relB2`; las dos direcciones modelo ↔ abstracto y el orden `δ ↔ δ⁻¹`), con el ejemplo ejecutado de `C₃×C₃`, `β = ((1,0),(0,1))` (`δ = (1,2)`, `s₁ = {(1,2),(0,1)}`, `s₂ = {(1,0),(2,1)}`, `Θ₂` con `H̄ = {(0,0),(1,1),(2,2)}` y `β|_{H̄} = (ψ,ψ)`, signo positivo de `Θ₂`); no cubre las pruebas de Lean, ni la relación (4.3) del paper (que el modelo no impone), ni que el paper y la formalización lean igual (4.2) (eso es M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R114 · `restrictSym`** (RelBridgeTheta.lean) — [`SNFCert/Roadmap/RelBridgeTheta.lean:255`](../../../SNFCert/Roadmap/RelBridgeTheta.lean#L255) (declaración: línea 257) · tipo: definición  
 - *En matemáticas:* `restrictSym s δ`: el símbolo `(H̄, Y, β|_{H̄})` con `H̄ = H.filter (val δ == 0)` y `β|_{H̄}` los caracteres restringidos y re-ordenados; es literalmente el `s3` de `GTab.relB2`.
 - *Corresponde a:* Paper (4.2) `Θ₂`.
 - *Qué comprobar:* Que `Y` se conserva y que `H̄` es el núcleo de `δ` (valor `0` = carácter trivial en ese punto).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 13 entradas de M9 y las 4 filas»): `restrictSym`: `(H̄, Y, β|_{H̄})`, el `s3` de `relB2`, con `Y` conservado (M9). Alcance: solo qué afirma cada lema (diccionario de signos `a − b` ↔ `b₁·b₂⁻¹`; `H̄ = ker(b₁b₂⁻¹)` y restricciones; `s₁`, `s₂`, `s₃` de `relB2`; las dos direcciones modelo ↔ abstracto y el orden `δ ↔ δ⁻¹`), con el ejemplo ejecutado de `C₃×C₃`, `β = ((1,0),(0,1))` (`δ = (1,2)`, `s₁ = {(1,2),(0,1)}`, `s₂ = {(1,0),(2,1)}`, `Θ₂` con `H̄ = {(0,0),(1,1),(2,2)}` y `β|_{H̄} = (ψ,ψ)`, signo positivo de `Θ₂`); no cubre las pruebas de Lean, ni la relación (4.3) del paper (que el modelo no impone), ni que el paper y la formalización lean igual (4.2) (eso es M3 y M7). ☐ dudas: ninguna registrada
 
 
 
@@ -721,10 +721,10 @@ El grep de `REVIEW` no las ve, pero un error ahí tendría el mismo efecto que u
 | `toMat`, `WF` | `SNFCert/Checker.lean:22,26` | de `List (List ℤ)` a matriz (rellena/trunca; `WF` fija la forma) | ☑ aprobado por el estudiante, 2 dic 2026 («Sí, apruebo R132, R133 y las cuatro filas»); Alcance: solo la descripción matemática; no cubre las pruebas (Teoremas 1 y 2), los comandos (M12–M14), los archivos de datos ni el exportador, ni que la matriz de un certificado sea la de `BC_n(G)`. |
 | `PresentedGroup`, `relMatrix`, `dropTrivialRows` | `SNFCert/Presentation.lean:33,39,53` | `BCModel` es `PresentedGroup …`; `dropTrivialRows` no cambia el retículo | ☐ |
 | `symbolsEquiv` | `SNFCert/Roadmap/SymBridge2.lean:216` | **la** biyección entre símbolos del modelo y símbolos abstractos (M8); los 3 campos de R119 | ☑ aprobado por el estudiante, 2 dic 2026 («Sí, apruebo R119, R120, R093 y symbolsEquiv»); Alcance: solo qué dice el diccionario (mismo `H`, mismo `Y`, mismo multiconjunto de caracteres vía `toCircle`; `symbolsEquiv` es la biyección símbolos del modelo ↔ símbolos abstractos), con el ejemplo de S₃ (símbolo 4 ↔ `(C₃, C₃, {χ})`, símbolo 7 ↔ `{χ, χ²}`) y axiomas comprobados el 2 dic 2026 (solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean (`exists_rel`, `exists_model`, `rel_inj`), ni la completitud de subgrupos y caracteres (M15), ni B3/B4. |
-| `theta_inv_eq`, `theta_b2_kernel`, `theta_b2_pos`, `theta_b2_neg` | `SNFCert/Roadmap/RelBridgeOrd.lean:133,147,179,190` | el cierre de (4.2) con `Θ₂` (sección 3.4) | ☐ |
-| `side_iff_theta`, `theta_row_eq` | `SNFCert/Roadmap/RelBridgeTheta.lean:224,307` | condición lateral modelo ⇔ R7 y contribución de `Θ₂` | ☐ |
-| `mem_charSpan_iff` | `SNFCert/BC/SideCondition.lean:436` | `charSpan` = múltiplos de `δ` | ☐ |
-| `colEquiv_b2_pos`, `colEquiv_b2_neg` | `SNFCert/Roadmap/RelBridgeAssembly.lean:55,70` | el generador abstracto completo es la fila del modelo | ☐ |
+| `theta_inv_eq`, `theta_b2_kernel`, `theta_b2_pos`, `theta_b2_neg` | `SNFCert/Roadmap/RelBridgeOrd.lean:133,147,179,190` | el cierre de (4.2) con `Θ₂` (sección 3.4) | ☑ aprobado por el estudiante, 2 dic 2026 («Sí, apruebo las 13 entradas de M9 y las 4 filas»); Alcance: solo qué afirma cada lema (diccionario de signos `a − b` ↔ `b₁·b₂⁻¹`; `H̄ = ker(b₁b₂⁻¹)` y restricciones; `s₁`, `s₂`, `s₃` de `relB2`; las dos direcciones modelo ↔ abstracto y el orden `δ ↔ δ⁻¹`), con el ejemplo ejecutado de `C₃×C₃`, `β = ((1,0),(0,1))` (`δ = (1,2)`, `s₁ = {(1,2),(0,1)}`, `s₂ = {(1,0),(2,1)}`, `Θ₂` con `H̄ = {(0,0),(1,1),(2,2)}` y `β|_{H̄} = (ψ,ψ)`, signo positivo de `Θ₂`); no cubre las pruebas de Lean, ni la relación (4.3) del paper (que el modelo no impone), ni que el paper y la formalización lean igual (4.2) (eso es M3 y M7). |
+| `side_iff_theta`, `theta_row_eq` | `SNFCert/Roadmap/RelBridgeTheta.lean:224,307` | condición lateral modelo ⇔ R7 y contribución de `Θ₂` | ☑ aprobado por el estudiante, 2 dic 2026 («Sí, apruebo las 13 entradas de M9 y las 4 filas»); Alcance: solo qué afirma cada lema (diccionario de signos `a − b` ↔ `b₁·b₂⁻¹`; `H̄ = ker(b₁b₂⁻¹)` y restricciones; `s₁`, `s₂`, `s₃` de `relB2`; las dos direcciones modelo ↔ abstracto y el orden `δ ↔ δ⁻¹`), con el ejemplo ejecutado de `C₃×C₃`, `β = ((1,0),(0,1))` (`δ = (1,2)`, `s₁ = {(1,2),(0,1)}`, `s₂ = {(1,0),(2,1)}`, `Θ₂` con `H̄ = {(0,0),(1,1),(2,2)}` y `β|_{H̄} = (ψ,ψ)`, signo positivo de `Θ₂`); no cubre las pruebas de Lean, ni la relación (4.3) del paper (que el modelo no impone), ni que el paper y la formalización lean igual (4.2) (eso es M3 y M7). |
+| `mem_charSpan_iff` | `SNFCert/BC/SideCondition.lean:436` | `charSpan` = múltiplos de `δ` | ☑ aprobado por el estudiante, 2 dic 2026 («Sí, apruebo las 13 entradas de M9 y las 4 filas»); Alcance: solo qué afirma cada lema (diccionario de signos `a − b` ↔ `b₁·b₂⁻¹`; `H̄ = ker(b₁b₂⁻¹)` y restricciones; `s₁`, `s₂`, `s₃` de `relB2`; las dos direcciones modelo ↔ abstracto y el orden `δ ↔ δ⁻¹`), con el ejemplo ejecutado de `C₃×C₃`, `β = ((1,0),(0,1))` (`δ = (1,2)`, `s₁ = {(1,2),(0,1)}`, `s₂ = {(1,0),(2,1)}`, `Θ₂` con `H̄ = {(0,0),(1,1),(2,2)}` y `β|_{H̄} = (ψ,ψ)`, signo positivo de `Θ₂`); no cubre las pruebas de Lean, ni la relación (4.3) del paper (que el modelo no impone), ni que el paper y la formalización lean igual (4.2) (eso es M3 y M7). |
+| `colEquiv_b2_pos`, `colEquiv_b2_neg` | `SNFCert/Roadmap/RelBridgeAssembly.lean:55,70` | el generador abstracto completo es la fila del modelo | ☑ aprobado por el estudiante, 2 dic 2026 («Sí, apruebo las 13 entradas de M9 y las 4 filas»); Alcance: solo qué afirma cada lema (diccionario de signos `a − b` ↔ `b₁·b₂⁻¹`; `H̄ = ker(b₁b₂⁻¹)` y restricciones; `s₁`, `s₂`, `s₃` de `relB2`; las dos direcciones modelo ↔ abstracto y el orden `δ ↔ δ⁻¹`), con el ejemplo ejecutado de `C₃×C₃`, `β = ((1,0),(0,1))` (`δ = (1,2)`, `s₁ = {(1,2),(0,1)}`, `s₂ = {(1,0),(2,1)}`, `Θ₂` con `H̄ = {(0,0),(1,1),(2,2)}` y `β|_{H̄} = (ψ,ψ)`, signo positivo de `Θ₂`); no cubre las pruebas de Lean, ni la relación (4.3) del paper (que el modelo no impone), ni que el paper y la formalización lean igual (4.2) (eso es M3 y M7). |
 | `theorem52` | `SNFCert/Roadmap/Thm52Conj.lean:227` | el enunciado de R7 del Teorema 5.2 (`BC ≃ BC′`); lo usa `bridge_general_prime` | ☐ |
 | `abstract_of_model`, `BCModel_enum_independent` | `SNFCert/Roadmap/BridgeGeneral.lean:66,83` | cómo se transfiere un isomorfismo del modelo al abstracto | ☐ |
 | `lexLt`, `sortBy`, `uniq`, `charSpan`, `cadd`, `cneg`, `csub`, `czero` | `SNFCert/BC/Group.lean:30,33,48`; `SNFCert/BC/Char.lean:26,29,32,35,39` | herramientas de las definiciones `REVIEW`; que `lexLt` sea orden total se *supone* (TRUST §4 ítem 4) | ☐ |
