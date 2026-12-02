@@ -166,28 +166,28 @@ Cada entrada: ubicación (`archivo:línea` de la línea con `REVIEW`), nombre Le
 - *En matemáticas:* `Sym`: un símbolo `(H, Y, β)` con `H`, `Y` listas de índices ordenadas y `β` la lista **ordenada** de caracteres de `H` (un multiconjunto).
 - *Corresponde a:* Paper §4 «combinatorial symbols group» y (O).
 - *Qué comprobar:* Que representar un multiconjunto por su lista ordenada realiza (O) *exactamente* (dos `β` con los mismos elementos ⇒ misma lista); depende de que `lexLt` sea un orden total (suposición no probada, TRUST §4.4). `deriving BEq` compara `H`, `Y`, `β` por igualdad de listas.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 11 nov 2026**: la descripción matemática de los símbolos (M1). Alcance: solo la descripción matemática; no cubre la corrección de los enumeradores (`chars`, `charSpan`; bloque M5) ni las pruebas de Lean. Registro: `docs/reports/guided_statement_review_2026_11_11.md`, línea 73; marcado en este packet el 2 dic 2026 a petición del estudiante. ☐ dudas: ninguna registrada
 
 
 **R024 · `generates`** (Model.lean) — [`SNFCert/BC/Model.lean:54`](../../../SNFCert/BC/Model.lean#L54) (declaración: línea 55) · tipo: definición  
 - *En matemáticas:* `generates D H allChars β`: el subgrupo de `H^∨` generado por `β` (`charSpan`) contiene todos los caracteres de `H`.
 - *Corresponde a:* Paper §4: «`β` genera `H^∨`»; B1 `gen_iff_closure_eq_top` (R091) conecta con la forma de R7.
 - *Qué comprobar:* Que «generar» es generar como **grupo** (suma de múltiplos), no como conjunto; `charSpan` itera `|H|` rondas (cota de `|H^∨|`).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 11 nov 2026**: la descripción matemática de los símbolos (M1). Alcance: solo la descripción matemática; no cubre la corrección de los enumeradores (`chars`, `charSpan`; bloque M5) ni las pruebas de Lean. Registro: `docs/reports/guided_statement_review_2026_11_11.md`, línea 73; marcado en este packet el 2 dic 2026 a petición del estudiante. ☐ dudas: ninguna registrada
 
 
 **R025 · `symbolsOfH`** (Model.lean) — [`SNFCert/BC/Model.lean:59`](../../../SNFCert/BC/Model.lean#L59) (declaración: línea 60) · tipo: definición  
 - *En matemáticas:* `symbolsOfH T D n H`: los símbolos con `H` dado: multiconjuntos `β` de `r` caracteres no triviales de `H`, `1 ≤ r ≤ n`, que generan `H^∨`, y cada `Y` de `ysOf H`.
 - *Corresponde a:* Paper §4 (la lista de condiciones sobre `β`).
 - *Qué comprobar:* `List.range n` y `msets nz (r+1)` dan `r+1 ∈ {1,…,n}`. Para `n = 0` no hay símbolos (fuera del ámbito de la spec: `n ≥ 1`). `msets` genera multiconjuntos con repetición (no subconjuntos).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 11 nov 2026**: la descripción matemática de los símbolos (M1). Alcance: solo la descripción matemática; no cubre la corrección de los enumeradores (`chars`, `charSpan`; bloque M5) ni las pruebas de Lean. Registro: `docs/reports/guided_statement_review_2026_11_11.md`, línea 73; marcado en este packet el 2 dic 2026 a petición del estudiante. ☐ dudas: ninguna registrada
 
 
 **R026 · `symbols`** (Model.lean) — [`SNFCert/BC/Model.lean:68`](../../../SNFCert/BC/Model.lean#L68) (declaración: línea 76) · tipo: definición  
 - *En matemáticas:* `symbols T n` = los generadores de `SC_n(G)`: todos los `(H,Y,β)` con `H ≤ G` abeliano `≠ 1`, `H ≤ Y ≤ Z_G(H)`, `β` multiconjunto de `r ∈ [1,n]` caracteres no triviales que generan `H^∨`. Una columna por símbolo.
 - *Corresponde a:* Paper §4 «Definitions»; spec §1 «Symbols» (la docstring lo desglosa línea a línea).
 - *Qué comprobar:* Leer la docstring línea a línea contra el paper. Dos cosas que sí hay que mirar: (i) la docstring dice `H != [1]` pero el código filtra `H != [T.one]` (errata de comentario ya conocida, C8 F4; `one` es el *índice* del neutro); (ii) los símbolos con `H = 1` no existen (el paper los anula con (V)), consistente.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 11 nov 2026**: la descripción matemática de los símbolos (M1). Alcance: solo la descripción matemática; no cubre la corrección de los enumeradores (`chars`, `charSpan`; bloque M5) ni las pruebas de Lean. Registro: `docs/reports/guided_statement_review_2026_11_11.md`, línea 73; marcado en este packet el 2 dic 2026 a petición del estudiante. ☐ dudas: ninguna registrada
 
 
 
@@ -214,7 +214,7 @@ Cada entrada: ubicación (`archivo:línea` de la línea con `REVIEW`), nombre Le
 - *En matemáticas:* `relB2`: para cada par de posiciones `i<j` del `β` ordenado: si `b_i = b_j`, la fila `s − (H,Y,β∖{b_j})` (4.1); si no, con `δ = b_i − b_j`: `s − s₁ − s₂` (`s₁ = β[i↦δ]`, `s₂ = β[j↦b_j−b_i]`) si algún `b_k ∈ ⟨δ⟩`, y `s − s₁ − s₂ − (H̄,Y,β|_{H̄})` en otro caso, con `H̄ = ker δ`.
 - *Corresponde a:* Paper (4.1), (4.2); spec §1 (B2). **Es el punto central del paquete: ver §3.**
 - *Qué comprobar:* Los tres sitios donde se esconde un desajuste: (a) `δ` vs `δ⁻¹`; (b) orden de posiciones `i<j` y qué posición recibe qué diferencia; (c) la condición «algún `b_k ∈ ⟨δ⟩`» (y el signo de `Θ₂`).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 16 nov 2026**: la descripción matemática de (B2): (4.1), (4.2), signo y condición de `Θ₂` (M3). Alcance: solo la descripción matemática; no cubre la corrección de la enumeración ni de la matriz concreta ni las pruebas de Lean. Registro: `docs/reports/guided_statement_review_2026_11_11.md`, línea 149; marcado en este packet el 2 dic 2026 a petición del estudiante. ☐ dudas: ninguna registrada
 
 
 
@@ -224,14 +224,14 @@ Cada entrada: ubicación (`archivo:línea` de la línea con `REVIEW`), nombre Le
 - *En matemáticas:* `relationRows T n`: las filas de relaciones de `BC_n(G)`: (C) para todo `g`, (V), (B2) para cada símbolo; filas normalizadas (columnas repetidas fusionadas, coeficientes 0 quitados) y se descartan las filas idénticamente nulas y las repetidas.
 - *Corresponde a:* Spec §1 «Relations» y §2 paso 4.
 - *Qué comprobar:* Que descartar filas nulas/repetidas no cambia el retículo (`dropTrivialRows`, `PresentedLattice.lean`) y que no hay *otras* familias de relaciones (p. ej. (4.3) **no** se impone; el paper dice que se deduce de (V)+(B2); pregunta 6 de la sección 6).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 16 nov 2026**: el cociente `ℤ^N/rowSpan` de símbolos y relaciones (M4). Alcance: solo la descripción matemática; no cubre la corrección de la enumeración ni de la matriz concreta ni las pruebas de Lean. Registro: `docs/reports/guided_statement_review_2026_11_11.md`, línea 165; marcado en este packet el 2 dic 2026 a petición del estudiante. ☐ dudas: ninguna registrada
 
 
 **R031 · `BCModel`** (Model.lean) — [`SNFCert/BC/Model.lean:147`](../../../SNFCert/BC/Model.lean#L147) (declaración: línea 149) · tipo: definición  
 - *En matemáticas:* `BCModel n E` = `ℤ^{#símbolos} / ⟨filas de relationRows⟩`: el grupo abeliano presentado con una columna por símbolo y una fila por relación, para el grupo `G` enumerado por `E`.
 - *Corresponde a:* Paper §4 («`BC_n(G)` es el cociente de `SC_n(G)` por las relaciones»).
 - *Qué comprobar:* Que `PresentedGroup m n rows = Coker (relMatrix m n rows)` es `ℤⁿ` módulo el **espacio fila** (filas = relaciones; `Core.lean`, `Presentation.lean:33,39`). Mala lectura: columnas = relaciones (cokernel «por columnas») daría otro grupo.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 16 nov 2026**: el cociente `ℤ^N/rowSpan` de símbolos y relaciones (M4). Alcance: solo la descripción matemática; no cubre la corrección de la enumeración ni de la matriz concreta ni las pruebas de Lean. Registro: `docs/reports/guided_statement_review_2026_11_11.md`, línea 165; marcado en este packet el 2 dic 2026 a petición del estudiante. ☐ dudas: ninguna registrada
 
 
 
