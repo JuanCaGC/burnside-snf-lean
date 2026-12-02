@@ -1320,49 +1320,49 @@ Añadidas al actualizar el paquete en la rama `claude/review-fixes-2026-11`: los
 - *En matemáticas:* Explica qué prueban `dp5`…`dp31`: `FormulaStatement p` y cadena de divisibilidad para la presentación `Q_p`.
 - *Corresponde a:* Paper §6.2 (fórmula de `D_p`).
 - *Qué comprobar:* Lee el aviso: son teoremas sobre la presentación `Q_p`; que `Q_p = BC₂(D_p)` **no** está probado en general, ni la fórmula para todo `p`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 7 entradas de este lote»): comentario de módulo de `Certs.lean`: `dp5…dp31` prueban `FormulaStatement p` y la cadena de divisibilidad para `Q_p`; no `BC₂(D_p)`. Alcance: solo qué dice cada definición o comentario sobre la presentación `Q_p` (no sobre `BC₂(D_p)`); contrastado el 2 dic 2026 con la fórmula evaluada para `p = 5, 7, 11, 13, 17, 19, 23, 29, 31` (`p = 5`: `[2,2]`; `p = 7`: `[2,2,4]`, que coinciden con las matrices de Julia certificadas de `D₅` y `D₇`) y con los axiomas de `dp5` y `dp31` (solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean, los certificados de `certs/dp/`, que `Q_p` sea `BC₂(D_p)` (no probado), la fórmula para todo `p`, ni la presentación de origen (un informe teórico escrito por IA y sin revisar). ☐ dudas: ninguna registrada
 
 
 **R141 · `predRank`** (Formula.lean) — [`SNFCert/DpCerts/Formula.lean:10`](../../../SNFCert/DpCerts/Formula.lean#L10) (declaración: línea 13) · tipo: definición  
 - *En matemáticas:* Rango libre de la fórmula: `(p−5)(p−7)/24` (división natural).
 - *Corresponde a:* Paper §6.2.
 - *Qué comprobar:* Que la fórmula es la del artículo; para `p < 5` la resta natural trunca (solo se usa con primos `p ≥ 5`).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 7 entradas de este lote»): `predRank`: rango libre `(p−5)(p−7)/24` (división natural). Alcance: solo qué dice cada definición o comentario sobre la presentación `Q_p` (no sobre `BC₂(D_p)`); contrastado el 2 dic 2026 con la fórmula evaluada para `p = 5, 7, 11, 13, 17, 19, 23, 29, 31` (`p = 5`: `[2,2]`; `p = 7`: `[2,2,4]`, que coinciden con las matrices de Julia certificadas de `D₅` y `D₇`) y con los axiomas de `dp5` y `dp31` (solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean, los certificados de `certs/dp/`, que `Q_p` sea `BC₂(D_p)` (no probado), la fórmula para todo `p`, ni la presentación de origen (un informe teórico escrito por IA y sin revisar). ☐ dudas: ninguna registrada
 
 
 **R142 · `predTors`** (Formula.lean) — [`SNFCert/DpCerts/Formula.lean:15`](../../../SNFCert/DpCerts/Formula.lean#L15) (declaración: línea 20) · tipo: definición  
 - *En matemáticas:* Torsión de la fórmula `(ℤ/2)^{(p−3)/2} × ℤ/((p²−1)/12)` escrita como factores invariantes (`[2,…,2,m]` si `m` es par, `[2,…,2,2m]` con un 2 menos si `m` es impar).
 - *Corresponde a:* Paper §6.2 + teorema chino del resto.
 - *Qué comprobar:* El caso `m` impar: `ℤ/2 × ℤ/m ≅ ℤ/2m`; esa identificación **no** está formalizada, solo la forma de factores invariantes.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 7 entradas de este lote»): `predTors`: torsión `(ℤ/2)^{(p−3)/2} × ℤ/((p²−1)/12)` como factores invariantes. Alcance: solo qué dice cada definición o comentario sobre la presentación `Q_p` (no sobre `BC₂(D_p)`); contrastado el 2 dic 2026 con la fórmula evaluada para `p = 5, 7, 11, 13, 17, 19, 23, 29, 31` (`p = 5`: `[2,2]`; `p = 7`: `[2,2,4]`, que coinciden con las matrices de Julia certificadas de `D₅` y `D₇`) y con los axiomas de `dp5` y `dp31` (solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean, los certificados de `certs/dp/`, que `Q_p` sea `BC₂(D_p)` (no probado), la fórmula para todo `p`, ni la presentación de origen (un informe teórico escrito por IA y sin revisar). ☐ dudas: ninguna registrada
 
 
 **R143 · `FormulaStatement`** (Formula.lean) — [`SNFCert/DpCerts/Formula.lean:24`](../../../SNFCert/DpCerts/Formula.lean#L24) (declaración: línea 26) · tipo: definición  
 - *En matemáticas:* «La fórmula vale para `Q_p`»: `Coker (interiorMat p) ≅ ℤ^{predRank p} × Π ℤ/(predTors p)ᵢ`.
 - *Corresponde a:* Paper §6.2.
 - *Qué comprobar:* Que habla de `interiorMat p` (la presentación), no de `BC₂(D_p)`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 7 entradas de este lote»): `FormulaStatement`: `Coker (interiorMat p) ≅ ℤ^{predRank p} × Π ℤ/(predTors p)ᵢ`. Alcance: solo qué dice cada definición o comentario sobre la presentación `Q_p` (no sobre `BC₂(D_p)`); contrastado el 2 dic 2026 con la fórmula evaluada para `p = 5, 7, 11, 13, 17, 19, 23, 29, 31` (`p = 5`: `[2,2]`; `p = 7`: `[2,2,4]`, que coinciden con las matrices de Julia certificadas de `D₅` y `D₇`) y con los axiomas de `dp5` y `dp31` (solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean, los certificados de `certs/dp/`, que `Q_p` sea `BC₂(D_p)` (no probado), la fórmula para todo `p`, ni la presentación de origen (un informe teórico escrito por IA y sin revisar). ☐ dudas: ninguna registrada
 
 
 **R144 · (comentario de módulo de `Interior.lean`)** (Interior.lean) — [`SNFCert/DpCerts/Interior.lean:7`](../../../SNFCert/DpCerts/Interior.lean#L7), [`SNFCert/DpCerts/Interior.lean:8`](../../../SNFCert/DpCerts/Interior.lean#L8) · tipo: solo menciona REVIEW  
 - *En matemáticas:* Describe `Q_p`: generadores `y_{a,b}` con `a, b ≠ 0`, `y_{a,b} = y_{b,a} = y_{−a,−b}`; (V) `y_{a,−a} = 0`; (B) `y_{a,b} = y_{a−b,b} + y_{a,b−a}`, incluido `b = −a`. (La línea 8 solo contiene la palabra «UNREVIEWED».)
 - *Corresponde a:* `docs/reports/research_theory_claude.md` §3.1 (informe sin revisar).
 - *Qué comprobar:* Que la presentación es la que quieres; el caso `b = −a` de (B).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 7 entradas de este lote»): comentario de módulo de `Interior.lean`: la presentación `Q_p` (generadores `y_{a,b}`, (V) `y_{a,−a} = 0`, (B) con el caso `b = −a`). Alcance: solo qué dice cada definición o comentario sobre la presentación `Q_p` (no sobre `BC₂(D_p)`); contrastado el 2 dic 2026 con la fórmula evaluada para `p = 5, 7, 11, 13, 17, 19, 23, 29, 31` (`p = 5`: `[2,2]`; `p = 7`: `[2,2,4]`, que coinciden con las matrices de Julia certificadas de `D₅` y `D₇`) y con los axiomas de `dp5` y `dp31` (solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean, los certificados de `certs/dp/`, que `Q_p` sea `BC₂(D_p)` (no probado), la fórmula para todo `p`, ni la presentación de origen (un informe teórico escrito por IA y sin revisar). ☐ dudas: ninguna registrada
 
 
 **R145 · `interiorRows`** (Interior.lean) — [`SNFCert/DpCerts/Interior.lean:63`](../../../SNFCert/DpCerts/Interior.lean#L63) (declaración: línea 65) · tipo: definición  
 - *En matemáticas:* Todas las relaciones de `Q_p` como filas dispersas: primero (V), luego (B).
 - *Corresponde a:* Informe §3.1.
 - *Qué comprobar:* Que `vRows`/`bRows` (sin etiqueta, justo encima) implementan (V) y (B).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 7 entradas de este lote»): `interiorRows`: todas las relaciones de `Q_p` como filas dispersas, (V) y luego (B). Alcance: solo qué dice cada definición o comentario sobre la presentación `Q_p` (no sobre `BC₂(D_p)`); contrastado el 2 dic 2026 con la fórmula evaluada para `p = 5, 7, 11, 13, 17, 19, 23, 29, 31` (`p = 5`: `[2,2]`; `p = 7`: `[2,2,4]`, que coinciden con las matrices de Julia certificadas de `D₅` y `D₇`) y con los axiomas de `dp5` y `dp31` (solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean, los certificados de `certs/dp/`, que `Q_p` sea `BC₂(D_p)` (no probado), la fórmula para todo `p`, ni la presentación de origen (un informe teórico escrito por IA y sin revisar). ☐ dudas: ninguna registrada
 
 
 **R146 · `interiorMat`** (Interior.lean) — [`SNFCert/DpCerts/Interior.lean:73`](../../../SNFCert/DpCerts/Interior.lean#L73) (declaración: línea 76) · tipo: definición  
 - *En matemáticas:* Matriz de relaciones de `Q_p` (filas = relaciones, columnas = generadores).
 - *Corresponde a:* Informe §3.1.
 - *Qué comprobar:* Solo para `p` primo impar (para `N` compuesto la definición no implementa `gcd(a,b,N) = 1`).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 7 entradas de este lote»): `interiorMat`: la matriz de relaciones de `Q_p`, solo para `p` primo impar. Alcance: solo qué dice cada definición o comentario sobre la presentación `Q_p` (no sobre `BC₂(D_p)`); contrastado el 2 dic 2026 con la fórmula evaluada para `p = 5, 7, 11, 13, 17, 19, 23, 29, 31` (`p = 5`: `[2,2]`; `p = 7`: `[2,2,4]`, que coinciden con las matrices de Julia certificadas de `D₅` y `D₇`) y con los axiomas de `dp5` y `dp31` (solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean, los certificados de `certs/dp/`, que `Q_p` sea `BC₂(D_p)` (no probado), la fórmula para todo `p`, ni la presentación de origen (un informe teórico escrito por IA y sin revisar). ☐ dudas: ninguna registrada
 
 
 **R147 · `theorem52_mk`** (Thm52Conj.lean) — [`SNFCert/Roadmap/Thm52Conj.lean:232`](../../../SNFCert/Roadmap/Thm52Conj.lean#L232) (declaración: línea 236) · tipo: enunciado (teorema)  
