@@ -17,7 +17,7 @@ Theorem 5.2 of the paper (`BC ≅ BC′`) and a general bridge model ↔ abstrac
 
 * **Proved** (kernel-checked; no `sorry`, no `native_decide`, axioms `propext`, `Classical.choice`, `Quot.sound` only, in the modules reachable from `SNFCert.lean`): the cokernel theorems,
   `Certificate.sound`, eight certificates of Julia's matrices (`S₃, S₄, C₂×S₃, A₅, D₅, D₇, S₅, S₆`), `BC₂` for four groups from the model, `bridge_general`, `theorem52`, `lemma51`, `BC_strong`.
-* **Not proved** (the list that matters most): (a) that the abstract definition says what the paper says (a human reading; partly done); (b) for **no** group is it proved that Julia's block matrix
+* **Not proved** (the list that matters most): (a) that the abstract definition says what the paper says (a human reading; the author approved the mathematical description of the definitions on 2 Dec 2026, see §5, but that is not a proof); (b) for **no** group is it proved that Julia's block matrix
   presents `B_n(H)/(C_{(H,Y)})`, so for `S₅` and `S₆` the Lean theorems are about Julia's matrices, not about `BC₂`; (c) degree `n = 0` (left out by decision); (d) uniqueness of invariant factors (`strict` proves
   the divisibility chain only). Full list: [`docs/STATUS.md`](docs/STATUS.md) §4 and [`TRUST.md`](TRUST.md) §4.
 * The relations of `B_n(H)` follow the *operational* reading of the proof of Lemma 5.1 (and of Julia's `bn_quotient`), not the literal relation (B) printed in §3 of the paper, which contradicts the lemma. This is a recorded decision of the author ([`TRUST.md`](TRUST.md) §2, packet entry R154).
@@ -64,10 +64,11 @@ What the author decided, with the place where it is recorded:
 | the description of the symbols `(H,Y,β)` | 11 Nov 2026 | `docs/reports/guided_statement_review_2026_11_11.md` |
 | relation (B2) with (4.1) and `Θ₂`; the quotient `ℤᴺ/rowSpan` | 16 Nov 2026 | same file |
 | the operational `B_n(H)`, `(C_{(H,Y)})`, `B_n(H)/(C_{(H,Y)})` (R154–R156) | 22 Nov 2026 | `review_packet.md`, `NOTES.md` |
-| relations (C) and (V) of the model (R027, R028) | 2 Dec 2026 | same guided-review file, `review_packet.md` |
+| relations (C) and (V) of the model (R027, R028); the enumerators (R001–R003, R016–R022); abstract characters, symbols and relations (R121–R129); dictionary model ↔ abstract (R119, R120, R093); statement of the general bridge (R066–R068, R095, R096); `Certificate.sound` and certificate types (R132, R133, appendix A); Lemma 5.1 (R152, R153, R157–R160) | 2 Dec 2026 | `review_packet.md` (verdict line of each entry), `docs/reports/guided_statement_review_2026_11_11.md` |
 | degree `n = 0` out of scope; `strict` kept as it is | 28 Nov 2026 | `NOTES.md`, `docs/STATUS.md` |
 
-Of the 160 entries of the review packet, 12 carry a verdict of approval (R023–R031, R154–R156); the approvals concern the mathematical description of each statement, not the Lean proofs. The rest are unreviewed by the author, and the report says so.
+Of the 160 numbered entries of the review packet, 47 carry a verdict of approval (and 5 of the 13 rows of its appendix A): the model (M1–M5), the abstract definition (M6, M7), the dictionary model ↔ abstract (M8), the statement of the general bridge (M10), `Certificate.sound` and the certificate types (M11) and all of Lemma 5.1. The approvals concern the mathematical description of each statement, not the Lean proofs.
+The rest (113 entries: the lemmas that equate (4.2) with `relB2` (M9), the commands (M12–M14), the completeness proofs (M15), and the entries grouped by file) are unreviewed by the author, and the report says so.
 
 ## 6. Things that look odd, and why
 

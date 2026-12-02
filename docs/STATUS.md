@@ -84,12 +84,15 @@ No prueban el **signo** de `Θ₂` (no hay oráculo de Julia para esos dos grupo
 ## 4. Qué NO está probado
 
 1. Que la definición abstracta de Lean (`Sym`, `relBC`, `theta`) es la del artículo: es lectura humana (`REVIEW:`).
-   **Revisión guiada del estudiante en curso** (`docs/reports/guided_statement_review_2026_11_11.md`, rama `codex/review-statements-2026-11-11`):
-   aprobó por escrito, con fecha, (a) la descripción matemática de los símbolos (11 nov), (b) la de la relación (B2) con (4.1) y `Θ₂` (16 nov; incluye eliminar una ocurrencia cuando `bᵢ = bⱼ`),
-   (c) la definición del cociente `ℤᴺ/rowSpan` (16 nov), (d) el 22 nov, las entradas R154, R155 y R156 del packet (el `B_n(H)` operativo, `(C_{(H,Y)})` y `B_n(H)/(C_{(H,Y)})`)
-   y (e) el 28 nov, dejar `n = 0` fuera y mantener `strict`; (f) el 2 dic, las relaciones (C) y (V) del modelo (R027, R028; bloque M2);
-   quedan sin revisar: R152, R153 y R157–R160 (Lema 5.1), corrección de los enumeradores (`chars`, `ysOf`, `charSpan`), `Certificate.sound`, el puente general y la
-   formalización R7 (`Thm52Sym/Rel/Conj.lean`). Esas aprobaciones son sobre descripciones matemáticas, **no** sobre las pruebas de Lean.
+   **Revisión guiada del estudiante** (`docs/reports/guided_statement_review_2026_11_11.md`, rama `codex/review-statements-2026-11-11`; veredicto por entrada en `docs/guide/research/review_packet.md`):
+   al 2 dic 2026, **47 de las 160 entradas numeradas** del packet y **5 de las 13 filas** de su Apéndice A llevan la aprobación escrita del estudiante, con fecha, sobre la **descripción matemática**:
+   11 nov, los símbolos del modelo (M1: R023–R026); 16 nov, la relación (B2) con (4.1) y `Θ₂` (M3: R029) y el cociente `ℤᴺ/rowSpan` (M4: R030, R031); 22 nov, el `B_n(H)` operativo, `(C_{(H,Y)})` y `B_n(H)/(C_{(H,Y)})` (R154–R156);
+   28 nov, dejar `n = 0` fuera y mantener `strict`; 2 dic, (C) y (V) del modelo (M2: R027, R028), los enumeradores (M5: R001–R003, R016–R022), los caracteres y símbolos abstractos (M6: R127–R129),
+   las relaciones abstractas (M7: R121–R126), el diccionario modelo ↔ abstracto (M8: R119, R120, R093 y `symbolsEquiv`), el enunciado del puente general (M10: R066–R068, R095, R096),
+   `Certificate.sound` y los tipos de certificado (M11: R132, R133 y cuatro filas del Apéndice A: `Coker`/`rowSpan`, `IsDiagRect`/`diagEntry`/`freeRank`/`torsionInvariants`, `check`/`sound`, `toMat`/`WF`)
+   y el Lema 5.1 completo (R152, R153, R157–R160).
+   **Sin revisar por el estudiante:** los lemas que igualan (4.2) abstracta con `relB2` (M9), los comandos y el grupo desde una tabla (M12–M14), la completitud de caracteres y subgrupos (M15), 8 filas del Apéndice A
+   y las entradas agrupadas por archivo (113 entradas numeradas en total). Esas aprobaciones son sobre descripciones matemáticas, **no** sobre las pruebas de Lean; el estudiante aprobó cada bloque tras una explicación guiada y, en varios, tras ejecutar las funciones sobre S₃.
 2. **Ligar las matrices por bloques de Julia a `B_n(H)/C_{(H,Y)}`** (L12): el Lema 5.1 y la forma fuerte de (5.2) están probados en abstracto desde el 22 nov,
    pero no se ha dado, para ningún grupo, la identificación de las matrices de Julia (clases `[H,Y]`, estabilizadores y su acción sobre `Ĥ`) con `BnQuot`.
    Por eso S₅ y S₆ siguen siendo solo teoremas sobre matrices de Julia.

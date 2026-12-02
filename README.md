@@ -29,7 +29,7 @@ Canonical status: [`docs/STATUS.md`](docs/STATUS.md) (Spanish; facts checked aga
 * **Trusted:** the Lean kernel, Mathlib, and the *statements* (definitions of `Coker`, `toMat`, and, for `SNFCertBC`, the `REVIEW:`
   definitions that read the paper). **Not trusted:** Julia/OSCAR, Python, the exporters, the certificate file format.
 * **Proved since B3–B6c:** completeness of the subgroup/character enumerations, and the general bridge between the abstract definition `FreeSym G n ⧸ relBC true` and `BCModel n E` for every `GroupEnum` (`SNFCert/Roadmap/BridgeGeneral.lean`; hence also independence of the enumeration order as an abstract isomorphism).
-* **Open:** that the abstract definition faithfully reads the paper (student review, partly done: see `docs/STATUS.md` §4); and, group by group, that Julia's
+* **Open:** that the abstract definition faithfully reads the paper (the student approved the mathematical description of the definitions on 2 Dec 2026, 47 of 160 packet entries: see `docs/STATUS.md` §4; that is a human reading, not a proof); and, group by group, that Julia's
   block matrices present the quotients `B_n(H)/(C_{(H,Y)})` (done for no group; this is why S₅ and S₆ are "matrix only"). **Read [`TRUST.md`](TRUST.md) before relying on any theorem.**
 
 The certificates of Julia's matrices have the following status (matrix dimensions are rows × columns):
@@ -51,7 +51,7 @@ group isomorphisms; they do not establish a general Julia-matrix-to-model theore
 abstract definition as `BC2_S3_abstract_general` (`SNFCert/Roadmap/BridgeGeneral.lean`), `BC2_S4_abstract`,
 `BC2_C2S3_abstract`, and `BC2_A5_abstract` (`SNFCert/AbstractExamples.lean`), with corresponding BC′ corollaries.
 
-Not proved: fidelity of the abstract definition to the paper (student review); the identification of Julia's block matrices with
+Not proved: fidelity of the abstract definition to the paper (a human reading; approved by the student as a description, not proved); the identification of Julia's block matrices with
 `B_n(H)/(C_{(H,Y)})` (Lemma 5.1 itself is proved in the abstract, see above); whether the relations with `k ≥ 3` of Kontsevich–Pestun–Tschinkel change
 `B_n(H)` (open, unchecked); the general dihedral formula for `BC₂(D_p)`, the rest of §6, Proposition 6.2, (6.1), and the ring structure;
 independence of matrices/certificates from enumeration order; uniqueness of invariant factors; identification of an

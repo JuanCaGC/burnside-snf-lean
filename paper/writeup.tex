@@ -207,15 +207,15 @@ What is \emph{not} given is the identification, for any group, of Julia's block 
 
 \paragraph{What has been read, and by whom.}
 Statements that fix the meaning carry a \texttt{REVIEW:} docstring and an entry in \lean{docs/guide/research/review_packet.md} (R1--R160); a guided review is recorded in \lean{docs/reports/guided_statement_review_2026_11_11.md}. As recorded on 2 December 2026:
-\emph{approved in writing, with date:} the description of the symbols (11 Nov), of relation (B2) with (4.1) and $\Theta_2$ (16 Nov), the definition of $\Z^N/\rs(A)$ (16 Nov), R154--R156 on $B_n(H)$ (22 Nov), leaving $n=0$ out and keeping \texttt{strict} (28 Nov), and relations (C) and (V) of the model, R027--R028 (2 Dec);
-\emph{not yet reviewed:} the enumerators (\texttt{chars}, \texttt{ysOf}, \texttt{charSpan}), \texttt{Certificate.sound}, the bridge, the formalisation of \S5 (R152, R153, R157--R160) and the rest of the packet.
+\emph{approved in writing, with date} (47 of the 160 numbered entries and 5 of the 13 rows of its appendix A): the description of the symbols (11 Nov); of relation (B2) with (4.1) and $\Theta_2$ and the quotient $\Z^N/\rs(A)$ (16 Nov); R154--R156 on $B_n(H)$ (22 Nov); leaving $n=0$ out and keeping \texttt{strict} (28 Nov); and, on 2 Dec, relations (C) and (V) of the model, the enumerators (subgroups, centralizers, characters), the abstract characters, symbols and relations, the dictionary model $\leftrightarrow$ abstract, the statement of the general bridge, \texttt{Certificate.sound} with the certificate types, and all of Lemma~5.1;
+\emph{not reviewed by the author:} the lemmas that equate (4.2) with \texttt{relB2}, the commands and the group read from a table, the completeness proofs of characters and subgroups, 8 rows of the appendix and the entries grouped by file (113 numbered entries in all).
 These approvals concern the mathematical content, not the Lean proofs. An AI review found no discrepancy with the 2021 version for $n\ge1$; that is an AI reading, not a human one.
 \todo{author: update this list to what you have actually read and approved by the submission date, in the first person.}
 
 \subsection*{What is not proved}
 \label{sec:notproved}
 \begin{enumerate}[label=\arabic*.]
-\item \textbf{That the abstract definition is the paper's:} a human reading, partly done.
+\item \textbf{That the abstract definition is the paper's:} a human reading; the author approved its mathematical description on 2 December 2026, which is not a proof.
 \item \textbf{Julia's block matrices are not identified with $B_n(H)/(C_{(H,Y)})$.} Lemma~5.1 is proved in the abstract, but for no group has it been shown that the matrix Julia builds (classes, stabilizers, action on $\Hdual$) presents the quotient. So there is no general theorem that Julia's matrix presents $\BC_n(G)$.
 \item \textbf{Matrix and model are linked only group by group} ($S_3,S_4,C_2\times S_3,A_5,D_5,D_7$), by computing both sides separately. For $D_5,D_7$ the group is a table read from a file: the kernel checks it is a group of that order, not that it is dihedral.
 \item \textbf{$S_5$ and $S_6$:} only Julia's matrices are certified; computing them from the definition needs item~2 or one symbol per conjugacy class.

@@ -6,7 +6,7 @@ Para Juan Camilo (progress check **25 nov 2026**, entrega **9 dic 2026**). Escri
 
 ## 1. Recuento y cómo reproducirlo
 
-* Líneas con `REVIEW` bajo `SNFCert/` (solo hay archivos `.lean` con esa palabra; en otras mayúsculas/minúsculas no aparece nada más): **153**. (Actualizado el 11 nov 2026; eran 134.)
+* Líneas con `REVIEW` bajo `SNFCert/` (solo hay archivos `.lean` con esa palabra; en otras mayúsculas/minúsculas no aparece nada más): **162**. (Actualizado el 2 dic 2026; eran 153 el 11 nov y 134 antes. Las entradas R001–R160 son estas más las del Lema 5.1.)
 * Docstrings/comentarios distintos que las contienen: **151** (`SNFCert/Lib/BCCert.lean` tiene dos líneas con `REVIEW` en la misma docstring: 274 y 281). `SNFCert/DpCerts/Interior.lean` también: 7 y 8, la segunda por la palabra «UNREVIEWED»). Cada uno tiene un identificador `R001`…`R151` en este paquete; R134–R151 se añadieron el 11 nov 2026 (final de la sección 5).
 * Reproducir el recuento (entre comillas simples; en zsh los globs sin comillas fallan):
 

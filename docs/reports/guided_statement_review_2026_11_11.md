@@ -279,3 +279,21 @@ Fecha: 2 diciembre 2026. Respuesta literal del usuario: «Sí, apruebo R027 y R0
 **Verificación ejecutada antes de la aprobación** (sesión de Claude del 2 dic 2026, evaluando `relC` y `relV` del modelo sobre S₃ con n=2; el script no se guardó en el repositorio): 11 símbolos, 6 elementos, 66 filas (C) = 11×6, todas las columnas dentro del rango. (C) identifica 4↔5 y 6↔8 (los de H=C₃, por la transposición que invierte C₃), 0↔{2,9} y 1↔{3,10} (los tres subgrupos de orden 2 son conjugados) y deja fijo el 7. (V) anula 1, 3, 10 (`[χ,χ]` con χ de orden 2) y 7 (`[χ,χ²]`), y no anula el 6 (`[χ,χ]` con χ de orden 3, pues 2χ=χ²≠0).
 
 **Fuera del alcance:** las pruebas de Lean, la corrección de los enumeradores (bloque M5), que `colOf` no salga de rango en general (se comprueba por grupo) y el contraste con versiones posteriores del artículo. No ampliar esta aprobación a esos puntos.
+
+## Aprobaciones explícitas del 2 de diciembre de 2026 — bloques M6, M7, M11, Lema 5.1, M10, M5 y M8
+
+(La aprobación de M2 consta arriba como «Aprobación explícita 4».) En cada bloque Claude explicó el código línea por línea, contrastó con el paper y, cuando se indica, ejecutó las funciones del modelo sobre S₃ con n=2; después el usuario respondió con la frase literal de la tabla. El veredicto por entrada, con el alcance, está en `docs/guide/research/review_packet.md` (línea `Veredicto` de cada entrada; filas del Apéndice A). Todas las aprobaciones son sobre la **descripción matemática** del enunciado o definición, **no** sobre las pruebas de Lean.
+
+| Bloque | Entradas | Respuesta literal del usuario | Evidencia ejecutada antes de aprobar |
+|---|---|---|---|
+| M6: carácter y símbolo abstractos | R127, R128, R129 | «Sí, apruebo R127, R128 y R129» | ninguna (definiciones abstractas, no ejecutables) |
+| M7: relaciones abstractas | R121–R126 | «Sí, apruebo R121 a R126» | `relB2` y `relV` del modelo sobre el símbolo `[χ,χ²]` de C₃ en S₃: fila `7 − 8 − 6` y `7 = 0`, igual que el cálculo a mano |
+| M11: `Certificate.sound` y tipos | R132, R133 y cuatro filas del Apéndice A | «Sí, apruebo R132, R133 y las cuatro filas» | `diag(1,2,0)` → rango libre 1, torsión [2]; `[[2,0]]` → ℤ/2×ℤ; certificado con U=[[2]] → `check = false` |
+| Lema 5.1 | R152, R153, R157–R160 | «Sí, apruebo R152, R153, R157, R158, R159 y R160» | comprobación a mano con S₃ (`[C₃,C₃]` → ℤ/2, `[C₂,C₂]` → 0) |
+| M10: puente general | R066, R067, R068, R095, R096 | «Sí, apruebo R066, R067, R068, R095 y R096» | `#print axioms` de las cinco y de `BC2_S3_abstract_general`: solo `propext`, `Classical.choice`, `Quot.sound` |
+| M5: enumeradores | R001–R003, R016–R022 | «Sí, apruebo R001, R002, R003 y R016 a R022» | tabla 6×6 de S₃, `D = 6`, 6 subgrupos, centralizadores, `ysOf`, `|H^∨| = |H|` con el trivial primero |
+| M8: diccionario modelo ↔ abstracto | R119, R120, R093 y la fila `symbolsEquiv` | «Sí, apruebo R119, R120, R093 y symbolsEquiv» | `#print axioms` de `symOfModel`, `symbolsEquiv`, `colEquiv`, `rel_fun`; firmas de `exists_rel`, `exists_model`, `rel_inj` |
+
+**Fuera del alcance de todas estas aprobaciones:** las pruebas de Lean; los bloques M9 (lemas que igualan (4.2) con `relB2`), M12–M14 (comandos y grupo desde tabla), M15 (completitud de caracteres y subgrupos); ocho filas del Apéndice A; las entradas por archivo; la identificación de las matrices por bloques de Julia con `B_n(H)/(C_{(H,Y)})` (L12); `n = 0`; y la comparación con las relaciones `k ≥ 3` de KPT. Los scripts de verificación se ejecutaron en una sesión de Claude y no se guardaron en el repositorio.
+
+**Consolidación (2 dic 2026).** Por petición del estudiante, durante esta serie de revisiones solo se escribió en el packet; al terminar se actualizaron `docs/STATUS.md`, `TRUST.md`, `REVIEWING.md`, `README.md`, `NOTES.md` y `paper/writeup.tex`. Recuento final: 47 de 160 entradas numeradas y 5 de 13 filas del Apéndice A con aprobación escrita.
