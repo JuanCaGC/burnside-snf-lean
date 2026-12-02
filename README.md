@@ -5,7 +5,7 @@ packaged so that other people can depend on it. **Status: pre-release (package v
 
 **Reviewing this project? Start with [`REVIEWING.md`](REVIEWING.md)** (what is claimed, how to verify it in a few minutes, what is generated, what was written by AI, what is not proved).
 
-Canonical status: [`docs/STATUS.md`](docs/STATUS.md) (Spanish; facts checked against the tree on 2 Dec 2026: `bash scripts/ci.sh` passes its 14 gates on `master` `a6182d0`, axioms gate 248 declarations; not a cold build). The paper convention is **arXiv v1 (December 2021), `H ≠ 1`, `n ≥ 1`**. Degree `n = 0` is out of scope (decision of the student, 28 Nov 2026), and so is the trivial sector of the 2024 version that an AI audit reported (not checked here; the arXiv listing shows only v1).
+Canonical status: [`docs/STATUS.md`](docs/STATUS.md) (Spanish; facts checked against the tree on 2 Dec 2026: `bash scripts/ci.sh` passes its 14 gates on `master` `a6182d0`, axioms gate 248 declarations; and a cold build from a clean clone of `master` `b8e5b8f` succeeds, ≈ 34 min on the author's Mac). The paper convention is **arXiv v1 (December 2021), `H ≠ 1`, `n ≥ 1`**. Degree `n = 0` is out of scope (decision of the student, 28 Nov 2026), and so is the trivial sector of the 2024 version that an AI audit reported (not checked here; the arXiv listing shows only v1).
 
 ## What it is
 
@@ -122,7 +122,7 @@ Details: [`docs/guide/library/README.md`](docs/guide/library/README.md).
 
 ```
 bash scripts/cloud_bootstrap.sh     # elan + `lake exe cache get` + smoke build (idempotent)
-lake build                          # whole project, ≈ 2 min warm / ≈ 6 min cold on 4 cores, ≈ 4 GB RAM
+lake build                          # whole project: ≈ 2 min warm; cold, measured 2 Dec 2026 on the author's Mac from a clean clone: cache 46 s + build ≈ 34 min (an earlier measurement on a 4-core cloud machine gave ≈ 6 min)
 lake build SNFCertCore              # only the core
 bash scripts/ci.sh                  # all 14 gates listed below
 ```

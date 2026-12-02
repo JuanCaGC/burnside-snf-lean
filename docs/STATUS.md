@@ -1,6 +1,6 @@
 # STATUS — hoja canónica de estado (qué está probado y qué no)
 
-**Fecha:** 2 dic 2026 (actualiza la del 22 nov). `master` de GitHub está en `a6182d0` (subido el 2 dic): las fuentes Lean son las de `4e4174f` más cuatro ediciones solo de comentarios; el resto de lo añadido es documentación y la reescritura del informe. Escrita por Claude (IA) leyendo el código; el estudiante
+**Fecha:** 2 dic 2026 (actualiza la del 22 nov). `master` de GitHub está en `b8e5b8f` (subido el 2 dic; las fuentes Lean son las de `a6182d0`): las fuentes Lean son las de `4e4174f` más cuatro ediciones solo de comentarios; el resto de lo añadido es documentación y la reescritura del informe. Escrita por Claude (IA) leyendo el código; el estudiante
 la revisa. **Regla:** todo documento vivo (`README.md`, `TRUST.md`, `docs/guide/`, `paper/writeup.tex`, comentarios)
 debe coincidir con esta hoja. Si el código cambia, se cambia primero aquí. Los informes de `docs/reports/` son
 históricos y pueden decir otra cosa: vale esta hoja.
@@ -115,12 +115,12 @@ Idea guardada para atacar 2 sin el Lema 5.1: OQ-A11 en `docs/guide/research/open
 
 ## 6. Comprobaciones
 
-* `lake build` (≈ 2 min en caliente, ≈ 6 min en frío). `bash scripts/ci.sh`: **14 gates** (build, tokens prohibidos,
+* `lake build` (≈ 2 min en caliente; en frío, medido el 2 dic 2026 en el Mac del estudiante desde un clon limpio de `master` `b8e5b8f` (sin `.lake`): caché de Mathlib 46 s y `lake build` 2046 s (≈ 34 min, 9253 trabajos, con swap en uso), seguido de `lake env lean SNFCert/Axioms.lean` sin errores; una medición anterior en una máquina en la nube de 4 núcleos dio ≈ 6 min). `bash scripts/ci.sh`: **14 gates** (build, tokens prohibidos,
   axiomas, suites de Python, capas, cobertura del packet REVIEW, tercer oráculo, dependencias de datos, tests de
   caché de `#bc_auto`, test de axiomas de `target`, test de kernel desactivado, proyecto downstream, test negativo
   del gate downstream, test de recompilación por archivos de datos).
 * 2 dic 2026, en la máquina del estudiante, sobre `master` `a6182d0` (con la máquina libre): `bash scripts/ci.sh` termina con **ALL GATES PASSED (14 de 14)** en 332 s en total: `lake build` con éxito (9070 trabajos, 199 s; recompiló los módulos afectados por las ediciones de comentarios y reutilizó el resto de la caché, así que **no** es una compilación en frío), gate de axiomas 248 declaraciones (236 con exactamente los tres axiomas estándar, 12 con un subconjunto), y los otros 12 gates (palabras prohibidas, suites de Python, capas, cobertura del packet, tercer oráculo, dependencias de datos, `bc_auto`, `target-axiom`, `kernel-off`, proyecto downstream y su prueba negativa, reconstrucción por datos).
-  Antes, el mismo día, sobre las fuentes anteriores (`4e4174f`): `lake build` con éxito y `lake env lean SNFCert/Axioms.lean` (28 s), y una primera CI de 14 de 14. No se ha comprobado una compilación en frío desde un clon limpio de GitHub.
+  Antes, el mismo día, sobre las fuentes anteriores (`4e4174f`): `lake build` con éxito y `lake env lean SNFCert/Axioms.lean` (28 s), y una primera CI de 14 de 14. **Compilación en frío**: medido el 2 dic 2026 en el Mac del estudiante desde un clon limpio de `master` `b8e5b8f` (sin `.lake`): caché de Mathlib 46 s y `lake build` 2046 s (≈ 34 min, 9253 trabajos, con swap en uso), seguido de `lake env lean SNFCert/Axioms.lean` sin errores. `SNFCert/Axioms.lean` imprime 59 líneas `depends on axioms`: 53 con exactamente `propext, Classical.choice, Quot.sound` y 6 solo con `propext` (pruebas negativas de certificados corruptos y un lema de etapa), ninguna con `sorryAx` ni `Lean.ofReduceBool`.
 * Toolchain: Lean `v4.35.0`, Mathlib `v4.35.0`.
 * Julia: `JuanCaGC/combinatorial-burnside-groups`; `main` de origen en `b13a14c` (17 nov: aritmética exacta en `cokernel_group`, corrección M2 en
   `bc/REPORT.md`, registros crudos de agentes fuera del árbol). Los certificados de `certs/` se generaron con `055d1b5`; el grupo que

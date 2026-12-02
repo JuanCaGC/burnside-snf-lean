@@ -29,13 +29,12 @@ From the repository root (Lean `v4.35.0` through `elan`; Mathlib `v4.35.0`):
 ```bash
 lake exe cache get        # downloads Mathlib's compiled files (first time only)
 lake build                # expect: "Build completed successfully (9253 jobs)", 0 errors
-lake env lean SNFCert/Axioms.lean   # expect 8 lines "... depends on axioms: [propext, Classical.choice, Quot.sound]"
+lake env lean SNFCert/Axioms.lean   # expect 59 lines "... depends on axioms": 53 with [propext, Classical.choice, Quot.sound], 6 with only [propext] (negative tests, one stage lemma); none with sorryAx
 bash demo/run_all.sh      # 5 demos, ≈ 20 s: three end with "exit 1" ON PURPOSE (they show rejected certificates)
 bash scripts/ci.sh        # 14 gates; expect "CI: ALL GATES PASSED" (tens of minutes; the last gate rebuilds modules)
 ```
 
-What was run on 2 Dec 2026 on the author's Mac, on `master` `a6182d0` with the machine otherwise idle: `bash scripts/ci.sh`, which includes `lake build` (9070 jobs, 199 s: it recompiled the modules touched by the comment edits and reused the rest of the cache, so it is **not** a cold build; a cold build was last measured at about 6 minutes on a 4-core machine and was not re-measured), the axioms gate (248 declarations: 236 with exactly the three standard axioms, 12 with a subset) and the other 12 gates; result `CI: ALL GATES PASSED`, 332 s in all. A clean-clone cold build of GitHub's `master` was not completed.
-re-measured on 2 Dec). `lake build` prints about 7000 warnings and no error: 6539 are "line exceeds 100 characters" (style), 91 are `maxHeartbeats` notices (88 of the 94 `set_option maxHeartbeats` lines of the library are in generated data and stage files, on purpose), the rest are style or deprecation notices.
+What was run on 2 Dec 2026 on the author's Mac: (1) `bash scripts/ci.sh` on `master` `a6182d0` with the machine otherwise idle: `CI: ALL GATES PASSED`, 332 s in all, including an incremental `lake build` (9070 jobs, 199 s) and the axioms gate (248 declarations: 236 with exactly the three standard axioms, 12 with a subset); (2) a **cold build from a clean clone** of `master` `b8e5b8f` (no `.lake` at all): `lake exe cache get` 46 s, then `lake build` **2046 s (≈ 34 minutes)**, "Build completed successfully (9253 jobs)", then `lake env lean SNFCert/Axioms.lean` without errors. The cold build took much longer than the ≈ 6 minutes measured earlier on a 4-core cloud machine; swap was in use on the Mac during the run, and it was a single run. `lake build` prints about 7000 warnings and no error: 6539 are "line exceeds 100 characters" (style), 91 are `maxHeartbeats` notices (88 of the 94 `set_option maxHeartbeats` lines of the library are in generated data and stage files, on purpose), the rest are style or deprecation notices.
 The axioms gate audits 248 declarations: 236 with exactly the three standard axioms and 12 with a subset.
 
 ## 4. Where to look (in this order)
