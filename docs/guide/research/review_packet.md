@@ -539,14 +539,14 @@ Cada entrada: ubicación (`archivo:línea` de la línea con `REVIEW`), nombre Le
 - *En matemáticas:* `SparseMat.toMat m n X`: la entrada `(i,j)` es la suma de los valores almacenados en la columna `j` de la fila `i` (`X.getD i []`; fila vacía fuera de rango).
 - *Corresponde a:* Infraestructura del verificador disperso (no es del paper). TRUST §2.
 - *Qué comprobar:* Que *suma* (no «último gana») y que filas faltantes son 0; para datos bien formados (`WF`) hay a lo sumo un par por columna.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R132, R133 y las cuatro filas»): `SparseMat.toMat`: la entrada `(i,j)` es la suma de los valores guardados en la columna `j` de la fila `i`; fila ausente = 0 (M11). Alcance: solo la descripción matemática; no cubre las pruebas (Teoremas 1 y 2), los comandos (M12–M14), los archivos de datos ni el exportador, ni que la matriz de un certificado sea la de `BC_n(G)`. ☐ dudas: ninguna registrada
 
 
 **R133 · `SparseCertificate`** (Soundness.lean) — [`SNFCert/Sparse/Soundness.lean:303`](../../../SNFCert/Sparse/Soundness.lean#L303) (declaración: línea 308) · tipo: definición  
 - *En matemáticas:* `SparseCertificate m n`: datos de un certificado disperso para una matriz `A` de `m×n`: `U (m×m)`, `V (n×n)` unimodulares con `U A V = D` (`D` diagonal con diagonal `d`), `Uinv`, `Vinv` inversas por la derecha, `T = U A` intermedio.
 - *Corresponde a:* Infraestructura (no es del paper).
 - *Qué comprobar:* Que unimodularidad se certifica por inversa entera derecha (no por determinante) y que todo se lee con `SparseMat.toMat`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R132, R133 y las cuatro filas»): `SparseCertificate`: `A, U, V, Uinv, Vinv, T = U·A, d`; `check` = forma + `U·A = T` + `T·V = D` + `U·Uinv = 1` + `V·Vinv = 1` (M11). Alcance: solo la descripción matemática; no cubre las pruebas (Teoremas 1 y 2), los comandos (M12–M14), los archivos de datos ni el exportador, ni que la matriz de un certificado sea la de `BC_n(G)`. ☐ dudas: ninguna registrada
 
 
 
@@ -715,10 +715,10 @@ El grep de `REVIEW` no las ve, pero un error ahí tendría el mismo efecto que u
 
 | declaración | ubicación | por qué hay que leerla | veredicto |
 |---|---|---|---|
-| `Coker`, `rowSpan` | `SNFCert/Core.lean:26,30` | `Coker A = ℤⁿ ⧸ rowSpan A`: filas = relaciones (opuesto a Julia, que usa `coker(Aᵀ)`) | ☐ |
-| `IsDiagRect`, `diagEntry`, `freeRank`, `torsionInvariants` | `SNFCert/Core.lean:35,44,48,51` | qué es «diagonal», rango libre y lista de torsión (`|d_j| > 1`) | ☐ |
-| `Certificate.check`, `Certificate.sound` | `SNFCert/Checker.lean:57,91` | **el** teorema de verificación; la regla 2 prohíbe cambiarlo | ☐ |
-| `toMat`, `WF` | `SNFCert/Checker.lean:22,26` | de `List (List ℤ)` a matriz (rellena/trunca; `WF` fija la forma) | ☐ |
+| `Coker`, `rowSpan` | `SNFCert/Core.lean:26,30` | `Coker A = ℤⁿ ⧸ rowSpan A`: filas = relaciones (opuesto a Julia, que usa `coker(Aᵀ)`) | ☑ aprobado por el estudiante, 2 dic 2026 («Sí, apruebo R132, R133 y las cuatro filas»); Alcance: solo la descripción matemática; no cubre las pruebas (Teoremas 1 y 2), los comandos (M12–M14), los archivos de datos ni el exportador, ni que la matriz de un certificado sea la de `BC_n(G)`. |
+| `IsDiagRect`, `diagEntry`, `freeRank`, `torsionInvariants` | `SNFCert/Core.lean:35,44,48,51` | qué es «diagonal», rango libre y lista de torsión (`|d_j| > 1`) | ☑ aprobado por el estudiante, 2 dic 2026 («Sí, apruebo R132, R133 y las cuatro filas»); Alcance: solo la descripción matemática; no cubre las pruebas (Teoremas 1 y 2), los comandos (M12–M14), los archivos de datos ni el exportador, ni que la matriz de un certificado sea la de `BC_n(G)`. |
+| `Certificate.check`, `Certificate.sound` | `SNFCert/Checker.lean:57,91` | **el** teorema de verificación; la regla 2 prohíbe cambiarlo | ☑ aprobado por el estudiante, 2 dic 2026 («Sí, apruebo R132, R133 y las cuatro filas»); Alcance: solo la descripción matemática; no cubre las pruebas (Teoremas 1 y 2), los comandos (M12–M14), los archivos de datos ni el exportador, ni que la matriz de un certificado sea la de `BC_n(G)`. |
+| `toMat`, `WF` | `SNFCert/Checker.lean:22,26` | de `List (List ℤ)` a matriz (rellena/trunca; `WF` fija la forma) | ☑ aprobado por el estudiante, 2 dic 2026 («Sí, apruebo R132, R133 y las cuatro filas»); Alcance: solo la descripción matemática; no cubre las pruebas (Teoremas 1 y 2), los comandos (M12–M14), los archivos de datos ni el exportador, ni que la matriz de un certificado sea la de `BC_n(G)`. |
 | `PresentedGroup`, `relMatrix`, `dropTrivialRows` | `SNFCert/Presentation.lean:33,39,53` | `BCModel` es `PresentedGroup …`; `dropTrivialRows` no cambia el retículo | ☐ |
 | `symbolsEquiv` | `SNFCert/Roadmap/SymBridge2.lean:216` | **la** biyección entre símbolos del modelo y símbolos abstractos (M8); los 3 campos de R119 | ☐ |
 | `theta_inv_eq`, `theta_b2_kernel`, `theta_b2_pos`, `theta_b2_neg` | `SNFCert/Roadmap/RelBridgeOrd.lean:133,147,179,190` | el cierre de (4.2) con `Θ₂` (sección 3.4) | ☐ |
