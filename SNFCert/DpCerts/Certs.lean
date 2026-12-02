@@ -15,7 +15,7 @@ For each prime `p` in the list below:
   `predRank p`, `predTors p` are matched with the certificate's free rank / invariant factors by definitional unfolding.
 
 What these theorems say and do not say: they are about the PRESENTATION `Q_p` (generators `y_{a,b}`, relations (V), (B), see
-`Interior.lean`).  That `Q_p = BC₂(D_p)` rests on Theorem 5.2 / Lemma 5.1 of the paper and is NOT proved here for general `D_p`;
+`Interior.lean`).  That `Q_p = BC₂(D_p)` rests on Theorem 5.2 / Lemma 5.1 of the paper (both proved in the abstract in `Roadmap/`, but not applied to `D_p`) and is NOT proved here for general `D_p`;
 and nothing here proves the formula for all `p`.
 -/
 

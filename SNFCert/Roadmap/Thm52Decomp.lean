@@ -9,7 +9,9 @@ import SNFCert.Roadmap.Thm52Conj
   the `i`-th summand lying in `R`.
 * `BCprime_decomp`: for `BC′_n(G)` and the class function `s ↦ [(H, Y)]` (orbit of `(H,Y)` under conjugation).
   Only `BC′` decomposes this way: the correction term `Θ₂ = (H̄, Y, β|_{H̄})` of `BC` changes `H`.
-This weak decomposition is proved; Lemma 5.1 and the strong form with blocks `B_n(H)/C_{(H,Y)}` are not.
+This weak decomposition is proved here; Lemma 5.1 and the strong form with blocks `B_n(H)/C_{(H,Y)}` are proved in
+`Lemma51Def.lean`, `Lemma51Maps.lean`, `Lemma51.lean` and `Lemma51Assembly.lean` (`lemma51`, `BCprime_strong`, `BC_strong`, 22 Nov 2026),
+with the operational `B_n(H)`.
 -/
 
 open Finset

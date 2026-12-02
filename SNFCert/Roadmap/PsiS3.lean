@@ -23,7 +23,8 @@ The kernel checks the four equations of `cokerEquivOfCert` (matrix data produced
 `Coker A2 ≃+ BCModel 2 s3E` whose underlying map on generators is `Q`.
 **What it does not prove:** that `Q` equals `Ψ` followed by the Lemma 5.1 identification in general
 (that identification of the *columns* of `A2` with symbols is read from the structure of the two
-matrices, not proved), nor anything for other `G`, `n`.
+matrices, not proved), nor anything for other `G`, `n`.  (Lemma 5.1 itself is proved in the abstract since 22 Nov 2026, in
+`Lemma51*.lean`; what is still not proved is the identification of Julia's block matrix with its quotients `B_n(H)/(C_{(H,Y)})`.)
 -/
 
 open Matrix SNFCert SNFCert.Sparse

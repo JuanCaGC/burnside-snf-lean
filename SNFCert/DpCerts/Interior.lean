@@ -14,7 +14,7 @@ REVIEW (read this first).  `interiorMat p` below is the relation matrix of the a
   forgetting this case gives a different group).
 
 What this file does NOT contain: any proof that `Q_p` is `BC₂(D_p)`.  That identification is `BC₂(D_p) = B₂(ℤ/p)/(−1)`
-(report §3.1), which rests on Theorem 5.2 / Lemma 5.1 of the paper (arXiv:2112.12801) and is **not proved here for general `D_p`**.
+(report §3.1), which rests on Theorem 5.2 / Lemma 5.1 of the paper (arXiv:2112.12801; both proved in the abstract in `Roadmap/`, but not applied to `D_p`) and is **not proved here for general `D_p`**.
 The theorems built on `interiorMat` (see `SNFCert/DpCerts/Certs.lean`) are statements about THIS presentation only.
 -/
 
