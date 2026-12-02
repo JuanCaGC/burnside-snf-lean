@@ -2,6 +2,8 @@
 
 Para Juan Camilo (progress check **25 nov 2026**, entrega **9 dic 2026**). Escrito por una sesión de IA (Claude) el 5 nov 2026 sobre `master` = `103a96d`; **solo documentación**: no se editó Lean y no se corrió `lake build`.
 
+**Estado de la revisión (2 dic 2026): terminada.** Las 160 entradas numeradas y las 14 filas del Apéndice A llevan el veredicto de aprobación del estudiante en su línea `Veredicto` o en su fila, con el alcance (descripción matemática, no las pruebas de Lean), la fecha y su respuesta literal. El resumen está en `docs/STATUS.md` §4 y el registro de la conversación en `docs/reports/guided_statement_review_2026_11_11.md`.
+
 **Qué es y qué no es.** Es una guía para que *tú* puedas revisar los enunciados (regla 2 de `CLAUDE.md`). **No afirma que ningún enunciado sea correcto.** Cada entrada dice qué dice el enunciado en matemáticas, a qué parte del paper/spec corresponde y dónde se escondería un error; el veredicto es tuyo. Etiquetas de procedencia: **LEÍDO** = leí el código/papel en esta sesión; **ESTIMACIÓN** = número mío sin medir. El paper se leyó en `arxiv.org/pdf/2112.12801` (v. descargada hoy, §4 pp. 5–6) y en `docs/paper_notes/`; se cita como máximo una frase corta, el resto es paráfrasis.
 
 ## 1. Recuento y cómo reproducirlo

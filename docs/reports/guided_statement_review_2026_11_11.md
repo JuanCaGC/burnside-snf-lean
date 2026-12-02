@@ -297,3 +297,27 @@ Fecha: 2 diciembre 2026. Respuesta literal del usuario: «Sí, apruebo R027 y R0
 **Fuera del alcance de todas estas aprobaciones:** las pruebas de Lean; los bloques M9 (lemas que igualan (4.2) con `relB2`), M12–M14 (comandos y grupo desde tabla), M15 (completitud de caracteres y subgrupos); ocho filas del Apéndice A; las entradas por archivo; la identificación de las matrices por bloques de Julia con `B_n(H)/(C_{(H,Y)})` (L12); `n = 0`; y la comparación con las relaciones `k ≥ 3` de KPT. Los scripts de verificación se ejecutaron en una sesión de Claude y no se guardaron en el repositorio.
 
 **Consolidación (2 dic 2026).** Por petición del estudiante, durante esta serie de revisiones solo se escribió en el packet; al terminar se actualizaron `docs/STATUS.md`, `TRUST.md`, `REVIEWING.md`, `README.md`, `NOTES.md` y `paper/writeup.tex`. Recuento final: 47 de 160 entradas numeradas y 5 de 13 filas del Apéndice A con aprobación escrita.
+
+## Continuación del 2 de diciembre de 2026 — bloques M15 y M9, M12–M14 y entradas agrupadas por archivo (ocho lotes); revisión terminada
+
+Mismo método que arriba: explicación guiada de Claude (código línea por línea, contraste con el paper, ejecución de funciones o impresión de axiomas cuando se indica) y respuesta literal del usuario. El veredicto por entrada, con alcance y fecha, está en `docs/guide/research/review_packet.md`. Todas las aprobaciones son sobre la **descripción matemática**, **no** sobre las pruebas de Lean.
+
+| Bloque o lote | Entradas | Respuesta literal del usuario | Evidencia ejecutada antes de aprobar |
+|---|---|---|---|
+| M15: completitud de caracteres y subgrupos | R079, R080, R081, R084, R088, R118 | «Sí, apruebo R079, R080, R081, R084, R088 y R118» | `#print axioms` de las cuatro completitudes; S₃: 6 subgrupos y `|H^∨| = |H|` (de M5) |
+| M9: lemas de (4.2) | R097–R100, R102–R106, R111–R114 y cuatro filas del Apéndice A | «Sí, apruebo las 13 entradas de M9 y las 4 filas» | `C₃×C₃`, `β = ((1,0),(0,1))`: `δ = (1,2)`, `s₁ = {(1,2),(0,1)}`, `s₂ = {(1,0),(2,1)}`, `Θ₂` con `H̄ = {(0,0),(1,1),(2,2)}` y `β|_{H̄} = (ψ,ψ)`, signo positivo |
+| M12–M14: comandos y grupo desde una tabla | R035, R040–R043, R045–R047, R049–R052, R054–R056 | «Sí, apruebo las 15 entradas de M12 a M14» | `demo/Demo2_target.lean` y `demo/Demo3_bc_cert.lean` (aceptados y rechazados); `tests/golden/bad_nonassoc.group` y `bad_truncated.group` rechazadas |
+| Lote 1: lectura declarativa | R004–R015, R032–R034 | «Sí, apruebo las 15 entradas de este lote» | `#print axioms GTab.lattice_decl` |
+| Lote 2: lemas de `#snf_cert`, `strict`, comandos | R036–R039, R044, R048, R053 | «Sí, apruebo las 7 entradas de este lote» | `#print axioms` de `sparse_group`, `dense_group`, `strictify` |
+| Lote 3: caracteres y Pontryagin | R078, R082, R083, R085–R087, R089–R091 | «Sí, apruebo las 9 entradas de este lote» | `#print axioms` de cinco teoremas |
+| Lote 4: puentes de (C), (V), (4.1) | R092, R094, R101, R107–R110, R115–R117 | «Sí, apruebo las 10 entradas de este lote» | `#print axioms` de ocho teoremas |
+| Lote 5: `Ψ`, `Φ`, `theorem52` y herramientas | R130, R131, R147, R148 y cinco filas del Apéndice A | «Sí, apruebo R130, R131, R147, R148 y las cinco filas» | `#print axioms` de `theorem52`, `theorem52_mk`, `theorem52_symm_mk`, `abstract_of_model`, `BCModel_enum_independent` |
+| Lote 6: ejemplos concretos | R069–R077, R134–R139, R149–R151 | «Sí, apruebo las 18 entradas de este lote» | `#check` de los enunciados y `#print axioms` de ocho teoremas |
+| Lote 7: fórmula de `D_p` | R140–R146 | «Sí, apruebo las 7 entradas de este lote» | fórmula evaluada para `p = 5…31` (`p = 5`: `[2,2]`; `p = 7`: `[2,2,4]`, como las matrices certificadas de D₅ y D₇); `#print axioms` de `dp5` y `dp31` |
+| Lote 8: parte modular | R057–R065 | «Sí, apruebo las 9 entradas modulares» | ninguna (descripción de la dirección modular) |
+
+**Hallazgo anotado durante la revisión.** En `Phi`, `μ` es la función de Möbius del retículo de subgrupos de `G`, no del de `H`; que ambas coinciden sobre `[K,H]` no está formalizado (lo dice el docstring de `Phi`). No afecta a la prueba de `Ψ∘Φ = Φ∘Ψ = id`, pero sí a si esa `μ` es literalmente la del artículo.
+
+**Estado final (2 dic 2026).** Las 160 entradas numeradas del packet y las 14 filas de su Apéndice A tienen la aprobación escrita del usuario, sobre la descripción matemática. **Fuera del alcance de todas ellas:** las pruebas de Lean; el código del elaborador de los comandos (parseo, caché, procesos externos) y los archivos de datos; que `Q_p` sea `BC₂(D_p)` (no probado) y que la presentación `Q_p`, que viene de un informe de IA sin revisar, sea la correcta; que la parte modular describa `B_n(𝔽_p^r)`; la identificación de las matrices por bloques de Julia con `B_n(H)/(C_{(H,Y)})` (L12); `n = 0`; y la comparación con las relaciones `k ≥ 3` de KPT. Los scripts de verificación se ejecutaron en una sesión de Claude y no se guardaron en el repositorio.
+
+**Consolidación.** Por petición del usuario se escribió solo en el packet mientras duró la revisión; al terminar se actualizaron `docs/STATUS.md` §4, `TRUST.md`, `REVIEWING.md`, `README.md`, `NOTES.md`, `paper/writeup.tex` y la cabecera del packet.

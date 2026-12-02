@@ -84,15 +84,15 @@ No prueban el **signo** de `Θ₂` (no hay oráculo de Julia para esos dos grupo
 ## 4. Qué NO está probado
 
 1. Que la definición abstracta de Lean (`Sym`, `relBC`, `theta`) es la del artículo: es lectura humana (`REVIEW:`).
-   **Revisión guiada del estudiante** (`docs/reports/guided_statement_review_2026_11_11.md`, rama `codex/review-statements-2026-11-11`; veredicto por entrada en `docs/guide/research/review_packet.md`):
-   al 2 dic 2026, **47 de las 160 entradas numeradas** del packet y **5 de las 13 filas** de su Apéndice A llevan la aprobación escrita del estudiante, con fecha, sobre la **descripción matemática**:
-   11 nov, los símbolos del modelo (M1: R023–R026); 16 nov, la relación (B2) con (4.1) y `Θ₂` (M3: R029) y el cociente `ℤᴺ/rowSpan` (M4: R030, R031); 22 nov, el `B_n(H)` operativo, `(C_{(H,Y)})` y `B_n(H)/(C_{(H,Y)})` (R154–R156);
-   28 nov, dejar `n = 0` fuera y mantener `strict`; 2 dic, (C) y (V) del modelo (M2: R027, R028), los enumeradores (M5: R001–R003, R016–R022), los caracteres y símbolos abstractos (M6: R127–R129),
-   las relaciones abstractas (M7: R121–R126), el diccionario modelo ↔ abstracto (M8: R119, R120, R093 y `symbolsEquiv`), el enunciado del puente general (M10: R066–R068, R095, R096),
-   `Certificate.sound` y los tipos de certificado (M11: R132, R133 y cuatro filas del Apéndice A: `Coker`/`rowSpan`, `IsDiagRect`/`diagEntry`/`freeRank`/`torsionInvariants`, `check`/`sound`, `toMat`/`WF`)
-   y el Lema 5.1 completo (R152, R153, R157–R160).
-   **Sin revisar por el estudiante:** los lemas que igualan (4.2) abstracta con `relB2` (M9), los comandos y el grupo desde una tabla (M12–M14), la completitud de caracteres y subgrupos (M15), 8 filas del Apéndice A
-   y las entradas agrupadas por archivo (113 entradas numeradas en total). Esas aprobaciones son sobre descripciones matemáticas, **no** sobre las pruebas de Lean; el estudiante aprobó cada bloque tras una explicación guiada y, en varios, tras ejecutar las funciones sobre S₃.
+   **Revisión guiada del estudiante, terminada el 2 dic 2026** (`docs/reports/guided_statement_review_2026_11_11.md`, rama `codex/review-statements-2026-11-11`; veredicto por entrada, con alcance y fecha, en `docs/guide/research/review_packet.md`):
+   las **160 entradas numeradas** del packet y las **14 filas** de su Apéndice A llevan la aprobación escrita del estudiante sobre la **descripción matemática** de cada enunciado o definición:
+   11 nov, los símbolos del modelo (M1); 16 nov, la relación (B2) con (4.1) y `Θ₂` (M3) y el cociente `ℤᴺ/rowSpan` (M4); 22 nov, el `B_n(H)` operativo, `(C_{(H,Y)})` y `B_n(H)/(C_{(H,Y)})` (R154–R156);
+   28 nov, dejar `n = 0` fuera y mantener `strict`; y el 2 dic todo lo demás: (C) y (V) (M2), los enumeradores (M5), la definición abstracta (M6, M7), el diccionario modelo ↔ abstracto (M8),
+   los lemas que igualan (4.2) con `relB2` (M9), el enunciado del puente general (M10), `Certificate.sound` y los tipos de certificado (M11), los comandos y el grupo desde una tabla (M12–M14),
+   la completitud de caracteres y subgrupos (M15), el Lema 5.1 completo, las entradas agrupadas por archivo (lectura declarativa, lemas de `#snf_cert`, Pontryagin, puentes de (C), (V), (4.1), `Ψ`/`Φ`, ejemplos concretos de S₃, S₄, C₂×S₃, A₅, D₅, D₇),
+   la presentación `Q_p` de la fórmula de `D_p` y la parte modular.
+   **Lo que esas aprobaciones NO son:** no son sobre las pruebas de Lean; no cubren la corrección del código del elaborador de los comandos ni de los archivos de datos; la parte de `Q_p` y la modular son material de investigación (la presentación `Q_p` viene de un informe teórico de IA sin revisar);
+   y la `μ` de `Subgroup G` que usa `Phi` no está probada igual a la del artículo (la coincidencia sobre `[K,H]` no se formalizó). Cada bloque se aprobó tras una explicación guiada y, en varios, tras ejecutar las funciones del modelo sobre S₃ y C₃×C₃ o imprimir axiomas (registro en el archivo de revisión guiada).
 2. **Ligar las matrices por bloques de Julia a `B_n(H)/C_{(H,Y)}`** (L12): el Lema 5.1 y la forma fuerte de (5.2) están probados en abstracto desde el 22 nov,
    pero no se ha dado, para ningún grupo, la identificación de las matrices de Julia (clases `[H,Y]`, estabilizadores y su acción sobre `Ĥ`) con `BnQuot`.
    Por eso S₅ y S₆ siguen siendo solo teoremas sobre matrices de Julia.

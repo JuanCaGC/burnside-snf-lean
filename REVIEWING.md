@@ -64,11 +64,11 @@ What the author decided, with the place where it is recorded:
 | the description of the symbols `(H,Y,β)` | 11 Nov 2026 | `docs/reports/guided_statement_review_2026_11_11.md` |
 | relation (B2) with (4.1) and `Θ₂`; the quotient `ℤᴺ/rowSpan` | 16 Nov 2026 | same file |
 | the operational `B_n(H)`, `(C_{(H,Y)})`, `B_n(H)/(C_{(H,Y)})` (R154–R156) | 22 Nov 2026 | `review_packet.md`, `NOTES.md` |
-| relations (C) and (V) of the model (R027, R028); the enumerators (R001–R003, R016–R022); abstract characters, symbols and relations (R121–R129); dictionary model ↔ abstract (R119, R120, R093); statement of the general bridge (R066–R068, R095, R096); `Certificate.sound` and certificate types (R132, R133, appendix A); Lemma 5.1 (R152, R153, R157–R160) | 2 Dec 2026 | `review_packet.md` (verdict line of each entry), `docs/reports/guided_statement_review_2026_11_11.md` |
 | degree `n = 0` out of scope; `strict` kept as it is | 28 Nov 2026 | `NOTES.md`, `docs/STATUS.md` |
+| everything else in the packet: (C) and (V) of the model, the enumerators, the abstract definition, the dictionary and the general bridge, the (4.2) lemmas, `Certificate.sound` and certificate types, the commands and the group from a table, completeness of characters and subgroups, Lemma 5.1, the declarative reading, the other bridge pieces, `Ψ`/`Φ` and `theorem52`, the concrete examples, the `Q_p` formula and the modular statements (R001–R160 and all of appendix A) | 2 Dec 2026 | `review_packet.md` (verdict line of each entry), `docs/reports/guided_statement_review_2026_11_11.md` |
 
-Of the 160 numbered entries of the review packet, 47 carry a verdict of approval (and 5 of the 13 rows of its appendix A): the model (M1–M5), the abstract definition (M6, M7), the dictionary model ↔ abstract (M8), the statement of the general bridge (M10), `Certificate.sound` and the certificate types (M11) and all of Lemma 5.1. The approvals concern the mathematical description of each statement, not the Lean proofs.
-The rest (113 entries: the lemmas that equate (4.2) with `relB2` (M9), the commands (M12–M14), the completeness proofs (M15), and the entries grouped by file) are unreviewed by the author, and the report says so.
+The review of the statements is complete as of 2 Dec 2026: all 160 numbered entries of the review packet and all 14 rows of its appendix A carry a verdict of approval of their **mathematical description** (what each statement or definition says), with the scope, the date and the author's literal answer in each verdict line.
+This is not a proof and not a review of the Lean proofs; it does not cover the command elaborator, the data files, the `Q_p` presentation (from an unreviewed AI report) or the modular direction beyond what their statements say, and the Möbius function used in `Phi` (that of `Subgroup G`) is not proved equal to the paper's (the agreement on `[K,H]` was not formalised).
 
 ## 6. Things that look odd, and why
 

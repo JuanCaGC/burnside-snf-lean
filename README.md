@@ -29,7 +29,7 @@ Canonical status: [`docs/STATUS.md`](docs/STATUS.md) (Spanish; facts checked aga
 * **Trusted:** the Lean kernel, Mathlib, and the *statements* (definitions of `Coker`, `toMat`, and, for `SNFCertBC`, the `REVIEW:`
   definitions that read the paper). **Not trusted:** Julia/OSCAR, Python, the exporters, the certificate file format.
 * **Proved since B3–B6c:** completeness of the subgroup/character enumerations, and the general bridge between the abstract definition `FreeSym G n ⧸ relBC true` and `BCModel n E` for every `GroupEnum` (`SNFCert/Roadmap/BridgeGeneral.lean`; hence also independence of the enumeration order as an abstract isomorphism).
-* **Open:** that the abstract definition faithfully reads the paper (the student approved the mathematical description of the definitions on 2 Dec 2026, 47 of 160 packet entries: see `docs/STATUS.md` §4; that is a human reading, not a proof); and, group by group, that Julia's
+* **Open:** that the abstract definition faithfully reads the paper (the student approved the mathematical description of all 160 packet entries on 2 Dec 2026: see `docs/STATUS.md` §4; that is a human reading, not a proof); and, group by group, that Julia's
   block matrices present the quotients `B_n(H)/(C_{(H,Y)})` (done for no group; this is why S₅ and S₆ are "matrix only"). **Read [`TRUST.md`](TRUST.md) before relying on any theorem.**
 
 The certificates of Julia's matrices have the following status (matrix dimensions are rows × columns):
@@ -161,7 +161,7 @@ and the final gate checks rebuilding when data files change. GitHub Actions has 
 ## AI assistance
 
 Most proofs and tooling were written with AI assistance (Claude; audits, some edits of the review branch and part of the guided statement review with Codex) and are logged in `NOTES.md` (not audited commit by commit; 331 of 446 commits on `master` carry a Claude trailer, the commits of the review branch carry none). The statements are the student's to
-review (`REVIEW:` docstrings): the approvals recorded so far, with dates, and what is still unreviewed are in `docs/STATUS.md` §4. The course rewards understanding and verification, not brute-force autoformalization.
+review (`REVIEW:` docstrings): the approvals, with dates and scope, are in `docs/STATUS.md` §4 (the packet review is complete; the approvals concern what each statement says, not the Lean proofs). The course rewards understanding and verification, not brute-force autoformalization.
 
 ## License
 
