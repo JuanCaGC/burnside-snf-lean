@@ -104,20 +104,20 @@ en matemáticas es `0`. Se avisa cuando importa.
 
 | concepto en el paper | dónde | dónde vive en el código |
 |---|---|---|
-| clases `[H,Y]` (Teorema 5.2, (1.1), (5.2)) | §1, §5 | `BCStructure` en [bc_structure.g:14](../bc_structure.g) |
-| `H ≤ Y ≤ Z_G(H)` | §4 | `IntermediateSubgroups(C,H)` en [bc_structure.g:27](../bc_structure.g) |
-| `N_G(H)∩N_G(Y)` | (C_{(H,Y)}), §5 | `Normalizer(N,Y)` en [bc_structure.g:35](../bc_structure.g) |
-| `H^∨` y su suma | §3 | `CharCtx` en [BurnsideC.jl:249](../BurnsideC.jl) |
-| acción `b ↦ b^g` | (C) | `char_perm` en [BurnsideC.jl:311](../BurnsideC.jl) |
-| `S_n(H)`: multiconjuntos de `n` caracteres que generan | §3 | `multisets` + `generates_all` ([358](../BurnsideC.jl), [291](../BurnsideC.jl)) |
-| (B) `β=β₁+β₂` | (3.1), (4.2) | líneas 405–410 de [BurnsideC.jl](../BurnsideC.jl) |
+| clases `[H,Y]` (Teorema 5.2, (1.1), (5.2)) | §1, §5 | `BCStructure` en [bc_structure.g:14](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/bc_structure.g) |
+| `H ≤ Y ≤ Z_G(H)` | §4 | `IntermediateSubgroups(C,H)` en [bc_structure.g:27](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/bc_structure.g) |
+| `N_G(H)∩N_G(Y)` | (C_{(H,Y)}), §5 | `Normalizer(N,Y)` en [bc_structure.g:35](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/bc_structure.g) |
+| `H^∨` y su suma | §3 | `CharCtx` en [BurnsideC.jl:249](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl) |
+| acción `b ↦ b^g` | (C) | `char_perm` en [BurnsideC.jl:311](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl) |
+| `S_n(H)`: multiconjuntos de `n` caracteres que generan | §3 | `multisets` + `generates_all` ([358](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl), [291](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl)) |
+| (B) `β=β₁+β₂` | (3.1), (4.2) | líneas 405–410 de [BurnsideC.jl](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl) |
 | duplicado `(b,b,…)=(0,b,…)` | (4.1)/(5.1) | líneas 399–401 |
 | (V) `bᵢ+bⱼ=0` | §4 | líneas 402–404 y 407 |
 | (C_{(H,Y)}) | §5 | líneas 423–426 |
-| `B_n(H)/(C)` como grupo abeliano | Lema 5.1 | `bn_quotient` [379](../BurnsideC.jl) + `cokernel_group` [169](../BurnsideC.jl) |
-| `BC_n(G)=⊕_{[H,Y]} B_n([H,Y])` | Teorema 5.2 | `bc` [499](../BurnsideC.jl) |
-| relaciones (C), (V), (B2) con `Θ₂` sobre `SC_n(G)` | §4 | `bc_direct` [541](../BurnsideC.jl) |
-| tablas de valores del paper | §6 | [validate.jl](../validate.jl) |
+| `B_n(H)/(C)` como grupo abeliano | Lema 5.1 | `bn_quotient` [379](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl) + `cokernel_group` [169](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl) |
+| `BC_n(G)=⊕_{[H,Y]} B_n([H,Y])` | Teorema 5.2 | `bc` [499](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl) |
+| relaciones (C), (V), (B2) con `Θ₂` sobre `SC_n(G)` | §4 | `bc_direct` [541](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl) |
+| tablas de valores del paper | §6 | [validate.jl](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/validate.jl) |
 
 ## Cómo reproducir todo
 

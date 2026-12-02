@@ -10,16 +10,16 @@ Archivos (todos en `/Users/juancagc/Groups/bc/`):
 
 | archivo | líneas | qué contiene |
 |---|---|---|
-| [BurnsideC.jl](../BurnsideC.jl) | 649 | el módulo: aritmética de caracteres, `B_n(H)/(C)`, Teorema 5.2 (`bc`), definición directa (`bc_direct`) |
-| [bc_structure.g](../bc_structure.g) | 93 | código GAP: clases `[H,Y]`, acción de estabilizadores, datos crudos para la definición directa |
-| [validate.jl](../validate.jl) | 227 | compara con todos los números del paper, `crosscheck`, `demo`, `full` |
-| [scaling.jl](../scaling.jl) | 25 | sondeo de tiempos |
-| [bc_structure_tom.g](../bc_structure_tom.g) | 55 | `BCStructureTom(n)`: enumeración de `H` para `S_n` grande vía `TomLib` (ver §8bis) |
-| [tomlib.jl](../tomlib.jl) | 17 | adaptador de Julia para `bc_structure_tom.g` |
-| [validate_tomlib.jl](../validate_tomlib.jl) | no indicado | compara `BCStructureTom` contra `BCStructure` (`S₄`–`S₈`) y prueba `S₉`–`S₁₁` |
-| [certify_snf](../BurnsideC.jl) (en `BurnsideC.jl`) | no indicado | certificado de Smith independiente (`U·A·V=D`), ver `04` §4.2 y `CODEX_LOG.md` |
+| [BurnsideC.jl](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl) | 649 | el módulo: aritmética de caracteres, `B_n(H)/(C)`, Teorema 5.2 (`bc`), definición directa (`bc_direct`) |
+| [bc_structure.g](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/bc_structure.g) | 93 | código GAP: clases `[H,Y]`, acción de estabilizadores, datos crudos para la definición directa |
+| [validate.jl](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/validate.jl) | 227 | compara con todos los números del paper, `crosscheck`, `demo`, `full` |
+| [scaling.jl](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/scaling.jl) | 25 | sondeo de tiempos |
+| [bc_structure_tom.g](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/bc_structure_tom.g) | 55 | `BCStructureTom(n)`: enumeración de `H` para `S_n` grande vía `TomLib` (ver §8bis) |
+| [tomlib.jl](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/tomlib.jl) | 17 | adaptador de Julia para `bc_structure_tom.g` |
+| [validate_tomlib.jl](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/validate_tomlib.jl) | no indicado | compara `BCStructureTom` contra `BCStructure` (`S₄`–`S₈`) y prueba `S₉`–`S₁₁` |
+| [certify_snf](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl) (en `BurnsideC.jl`) | no indicado | certificado de Smith independiente (`U·A·V=D`), ver `04` §4.2 y `CODEX_LOG.md` |
 | `Project.toml`, `Manifest.toml` | no indicado | entorno Julia (OSCAR 1.8.2) |
-| [CODEX_LOG.md](../CODEX_LOG.md) | no indicado | bitácora de trabajo delegado a Codex (qué se probó, qué funcionó, qué no) |
+| CODEX_LOG.md | no indicado | bitácora de trabajo delegado a Codex (qué se probó, qué funcionó, qué no) |
 
 Referencias a líneas: `BurnsideC.jl:249` significa "línea 249 de `BurnsideC.jl`" (numeración a la fecha de escribir esto).
 
@@ -73,7 +73,7 @@ Esta convención da el inverso de la del paper, pero **el grupo generado es el m
 
 ## 3. `bc_structure.g` (la parte de teoría de grupos, en GAP)
 
-### `BCStructure(G)`  ([bc_structure.g:14](../bc_structure.g))
+### `BCStructure(G)`  ([bc_structure.g:14](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/bc_structure.g))
 
 Para cada clase de conjugación de subgrupos `H` (línea 17, `ConjugacyClassesSubgroups`), si `H≠1` y es abeliano:
 
@@ -94,7 +94,7 @@ Notas:
 * `Y` puede ser **no abeliano** y no necesita ser normal, lo único exigido es `H≤Y≤Z_G(H)`.
 * Los datos vuelven a Julia como enteros/listas/cadenas planos: `GAP.gap_to_julia(…; recursive=true)`.
 
-### `BCDirectData(G)`  ([bc_structure.g:65](../bc_structure.g))
+### `BCDirectData(G)`  ([bc_structure.g:65](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/bc_structure.g))
 
 Solo para `bc_direct` (grupos pequeños). Numera los elementos de `G` (`els := AsSSortedList(G)`, "posiciones") y devuelve:
 
@@ -109,7 +109,7 @@ Se deduplica por listas de posiciones (no por comparación de grupos).
 
 ## 4. `BurnsideC.jl`
 
-### 4.1 `AbGroup` y utilidades ([BurnsideC.jl:48](../BurnsideC.jl)–155)
+### 4.1 `AbGroup` y utilidades ([BurnsideC.jl:48](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl)–155)
 
 * `prime_power_factors(n)`: `12 ↦ [4,3]`. `AbGroup(free, invariantes)` construye la forma primaria.
 * `Base.:+` = suma directa, `==` compara `free` y `pp`.
@@ -117,7 +117,7 @@ Se deduplica por listas de posiciones (no por comparación de grupos).
 * `format_ab`: `"(Z/2)^6 × Z/4 × Z^2"` (primos crecientes, luego `Z`).
 * `ab(str)`: parser de la notación del paper (acepta `x` o `×`).
 
-### 4.2 `cokernel_group(rows, ncols)` ([BurnsideC.jl:169](../BurnsideC.jl))
+### 4.2 `cokernel_group(rows, ncols)` ([BurnsideC.jl:169](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl))
 
 Calcula `ℤ^{ncols}/⟨filas⟩`. `rows` es un vector de diccionarios (matriz dispersa).
 
@@ -136,20 +136,20 @@ da una presentación equivalente con un generador y una relación menos. Es un c
 
 ### 4.3 Caracteres: `CharCtx`, `generates_all`, `min_generators`, `char_perm`, `perm_closure`
 
-* **`CharCtx(d)`** ([:249](../BurnsideC.jl)): construye (y cachea por `d`) las tablas de `H^∨`: lista `chars`, `add`, `neg`, `stride`,
+* **`CharCtx(d)`** ([:249](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl)): construye (y cachea por `d`) las tablas de `H^∨`: lista `chars`, `add`, `neg`, `stride`,
   `D=lcm(d)`. `encode(ctx,c)` codifica un vector.
-* **`generates_all(ctx, ents)`** ([:291](../BurnsideC.jl)): ¿los caracteres `ents` generan todo `H^∨`? Clausura por BFS del subgrupo generado.
+* **`generates_all(ctx, ents)`** ([:291](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl)): ¿los caracteres `ents` generan todo `H^∨`? Clausura por BFS del subgrupo generado.
   Implementa "β genera `H^∨`" (Lema C de `01`).
-* **`min_generators(d)`** ([:285](../BurnsideC.jl)): mínimo número de generadores = **máximo `p`-rango** (cuántos `dᵢ` divide cada primo).
+* **`min_generators(d)`** ([:285](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl)): mínimo número de generadores = **máximo `p`-rango** (cuántos `dᵢ` divide cada primo).
   Se usa como atajo: si `min_generators(d) > n`, `B_n(H)=0` sin enumerar. *(Aquí hubo un bug, ver §7.)*
-* **`char_perm(ctx, M)`** ([:311](../BurnsideC.jl)): la permutación de los índices de caracteres inducida por la matriz `M`.
+* **`char_perm(ctx, M)`** ([:311](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl)): la permutación de los índices de caracteres inducida por la matriz `M`.
   *Derivación:* `(b^g)(g_j) = b(g_j^g) = b(∏ g_i^{M_ji}) = Σ_i M_ji·c_i/d_i  (mod 1)`. Ese valor pertenece a `(1/d_j)ℤ/ℤ` porque `g_j^g`
   tiene orden `d_j`. Con `D=lcm(d)`: `s_j = Σ_i M_ji c_i (D/d_i) mod D` y `c'_j = s_j/(D/d_j)` (división exacta, el código comprueba la
   divisibilidad y que el resultado sea una permutación, es decir, un automorfismo).
-* **`perm_closure(gens)`** ([:335](../BurnsideC.jl)): clausura (BFS) del grupo de permutaciones generado, con tope 200 000, si se supera
+* **`perm_closure(gens)`** ([:335](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl)): clausura (BFS) del grupo de permutaciones generado, con tope 200 000, si se supera
   devuelve `nothing` y se usa el conjunto de generadores como clave de caché.
 
-### 4.4 `bn_quotient(d, n, perms)` ([BurnsideC.jl:379](../BurnsideC.jl)): el corazón
+### 4.4 `bn_quotient(d, n, perms)` ([BurnsideC.jl:379](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl)): el corazón
 
 Construye `B_n(H)/(C)` para `H=∏ℤ/dᵢ`, con `perms` el grupo de permutaciones de caracteres que da la conjugación.
 
@@ -180,7 +180,7 @@ Comentarios [D]:
 
 Al final: `cokernel_group(rows, length(gens))` (línea 428). Devuelve también `(ngens, nrels, dense)`.
 
-### 4.5 `bc(st, n)` ([BurnsideC.jl:499](../BurnsideC.jl)): Teorema 5.2
+### 4.5 `bc(st, n)` ([BurnsideC.jl:499](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl)): Teorema 5.2
 
 Para cada clase de `H` y cada `[H,Y]`:
 
@@ -192,19 +192,19 @@ Para cada clase de `H` y cada `[H,Y]`:
 
 `bc(G, n; name)` es solo `bc(bc_structure(G;name), n)`. Conviene **llamar `bc_structure` una vez** y luego `bc(st, n)` para varios `n`.
 
-### 4.6 `bc_direct(G, n)` ([BurnsideC.jl:541](../BurnsideC.jl)): definición sin Teorema 5.2
+### 4.6 `bc_direct(G, n)` ([BurnsideC.jl:541](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl)): definición sin Teorema 5.2
 
 Implementa literalmente `SC_n(G)` y las relaciones (O),(C),(V),(B2):
 
-* **Generadores** ([:554–568](../BurnsideC.jl)): tuplas `(i, y, β)` con `H_i` **cualquier** subgrupo abeliano no trivial (no salvo conjugación),
+* **Generadores** ([:554–568](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl)): tuplas `(i, y, β)` con `H_i` **cualquier** subgrupo abeliano no trivial (no salvo conjugación),
   `Y` **cualquier** subgrupo con `H_i ⊆ Y ⊆ Z_G(H_i)`, `β` multiconjunto de `r=1..n` caracteres **no nulos** que generan `H_i^∨`.
-* **(V)** ([:606–608](../BurnsideC.jl)): fila `s` si hay dos posiciones con `bₐ+b_b=0`.
-* **(B2)** ([:609–635](../BurnsideC.jl)): para cada par de posiciones:
+* **(V)** ([:606–608](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl)): fila `s` si hay dos posiciones con `bₐ+b_b=0`.
+* **(B2)** ([:609–635](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl)): para cada par de posiciones:
   * `bₐ=b_b`: `s − (β sin la posición b)`,
   * `bₐ≠b_b`: `s − s₁ − s₂ − [Θ₂]`, donde `Θ₂` está presente **si y solo si** ningún `b_t ∈ ⟨bₐ−b_b⟩` (líneas 619–624, el conjunto `sub` es
     el subgrupo cíclico generado por `δ=bₐ−b_b`), y entonces `H̄ = {h∈H : δ(h)=0}` (línea 626), su índice `k` se busca por sus elementos (`subidx`),
     y `β̄` se calcula restringiendo cada `b` a los generadores de `H̄` (`transport` con la aplicación identidad sobre posiciones).
-* **(C)** ([:636–643](../BurnsideC.jl)): para cada generador `a` de `G` (basta con generadores: la relación cierra por composición) se envía
+* **(C)** ([:636–643](https://github.com/JuanCaGC/combinatorial-burnside-groups/blob/055d1b5/bc/BurnsideC.jl)): para cada generador `a` de `G` (basta con generadores: la relación cierra por composición) se envía
   `(H,Y,β) ↦ (aHa⁻¹, aYa⁻¹, β^a)` con `(β^a)(x)=β(a⁻¹xa)`, la conjugación de posiciones `cinv[a]` transporta los caracteres.
 * Se resuelve todo con `cokernel_group`.
 

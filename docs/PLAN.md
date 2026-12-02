@@ -57,7 +57,7 @@ El modelo Lean impone (C) para todo elemento: 11 / 26, 107 / 542 y 68 / 163, res
 (Hecho al 12 nov: C1/C2/C3/C5; resultados desde el modelo para S₃/S₄/C₂×S₃/A₅, relaciones declarativas,
 puente general y cruces de matrices de Julia con el modelo para S₃/S₄/C₂×S₃/A₅/D₅/D₇. Los plazos siguientes
 son el plan original; siguen pendientes la revisión y exposición del estudiante.)
-* **4–5 nov (créditos, §5)**: sesiones C1, C2, C3, C5 (y C6). Yo preparo todo; tú: GitHub + entorno (docs/cloud_env.md).
+* **4–5 nov (créditos, §5)**: sesiones C1, C2, C3, C5 (y C6). Yo preparo todo; tú: GitHub + entorno de la nube (ya no se usa).
 * **5–12 nov**: revisar ramas/PRs con calma; decidir D1–D5; integrar C1 (checker rápido) y C5 (auditoría).
 * **12–25 nov**: BC₂(S₃) *desde la definición* completo en Lean (Tier 1 de la spec) + comparación con el oráculo;
   S₄ si el checker rápido está integrado; informe hex (C3); esqueleto del write-up.
@@ -86,7 +86,7 @@ entorno funciona), luego C2, C3, C5 en paralelo, C6 solo si sobra. Yo no recibo 
 las revisas en la app (o me dices y las leo desde sus ramas). Detenerlas: desde la app.
 
 Lo que necesitas hacer tú (no puedo hacerlo desde aquí): (1) autorizar la creación del repo privado en GitHub (lo creo
-yo con `gh`), (2) darle acceso a Claude Code web y (3) configurar el entorno de red (`docs/cloud_env.md`).
+yo con `gh`), (2) darle acceso a Claude Code web y (3) configurar el entorno de red de la nube (ya no se usa; `scripts/cloud_bootstrap.sh` sigue en el repo).
 
 ## 6. Decisiones tuyas (antes de fiarte de C2)
 D1 modelo computacional + tests diferenciales (por defecto) vs. definición abstracta en Mathlib (stretch);

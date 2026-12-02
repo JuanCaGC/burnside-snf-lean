@@ -69,7 +69,7 @@ bash scripts/cloud_bootstrap.sh
 repositorio (`/Users/juancagc/Final CAFM Lean`) sí tiene `.lake/` (≈ 7,7 GB) y paquetes (`Cli`, `LeanSearchClient`, `Qq`, …).
 Lo que sí verifiqué: `~/.elan/toolchains/leanprover--lean4---v4.35.0` existe y `lake` está en `~/.elan/bin`.
 
-Si `lake exe cache get` falla por red, `docs/cloud_env.md` lista los dominios que hay que permitir.
+Si `lake exe cache get` falla por red, el mensaje de error nombra el servidor bloqueado: hay que permitirlo.
 
 ---
 

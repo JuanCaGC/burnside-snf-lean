@@ -6,4 +6,5 @@ degree zero and the 2024 trivial sector are out of scope. These Julia study note
 
 These are paraphrases and the student's computations, NOT the paper. Provenance labels inside: **[P]** in the paper, **[C]** computed by
 the Julia code, **[D]** deduction, **[H]** heuristic. They may contain mistakes; the paper (https://arxiv.org/abs/2112.12801) is the source of truth.
+Links to `BurnsideC.jl` and the other Julia files point to the public repository `JuanCaGC/combinatorial-burnside-groups` at the pinned commit `055d1b5` (`bc/` folder); line numbers quoted in the text refer to the author's working copy of that time and may be off by a few lines.
 The files are in Spanish except `06_questions_for_authors_EN.md`. `bc_note.tex` is the student's short note on the computed results.

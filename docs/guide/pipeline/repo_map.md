@@ -76,7 +76,7 @@ burnside-snf-lean/
 │   └── r2/                         R2: harness Julia sin Oscar y volcados GAP (requiere GAP, no ejecutable tal cual).
 │
 ├── docs/              Documentación. Hay tres públicos y uno de trabajo:
-│   ├── PLAN.md, related_work.md, cloud_env.md    Plan del curso (español), trabajo relacionado, entorno de la nube.
+│   ├── PLAN.md, related_work.md    Plan del curso (español), trabajo relacionado.
 │   ├── spec/bc_definition.md       Especificación de la definición de `BC_n(G)` (el estudiante debe revisarla); `spec/formats.md` formatos de archivo.
 │   ├── design/                     `project_map.md` (estado actual), `next_steps.md`, `library.md`, `decisions.md`.
 │   ├── paper_notes/                Notas del estudiante sobre el paper (español), con `bc_note.tex`.
