@@ -64,9 +64,10 @@ What the author decided, with the place where it is recorded:
 | the description of the symbols `(H,Y,β)` | 11 Nov 2026 | `docs/reports/guided_statement_review_2026_11_11.md` |
 | relation (B2) with (4.1) and `Θ₂`; the quotient `ℤᴺ/rowSpan` | 16 Nov 2026 | same file |
 | the operational `B_n(H)`, `(C_{(H,Y)})`, `B_n(H)/(C_{(H,Y)})` (R154–R156) | 22 Nov 2026 | `review_packet.md`, `NOTES.md` |
+| relations (C) and (V) of the model (R027, R028) | 2 Dec 2026 | same guided-review file, `review_packet.md` |
 | degree `n = 0` out of scope; `strict` kept as it is | 28 Nov 2026 | `NOTES.md`, `docs/STATUS.md` |
 
-Of the 160 entries of the review packet, 10 carry a verdict of approval (R023–R026, R029–R031, R154–R156); the approvals concern the mathematical description of each statement, not the Lean proofs. The rest are unreviewed by the author, and the report says so.
+Of the 160 entries of the review packet, 12 carry a verdict of approval (R023–R031, R154–R156); the approvals concern the mathematical description of each statement, not the Lean proofs. The rest are unreviewed by the author, and the report says so.
 
 ## 6. Things that look odd, and why
 

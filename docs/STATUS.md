@@ -87,7 +87,7 @@ No prueban el **signo** de `Θ₂` (no hay oráculo de Julia para esos dos grupo
    **Revisión guiada del estudiante en curso** (`docs/reports/guided_statement_review_2026_11_11.md`, rama `codex/review-statements-2026-11-11`):
    aprobó por escrito, con fecha, (a) la descripción matemática de los símbolos (11 nov), (b) la de la relación (B2) con (4.1) y `Θ₂` (16 nov; incluye eliminar una ocurrencia cuando `bᵢ = bⱼ`),
    (c) la definición del cociente `ℤᴺ/rowSpan` (16 nov), (d) el 22 nov, las entradas R154, R155 y R156 del packet (el `B_n(H)` operativo, `(C_{(H,Y)})` y `B_n(H)/(C_{(H,Y)})`)
-   y (e) el 28 nov, dejar `n = 0` fuera y mantener `strict`; (C) y (V) están **entendidas pero sin aprobación explícita registrada**;
+   y (e) el 28 nov, dejar `n = 0` fuera y mantener `strict`; (f) el 2 dic, las relaciones (C) y (V) del modelo (R027, R028; bloque M2);
    quedan sin revisar: R152, R153 y R157–R160 (Lema 5.1), corrección de los enumeradores (`chars`, `ysOf`, `charSpan`), `Certificate.sound`, el puente general y la
    formalización R7 (`Thm52Sym/Rel/Conj.lean`). Esas aprobaciones son sobre descripciones matemáticas, **no** sobre las pruebas de Lean.
 2. **Ligar las matrices por bloques de Julia a `B_n(H)/C_{(H,Y)}`** (L12): el Lema 5.1 y la forma fuerte de (5.2) están probados en abstracto desde el 22 nov,

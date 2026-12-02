@@ -197,14 +197,14 @@ Cada entrada: ubicación (`archivo:línea` de la línea con `REVIEW`), nombre Le
 - *En matemáticas:* `relC`: para cada símbolo `s` y cada `g ∈ G`, la fila `s − s^g` (dos entradas `(col s, 1)`, `(col s^g, −1)`), con `s^g = (gHg⁻¹, gYg⁻¹, sort(β^g))`.
 - *Corresponde a:* Paper (C) §4 p. 6; spec §1 (C).
 - *Qué comprobar:* (1) `conjSub g` = `{g h g⁻¹}`; (2) `conjChr g H b` = `b(g⁻¹ h' g)` (el transporte *correcto* para ese subgrupo); (3) `β^g` se re-ordena; (4) `g ∈ T.elems` (todos). Mala lectura: que `conjChr` transporte con la dirección contraria a `conjSub` (el `β^g` resultante no sería un carácter de `gHg⁻¹` y la columna correspondiente no existiría). El puente R110 prueba que coincide con la `cF` de R7 (R122).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026**: la descripción matemática de `relC`: la fila `s − s^g` para todo `g`, con `conjSub` y `conjChr` consistentes (M2). Alcance: solo la descripción matemática; no cubre las pruebas de Lean ni la corrección de los enumeradores (bloque M5). Verificado además ejecutando la función en S₃, n=2 (66 filas (C), columnas en rango). Registro: `docs/reports/guided_statement_review_2026_11_11.md`, línea 277. ☐ dudas: ninguna registrada
 
 
 **R028 · `relV`** (Model.lean) — [`SNFCert/BC/Model.lean:96`](../../../SNFCert/BC/Model.lean#L96) (declaración: línea 98) · tipo: definición  
 - *En matemáticas:* `relV`: la fila `[(col s, 1)]` (es decir `s = 0`) exactamente cuando existen posiciones `i<j` con `b_i + b_j` = carácter trivial.
 - *Corresponde a:* Paper (V); spec §1 (V).
 - *Qué comprobar:* **Posiciones `i<j`**, no «caracteres distintos» (ver R011). Que la suma es punto a punto mod `D` (`cadd`) y se compara con `czero s.H` (el trivial de `H`).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026**: la descripción matemática de `relV`: `s = 0` cuando hay posiciones `i<j` con `b_i + b_j` trivial, lectura por posiciones (M2). Alcance: solo la descripción matemática; no cubre las pruebas de Lean ni la corrección de los enumeradores (bloque M5). Verificado además ejecutando la función en S₃, n=2 (66 filas (C), columnas en rango). Registro: `docs/reports/guided_statement_review_2026_11_11.md`, línea 277. ☐ dudas: ninguna registrada
 
 
 

@@ -269,3 +269,13 @@ Objetivo a investigar, NO resultado obtenido: evitar la evaluación completa de 
 La propuesta no significa ausencia de cómputo: el kernel comprueba una prueba/certificado alternativo. Tampoco implica P=NP: verificar un testigo eficientemente es distinto de encontrarlo eficientemente, y un resultado para este problema no resolvería todos los problemas de NP. Antes de una afirmación de complejidad hay que fijar entrada (tabla de grupo, n y su codificación), tamaño de la presentación/certificado y tamaño en bits de los coeficientes. Una presentación enumerada puede ser mucho mayor que la descripción inicial. No se afirma aquí que exista un certificado pequeño o una mejora asintótica para todos los casos.
 
 Estado: idea conservada para investigación posterior; no se implementa durante la revisión guiada. La explicación conceptual de esta distinción está pendiente de respuesta del usuario.
+
+## Aprobación explícita 4 — relaciones (C) y (V) del modelo (bloque M2, R027 y R028)
+
+Fecha: 2 diciembre 2026. Respuesta literal del usuario: «Sí, apruebo R027 y R028».
+
+**Aprobado por el usuario:** la descripción matemática de `relC` (para cada símbolo y cada `g` del grupo, la fila `s − s^g`, con `conjSub` = `{g h g⁻¹}` y `conjChr` = `h' ↦ b(g⁻¹ h' g)` transportando consistentemente los caracteres a `gHg⁻¹`) y de `relV` (la fila `s = 0` exactamente cuando existen **posiciones** `i<j` con `b_i + b_j` igual al carácter trivial; lectura por posiciones, apoyada en `docs/reports/R4_formal_roadmap.md` E3 y en §6.5 del artículo).
+
+**Verificación ejecutada antes de la aprobación** (sesión de Claude del 2 dic 2026, evaluando `relC` y `relV` del modelo sobre S₃ con n=2; el script no se guardó en el repositorio): 11 símbolos, 6 elementos, 66 filas (C) = 11×6, todas las columnas dentro del rango. (C) identifica 4↔5 y 6↔8 (los de H=C₃, por la transposición que invierte C₃), 0↔{2,9} y 1↔{3,10} (los tres subgrupos de orden 2 son conjugados) y deja fijo el 7. (V) anula 1, 3, 10 (`[χ,χ]` con χ de orden 2) y 7 (`[χ,χ²]`), y no anula el 6 (`[χ,χ]` con χ de orden 3, pues 2χ=χ²≠0).
+
+**Fuera del alcance:** las pruebas de Lean, la corrección de los enumeradores (bloque M5), que `colOf` no salga de rango en general (se comprueba por grupo) y el contraste con versiones posteriores del artículo. No ampliar esta aprobación a esos puntos.
