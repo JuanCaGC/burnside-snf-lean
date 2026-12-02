@@ -1171,7 +1171,7 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 - *En matemáticas:* `colFin E n s`: la columna de un símbolo del modelo: su posición en `E.tab.symbols n`.
 - *Corresponde a:* B6b-1.
 - *Qué comprobar:* Que la columna es el índice en la lista `symbols` (el mismo que usa `colOf` en `relB2`).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 10 entradas de este lote»): `colFin`: la columna de un símbolo del modelo es su posición en `E.tab.symbols n`. Alcance: solo qué afirma cada definición o teorema (el puente de las relaciones (C), (V) y (4.1) entre el modelo y R7, anclado en `relC`, `relV`, `Rel.eq` y `Rel.V`, ya aprobados; axiomas de ocho de los teoremas comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean ni que el paper y la formalización lean igual cada relación (M2, M3 y M7). ☐ dudas: ninguna registrada
 
 
 
@@ -1181,7 +1181,7 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 - *En matemáticas:* `rawRows T n`: las filas de `relationRows` **antes** de `dropTrivialRows`: por cada símbolo, las filas (C), (V), (B2).
 - *Corresponde a:* B6c.
 - *Qué comprobar:* Que es literalmente `syms.flatMap (relC ++ relV ++ relB2)` (R030, `relationRows`).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 10 entradas de este lote»): `rawRows`: las filas de `relationRows` antes de `dropTrivialRows` (`syms.flatMap (relC ++ relV ++ relB2)`). Alcance: solo qué afirma cada definición o teorema (el puente de las relaciones (C), (V) y (4.1) entre el modelo y R7, anclado en `relC`, `relV`, `Rel.eq` y `Rel.V`, ya aprobados; axiomas de ocho de los teoremas comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean ni que el paper y la formalización lean igual cada relación (M2, M3 y M7). ☐ dudas: ninguna registrada
 
 
 
@@ -1191,7 +1191,7 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 - *En matemáticas:* `exists_eqSym`: si `t.β = b ::ₘ b ::ₘ rest`, entonces `t' = (H, Y, b ::ₘ rest)` es un símbolo.
 - *Corresponde a:* Paper (4.1).
 - *Qué comprobar:* Que el símbolo reducido sigue cumpliendo `r ≥ 1` y generación.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 10 entradas de este lote»): `exists_eqSym`: si `t.β = b ::ₘ b ::ₘ rest`, `t' = (H, Y, b ::ₘ rest)` es un símbolo. Alcance: solo qué afirma cada definición o teorema (el puente de las relaciones (C), (V) y (4.1) entre el modelo y R7, anclado en `relC`, `relV`, `Rel.eq` y `Rel.V`, ya aprobados; axiomas de ocho de los teoremas comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean ni que el paper y la formalización lean igual cada relación (M2, M3 y M7). ☐ dudas: ninguna registrada
 
 
 
@@ -1201,14 +1201,14 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 - *En matemáticas:* `eq_model_to_abs`: toda fila `s − (s∖{b_j})` del modelo (entradas iguales) es `colEquiv (t − t')` para una instancia `Rel.eq` de (4.1) (vale para ambos `θ`).
 - *Corresponde a:* B6b-1; paper (4.1).
 - *Qué comprobar:* Que `t'` tiene mismo `H`, `Y` y `β' = b ::ₘ rest`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 10 entradas de este lote»): `eq_model_to_abs`: toda fila (4.1) del modelo es `colEquiv` de una instancia `Rel.eq`. Alcance: solo qué afirma cada definición o teorema (el puente de las relaciones (C), (V) y (4.1) entre el modelo y R7, anclado en `relC`, `relV`, `Rel.eq` y `Rel.V`, ya aprobados; axiomas de ocho de los teoremas comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean ni que el paper y la formalización lean igual cada relación (M2, M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R108 · `eq_abs_to_model`** (RelBridgeB2b.lean) — [`SNFCert/Roadmap/RelBridgeB2b.lean:402`](../../../SNFCert/Roadmap/RelBridgeB2b.lean#L402) (declaración: línea 404) · tipo: puente modelo↔R7  
 - *En matemáticas:* `eq_abs_to_model`: toda instancia `Rel.eq t t' b rest` de (4.1) es `colEquiv` de una fila `s − (s∖{b_j})` del modelo (posiciones `i<j` de entradas iguales).
 - *Corresponde a:* B6b-1; paper (4.1).
 - *Qué comprobar:* Que cubre *todas* las instancias abstractas (no solo posiciones consecutivas).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 10 entradas de este lote»): `eq_abs_to_model`: toda instancia `Rel.eq` es `colEquiv` de una fila (4.1) del modelo. Alcance: solo qué afirma cada definición o teorema (el puente de las relaciones (C), (V) y (4.1) entre el modelo y R7, anclado en `relC`, `relV`, `Rel.eq` y `Rel.V`, ya aprobados; axiomas de ocho de los teoremas comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean ni que el paper y la formalización lean igual cada relación (M2, M3 y M7). ☐ dudas: ninguna registrada
 
 
 
@@ -1218,14 +1218,14 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 - *En matemáticas:* `isListOf_conjSub`: la lista ordenada `conjSub (idx γ) H = sort(H.map (conj γ))` es el subgrupo conjugado `γ Hs γ⁻¹` (`cSub γ Hs`, `{x | γ⁻¹xγ ∈ Hs}`): sin duplicados, índices válidos, `x ∈ γHsγ⁻¹ ⇔ idx x ∈ conjSub`.
 - *Corresponde a:* B6b-2, relación (C).
 - *Qué comprobar:* Que `cSub γ Hs = γ Hs γ⁻¹` coincide con el `gHg⁻¹` del paper.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 10 entradas de este lote»): `isListOf_conjSub`: la lista `conjSub (idx γ) H` es el subgrupo conjugado `γ Hs γ⁻¹`. Alcance: solo qué afirma cada definición o teorema (el puente de las relaciones (C), (V) y (4.1) entre el modelo y R7, anclado en `relC`, `relV`, `Rel.eq` y `Rel.V`, ya aprobados; axiomas de ocho de los teoremas comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean ni que el paper y la formalización lean igual cada relación (M2, M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R110 · `tc_conjChr`** (RelBridgeC.lean) — [`SNFCert/Roadmap/RelBridgeC.lean:81`](../../../SNFCert/Roadmap/RelBridgeC.lean#L81) (declaración: línea 83) · tipo: puente modelo↔R7  
 - *En matemáticas:* `tc_conjChr`: `conjChr (idx γ) H b` (el `b^g` del modelo: lista de valores de `b(g⁻¹h'g)` en `gHg⁻¹`) va bajo `toCircle` al carácter conjugado de R7 `cF γ (toCircle b) = (x ↦ toCircle b (γ⁻¹ x γ))`.
 - *Corresponde a:* B6b-2, relación (C); paper `β^g`.
 - *Qué comprobar:* Que `b^g(x) = b(g⁻¹xg)` en ambos lados (misma dirección que el subgrupo `gHg⁻¹`).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 10 entradas de este lote»): `tc_conjChr`: `conjChr` del modelo va bajo `toCircle` al `cF γ` de R7 (misma dirección `b(g⁻¹ x g)`). Alcance: solo qué afirma cada definición o teorema (el puente de las relaciones (C), (V) y (4.1) entre el modelo y R7, anclado en `relC`, `relV`, `Rel.eq` y `Rel.V`, ya aprobados; axiomas de ocho de los teoremas comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean ni que el paper y la formalización lean igual cada relación (M2, M3 y M7). ☐ dudas: ninguna registrada
 
 
 
@@ -1235,21 +1235,21 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 - *En matemáticas:* `relV_ne_nil_iff`: para el símbolo del modelo `s` correspondiente al abstracto `t`, `relV` produce la fila `s = 0` **si y solo si** el multiconjunto `t.β` tiene dos miembros cuyo producto es el carácter trivial.
 - *Corresponde a:* Paper (V); B6b-2.
 - *Qué comprobar:* «Dos miembros» = dos **posiciones** del multiconjunto (`b ::ₘ b' ::ₘ rest`), de modo que `b = b'` de orden 2 repetido cuenta. Es el punto F3.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 10 entradas de este lote»): `relV_ne_nil_iff`: `relV` produce la fila `s = 0` sii `t.β` tiene dos posiciones cuyo producto es trivial. Alcance: solo qué afirma cada definición o teorema (el puente de las relaciones (C), (V) y (4.1) entre el modelo y R7, anclado en `relC`, `relV`, `Rel.eq` y `Rel.V`, ya aprobados; axiomas de ocho de los teoremas comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean ni que el paper y la formalización lean igual cada relación (M2, M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R116 · `V_model_to_abs`** (RelBridgeV.lean) — [`SNFCert/Roadmap/RelBridgeV.lean:235`](../../../SNFCert/Roadmap/RelBridgeV.lean#L235) (declaración: línea 236) · tipo: puente modelo↔R7  
 - *En matemáticas:* `V_model_to_abs`: toda fila de `relV` es `colEquiv` de un generador (V) abstracto `single t 1`.
 - *Corresponde a:* B6b-2.
 - *Qué comprobar:* Que el abstracto `Rel.V` es la relación (V) de R125.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 10 entradas de este lote»): `V_model_to_abs`: toda fila de `relV` es `colEquiv` de un generador abstracto `Rel.V`. Alcance: solo qué afirma cada definición o teorema (el puente de las relaciones (C), (V) y (4.1) entre el modelo y R7, anclado en `relC`, `relV`, `Rel.eq` y `Rel.V`, ya aprobados; axiomas de ocho de los teoremas comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean ni que el paper y la formalización lean igual cada relación (M2, M3 y M7). ☐ dudas: ninguna registrada
 
 
 **R117 · `V_abs_to_model`** (RelBridgeV.lean) — [`SNFCert/Roadmap/RelBridgeV.lean:252`](../../../SNFCert/Roadmap/RelBridgeV.lean#L252) (declaración: línea 254) · tipo: puente modelo↔R7  
 - *En matemáticas:* `V_abs_to_model`: todo generador (V) abstracto `single t 1` (`t.β = b ::ₘ b' ::ₘ rest`, `b·b' = 1`) es `colEquiv` de la fila `[(col s, 1)]` que produce el modelo.
 - *Corresponde a:* B6b-2.
 - *Qué comprobar:* Que no hay generadores abstractos sin fila del modelo.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 10 entradas de este lote»): `V_abs_to_model`: todo generador abstracto `Rel.V` es `colEquiv` de una fila de `relV`. Alcance: solo qué afirma cada definición o teorema (el puente de las relaciones (C), (V) y (4.1) entre el modelo y R7, anclado en `relC`, `relV`, `Rel.eq` y `Rel.V`, ya aprobados; axiomas de ocho de los teoremas comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean ni que el paper y la formalización lean igual cada relación (M2, M3 y M7). ☐ dudas: ninguna registrada
 
 
 
