@@ -949,7 +949,7 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 - *En matemáticas:* `actionEquiv` (certificado A, modular): si `R·P = X·R`, `R·Q = Y·R`, `P·Q = 1 = Q·P`, entonces `P` induce un automorfismo de `Coker R`, `[v] ↦ [v ᵥ* P]`.
 - *Corresponde a:* Pista modular (R6), **no es de la definición de `BC_n(G)`**. «Nada dice que `R` sea la matriz de `B_n(𝔽_p^r)`» (dice la propia docstring).
 - *Qué comprobar:* Convención fila/columna (`v ᵥ* P`, filas = relaciones). Solo importa si defiendes la parte modular.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 9 entradas modulares»): `actionEquiv`: si `R·P = X·R`, `R·Q = Y·R`, `P·Q = 1 = Q·P`, `P` induce un automorfismo de `Coker R` (Modular). Alcance: solo qué dice cada definición o teorema de la parte modular (certificados de irreducibilidad con un criterio de Norton, `actionEquiv`, reducción `M ⊗ 𝔽_ℓ`); es una dirección de investigación aparte, NO es sobre `BC_n(G)`; no cubre las pruebas de Lean, que las matrices de los datos modulares sean las de `GL_r(𝔽_p)` actuando sobre `B_n` (validación numérica), ni que `R` sea la matriz de `B_n(𝔽_p^r)`. ☐ dudas: ninguna registrada
 
 
 
@@ -959,7 +959,7 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 - *En matemáticas:* `chainSub T blk j`: el subespacio generado por las columnas de `T` cuyo bloque es `< j`.
 - *Corresponde a:* Pista modular (certificado B).
 - *Qué comprobar:* Convención por columnas; `ρ T = T S` con `S` triangular superior por bloques.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 9 entradas modulares»): `chainSub`: el subespacio generado por las columnas de `T` cuyo bloque es `< j` (Modular). Alcance: solo qué dice cada definición o teorema de la parte modular (certificados de irreducibilidad con un criterio de Norton, `actionEquiv`, reducción `M ⊗ 𝔽_ℓ`); es una dirección de investigación aparte, NO es sobre `BC_n(G)`; no cubre las pruebas de Lean, que las matrices de los datos modulares sean las de `GL_r(𝔽_p)` actuando sobre `B_n` (validación numérica), ni que `R` sea la matriz de `B_n(𝔽_p^r)`. ☐ dudas: ninguna registrada
 
 
 
@@ -969,7 +969,7 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 - *En matemáticas:* `sym2 g`: matriz de `g ∈ GL₂(𝔽₃)` actuando sobre `Sym²` con base `e₁², e₁e₂, e₂²`.
 - *Corresponde a:* Dato modular (instancia `IrrP3R2N2L3`).
 - *Qué comprobar:* Que las columnas son las coordenadas de `g e₁²`, `g e₁e₂`, `g e₂²`. Solo para la parte modular.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 9 entradas modulares»): `sym2`: la matriz de `g ∈ GL₂(𝔽₃)` sobre `Sym²` con base `e₁², e₁e₂, e₂²` (Modular). Alcance: solo qué dice cada definición o teorema de la parte modular (certificados de irreducibilidad con un criterio de Norton, `actionEquiv`, reducción `M ⊗ 𝔽_ℓ`); es una dirección de investigación aparte, NO es sobre `BC_n(G)`; no cubre las pruebas de Lean, que las matrices de los datos modulares sean las de `GL_r(𝔽_p)` actuando sobre `B_n` (validación numérica), ni que `R` sea la matriz de `B_n(𝔽_p^r)`. ☐ dudas: ninguna registrada
 
 
 
@@ -979,7 +979,7 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 - *En matemáticas:* `norton`: criterio de irreducibilidad de Norton sobre un cuerpo `K`: con `a` que preserva todo subespacio estable, `ker a = K v`, `ker aᵀ = K w`, y `v`, `w` generan (el único estable que contiene `v` es `V`; el único `ρᵀ`-estable de `V*` que contiene `w` es `V*`), entonces `V` es irreducible.
 - *Corresponde a:* Teoría de representaciones modular (R6); no es del paper de BC.
 - *Qué comprobar:* Que las hipótesis (`hspin`, `hspin'`) son exactamente las del criterio de Norton. Solo si defiendes la parte modular.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 9 entradas modulares»): `norton`: criterio de irreducibilidad de Norton sobre un cuerpo `K` (Modular). Alcance: solo qué dice cada definición o teorema de la parte modular (certificados de irreducibilidad con un criterio de Norton, `actionEquiv`, reducción `M ⊗ 𝔽_ℓ`); es una dirección de investigación aparte, NO es sobre `BC_n(G)`; no cubre las pruebas de Lean, que las matrices de los datos modulares sean las de `GL_r(𝔽_p)` actuando sobre `B_n` (validación numérica), ni que `R` sea la matriz de `B_n(𝔽_p^r)`. ☐ dudas: ninguna registrada
 
 
 
@@ -989,7 +989,7 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 - *En matemáticas:* `chain_step_maximal`: el paso `U_j ⊂ U_{j+1}` de una cadena es maximal si el `j`-ésimo bloque diagonal es irreducible.
 - *Corresponde a:* R8.
 - *Qué comprobar:* Que `hD` identifica los bloques con los de `ps` y que `hirr` es irreducibilidad bajo `Ds`. Solo modular.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 9 entradas modulares»): `chain_step_maximal`: el paso `U_j ⊂ U_{j+1}` es maximal si el bloque diagonal `j` es irreducible (Modular). Alcance: solo qué dice cada definición o teorema de la parte modular (certificados de irreducibilidad con un criterio de Norton, `actionEquiv`, reducción `M ⊗ 𝔽_ℓ`); es una dirección de investigación aparte, NO es sobre `BC_n(G)`; no cubre las pruebas de Lean, que las matrices de los datos modulares sean las de `GL_r(𝔽_p)` actuando sobre `B_n` (validación numérica), ni que `R` sea la matriz de `B_n(𝔽_p^r)`. ☐ dudas: ninguna registrada
 
 
 
@@ -999,21 +999,21 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 - *En matemáticas:* `norton_mat`: criterio de Norton en matrices `d×d` explícitas sobre `K`, con un programa de línea recta que da `a`.
 - *Corresponde a:* R8.
 - *Qué comprobar:* Que cada hipótesis es una identidad decidible sobre `ZMod ℓ` y que `v j = 1`, `a v = 0`, `w a = 0` etc. son como dice la docstring. Solo modular.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 9 entradas modulares»): `norton_mat`: el criterio de Norton en matrices `d×d` explícitas con un programa de línea recta (Modular). Alcance: solo qué dice cada definición o teorema de la parte modular (certificados de irreducibilidad con un criterio de Norton, `actionEquiv`, reducción `M ⊗ 𝔽_ℓ`); es una dirección de investigación aparte, NO es sobre `BC_n(G)`; no cubre las pruebas de Lean, que las matrices de los datos modulares sean las de `GL_r(𝔽_p)` actuando sobre `B_n` (validación numérica), ni que `R` sea la matriz de `B_n(𝔽_p^r)`. ☐ dudas: ninguna registrada
 
 
 **R063 · `subBlock`** (NortonMat.lean) — [`SNFCert/Modular/NortonMat.lean:276`](../../../SNFCert/Modular/NortonMat.lean#L276) (declaración: línea 279) · tipo: definición  
 - *En matemáticas:* `subBlock off s M`: bloque diagonal de `M` con filas/columnas `off … off+s−1` (cero fuera de rango).
 - *Corresponde a:* R8.
 - *Qué comprobar:* Fuera de rango devuelve 0 en silencio. Solo modular.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 9 entradas modulares»): `subBlock`: el bloque diagonal de `M` con filas y columnas `off … off+s−1` (0 fuera de rango) (Modular). Alcance: solo qué dice cada definición o teorema de la parte modular (certificados de irreducibilidad con un criterio de Norton, `actionEquiv`, reducción `M ⊗ 𝔽_ℓ`); es una dirección de investigación aparte, NO es sobre `BC_n(G)`; no cubre las pruebas de Lean, que las matrices de los datos modulares sean las de `GL_r(𝔽_p)` actuando sobre `B_n` (validación numérica), ni que `R` sea la matriz de `B_n(𝔽_p^r)`. ☐ dudas: ninguna registrada
 
 
 **R064 · `irreducible_transport`** (NortonMat.lean) — [`SNFCert/Modular/NortonMat.lean:283`](../../../SNFCert/Modular/NortonMat.lean#L283) (declaración: línea 286) · tipo: enunciado (teorema)  
 - *En matemáticas:* `irreducible_transport`: la irreducibilidad se transporta por una equivalencia lineal que entrelaza los generadores.
 - *Corresponde a:* R8.
 - *Qué comprobar:* Que `hX` dice que cada matriz de `Xs` es el transporte de un mapa de `ψs`. Solo modular.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 9 entradas modulares»): `irreducible_transport`: la irreducibilidad se transporta por una equivalencia que entrelaza los generadores (Modular). Alcance: solo qué dice cada definición o teorema de la parte modular (certificados de irreducibilidad con un criterio de Norton, `actionEquiv`, reducción `M ⊗ 𝔽_ℓ`); es una dirección de investigación aparte, NO es sobre `BC_n(G)`; no cubre las pruebas de Lean, que las matrices de los datos modulares sean las de `GL_r(𝔽_p)` actuando sobre `B_n` (validación numérica), ni que `R` sea la matriz de `B_n(𝔽_p^r)`. ☐ dudas: ninguna registrada
 
 
 
@@ -1023,7 +1023,7 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 - *En matemáticas:* `reductionEquiv`: si `Rk·Q = 0`, `S·Q = 1`, `1 − Q·S = Z·Rk`, entonces `Kⁿ ⧸ rowSpanK Rk ≃ K^d` (`M ⊗ 𝔽_ℓ` explícito).
 - *Corresponde a:* R6 certificado de reducción.
 - *Qué comprobar:* Que las tres hipótesis dan: `Q` mata relaciones, es sobreyectiva y su núcleo es exactamente el espacio de relaciones. Solo modular.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 9 entradas modulares»): `reductionEquiv`: `Kⁿ ⧸ rowSpanK Rk ≃ K^d` bajo `Rk·Q = 0`, `S·Q = 1`, `1 − Q·S = Z·Rk` (`M ⊗ 𝔽_ℓ` explícito) (Modular). Alcance: solo qué dice cada definición o teorema de la parte modular (certificados de irreducibilidad con un criterio de Norton, `actionEquiv`, reducción `M ⊗ 𝔽_ℓ`); es una dirección de investigación aparte, NO es sobre `BC_n(G)`; no cubre las pruebas de Lean, que las matrices de los datos modulares sean las de `GL_r(𝔽_p)` actuando sobre `B_n` (validación numérica), ni que `R` sea la matriz de `B_n(𝔽_p^r)`. ☐ dudas: ninguna registrada
 
 
 
