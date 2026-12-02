@@ -314,21 +314,21 @@ Cada entrada: ubicación (`archivo:línea` de la línea con `REVIEW`), nombre Le
 - *En matemáticas:* `IsChr H b`: `b : G → Circle` es la extensión por `1` de un carácter de `H` (1 fuera de `H`, multiplicativa en `H`). La suma de caracteres del paper es el producto puntual, el `0` es la función constante `1`, y `b₁ − b₂` es `b₁·b₂⁻¹`.
 - *Corresponde a:* Paper §3–4 (`H^∨ = Hom(H, ℂ^×)`, notación aditiva).
 - *Qué comprobar:* Que `Circle` (el círculo unidad) es el codominio correcto (basta para grupos finitos) y el diccionario aditivo ↔ multiplicativo.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R127, R128 y R129»): el carácter abstracto `IsChr` (extensión por 1 de un carácter de `H`; suma = producto puntual, cero = constante 1, `b₁ − b₂` = `b₁·b₂⁻¹`; codominio `Circle`) (M6). Alcance: solo la descripción matemática; no cubre las pruebas de Lean, ni la equivalencia «núcleo común trivial» ⇔ «genera `H^∨`» (R091), ni el puente con el modelo (M8–M10). ☐ dudas: ninguna registrada
 
 
 **R128 · `Sym`** (Thm52Sym.lean) — [`SNFCert/Roadmap/Thm52Sym.lean:85`](../../../SNFCert/Roadmap/Thm52Sym.lean#L85) (declaración: línea 94) · tipo: definición  
 - *En matemáticas:* `Thm52.Sym`: `H ≤ G` subgrupo, `Y` con `H ≤ Y ≤ Z_G(H)` (⇒ `H` abeliano), `β` multiconjunto de `r` caracteres no triviales de `H`, `1 ≤ r ≤ n`, que generan `H^∨`. «Generar» se expresa como **núcleo común trivial en `H`** (`gen`).
 - *Corresponde a:* Paper §4 «Definitions»; B1 prueba la equivalencia con «`β` genera `H^∨`» (R091).
 - *Qué comprobar:* (1) `gen` ⇔ generar `H^∨` (probado en B1 por dualidad de Pontryagin: léelo como R091); (2) `H ≠ 1` está implícito por `card_pos` + `ne_one`; (3) `Y ≤ centralizer H` + `H ≤ Y` fuerzan `H` abeliano.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R127, R128 y R129»): el símbolo abstracto `Sym` (`H ≤ Y ≤ Z_G(H)`, multiconjunto de `r` caracteres no triviales con `1 ≤ r ≤ n`, «genera `H^∨`» como núcleo común trivial) (M6). Alcance: solo la descripción matemática; no cubre las pruebas de Lean, ni la equivalencia «núcleo común trivial» ⇔ «genera `H^∨`» (R091), ni el puente con el modelo (M8–M10). ☐ dudas: ninguna registrada
 
 
 **R129 · `Sym.restr`** (Thm52Sym.lean) — [`SNFCert/Roadmap/Thm52Sym.lean:118`](../../../SNFCert/Roadmap/Thm52Sym.lean#L118) (declaración: línea 121) · tipo: definición  
 - *En matemáticas:* `Sym.restr s K hK hz`: el símbolo restringido `(K, Y, β|_K)` para `K ≤ H` con `β|_K` sin ceros (`ZF`), y `Y` igual.
 - *Corresponde a:* Paper §5.4 (símbolo `(H′, Y, β|_{H′})`); también el `Θ₂` de (4.2).
 - *Qué comprobar:* Que `Y` se mantiene y que se exige `ZF` (ningún `b|_K` trivial).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R127, R128 y R129»): el símbolo restringido `Sym.restr` (`(K, Y, β|_K)` con `Y` igual y `β|_K` sin ceros) (M6). Alcance: solo la descripción matemática; no cubre las pruebas de Lean, ni la equivalencia «núcleo común trivial» ⇔ «genera `H^∨`» (R091), ni el puente con el modelo (M8–M10). ☐ dudas: ninguna registrada
 
 
 
