@@ -1033,63 +1033,63 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 - *En matemáticas:* `Hidx`: los cuatro subgrupos abelianos `≠ 1` de `S₃` como listas de índices del modelo: `⟨(2 3)⟩=[0,1]`, `⟨(1 2)⟩=[0,2]`, `A₃=[0,3,4]`, `⟨(1 3)⟩=[0,5]`.
 - *Corresponde a:* Puente concreto S₃ (B2); archivo oráculo `certs/oracle/direct_symbols_S3_n2.txt`.
 - *Qué comprobar:* Que los índices corresponden a esas permutaciones en `s3els` (`BC/Groups.lean`). Solo S₃; el puente general (R066–R067) lo hace innecesario, pero sigue en el árbol.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 18 entradas de este lote»): `Hidx`: los cuatro subgrupos abelianos no triviales de S₃ como listas de índices (`[0,1]`, `[0,2]`, `[0,3,4]`, `[0,5]`). Alcance: solo qué afirma cada definición o teorema del puente específico de S₃ (11 columnas, 4 subgrupos abelianos no triviales, 5 caracteres, `Y = H`; superado en general por el puente general, M10); no cubre las pruebas de Lean. Axiomas de `BC2_S3_abstract` comprobados el 2 dic 2026. ☐ dudas: ninguna registrada
 
 
 **R070 · `chrTab`** (BridgeS3.lean) — [`SNFCert/Roadmap/BridgeS3.lean:113`](../../../SNFCert/Roadmap/BridgeS3.lean#L113) (declaración: línea 116) · tipo: definición  
 - *En matemáticas:* `chrTab`: los cinco caracteres del modelo que aparecen en `BC₂(S₃)` como listas de valores mod 6 sobre los elementos de `H`.
 - *Corresponde a:* B2 (S₃).
 - *Qué comprobar:* Que cada lista es un homomorfismo `H → ℤ/6` y que el orden `⟨(2 3)⟩, ⟨(1 2)⟩, A₃ (dos), ⟨(1 3)⟩` es el de la docstring. Solo S₃.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 18 entradas de este lote»): `chrTab`: los cinco caracteres del modelo que aparecen en `BC₂(S₃)`, como listas de valores mod 6. Alcance: solo qué afirma cada definición o teorema del puente específico de S₃ (11 columnas, 4 subgrupos abelianos no triviales, 5 caracteres, `Y = H`; superado en general por el puente general, M10); no cubre las pruebas de Lean. Axiomas de `BC2_S3_abstract` comprobados el 2 dic 2026. ☐ dudas: ninguna registrada
 
 
 **R071 · `val`** (BridgeS3.lean) — [`SNFCert/Roadmap/BridgeS3.lean:120`](../../../SNFCert/Roadmap/BridgeS3.lean#L120) (declaración: línea 122) · tipo: definición  
 - *En matemáticas:* `val c x`: exponente de `ζ` del carácter `c` en `x ∈ S₃` (el valor del modelo en `H`, y `0` fuera de `H`: R7 extiende por `1`).
 - *Corresponde a:* B2 (S₃); `IsChr` (R127).
 - *Qué comprobar:* Que «fuera de `H` el valor es 0 (= 1 en `Circle`)» es la convención de R7. Solo S₃.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 18 entradas de este lote»): `val`: exponente de `ζ` del carácter `c` en `x`; 0 fuera de `H` (convención de R7). Alcance: solo qué afirma cada definición o teorema del puente específico de S₃ (11 columnas, 4 subgrupos abelianos no triviales, 5 caracteres, `Y = H`; superado en general por el puente general, M10); no cubre las pruebas de Lean. Axiomas de `BC2_S3_abstract` comprobados el 2 dic 2026. ☐ dudas: ninguna registrada
 
 
 **R072 · `mmL`** (BridgeS3.lean) — [`SNFCert/Roadmap/BridgeS3.lean:167`](../../../SNFCert/Roadmap/BridgeS3.lean#L167) (declaración: línea 169) · tipo: definición  
 - *En matemáticas:* `mmL`: los multiconjuntos `β` de las 11 columnas de `BCModel 2 s3E`, como listas de los 5 caracteres de `chrTab`.
 - *Corresponde a:* B2 (S₃).
 - *Qué comprobar:* Que el orden de las 11 columnas es el de `s3E.tab.symbols 2`. Solo S₃.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 18 entradas de este lote»): `mmL`: los multiconjuntos `β` de las 11 columnas de `BCModel 2 s3E`. Alcance: solo qué afirma cada definición o teorema del puente específico de S₃ (11 columnas, 4 subgrupos abelianos no triviales, 5 caracteres, `Y = H`; superado en general por el puente general, M10); no cubre las pruebas de Lean. Axiomas de `BC2_S3_abstract` comprobados el 2 dic 2026. ☐ dudas: ninguna registrada
 
 
 **R073 · `φ`** (BridgeS3.lean) — [`SNFCert/Roadmap/BridgeS3.lean:185`](../../../SNFCert/Roadmap/BridgeS3.lean#L185) (declaración: línea 187) · tipo: definición  
 - *En matemáticas:* `φ j`: el símbolo abstracto `(H, Y, β)` de la columna `j`: `H = Hk (hh j)`, `Y = H`, `β` = los caracteres del modelo vistos como `Circle`-valuados.
 - *Corresponde a:* B2 (S₃).
 - *Qué comprobar:* Que `Y = H` (para S₃ la condición `H ≤ Y ≤ Z(H)` lo fuerza). Solo S₃.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 18 entradas de este lote»): `φ`: el símbolo abstracto `(H, H, β)` de la columna `j`. Alcance: solo qué afirma cada definición o teorema del puente específico de S₃ (11 columnas, 4 subgrupos abelianos no triviales, 5 caracteres, `Y = H`; superado en general por el puente general, M10); no cubre las pruebas de Lean. Axiomas de `BC2_S3_abstract` comprobados el 2 dic 2026. ☐ dudas: ninguna registrada
 
 
 **R074 · `fe`** (BridgeS3.lean) — [`SNFCert/Roadmap/BridgeS3.lean:364`](../../../SNFCert/Roadmap/BridgeS3.lean#L364) (declaración: línea 365) · tipo: definición  
 - *En matemáticas:* `fe : FreeSym S3 2 ≃ₗ ℤ¹¹`: `SC₂(S₃)` identificado con `ℤ¹¹` (columna `j` ↔ símbolo `φ j`).
 - *Corresponde a:* B2 (S₃).
 - *Qué comprobar:* Que la identificación es la de columnas. Superado en general por `colEquiv` (R093).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 18 entradas de este lote»): `fe`: `FreeSym S₃ 2 ≃ ℤ¹¹`, columna `j` ↔ símbolo `φ j`. Alcance: solo qué afirma cada definición o teorema del puente específico de S₃ (11 columnas, 4 subgrupos abelianos no triviales, 5 caracteres, `Y = H`; superado en general por el puente general, M10); no cubre las pruebas de Lean. Axiomas de `BC2_S3_abstract` comprobados el 2 dic 2026. ☐ dudas: ninguna registrada
 
 
 **R075 · `map_relBC_eq`** (BridgeS3.lean) — [`SNFCert/Roadmap/BridgeS3.lean:678`](../../../SNFCert/Roadmap/BridgeS3.lean#L678) (declaración: línea 681) · tipo: puente modelo↔R7  
 - *En matemáticas:* `map_relBC_eq`: bajo `fe`, el retículo de relaciones abstracto de `BC₂(S₃)` (`relBC true`: (C), (V), (4.1), (4.2) con `Θ₂`) es el espacio fila de la matriz del modelo `BCModel 2 s3E`.
 - *Corresponde a:* B2 (S₃).
 - *Qué comprobar:* Que `relBC true` incluye `Θ₂` (si fuera `false` sería `BC′`).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 18 entradas de este lote»): `map_relBC_eq`: bajo `fe`, `relBC true` de `BC₂(S₃)` es el espacio fila de la matriz del modelo. Alcance: solo qué afirma cada definición o teorema del puente específico de S₃ (11 columnas, 4 subgrupos abelianos no triviales, 5 caracteres, `Y = H`; superado en general por el puente general, M10); no cubre las pruebas de Lean. Axiomas de `BC2_S3_abstract` comprobados el 2 dic 2026. ☐ dudas: ninguna registrada
 
 
 **R076 · `BC2_S3_abstract`** (BridgeS3.lean) — [`SNFCert/Roadmap/BridgeS3.lean:736`](../../../SNFCert/Roadmap/BridgeS3.lean#L736) (declaración: línea 737) · tipo: enunciado (teorema)  
 - *En matemáticas:* `BC2_S3_abstract`: el `BC₂(S₃)` abstracto es `ℤ/2` (puente + forma de Smith calculada por el kernel).
 - *Corresponde a:* Paper §6.3 / valor `BC₂(S₃)=ℤ/2`.
 - *Qué comprobar:* Que el lado izquierdo es el abstracto de R7 (no el modelo). El valor `ℤ/2` coincide con el paper.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 18 entradas de este lote»): `BC2_S3_abstract`: `BC₂(S₃)` abstracto `≅ ℤ/2`. Alcance: solo qué afirma cada definición o teorema del puente específico de S₃ (11 columnas, 4 subgrupos abelianos no triviales, 5 caracteres, `Y = H`; superado en general por el puente general, M10); no cubre las pruebas de Lean. Axiomas de `BC2_S3_abstract` comprobados el 2 dic 2026. ☐ dudas: ninguna registrada
 
 
 **R077 · `BCprime2_S3_abstract`** (BridgeS3.lean) — [`SNFCert/Roadmap/BridgeS3.lean:747`](../../../SNFCert/Roadmap/BridgeS3.lean#L747) (declaración: línea 748) · tipo: enunciado (teorema)  
 - *En matemáticas:* `BCprime2_S3_abstract`: `BC′₂(S₃) ≅ ℤ/2`, vía `theorem52`.
 - *Corresponde a:* Paper Teorema 5.2.
 - *Qué comprobar:* Que `relBC false` es `BC′`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 18 entradas de este lote»): `BCprime2_S3_abstract`: `BC′₂(S₃) ≅ ℤ/2` vía `theorem52`. Alcance: solo qué afirma cada definición o teorema del puente específico de S₃ (11 columnas, 4 subgrupos abelianos no triviales, 5 caracteres, `Y = H`; superado en general por el puente general, M10); no cubre las pruebas de Lean. Axiomas de `BC2_S3_abstract` comprobados el 2 dic 2026. ☐ dudas: ninguna registrada
 
 
 
@@ -1278,42 +1278,42 @@ Añadidas al actualizar el paquete en la rama `claude/review-fixes-2026-11`: los
 - *En matemáticas:* `BC₂(S₄) ≅ (ℤ/2)³` para el grupo abstracto `Equiv.Perm (Fin 4)`: símbolos de R7 módulo (C), (V), (B2).
 - *Corresponde a:* Paper §6 (tabla). Prueba: `abstract_of_model s4E 2 BC2_S4`.
 - *Qué comprobar:* Que el grupo es `S₄`, que `relBC true` es (B2) y que el lado derecho es `(Fin 3 → ZMod 2)`. El riesgo real está en `FreeSym`/`relBC` (R123, R128) y en `bridge_general`, no aquí.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 18 entradas de este lote»): `BC2_S4_abstract`: `BC₂(S₄) ≅ (ℤ/2)³` con `G = Equiv.Perm (Fin 4)`. Alcance: solo qué afirma cada teorema o definición sobre el grupo concreto (el grupo es el que se dice, `true` selecciona (B2) con `Θ₂` y `false` (B2′); enunciados comprobados con `#check` y axiomas el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean ni los certificados de datos. ☐ dudas: ninguna registrada
 
 
 **R135 · `BCprime2_S4_abstract`** (AbstractExamples.lean) — [`SNFCert/AbstractExamples.lean:29`](../../../SNFCert/AbstractExamples.lean#L29) (declaración: línea 30) · tipo: enunciado (teorema)  
 - *En matemáticas:* `BC′₂(S₄) ≅ (ℤ/2)³`: lo mismo con (B2′) (`relBC false`).
 - *Corresponde a:* Paper §5 + §6. Prueba: `abstract_prime_of_model` (usa `theorem52`).
 - *Qué comprobar:* Que `false` selecciona (B2′).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 18 entradas de este lote»): `BCprime2_S4_abstract`: `BC′₂(S₄) ≅ (ℤ/2)³`. Alcance: solo qué afirma cada teorema o definición sobre el grupo concreto (el grupo es el que se dice, `true` selecciona (B2) con `Θ₂` y `false` (B2′); enunciados comprobados con `#check` y axiomas el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean ni los certificados de datos. ☐ dudas: ninguna registrada
 
 
 **R136 · `BC2_C2S3_abstract`** (AbstractExamples.lean) — [`SNFCert/AbstractExamples.lean:35`](../../../SNFCert/AbstractExamples.lean#L35) (declaración: línea 37) · tipo: enunciado (teorema)  
 - *En matemáticas:* `BC₂(C₂ × S₃) ≅ (ℤ/2)⁵ × ℤ/4`, con `G = Multiplicative (ZMod 2) × Equiv.Perm (Fin 3)`.
 - *Corresponde a:* Paper §6.5 (`D₆ ≅ C₂ × S₃`).
 - *Qué comprobar:* Que `Multiplicative (ZMod 2)` es el grupo cíclico de orden 2 escrito multiplicativamente y que el lado derecho es `(Fin 5 → ZMod 2) × ZMod 4`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 18 entradas de este lote»): `BC2_C2S3_abstract`: `BC₂(C₂ × S₃) ≅ (ℤ/2)⁵ × ℤ/4`. Alcance: solo qué afirma cada teorema o definición sobre el grupo concreto (el grupo es el que se dice, `true` selecciona (B2) con `Θ₂` y `false` (B2′); enunciados comprobados con `#check` y axiomas el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean ni los certificados de datos. ☐ dudas: ninguna registrada
 
 
 **R137 · `BCprime2_C2S3_abstract`** (AbstractExamples.lean) — [`SNFCert/AbstractExamples.lean:43`](../../../SNFCert/AbstractExamples.lean#L43) (declaración: línea 44) · tipo: enunciado (teorema)  
 - *En matemáticas:* `BC′₂(C₂ × S₃) ≅ (ℤ/2)⁵ × ℤ/4`.
 - *Corresponde a:* Paper §5 + §6.5.
 - *Qué comprobar:* Igual que R136 con (B2′).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 18 entradas de este lote»): `BCprime2_C2S3_abstract`: `BC′₂(C₂ × S₃) ≅ (ℤ/2)⁵ × ℤ/4`. Alcance: solo qué afirma cada teorema o definición sobre el grupo concreto (el grupo es el que se dice, `true` selecciona (B2) con `Θ₂` y `false` (B2′); enunciados comprobados con `#check` y axiomas el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean ni los certificados de datos. ☐ dudas: ninguna registrada
 
 
 **R138 · `BC2_A5_abstract`** (AbstractExamples.lean) — [`SNFCert/AbstractExamples.lean:50`](../../../SNFCert/AbstractExamples.lean#L50) (declaración: línea 52) · tipo: enunciado (teorema)  
 - *En matemáticas:* `BC₂(A₅) ≅ (ℤ/2)³`, con `G = alternatingGroup (Fin 5)`.
 - *Corresponde a:* Paper §6 (tabla).
 - *Qué comprobar:* Que `alternatingGroup (Fin 5)` (un subgrupo de `Equiv.Perm (Fin 5)` visto como grupo) es `A₅`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 18 entradas de este lote»): `BC2_A5_abstract`: `BC₂(A₅) ≅ (ℤ/2)³` con `G = alternatingGroup (Fin 5)`. Alcance: solo qué afirma cada teorema o definición sobre el grupo concreto (el grupo es el que se dice, `true` selecciona (B2) con `Θ₂` y `false` (B2′); enunciados comprobados con `#check` y axiomas el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean ni los certificados de datos. ☐ dudas: ninguna registrada
 
 
 **R139 · `BCprime2_A5_abstract`** (AbstractExamples.lean) — [`SNFCert/AbstractExamples.lean:57`](../../../SNFCert/AbstractExamples.lean#L57) (declaración: línea 58) · tipo: enunciado (teorema)  
 - *En matemáticas:* `BC′₂(A₅) ≅ (ℤ/2)³`.
 - *Corresponde a:* Paper §5 + §6.
 - *Qué comprobar:* Igual que R138 con (B2′).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 18 entradas de este lote»): `BCprime2_A5_abstract`: `BC′₂(A₅) ≅ (ℤ/2)³`. Alcance: solo qué afirma cada teorema o definición sobre el grupo concreto (el grupo es el que se dice, `true` selecciona (B2) con `Θ₂` y `false` (B2′); enunciados comprobados con `#check` y axiomas el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean ni los certificados de datos. ☐ dudas: ninguna registrada
 
 
 **R140 · (comentario de módulo de `Certs.lean`)** (Certs.lean) — [`SNFCert/DpCerts/Certs.lean:12`](../../../SNFCert/DpCerts/Certs.lean#L12) · tipo: solo menciona REVIEW  
@@ -1383,21 +1383,21 @@ Añadidas al actualizar el paquete en la rama `claude/review-fixes-2026-11`: los
 - *En matemáticas:* El conúcleo de la matriz 45×26 de Julia para `A₅` es isomorfo (como grupo abstracto) a `BCModel 2 a5E`.
 - *Corresponde a:* Comparación Julia ↔ definición directa.
 - *Qué comprobar:* Lo que **no** dice: que el isomorfismo sea `Ψ`/`Φ` (pasa por el destino común `(ℤ/2)³`).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 18 entradas de este lote»): `thm52_A5_iso_BCModel`: el conúcleo de la matriz de Julia 45×26 de `A₅` es isomorfo a `BCModel 2 a5E`. Alcance: solo qué afirma cada teorema (el conúcleo de la matriz de Julia es isomorfo a `BCModel` del mismo grupo, calculando ambos lados por separado; el isomorfismo NO es `Ψ`/`Φ`); no cubre las pruebas de Lean, los certificados de datos, ni que las tablas de `D₅` y `D₇` sean las diédricas (el kernel comprueba que son grupos de ese orden). Axiomas comprobados el 2 dic 2026. ☐ dudas: ninguna registrada
 
 
 **R150 · `thm52_D5_iso_BCModel`** (Thm52CrossMore.lean) — [`SNFCert/Thm52CrossMore.lean:61`](../../../SNFCert/Thm52CrossMore.lean#L61) (declaración: línea 72) · tipo: enunciado (teorema)  
 - *En matemáticas:* Lo mismo para el grupo diédrico de orden 10 (tabla `data/crossmore/D5.group`): matriz 26×16 de Julia frente a la 74×24 del modelo.
 - *Corresponde a:* Comparación Julia ↔ definición directa.
 - *Qué comprobar:* El núcleo comprueba que la tabla es un grupo, no **cuál** (orden 10 y recuentos coinciden con `D₅`).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 18 entradas de este lote»): `thm52_D5_iso_BCModel`: lo mismo para el diédrico de orden 10 (26×16 de Julia frente a 74×24 del modelo). Alcance: solo qué afirma cada teorema (el conúcleo de la matriz de Julia es isomorfo a `BCModel` del mismo grupo, calculando ambos lados por separado; el isomorfismo NO es `Ψ`/`Φ`); no cubre las pruebas de Lean, los certificados de datos, ni que las tablas de `D₅` y `D₇` sean las diédricas (el kernel comprueba que son grupos de ese orden). Axiomas comprobados el 2 dic 2026. ☐ dudas: ninguna registrada
 
 
 **R151 · `thm52_D7_iso_BCModel`** (Thm52CrossMore.lean) — [`SNFCert/Thm52CrossMore.lean:79`](../../../SNFCert/Thm52CrossMore.lean#L79) (declaración: línea 82) · tipo: enunciado (teorema)  
 - *En matemáticas:* Lo mismo para el diédrico de orden 14: 50×29 frente a 146×41, `(ℤ/2)² × ℤ/4`.
 - *Corresponde a:* Comparación Julia ↔ definición directa.
 - *Qué comprobar:* Mismas salvedades que R150.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 18 entradas de este lote»): `thm52_D7_iso_BCModel`: lo mismo para el diédrico de orden 14 (50×29 frente a 146×41), `(ℤ/2)² × ℤ/4`. Alcance: solo qué afirma cada teorema (el conúcleo de la matriz de Julia es isomorfo a `BCModel` del mismo grupo, calculando ambos lados por separado; el isomorfismo NO es `Ψ`/`Φ`); no cubre las pruebas de Lean, los certificados de datos, ni que las tablas de `D₅` y `D₇` sean las diédricas (el kernel comprueba que son grupos de ese orden). Axiomas comprobados el 2 dic 2026. ☐ dudas: ninguna registrada
 
 
 
