@@ -2,7 +2,7 @@
 
 Written on 2 Dec 2026 by an AI assistant (Claude) at the author's request, from the state of the repository; the facts were checked
 against the tree on that date (`master` at `a6182d0`; its Lean sources are those of `4e4174f` plus four comment-only edits). The author is Juan Camilo González C. (NYU Courant, MATH-GA 2650).
-Where a number was not re-measured, this file says so. The canonical status sheet is [`docs/STATUS.md`](docs/STATUS.md) (Spanish).
+Where a number was not re-measured, this file says so. The canonical status sheet is [`docs/STATUS.md`](docs/STATUS.md); a map of all the documentation, with each document labelled current or historical, is [`docs/README.md`](docs/README.md).
 
 ## 1. What this is, in one paragraph
 
@@ -54,7 +54,7 @@ The axioms gate audits 248 declarations: 236 with exactly the three standard axi
 
 Of the 184 modules reachable from `SNFCert.lean` (≈ 81 000 lines), about 65 400 lines are **generated** (`SNFCert/Data/`, `SNFCert/BC/Stage*`: list literals produced by scripts and re-checked by the kernel; never edited by hand).
 The other ≈ 15 600 lines are Lean sources, almost all written by an AI assistant (Claude) in coding sessions, from briefs and decisions of the author; OpenAI Codex ran audits, made some edits in the review branch and assisted a guided review of the statements.
-The record is [`NOTES.md`](NOTES.md) and `docs/reports/`; 331 of the 446 commits on `master` carry a Claude `Co-Authored-By` trailer, and the 26 commits of the review branch carry none (documentation produced in the guided review sessions, which used Codex). That record has not been audited commit by commit.
+The record is [`NOTES.md`](NOTES.md) and `docs/reports/`; at 2 Dec 2026, 361 of the 476 commits on `master` carry a Claude `Co-Authored-By` trailer. Of the other 115, about 89 are from the first days (4–6 Nov) and 26 are the documentation commits of the guided review (10–17 Nov), which used Codex. The git author field is the author's own account for almost all commits, including those written by the AI, so authorship cannot be read from it. That record has not been audited commit by commit.
 
 What the author decided, with the place where it is recorded:
 
@@ -76,9 +76,9 @@ This is not a proof and not a review of the Lean proofs; it does not cover the c
   Gate 2 of the CI scans the rest of the sources for these tokens.
 * `experiments/`, `SNFCert/Spike/`, `tests/` are labelled in their own `README.md`: what they are and whether `lake build` touches them.
 * `SNFCert/Data/*.lean` and `SNFCert/BC/Stage*` use `set_option maxHeartbeats 0` because of their size; they are produced by `scripts/`, are never edited by hand, and are not where the ideas are.
-* Several older guides in `docs/guide/` and reports in `docs/reports/` are historical and say so at the top; where they disagree with [`docs/STATUS.md`](docs/STATUS.md), the status sheet is right.
+* Several older guides in `docs/guide/` and reports in `docs/reports/` are historical and say so at the top; where they disagree with [`docs/STATUS.md`](docs/STATUS.md), the status sheet is right. [`docs/README.md`](docs/README.md) lists which is which; `tasks/` holds the briefs that were given to the AI sessions, and is historical too.
 
 ## 7. Access and format (to confirm)
 
-The repository is private at the time of writing; whoever reviews it needs access, or a copy. The PDF of the report is ignored by git (`/paper/*.pdf` in `.gitignore`); it is built with `tectonic paper/writeup.tex` or `make -C paper`. The final commit hash will be written in the report.
+At the time of writing (2 Dec 2026) the repository is private and is to be made public after the final submission; until then whoever reviews it needs access, or a copy. The PDF of the report is ignored by git (`/paper/*.pdf` in `.gitignore`); it is built with `tectonic paper/writeup.tex` or `make -C paper`. The final commit hash will be written in the report.
 Anything about the exact format and channel of the submission that is not in the course statement is *to be confirmed with the instructor*.

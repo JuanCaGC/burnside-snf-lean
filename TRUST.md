@@ -9,7 +9,7 @@ Provenance: almost all proofs were written with AI assistance (Claude) and are l
 student's to review (`CLAUDE.md`, rule 2). Pointers below are `file:line` in the tree at the time of writing (`f690ab6`+; those in `Core`, `Torsion`, `Checker`, `Sparse`, `BC2*`, `Cert/Lemmas`, `Cert/Target`, `Cert/Parse` and `Lib/BCCert` were re-checked on 2 Dec 2026 and a few that had drifted were updated; the per-theorem pointers of `trust_map.md` were not);
 `docs/guide/lean/trust_map.md` has the per-theorem version. If code moves, re-check them.
 
-Canonical status: [`docs/STATUS.md`](docs/STATUS.md) (Spanish). The paper convention is **arXiv v1 (December 2021), `H ≠ 1`, `n ≥ 1`**. Degree `n = 0` is out of scope (decision of the student, 28 Nov 2026), and so is the trivial sector of the 2024 version that an AI audit reported (not checked here; the arXiv listing shows only v1).
+Canonical status: [`docs/STATUS.md`](docs/STATUS.md); map of the documentation: [`docs/README.md`](docs/README.md). The paper convention is **arXiv v1 (December 2021), `H ≠ 1`, `n ≥ 1`**. Degree `n = 0` is out of scope (decision of the student, 28 Nov 2026), and so is the trivial sector of the 2024 version that an AI audit reported (not checked here; the arXiv listing shows only v1).
 
 ## 1. Trusted (the base of every theorem)
 

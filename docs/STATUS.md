@@ -1,137 +1,139 @@
-# STATUS — hoja canónica de estado (qué está probado y qué no)
+# STATUS — the canonical status sheet (what is proved and what is not)
 
-**Fecha:** 2 dic 2026 (actualiza la del 22 nov). `master` de GitHub está en `b8e5b8f` (subido el 2 dic; las fuentes Lean son las de `a6182d0`): las fuentes Lean son las de `4e4174f` más cuatro ediciones solo de comentarios; el resto de lo añadido es documentación y la reescritura del informe. Escrita por Claude (IA) leyendo el código; el estudiante
-la revisa. **Regla:** todo documento vivo (`README.md`, `TRUST.md`, `docs/guide/`, `paper/writeup.tex`, comentarios)
-debe coincidir con esta hoja. Si el código cambia, se cambia primero aquí. Los informes de `docs/reports/` son
-históricos y pueden decir otra cosa: vale esta hoja.
+**Date:** 2 Dec 2026 (updates the sheet of 22 Nov; translated from Spanish on 2 Dec 2026, the Spanish original is in the git history). The Lean sources are those of
+commit `4e4174f` plus four comment-only edits; everything added since is documentation and the rewritten report. Written by Claude (an AI) reading the
+code; reviewed by the student. **Rule:** every living document (`README.md`, `TRUST.md`, `docs/guide/`, `paper/writeup.tex`, comments) must agree with this
+sheet. If the code changes, change it here first. The reports in `docs/reports/` are historical and may say something else: this sheet is right.
+The map of the documentation is [`docs/README.md`](README.md).
 
-«Probado» aquí significa: compila en `lake build`, sin `sorry` ni `native_decide`, y `#print axioms` da solo
-`propext`, `Classical.choice`, `Quot.sound` (o un subconjunto).
+"Proved" here means: it compiles under `lake build`, with no `sorry` and no `native_decide`, and `#print axioms` gives only `propext`, `Classical.choice`,
+`Quot.sound` (or a subset).
 
-## 1. Objeto y convención
+## 1. Object and convention
 
-* Artículo: Tschinkel–Yang–Zhang, *Combinatorial Burnside groups*, arXiv:2112.12801. El objeto de Lean es el grupo
-  de la **versión v1 de arXiv (dic. 2021), en grado `n ≥ 1`**, con símbolos `(H, Y, β)` donde `H ≠ 1`.
-* Fuera de alcance: `n = 0` (el cociente de Lean es `0`; el artículo trata el grado cero aparte; **decisión del estudiante, 28 nov 2026: se deja fuera y se declara como límite**) y el sector de `H`
-  trivial de la versión de 2024 (según la auditoría de Codex del 10 nov; no comprobado por Claude).
-* Relaciones: (C) conjugación, (V) anulación (leída por **posiciones**), (4.1), (4.2) con el término `Θ₂`.
-  La relación (4.3) del artículo no se impone (el artículo la da como consecuencia; nadie lo ha comprobado aquí).
-* Convención de matrices: columnas = generadores, **filas = relaciones**; `Coker A = ℤⁿ / rowSpan A`.
+* Paper: Tschinkel–Yang–Zhang, *Combinatorial Burnside groups*, arXiv:2112.12801. The object in Lean is the group of **arXiv version v1 (Dec. 2021), in degree
+  `n ≥ 1`**, with symbols `(H, Y, β)` where `H ≠ 1`.
+* Out of scope: `n = 0` (the Lean quotient is `0`; the paper treats degree zero separately; **decision of the student, 28 Nov 2026: it is left out and declared as
+  a limit**) and the trivial-`H` sector of the 2024 version (according to the Codex audit of 10 Nov; not checked by Claude).
+* Relations: (C) conjugation, (V) vanishing (read by **positions**), (4.1), (4.2) with the term `Θ₂`. The paper's relation (4.3) is not imposed (the paper gives it as
+  a consequence; nobody has checked that here).
+* Matrix convention: columns = generators, **rows = relations**; `Coker A = ℤⁿ / rowSpan A`.
 
-## 2. Las tres capas
+## 2. The three layers
 
-| capa | qué es | enunciados principales |
+| layer | what it is | main statements |
 |---|---|---|
-| 1. Certificados | `U·A·V = D` con inversas enteras ⇒ `Coker A ≃+ ℤ^r × Π ℤ/dᵢ` | `coker_equiv_pi_zmod`, `coker_equiv_free_prod_torsion`, `Certificate.sound`, `SparseCertificate.sound` |
-| 2. Modelo ejecutable | `BCModel n E`: `BC_n(G)` calculado desde la tabla de un `GroupEnum` (todos los símbolos, (C) para todo `g`) | `BC2_S3`, `BC2_C2S3`, `BC2_S4`, `BC2_A5`, `BC2_C3_generic` |
-| 3. Definición abstracta y puente | `FreeSym G n ⧸ relBC true` con subgrupos de Mathlib y caracteres en `Circle` | `theorem52`, `bridge_general`, `abstract_of_model`, `BC2_*_abstract` |
+| 1. Certificates | `U·A·V = D` with integer inverses ⇒ `Coker A ≃+ ℤ^r × Π ℤ/dᵢ` | `coker_equiv_pi_zmod`, `coker_equiv_free_prod_torsion`, `Certificate.sound`, `SparseCertificate.sound` |
+| 2. Executable model | `BCModel n E`: `BC_n(G)` computed from the table of a `GroupEnum` (all symbols, (C) for every `g`) | `BC2_S3`, `BC2_C2S3`, `BC2_S4`, `BC2_A5`, `BC2_C3_generic` |
+| 3. Abstract definition and bridge | `FreeSym G n ⧸ relBC true` with Mathlib subgroups and characters into `Circle` | `theorem52`, `bridge_general`, `abstract_of_model`, `BC2_*_abstract` |
 
-## 3. Qué está probado
+## 3. What is proved
 
-**Capa 1.** Teoremas 1 y 2 (`SNFCert/Core.lean`, `Torsion.lean`); verificador denso y disperso con corrección;
-comandos `#snf_cert` (con `target`, `strict`), `#bc_cert`, `#bc_auto`.
+**Layer 1.** Theorems 1 and 2 (`SNFCert/Core.lean`, `Torsion.lean`); the dense and the sparse checker, with soundness; the commands `#snf_cert` (with `target`, `strict`),
+`#bc_cert`, `#bc_auto`.
 
-**Certificados de matrices de Julia** (presentación del Teorema 5.2; el teorema habla de **la matriz**):
+**Certificates of Julia's matrices** (the presentation of Theorem 5.2; the theorem is about **the matrix**):
 
-| grupo | matriz | conúcleo | ¿ligado a `BCModel` en Lean? |
+| group | matrix | cokernel | linked to `BCModel` in Lean? |
 |---|---|---|---|
-| S₃ | 10×7 | ℤ/2 | sí (`thm52_S3_iso_BCModel`) |
-| S₄ | 54×32 | (ℤ/2)³ | sí (`thm52_S4_iso_BCModel`) |
-| C₂×S₃ | 59×42 | (ℤ/2)⁵×ℤ/4 | sí (`thm52_C2S3_iso_BCModel`) |
-| A₅ | 45×26 | (ℤ/2)³ | sí (`thm52_A5_iso_BCModel`) |
-| D₅ | 26×16 | (ℤ/2)² | sí (`thm52_D5_iso_BCModel`; tabla leída de `data/crossmore/`) |
-| D₇ | 50×29 | (ℤ/2)²×ℤ/4 | sí (`thm52_D7_iso_BCModel`; ídem) |
-| S₅ | 142×68 | (ℤ/2)⁶×ℤ/4 | **no** (solo la matriz) |
-| S₆ | 591×259 | (ℤ/2)³¹×(ℤ/4)³×ℤ/8 | **no** (solo la matriz) |
+| S₃ | 10×7 | ℤ/2 | yes (`thm52_S3_iso_BCModel`) |
+| S₄ | 54×32 | (ℤ/2)³ | yes (`thm52_S4_iso_BCModel`) |
+| C₂×S₃ | 59×42 | (ℤ/2)⁵×ℤ/4 | yes (`thm52_C2S3_iso_BCModel`) |
+| A₅ | 45×26 | (ℤ/2)³ | yes (`thm52_A5_iso_BCModel`) |
+| D₅ | 26×16 | (ℤ/2)² | yes (`thm52_D5_iso_BCModel`; table read from `data/crossmore/`) |
+| D₇ | 50×29 | (ℤ/2)²×ℤ/4 | yes (`thm52_D7_iso_BCModel`; same) |
+| S₅ | 142×68 | (ℤ/2)⁶×ℤ/4 | **no** (only the matrix) |
+| S₆ | 591×259 | (ℤ/2)³¹×(ℤ/4)³×ℤ/8 | **no** (only the matrix) |
 
-Los «sí» son isomorfismos de grupos obtenidos porque los dos lados se calcularon por separado y dan el mismo grupo;
-no hay un teorema general que conecte la matriz de Julia con `BCModel`.
+The "yes" rows are group isomorphisms obtained because the two sides were computed separately and give the same group; there is no general theorem connecting Julia's
+matrix with `BCModel`.
 
-**Capa 2: `BC₂(G)` desde la definición (modelo)**, `n = 2`:
+**Layer 2: `BC₂(G)` from the definition (model)**, `n = 2`:
 
-| teorema | grupo | símbolos × filas del modelo |
+| theorem | group | symbols × rows of the model |
 |---|---|---|
 | `BC2_S3` | ℤ/2 | 11 × 26 |
 | `BC2_C2S3` | (ℤ/2)⁵×ℤ/4 | 68 × 163 |
 | `BC2_S4` | (ℤ/2)³ | 107 × 542 |
 | `BC2_A5` | (ℤ/2)³ | 209 × 2939 |
-| `BC2_C3_generic` | ℤ | 5 símbolos |
+| `BC2_C3_generic` | ℤ | 5 symbols |
 
-Pruebas del modelo (no son enunciados sobre `BC_n(G)`): para C₃×C₃ y C₂×C₄ (`n = 2`, 64 y 68 símbolos) el kernel comprueba tabla de grupo,
-conteo de caracteres, equivalencia de las dos descripciones de la condición de `Θ₂` y filas en rango (`SNFCert/BC/AuditC8.lean`, 22 nov).
-No prueban el **signo** de `Θ₂` (no hay oráculo de Julia para esos dos grupos; ver `docs/reports/audit_2026_11_22.md`).
+Tests of the model (these are not statements about `BC_n(G)`): for C₃×C₃ and C₂×C₄ (`n = 2`, 64 and 68 symbols) the kernel checks the group table, the character
+count, the equivalence of the two descriptions of the `Θ₂` condition, and that the rows are in range (`SNFCert/BC/AuditC8.lean`, 22 Nov). They do not prove the
+**sign** of `Θ₂` (there is no Julia oracle for these two groups; see `docs/reports/audit_2026_11_22.md`).
 
-**Capa 3.**
-* Definición abstracta `Sym`, `FreeSym`, `relBC` para todo `G` finito y todo `n` (`Roadmap/Thm52Sym/Rel/Conj.lean`).
-* Lema de Weisner (`lemma_2_1`, `lemma_2_1'`), inversión de Möbius (`Psi_Phi`, `Phi_Psi`), `lemmaB`.
-* **Teorema 5.2**: `theorem52 : FreeSym ⧸ relBC true ≃ₗ[ℤ] FreeSym ⧸ relBC false` (BC ≅ BC′), inducido por `Ψ`
-  (`theorem52_mk`, `theorem52_symm_mk`).
-* `BCprime_decomp`: descomposición de `BC′` por clases `[H, Y]` (**forma débil** de (5.2)).
-* **Lema 5.1 y forma fuerte de (5.2)** (22 nov, `SNFCert/Roadmap/Lemma51*.lean`, solo axiomas estándar): `lemma51 : Blk n [H,Y] ≃ₗ[ℤ] B_n(H)/(C_{(H,Y)})`
-  (para `H ≤ Y ≤ C_G(H)`, `H ≠ 1`), `BCprime_strong : BC′_n(G) ≃ ∏_{[H,Y]} B_n(H)/(C_{(H,Y)})` y `BC_strong : BC_n(G) ≃ ∏_{[H,Y]} B_n(H)/(C_{(H,Y)})`
-  (producto sobre las clases que contienen símbolos, finito). **Con el `B_n(H)` operativo** (`RelB`: (V), (D), (B) para entradas no nulas; la prueba del Lema 5.1 y
-  `bn_quotient` de Julia, no el (B) impreso del paper: informe R4 E1–E2). Esa elección fue **aprobada por el estudiante el 22 nov 2026** (packet R154, R155 y R156); contrastada con KPT [7]: coincide con su subsistema `k = 2`; las relaciones `k ≥ 3` de KPT para `B_n` quedan sin comparar.
-* Dualidad de Pontryagin para «β genera H^∨»; completitud de caracteres (B3) y subgrupos (B4) del modelo.
-* **Puente general** `bridge_general`: `FreeSym G n ⧸ relBC true ≃+ BCModel n E` para todo `GroupEnum E` y todo `n`;
-  `bridge_general_prime`, `abstract_of_model`, `BCModel_enum_independent`.
-* Corolarios abstractos (`SNFCert/AbstractExamples.lean`, `BridgeGeneral.lean`): `BC2_S3_abstract_general`,
-  `BC2_S4_abstract`, `BC2_C2S3_abstract`, `BC2_A5_abstract` y sus versiones `BCprime2_*`.
-* `DpCerts`: la fórmula de §6.2 para `p ∈ {5,7,11,13,17,19,23,29,31}`, **solo para la presentación `Q_p`**
-  (no para `BC₂(D_p)`), y `Q5_iso_D5`.
-* Modular (`SNFCert/Modular/`, material de investigación): formato de certificados, criterio de Norton, instancias
-  `(2,2,2)` y `(3,2,2)`.
+**Layer 3.**
+* The abstract definition `Sym`, `FreeSym`, `relBC` for every finite `G` and every `n` (`Roadmap/Thm52Sym/Rel/Conj.lean`).
+* Weisner's lemma (`lemma_2_1`, `lemma_2_1'`), Möbius inversion (`Psi_Phi`, `Phi_Psi`), `lemmaB`.
+* **Theorem 5.2**: `theorem52 : FreeSym ⧸ relBC true ≃ₗ[ℤ] FreeSym ⧸ relBC false` (BC ≅ BC′), induced by `Ψ` (`theorem52_mk`, `theorem52_symm_mk`).
+* `BCprime_decomp`: decomposition of `BC′` by classes `[H, Y]` (the **weak form** of (5.2)).
+* **Lemma 5.1 and the strong form of (5.2)** (22 Nov, `SNFCert/Roadmap/Lemma51*.lean`, standard axioms only): `lemma51 : Blk n [H,Y] ≃ₗ[ℤ] B_n(H)/(C_{(H,Y)})`
+  (for `H ≤ Y ≤ C_G(H)`, `H ≠ 1`), `BCprime_strong : BC′_n(G) ≃ ∏_{[H,Y]} B_n(H)/(C_{(H,Y)})` and `BC_strong : BC_n(G) ≃ ∏_{[H,Y]} B_n(H)/(C_{(H,Y)})`
+  (product over the classes that contain symbols, a finite one). **With the operational `B_n(H)`** (`RelB`: (V), (D), (B) for non-zero entries; the proof of Lemma 5.1 and
+  Julia's `bn_quotient`, not the printed (B) of the paper: report R4 E1–E2). That choice was **approved by the student on 22 Nov 2026** (packet R154, R155 and R156); compared with
+  KPT [7]: it agrees with their `k = 2` subsystem; KPT's relations with `k ≥ 3` for `B_n` remain uncompared.
+* Pontryagin duality for "β generates H^∨"; completeness of the characters (B3) and the subgroups (B4) of the model.
+* **General bridge** `bridge_general`: `FreeSym G n ⧸ relBC true ≃+ BCModel n E` for every `GroupEnum E` and every `n`; `bridge_general_prime`, `abstract_of_model`,
+  `BCModel_enum_independent`.
+* Abstract corollaries (`SNFCert/AbstractExamples.lean`, `BridgeGeneral.lean`): `BC2_S3_abstract_general`, `BC2_S4_abstract`, `BC2_C2S3_abstract`, `BC2_A5_abstract` and
+  their `BCprime2_*` versions.
+* `DpCerts`: the formula of §6.2 for `p ∈ {5,7,11,13,17,19,23,29,31}`, **only for the presentation `Q_p`** (not for `BC₂(D_p)`), and `Q5_iso_D5`.
+* Modular (`SNFCert/Modular/`, research material): certificate format, Norton's criterion, the instances `(2,2,2)` and `(3,2,2)`.
 
-## 4. Qué NO está probado
+## 4. What is NOT proved
 
-1. Que la definición abstracta de Lean (`Sym`, `relBC`, `theta`) es la del artículo: es lectura humana (`REVIEW:`).
-   **Revisión guiada del estudiante, terminada el 2 dic 2026** (`docs/reports/guided_statement_review_2026_11_11.md`, rama `codex/review-statements-2026-11-11`; veredicto por entrada, con alcance y fecha, en `docs/guide/research/review_packet.md`):
-   las **160 entradas numeradas** del packet y las **14 filas** de su Apéndice A llevan la aprobación escrita del estudiante sobre la **descripción matemática** de cada enunciado o definición:
-   11 nov, los símbolos del modelo (M1); 16 nov, la relación (B2) con (4.1) y `Θ₂` (M3) y el cociente `ℤᴺ/rowSpan` (M4); 22 nov, el `B_n(H)` operativo, `(C_{(H,Y)})` y `B_n(H)/(C_{(H,Y)})` (R154–R156);
-   28 nov, dejar `n = 0` fuera y mantener `strict`; y el 2 dic todo lo demás: (C) y (V) (M2), los enumeradores (M5), la definición abstracta (M6, M7), el diccionario modelo ↔ abstracto (M8),
-   los lemas que igualan (4.2) con `relB2` (M9), el enunciado del puente general (M10), `Certificate.sound` y los tipos de certificado (M11), los comandos y el grupo desde una tabla (M12–M14),
-   la completitud de caracteres y subgrupos (M15), el Lema 5.1 completo, las entradas agrupadas por archivo (lectura declarativa, lemas de `#snf_cert`, Pontryagin, puentes de (C), (V), (4.1), `Ψ`/`Φ`, ejemplos concretos de S₃, S₄, C₂×S₃, A₅, D₅, D₇),
-   la presentación `Q_p` de la fórmula de `D_p` y la parte modular.
-   **Lo que esas aprobaciones NO son:** no son sobre las pruebas de Lean; no cubren la corrección del código del elaborador de los comandos ni de los archivos de datos; la parte de `Q_p` y la modular son material de investigación (la presentación `Q_p` viene de un informe teórico de IA sin revisar);
-   y la `μ` de `Subgroup G` que usa `Phi` no está probada igual a la del artículo (la coincidencia sobre `[K,H]` no se formalizó). Cada bloque se aprobó tras una explicación guiada y, en varios, tras ejecutar las funciones del modelo sobre S₃ y C₃×C₃ o imprimir axiomas (registro en el archivo de revisión guiada).
-2. **Ligar las matrices por bloques de Julia a `B_n(H)/C_{(H,Y)}`** (L12): el Lema 5.1 y la forma fuerte de (5.2) están probados en abstracto desde el 22 nov,
-   pero no se ha dado, para ningún grupo, la identificación de las matrices de Julia (clases `[H,Y]`, estabilizadores y su acción sobre `Ĥ`) con `BnQuot`.
-   Por eso S₅ y S₆ siguen siendo solo teoremas sobre matrices de Julia.
-3. La fórmula de `D_p` para todo `p` y para `BC₂(D_p)`; el resto de la tabla del §6; Prop. 6.2, (6.1), la estructura
-   de anillo.
-4. `n = 0` (excluido por decisión del estudiante, 28 nov 2026) y el sector trivial de 2024 (§1).
-5. Independencia de la **matriz** o del certificado respecto del orden de enumeración (solo del grupo).
-6. Unicidad de los factores invariantes (con `strict` se prueba la cadena de divisibilidad, no la unicidad). **Decisión del estudiante, 28 nov 2026:** se mantiene `strict` como está y se declara la diferencia: Lean garantiza `Coker A ≃ ℤ^r × Π ℤ/dᵢ` con `d₀ ∣ d₁ ∣ …`, pero no que esa lista sea *la* forma normal de Smith canónica (otra lista con la misma cadena no queda excluida por el teorema).
-7. Para un grupo leído de un archivo (`#bc_cert`, `#bc_auto`): que la tabla es la del grupo que el usuario quiere.
-\1\n9. Si las relaciones con `k ≥ 3` de Kontsevich–Pestun–Tschinkel [7] cambian `B_n(H)` (el `B_n(H)` operativo coincide con su caso `k = 2`, derivado a mano), y qué significa el (B) literal de §3 del artículo (pregunta a los autores, sin respuesta).
+1. That Lean's abstract definition (`Sym`, `relBC`, `theta`) is the paper's: it is a human reading (`REVIEW:`).
+   **Guided review by the student, finished on 2 Dec 2026** (`docs/reports/guided_statement_review_2026_11_11.md`, branch `codex/review-statements-2026-11-11`; verdict per entry, with scope
+   and date, in `docs/guide/research/review_packet.md`): the **160 numbered entries** of the packet and the **14 rows** of its Appendix A carry the student's written approval of the
+   **mathematical description** of each statement or definition: 11 Nov, the symbols of the model (M1); 16 Nov, the relation (B2) with (4.1) and `Θ₂` (M3) and the quotient `ℤᴺ/rowSpan` (M4);
+   22 Nov, the operational `B_n(H)`, `(C_{(H,Y)})` and `B_n(H)/(C_{(H,Y)})` (R154–R156); 28 Nov, leaving `n = 0` out and keeping `strict`; and on 2 Dec everything else: (C) and (V) (M2), the enumerators (M5),
+   the abstract definition (M6, M7), the model ↔ abstract dictionary (M8), the lemmas that equate (4.2) with `relB2` (M9), the statement of the general bridge (M10), `Certificate.sound` and the
+   certificate types (M11), the commands and the group from a table (M12–M14), completeness of characters and subgroups (M15), the whole of Lemma 5.1, the entries grouped by file (declarative reading,
+   lemmas of `#snf_cert`, Pontryagin, the bridges for (C), (V), (4.1), `Ψ`/`Φ`, concrete examples for S₃, S₄, C₂×S₃, A₅, D₅, D₇), the presentation `Q_p` of the `D_p` formula and the modular part.
+   **What those approvals are NOT:** they are not about the Lean proofs; they do not cover the correctness of the command elaborator code or of the data files; the `Q_p` part and the modular part are
+   research material (the presentation `Q_p` comes from an unreviewed AI theory report); and the `μ` of `Subgroup G` that `Phi` uses is not proved equal to the paper's (the agreement on `[K,H]` was not formalised).
+   Each block was approved after a guided explanation and, in several, after running the model's functions on S₃ and C₃×C₃ or printing axioms (record in the guided-review file).
+2. **Linking Julia's block matrices to `B_n(H)/C_{(H,Y)}`** (L12): Lemma 5.1 and the strong form of (5.2) have been proved in the abstract since 22 Nov, but for no group has the identification of Julia's matrices
+   (classes `[H,Y]`, stabilisers and their action on `Ĥ`) with `BnQuot` been given. That is why S₅ and S₆ remain theorems about Julia's matrices only.
+3. The `D_p` formula for every `p` and for `BC₂(D_p)`; the rest of the table of §6; Prop. 6.2, (6.1), the ring structure.
+4. `n = 0` (excluded by decision of the student, 28 Nov 2026) and the 2024 trivial sector (§1).
+5. Independence of the **matrix** or of the certificate from the enumeration order (only of the group).
+6. Uniqueness of the invariant factors (with `strict` the divisibility chain is proved, not uniqueness). **Decision of the student, 28 Nov 2026:** `strict` is kept as it is and the difference is declared: Lean guarantees
+   `Coker A ≃ ℤ^r × Π ℤ/dᵢ` with `d₀ ∣ d₁ ∣ …`, but not that this list is *the* canonical Smith normal form (another list with the same chain is not excluded by the theorem).
+7. For a group read from a file (`#bc_cert`, `#bc_auto`): that the table is the group the user wants.
+8. Modular: that the Python matrix is `B_n(𝔽_p^r)` (numerical validation only).
+9. Whether the relations with `k ≥ 3` of Kontsevich–Pestun–Tschinkel [7] change `B_n(H)` (the operational `B_n(H)` agrees with their case `k = 2`, derived by hand), and what the literal (B) of §3 of the paper
+   means (a question to the authors, unanswered).
 
-Idea guardada para atacar 2 sin el Lema 5.1: OQ-A11 en `docs/guide/research/open_questions.md`.
+A saved idea for attacking 2 without Lemma 5.1: OQ-A11 in `docs/guide/research/open_questions.md`.
 
-## 5. Evidencia que no es prueba
+## 5. Evidence that is not proof
 
-* Tres implementaciones independientes de la definición directa coinciden: Julia (`bc_direct`), el modelo de Lean y
-  `scripts/bc_direct_indep.py` (tercer oráculo; 23 de 23 valores, hasta A₆; 11 casos en el CI).
-* Auditorías: C5, C8, C10 (sesiones de Claude distintas), dos de GPT/Codex (nov. 4–5), revisión de Claude y auditoría
-  de Codex del 10–11 nov (`docs/reports/review_2026_11/`).
+* Three independent implementations of the direct definition agree: Julia (`bc_direct`), the Lean model and `scripts/bc_direct_indep.py` (third oracle; 23 of 23 values, up to A₆; 11 cases in the gates).
+* Audits: C5, C8, C10 (different Claude sessions), two by GPT/Codex (4–5 Nov), a Claude review and a Codex audit of 10–11 Nov (`docs/reports/review_2026_11/`).
 
-## 6. Comprobaciones
+## 6. Checks
 
-* `lake build` (≈ 2 min en caliente; en frío, medido el 2 dic 2026 en el Mac del estudiante desde un clon limpio de `master` `b8e5b8f` (sin `.lake`): caché de Mathlib 46 s y `lake build` 2046 s (≈ 34 min, 9253 trabajos, con swap en uso), seguido de `lake env lean SNFCert/Axioms.lean` sin errores; una medición anterior en una máquina en la nube de 4 núcleos dio ≈ 6 min). `bash scripts/ci.sh`: **14 gates** (build, tokens prohibidos,
-  axiomas, suites de Python, capas, cobertura del packet REVIEW, tercer oráculo, dependencias de datos, tests de
-  caché de `#bc_auto`, test de axiomas de `target`, test de kernel desactivado, proyecto downstream, test negativo
-  del gate downstream, test de recompilación por archivos de datos).
-* 2 dic 2026, en la máquina del estudiante, sobre `master` `a6182d0` (con la máquina libre): `bash scripts/ci.sh` termina con **ALL GATES PASSED (14 de 14)** en 332 s en total: `lake build` con éxito (9070 trabajos, 199 s; recompiló los módulos afectados por las ediciones de comentarios y reutilizó el resto de la caché, así que **no** es una compilación en frío), gate de axiomas 248 declaraciones (236 con exactamente los tres axiomas estándar, 12 con un subconjunto), y los otros 12 gates (palabras prohibidas, suites de Python, capas, cobertura del packet, tercer oráculo, dependencias de datos, `bc_auto`, `target-axiom`, `kernel-off`, proyecto downstream y su prueba negativa, reconstrucción por datos).
-  Antes, el mismo día, sobre las fuentes anteriores (`4e4174f`): `lake build` con éxito y `lake env lean SNFCert/Axioms.lean` (28 s), y una primera CI de 14 de 14. **Compilación en frío**: medido el 2 dic 2026 en el Mac del estudiante desde un clon limpio de `master` `b8e5b8f` (sin `.lake`): caché de Mathlib 46 s y `lake build` 2046 s (≈ 34 min, 9253 trabajos, con swap en uso), seguido de `lake env lean SNFCert/Axioms.lean` sin errores. `SNFCert/Axioms.lean` imprime 59 líneas `depends on axioms`: 53 con exactamente `propext, Classical.choice, Quot.sound` y 6 solo con `propext` (pruebas negativas de certificados corruptos y un lema de etapa), ninguna con `sorryAx` ni `Lean.ofReduceBool`.
+* `lake build` and `bash scripts/ci.sh`: **14 gates** (build, forbidden tokens, axioms, Python suites, layers, REVIEW packet coverage, third oracle, data dependencies, `#bc_auto` cache tests,
+  `target` axiom test, kernel-off test, downstream project, negative test of the downstream gate, rebuild-on-data-change test).
+* **Full gate run, 2 Dec 2026**, on the student's machine, on commit `a6182d0` (machine otherwise idle): `bash scripts/ci.sh` ends with **ALL GATES PASSED (14 of 14)** in 332 s in all: `lake build` succeeded
+  (9070 jobs, 199 s; it recompiled the modules affected by the comment edits and reused the rest of the cache, so it is **not** a cold build), the axioms gate covered 248 declarations (236 with exactly the three
+  standard axioms, 12 with a subset), and the other 12 gates passed. Earlier the same day, on the previous sources (`4e4174f`), `lake build` succeeded and `lake env lean SNFCert/Axioms.lean` ran in 28 s,
+  and a first CI run passed 14 of 14.
+* **Cold build**, measured on 2 Dec 2026 on the student's Mac from a clean clone of `master` at `b8e5b8f` (no `.lake`): Mathlib cache 46 s and `lake build` 2046 s (≈ 34 min, 9253 jobs, swap in use; a single run),
+  followed by `lake env lean SNFCert/Axioms.lean` without errors. A warm `lake build` takes about 2 min; an earlier measurement on a 4-core cloud machine gave ≈ 6 min.
+* `SNFCert/Axioms.lean` prints 59 lines `depends on axioms`: 53 with exactly `propext, Classical.choice, Quot.sound` and 6 with only `propext` (negative tests of corrupted certificates and a stage lemma);
+  none with `sorryAx` or `Lean.ofReduceBool`.
 * Toolchain: Lean `v4.35.0`, Mathlib `v4.35.0`.
-* Julia: `JuanCaGC/combinatorial-burnside-groups`; `main` de origen en `b13a14c` (17 nov: aritmética exacta en `cokernel_group`, corrección M2 en
-  `bc/REPORT.md`, registros crudos de agentes fuera del árbol). Los certificados de `certs/` se generaron con `055d1b5`; el grupo que
-  presentan no depende de las mejoras posteriores. Medidas de comportamiento numérico: `docs/reports/numerical_analysis_julia_snf.md`.
+* Julia: `JuanCaGC/combinatorial-burnside-groups`; `main` at `b13a14c` (17 Nov: exact arithmetic in `cokernel_group`, correction M2 in `bc/REPORT.md`, raw agent logs kept out of the tree). The certificates in
+  `certs/` were generated with `055d1b5`; the group they present does not depend on later improvements. Measurements of numerical behaviour: `docs/reports/numerical_analysis_julia_snf.md`.
 
-## 7. Vocabulario fijo
+## 7. Fixed vocabulary
 
-| usar | no usar |
+| use | do not use |
 |---|---|
-| «modelo» / `BCModel` | «la definición» a secas cuando se habla del código ejecutable |
-| «definición abstracta» / `FreeSym ⧸ relBC true` | «R7» sin explicar (es el nombre de una tarea) |
-| «certificado de la matriz de Julia» | «`BC₂(S₅)` probado» |
-| «Teorema 5.2 (BC ≅ BC′)» y «Lema 5.1 y forma fuerte de (5.2) en abstracto» | «Teorema 5.2 completo» sin aclarar que las matrices de Julia no están ligadas a los bloques `B_n(H)/(C_{(H,Y)})` (L12) |
-| «probado desde el modelo» + «transferido a la definición abstracta» | «probado desde el artículo» |
+| "model" / `BCModel` | "the definition" alone when speaking of the executable code |
+| "abstract definition" / `FreeSym ⧸ relBC true` | "R7" without explanation (it is the name of a task) |
+| "certificate of Julia's matrix" | "`BC₂(S₅)` proved" |
+| "Theorem 5.2 (BC ≅ BC′)" and "Lemma 5.1 and the strong form of (5.2), in the abstract" | "Theorem 5.2 complete" without saying that Julia's matrices are not linked to the blocks `B_n(H)/(C_{(H,Y)})` (L12) |
+| "proved from the model" + "transferred to the abstract definition" | "proved from the paper" |
