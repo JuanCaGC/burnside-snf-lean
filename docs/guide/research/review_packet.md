@@ -1407,14 +1407,14 @@ Añadidas al actualizar el paquete en la rama `claude/review-fixes-2026-11`: los
 - *En matemáticas:* Una `n`-tupla (multiconjunto) `β` de caracteres de `H` (funciones `G → Circle` extendidas por 1; el «cero» es `1`) con `card β = n`, que generan `H^∨` en el sentido «ningún `x ≠ 1` de `H` es anulado por todas las entradas».
 - *Corresponde a:* Paper §3 (`S_n(G)`: `n`-tuplas con ceros permitidos que generan `G^∨`; (O) está incorporada por usar `Multiset`).
 - *Qué comprobar:* Que los ceros SÍ están permitidos (a diferencia de `Sym`, donde las entradas son no triviales) y que `card = n` exactamente; el criterio de generación es el de `Sym.gen` (dualidad de Pontryagin en `Roadmap/Pontryagin.lean`).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R152, R153, R157, R158, R159 y R160»): `BnOK`: multiconjunto de exactamente `n` caracteres de `H` (ceros permitidos) sin `x ≠ 1` anulado por todos (Lema 5.1). Alcance: solo la descripción matemática del enunciado; no cubre las pruebas de Lean, ni que `RelB` sea la lectura correcta de `B_n(H)` (decidido en R154; sigue abierta la comparación con las relaciones `k ≥ 3` de KPT), ni la identificación de las matrices por bloques de Julia con estos cocientes (L12), ni `n = 0`. ☐ dudas: ninguna registrada
 
 
 **R153 · `BnGen`** (Lemma51Def.lean) — [`SNFCert/Roadmap/Lemma51Def.lean:33`](../../../SNFCert/Roadmap/Lemma51Def.lean#L33) · tipo: definición  
 - *En matemáticas:* El tipo de las tuplas anteriores: los generadores de `S_n(H)`.
 - *Corresponde a:* Paper §3.
 - *Qué comprobar:* Nada nuevo sobre `BnOK`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R152, R153, R157, R158, R159 y R160»): `BnGen`: el tipo de esas tuplas, generadores de `S_n(H)` (Lema 5.1). Alcance: solo la descripción matemática del enunciado; no cubre las pruebas de Lean, ni que `RelB` sea la lectura correcta de `B_n(H)` (decidido en R154; sigue abierta la comparación con las relaciones `k ≥ 3` de KPT), ni la identificación de las matrices por bloques de Julia con estos cocientes (L12), ni `n = 0`. ☐ dudas: ninguna registrada
 
 
 **R154 · `RelB`** (Lemma51Def.lean) — [`SNFCert/Roadmap/Lemma51Def.lean:39`](../../../SNFCert/Roadmap/Lemma51Def.lean#L39) · tipo: definición  
@@ -1443,28 +1443,28 @@ Añadidas al actualizar el paquete en la rama `claude/review-fixes-2026-11`: los
 - *En matemáticas:* El sumando de la clase `i` en `BCprime_decomp`: grupo libre sobre los símbolos de la clase módulo las relaciones de `BC′` que caen en ella.
 - *Corresponde a:* Paper (5.2), `B_n([H,Y])`.
 - *Qué comprobar:* Que coincide con el sumando de `BCprime_decomp` (R7): es una abreviatura del tipo que ya aparece ahí.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R152, R153, R157, R158, R159 y R160»): `Blk n i`: el sumando de la clase `i` en `BCprime_decomp` (símbolos de la clase módulo las relaciones de `BC′`) (Lema 5.1). Alcance: solo la descripción matemática del enunciado; no cubre las pruebas de Lean, ni que `RelB` sea la lectura correcta de `B_n(H)` (decidido en R154; sigue abierta la comparación con las relaciones `k ≥ 3` de KPT), ni la identificación de las matrices por bloques de Julia con estos cocientes (L12), ni `n = 0`. ☐ dudas: ninguna registrada
 
 
 **R158 · `lemma51`** (Lemma51.lean) — [`SNFCert/Roadmap/Lemma51.lean:248`](../../../SNFCert/Roadmap/Lemma51.lean#L248) · tipo: enunciado (teorema)  
 - *En matemáticas:* Para `H ≤ Y ≤ C_G(H)`, `H ≠ 1`: `Blk n [H,Y] ≃ₗ[ℤ] B_n(H)/(C_{(H,Y)})`. La ida es (5.4) (conjugar a `(H,Y)` y rellenar con ceros), la vuelta quita los ceros.
 - *Corresponde a:* Paper, Lema 5.1.
 - *Qué comprobar:* `H ≠ ⊥` es hipótesis necesaria (si no, la tupla de ceros sobreviviría); depende de R154 (qué es `B_n(H)`). Axiomas: solo `propext`, `Classical.choice`, `Quot.sound`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R152, R153, R157, R158, R159 y R160»): `lemma51`: para `H ≤ Y ≤ C_G(H)`, `H ≠ 1`, `Blk n [H,Y] ≃ B_n(H)/(C_{(H,Y)})` (Lema 5.1). Alcance: solo la descripción matemática del enunciado; no cubre las pruebas de Lean, ni que `RelB` sea la lectura correcta de `B_n(H)` (decidido en R154; sigue abierta la comparación con las relaciones `k ≥ 3` de KPT), ni la identificación de las matrices por bloques de Julia con estos cocientes (L12), ni `n = 0`. ☐ dudas: ninguna registrada
 
 
 **R159 · `BCprime_strong`** (Lemma51Assembly.lean) — [`SNFCert/Roadmap/Lemma51Assembly.lean:81`](../../../SNFCert/Roadmap/Lemma51Assembly.lean#L81) · tipo: enunciado (teorema)  
 - *En matemáticas:* `BC′_n(G) ≃ ∏_{[H,Y]} B_n(H)/(C_{(H,Y)})` sobre las clases con algún símbolo, con representante `Quot.out`.
 - *Corresponde a:* Paper (5.2)+(5.3).
 - *Qué comprobar:* Que el producto es sobre clases con símbolos (las demás tienen bloque 0 y `B_n(1)` no sería 0).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R152, R153, R157, R158, R159 y R160»): `BCprime_strong`: `BC′_n(G) ≃ ∏_{[H,Y]} B_n(H)/(C_{(H,Y)})` sobre las clases con algún símbolo (Lema 5.1). Alcance: solo la descripción matemática del enunciado; no cubre las pruebas de Lean, ni que `RelB` sea la lectura correcta de `B_n(H)` (decidido en R154; sigue abierta la comparación con las relaciones `k ≥ 3` de KPT), ni la identificación de las matrices por bloques de Julia con estos cocientes (L12), ni `n = 0`. ☐ dudas: ninguna registrada
 
 
 **R160 · `BC_strong`** (Lemma51Assembly.lean) — [`SNFCert/Roadmap/Lemma51Assembly.lean:92`](../../../SNFCert/Roadmap/Lemma51Assembly.lean#L92) · tipo: enunciado (teorema)  
 - *En matemáticas:* `BC_n(G) ≃ ∏_{[H,Y]} B_n(H)/(C_{(H,Y)})`: `theorem52` seguido de `BCprime_strong`.
 - *Corresponde a:* Paper, Teorema 5.2 + (5.2) + Lema 5.1.
 - *Qué comprobar:* Depende de R7 (`theorem52`, ya en el packet) y de R154.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R152, R153, R157, R158, R159 y R160»): `BC_strong`: `BC_n(G) ≃ ∏_{[H,Y]} B_n(H)/(C_{(H,Y)})`, `theorem52` seguido de `BCprime_strong` (Lema 5.1). Alcance: solo la descripción matemática del enunciado; no cubre las pruebas de Lean, ni que `RelB` sea la lectura correcta de `B_n(H)` (decidido en R154; sigue abierta la comparación con las relaciones `k ≥ 3` de KPT), ni la identificación de las matrices por bloques de Julia con estos cocientes (L12), ni `n = 0`. ☐ dudas: ninguna registrada
 
 
 ## 6. Preguntas para los autores / el profesor donde el paper es ambiguo
