@@ -670,42 +670,42 @@ Cada entrada: ubicación (`archivo:línea` de la línea con `REVIEW`), nombre Le
 - *En matemáticas:* `zeta D = exp(2πi/D) ∈ Circle`. El valor `k ∈ ℤ/D` del modelo representa `ζ_D^k`.
 - *Corresponde a:* Spec §2: `H^∨ ≅ {χ : H → ZMod D}`, valor `k` ↔ `ζ_D^k`.
 - *Qué comprobar:* Que se fija **un** generador `ζ_D` de `μ_D`; otro generador daría otro isomorfismo `ℤ/D ≅ μ_D` pero el mismo conjunto de caracteres.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R079, R080, R081, R084, R088 y R118»): `zeta`: `ζ_D = exp(2πi/D)`; el valor `k ∈ ℤ/D` representa `ζ_D^k` (M15). Alcance: solo qué afirma cada definición o teorema (el modelo no se deja ningún carácter ni subgrupo, y lo que lista es lo que dice; `IsListOf` fuerza igualdad de conjuntos; `toCircle` es una biyección de `T.chars D H` en los caracteres de `Hs`; `T.subgroups` recorre exactamente los subgrupos de `G`), con la comprobación de S₃ de M5 (6 subgrupos, `|H^∨| = |H|`) y axiomas comprobados el 2 dic 2026 (solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean, que `T.subgroups` no tenga duplicados, ni que la tabla sea la del grupo (`GroupEnum.tab_spec`). ☐ dudas: ninguna registrada
 
 
 **R080 · `IsListOf`** (CharBridge.lean) — [`SNFCert/Roadmap/CharBridge.lean:652`](../../../SNFCert/Roadmap/CharBridge.lean#L652) (declaración: línea 655) · tipo: definición  
 - *En matemáticas:* `IsListOf H Hs`: la lista de índices `H` *es* el subgrupo `Hs` de `G`: sin duplicados, índices válidos, y `g ∈ Hs ⇔ índice de g ∈ H`.
 - *Corresponde a:* B3: único enlace entre subgrupos de Lean (`IsChr`, `Sym`) y las listas de `T.subgroups`.
 - *Qué comprobar:* Que los tres campos fuerzan igualdad de conjuntos. Un error aquí invalidaría el puente de caracteres y de símbolos.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R079, R080, R081, R084, R088 y R118»): `IsListOf H Hs`: la lista de índices `H` es el subgrupo `Hs` (`nodup`, índices válidos, `g ∈ Hs ⇔ idx g ∈ H`) (M15). Alcance: solo qué afirma cada definición o teorema (el modelo no se deja ningún carácter ni subgrupo, y lo que lista es lo que dice; `IsListOf` fuerza igualdad de conjuntos; `toCircle` es una biyección de `T.chars D H` en los caracteres de `Hs`; `T.subgroups` recorre exactamente los subgrupos de `G`), con la comprobación de S₃ de M5 (6 subgrupos, `|H^∨| = |H|`) y axiomas comprobados el 2 dic 2026 (solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean, que `T.subgroups` no tenga duplicados, ni que la tabla sea la del grupo (`GroupEnum.tab_spec`). ☐ dudas: ninguna registrada
 
 
 **R081 · `toCircle`** (CharBridge.lean) — [`SNFCert/Roadmap/CharBridge.lean:709`](../../../SNFCert/Roadmap/CharBridge.lean#L709) (declaración: línea 720) · tipo: definición  
 - *En matemáticas:* `toCircle E D H χ : G → Circle`: `exp(2πi·χ(g)/D)` si `g ∈ H` y `1` fuera de `H` (la codificación `IsChr` de R7).
 - *Corresponde a:* B3; paper §3–4 (caracteres como homomorfismos a `ℂ^×`).
 - *Qué comprobar:* Que `ζ_D^k` con `ζ_D = Circle.exp(2π/D)` y que fuera de `H` es `1`. Que la suma `+` de caracteres del modelo es el producto en `Circle`.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R079, R080, R081, R084, R088 y R118»): `toCircle`: `exp(2πi·χ(g)/D)` si `g ∈ H` y `1` fuera de `H` (M15). Alcance: solo qué afirma cada definición o teorema (el modelo no se deja ningún carácter ni subgrupo, y lo que lista es lo que dice; `IsListOf` fuerza igualdad de conjuntos; `toCircle` es una biyección de `T.chars D H` en los caracteres de `Hs`; `T.subgroups` recorre exactamente los subgrupos de `G`), con la comprobación de S₃ de M5 (6 subgrupos, `|H^∨| = |H|`) y axiomas comprobados el 2 dic 2026 (solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean, que `T.subgroups` no tenga duplicados, ni que la tabla sea la del grupo (`GroupEnum.tab_spec`). ☐ dudas: ninguna registrada
 
 
 **R084 · `toCircle_surjective`** (CharBridge.lean) — [`SNFCert/Roadmap/CharBridge.lean:783`](../../../SNFCert/Roadmap/CharBridge.lean#L783) (declaración: línea 785) · tipo: puente modelo↔R7  
 - *En matemáticas:* (c) `toCircle_surjective`: todo `b` con `IsChr Hs b` es `toCircle χ` para algún `χ ∈ T.chars T.exponent H` (completitud de `chars`).
 - *Corresponde a:* B3.
 - *Qué comprobar:* Que dice «todo carácter está en la lista», que es la afirmación de completitud de R003.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R079, R080, R081, R084, R088 y R118»): `toCircle_surjective`: todo carácter `b` de `Hs` (`IsChr Hs b`) es `toCircle χ` para algún `χ ∈ T.chars T.exponent H` (M15). Alcance: solo qué afirma cada definición o teorema (el modelo no se deja ningún carácter ni subgrupo, y lo que lista es lo que dice; `IsListOf` fuerza igualdad de conjuntos; `toCircle` es una biyección de `T.chars D H` en los caracteres de `Hs`; `T.subgroups` recorre exactamente los subgrupos de `G`), con la comprobación de S₃ de M5 (6 subgrupos, `|H^∨| = |H|`) y axiomas comprobados el 2 dic 2026 (solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean, que `T.subgroups` no tenga duplicados, ni que la tabla sea la del grupo (`GroupEnum.tab_spec`). ☐ dudas: ninguna registrada
 
 
 **R088 · `chars_bridge`** (CharBridge.lean) — [`SNFCert/Roadmap/CharBridge.lean:976`](../../../SNFCert/Roadmap/CharBridge.lean#L976) (declaración: línea 983) · tipo: puente modelo↔R7  
 - *En matemáticas:* `chars_bridge`: para cada `H ∈ T.subgroups` existe `Hs : Subgroup G` con `IsListOf E H Hs` y (solidez, inyectividad, completitud) de `toCircle` sobre `T.chars`: es una biyección de `H^∨` del modelo en los caracteres de `Hs`.
 - *Corresponde a:* B3 (resumen).
 - *Qué comprobar:* Que la biyección es entre `T.chars D H` y `{b | IsChr Hs b}`; *no* cubre que todo subgrupo esté en `T.subgroups` (eso es B4, R118).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R079, R080, R081, R084, R088 y R118»): `chars_bridge`: solidez, inyectividad y completitud de `toCircle` sobre `T.chars` (biyección con los caracteres de `Hs`) (M15). Alcance: solo qué afirma cada definición o teorema (el modelo no se deja ningún carácter ni subgrupo, y lo que lista es lo que dice; `IsListOf` fuerza igualdad de conjuntos; `toCircle` es una biyección de `T.chars D H` en los caracteres de `Hs`; `T.subgroups` recorre exactamente los subgrupos de `G`), con la comprobación de S₃ de M5 (6 subgrupos, `|H^∨| = |H|`) y axiomas comprobados el 2 dic 2026 (solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean, que `T.subgroups` no tenga duplicados, ni que la tabla sea la del grupo (`GroupEnum.tab_spec`). ☐ dudas: ninguna registrada
 
 
 **R118 · `subgroups_complete`** (SubgroupBridge.lean) — [`SNFCert/Roadmap/SubgroupBridge.lean:666`](../../../SNFCert/Roadmap/SubgroupBridge.lean#L666) (declaración: línea 673) · tipo: enunciado (teorema)  
 - *En matemáticas:* `subgroups_complete` (B4): para todo `Hs : Subgroup G` existe `H ∈ E.tab.subgroups` con `IsListOf E H Hs`. Junto con la solidez, la suma sobre `T.subgroups` recorre exactamente los subgrupos de `G`.
 - *Corresponde a:* Tarea B4; spec §2 paso 2.
 - *Qué comprobar:* Que `IsListOf` (R080) es la noción correcta de «la lista es el subgrupo». Cierra la completitud de `T.subgroups` en general.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo R079, R080, R081, R084, R088 y R118»): `subgroups_complete`: para todo `Hs : Subgroup G` existe `H ∈ E.tab.subgroups` con `IsListOf E H Hs` (M15). Alcance: solo qué afirma cada definición o teorema (el modelo no se deja ningún carácter ni subgrupo, y lo que lista es lo que dice; `IsListOf` fuerza igualdad de conjuntos; `toCircle` es una biyección de `T.chars D H` en los caracteres de `Hs`; `T.subgroups` recorre exactamente los subgrupos de `G`), con la comprobación de S₃ de M5 (6 subgrupos, `|H^∨| = |H|`) y axiomas comprobados el 2 dic 2026 (solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean, que `T.subgroups` no tenga duplicados, ni que la tabla sea la del grupo (`GroupEnum.tab_spec`). ☐ dudas: ninguna registrada
 
 
 
