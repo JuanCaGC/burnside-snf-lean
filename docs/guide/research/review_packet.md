@@ -885,14 +885,14 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 - *En matemáticas:* Lema `sparse_group`: si el certificado disperso pasa sus cinco comprobaciones (formas, `U·A = T`, `T·V = diag d`, `U·Uinv = 1`, `V·Vinv = 1`), entonces `ℤⁿ/rowspan(A) ≃+ ℤ^f × Π ℤ/T_i`.
 - *Corresponde a:* `Certificate.sound` en versión dispersa (`Sparse/Soundness.lean:375`); P1.
 - *Qué comprobar:* Que `rowspan` (filas = relaciones) y que `f`, `T` salen de `freeRank`/`torsionInvariants` de la diagonal rellenada con ceros. Los *cinco* hypotheses son todos necesarios; si falta alguno el kernel rechaza.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 7 entradas de este lote»): `sparse_group`: si el certificado disperso pasa sus cinco comprobaciones, `ℤⁿ/rowspan(A) ≃+ ℤ^f × Π ℤ/Tᵢ`. Alcance: solo qué afirma cada lema, definición o comando (anclados en `Certificate.sound`, `toMat`/`WF`, `IsGroupTab` y la decisión del 28 nov sobre `strict`; axiomas de `sparse_group`, `dense_group` y `strictify` comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean, el código del elaborador de los comandos (parseo, caché, procesos externos), ni que la tabla del archivo de `#bc_auto` sea el grupo que se quiere. ☐ dudas: ninguna registrada
 
 
 **R037 · `dense_group`** (Lemmas.lean) — [`SNFCert/Cert/Lemmas.lean:46`](../../../SNFCert/Cert/Lemmas.lean#L46) (declaración: línea 49) · tipo: enunciado (teorema)  
 - *En matemáticas:* Lema `dense_group`: lo mismo para `A` como `List (List ℤ)` (con `toMat`): `U·A·V = D`, `U·Uinv = 1`, `V·Vinv = 1`, `D` diagonal ⇒ `Coker A ≃+ ℤ^f × Π ℤ/T_i`.
 - *Corresponde a:* `Certificate.sound` (`Checker.lean:91`); P1.
 - *Qué comprobar:* Que `toMat` rellena/trunca (entrada `0` si falta): el *parser* rechaza filas irregulares, pero el enunciado en sí no. Revisa `toMat` (`Checker.lean:22`).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 7 entradas de este lote»): `dense_group`: lo mismo con `A` como lista de listas vía `toMat`. Alcance: solo qué afirma cada lema, definición o comando (anclados en `Certificate.sound`, `toMat`/`WF`, `IsGroupTab` y la decisión del 28 nov sobre `strict`; axiomas de `sparse_group`, `dense_group` y `strictify` comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean, el código del elaborador de los comandos (parseo, caché, procesos externos), ni que la tabla del archivo de `#bc_auto` sea el grupo que se quiere. ☐ dudas: ninguna registrada
 
 
 
@@ -902,14 +902,14 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 - *En matemáticas:* `SmithDiag d`: `d₀ ∣ d₁ ∣ ⋯ ∣ d_{n−1}` (cadena de divisibilidad; los ceros van al final porque `0 ∣ x ⇔ x = 0`) y cada `d_j ≥ 0`.
 - *Corresponde a:* Definición estándar de forma normal de Smith.
 - *Qué comprobar:* Que `IsChain` usa `∣` entre términos *consecutivos* y que `0 ≤ d_j` (sin signos negativos).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 7 entradas de este lote»): `SmithDiag`: `d₀ ∣ d₁ ∣ ⋯` entre términos consecutivos y cada `d_j ≥ 0`. Alcance: solo qué afirma cada lema, definición o comando (anclados en `Certificate.sound`, `toMat`/`WF`, `IsGroupTab` y la decisión del 28 nov sobre `strict`; axiomas de `sparse_group`, `dense_group` y `strictify` comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean, el código del elaborador de los comandos (parseo, caché, procesos externos), ni que la tabla del archivo de `#bc_auto` sea el grupo que se quiere. ☐ dudas: ninguna registrada
 
 
 **R039 · `strictify`** (Target.lean) — [`SNFCert/Cert/Target.lean:61`](../../../SNFCert/Cert/Target.lean#L61) (declaración: línea 65) · tipo: enunciado (teorema)  
 - *En matemáticas:* `strictify`: si `d` es diagonal de Smith y `T = torsionInvariants d`, se añade `T₀ ∣ T₁ ∣ …` a la conclusión `P`.
 - *Corresponde a:* Unicidad de factores invariantes (no probada en Lean aquí).
 - *Qué comprobar:* Que la conclusión añadida es solo `List.IsChain (· ∣ ·) T`; **no** se prueba unicidad de la forma de Smith (TRUST §3d fila `strict`).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 7 entradas de este lote»): `strictify`: añade `T₀ ∣ T₁ ∣ …` a la conclusión; no prueba unicidad de la forma de Smith. Alcance: solo qué afirma cada lema, definición o comando (anclados en `Certificate.sound`, `toMat`/`WF`, `IsGroupTab` y la decisión del 28 nov sobre `strict`; axiomas de `sparse_group`, `dense_group` y `strictify` comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean, el código del elaborador de los comandos (parseo, caché, procesos externos), ni que la tabla del archivo de `#bc_auto` sea el grupo que se quiere. ☐ dudas: ninguna registrada
 
 
 
@@ -919,7 +919,7 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 - *En matemáticas:* `#bc_auto group "g.txt" n k [via …] [check] as T`: el mismo enunciado que `#bc_cert` para el grupo de `g.txt`, con el certificado obtenido de un productor externo (o de la caché) y **re-verificado** por el kernel.
 - *Corresponde a:* Tarea F4; TRUST §3b.
 - *Qué comprobar:* Que el teorema no menciona al productor; `check` no arranca procesos. Lo no cubierto: que la tabla del archivo sea el grupo que *tú* piensas (el enunciado imprime la tabla).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 7 entradas de este lote»): `bcAutoCmd`: el mismo enunciado que `#bc_cert`, con certificado de un productor externo o de la caché, re-verificado por el kernel. Alcance: solo qué afirma cada lema, definición o comando (anclados en `Certificate.sound`, `toMat`/`WF`, `IsGroupTab` y la decisión del 28 nov sobre `strict`; axiomas de `sparse_group`, `dense_group` y `strictify` comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean, el código del elaborador de los comandos (parseo, caché, procesos externos), ni que la tabla del archivo de `#bc_auto` sea el grupo que se quiere. ☐ dudas: ninguna registrada
 
 
 
@@ -929,7 +929,7 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 - *En matemáticas:* Comentario de módulo de `BCGeneric.lean`: describe `bc_of_check`, `bc_of_sparse_check`, `bc_of_data`, `bc_of_table_data` y dice que la conclusión habla de «`BCModel n E`, la definición `REVIEW:` de `BC/Model.lean`».
 - *Corresponde a:* Tarea L4. **Solo menciona** `REVIEW`; el enunciado sujeto a revisión está en R049.
 - *Qué comprobar:* Nada propio: confirma que la conclusión se refiere a la definición R031 (`BCModel`).
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 7 entradas de este lote»): comentario de módulo de `BCGeneric.lean`: solo menciona `REVIEW`; la conclusión habla de `BCModel` (R031). Alcance: solo qué afirma cada lema, definición o comando (anclados en `Certificate.sound`, `toMat`/`WF`, `IsGroupTab` y la decisión del 28 nov sobre `strict`; axiomas de `sparse_group`, `dense_group` y `strictify` comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean, el código del elaborador de los comandos (parseo, caché, procesos externos), ni que la tabla del archivo de `#bc_auto` sea el grupo que se quiere. ☐ dudas: ninguna registrada
 
 
 
@@ -939,7 +939,7 @@ Total de la sección 5: ≈ 225 min ≈ 3.8 h (estimación).
 - *En matemáticas:* `Decidable T.IsGroupTab`: se decide evaluando un `Bool` `check` con `decide +kernel` (coste `O(size³)`).
 - *Corresponde a:* Ingeniería.
 - *Qué comprobar:* Que el `Bool` equivale a la proposición (`check_iff`). Es *decisión*, no cambia el enunciado.
-- *Veredicto:* ☐ revisado ☐ dudas: ______
+- *Veredicto:* ☑ **aprobado por el estudiante, 2 dic 2026** («Sí, apruebo las 7 entradas de este lote»): `Decidable T.IsGroupTab`: se decide evaluando un `Bool` con `decide +kernel`; `check_iff` lo iguala a la proposición. Alcance: solo qué afirma cada lema, definición o comando (anclados en `Certificate.sound`, `toMat`/`WF`, `IsGroupTab` y la decisión del 28 nov sobre `strict`; axiomas de `sparse_group`, `dense_group` y `strictify` comprobados el 2 dic 2026: solo `propext`, `Classical.choice`, `Quot.sound`); no cubre las pruebas de Lean, el código del elaborador de los comandos (parseo, caché, procesos externos), ni que la tabla del archivo de `#bc_auto` sea el grupo que se quiere. ☐ dudas: ninguna registrada
 
 
 
