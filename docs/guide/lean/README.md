@@ -42,7 +42,7 @@ La convención es arXiv v1 (dic. 2021), `H ≠ 1`, `n ≥ 1`; `n = 0` y el secto
 | `BC2_S3`, `BC2_C2S3`, `BC2_S4`, `BC2_A5` | `BC/BC2S3.lean`, `BC/BC2C2S3.lean`, `BC/BC2S4.lean`, `BC/BC2A5.lean` | los grupos **probados desde el modelo** `BCModel` |
 | `thm52_*_iso_BCModel`, `thm52_S3_psi_iso` | `Roadmap/Thm52Cross.lean`, `Thm52CrossMore.lean`; `Roadmap/PsiS3.lean:63` | ambas matrices dan grupos isomorfos |
 
-Los corolarios `BC2_S3_abstract_general` (`Roadmap/BridgeGeneral.lean`), `BC2_S4_abstract`, `BC2_C2S3_abstract` y `BC2_A5_abstract` (`AbstractExamples.lean`) dan los resultados en la definición abstracta. `theorem52` prueba el Teorema 5.2 (BC ≅ BC′); faltan el Lema 5.1 y la forma fuerte de (5.2). S₅ y S₆ siguen siendo solo certificados de la matriz de Julia.
+Los corolarios `BC2_S3_abstract_general` (`Roadmap/BridgeGeneral.lean`), `BC2_S4_abstract`, `BC2_C2S3_abstract` y `BC2_A5_abstract` (`AbstractExamples.lean`) dan los resultados en la definición abstracta. `theorem52` prueba el Teorema 5.2 (BC ≅ BC′); el Lema 5.1 y la forma fuerte de (5.2) están probados en abstracto desde el 22 nov (`lemma51`, `BC_strong`, `Roadmap/Lemma51*.lean`); falta ligar las matrices de Julia a los bloques `B_n(H)/(C_{(H,Y)})`. S₅ y S₆ siguen siendo solo certificados de la matriz de Julia.
 
 ## 2. Diagrama de dependencias (selección histórica; Mathlib se omite)
 

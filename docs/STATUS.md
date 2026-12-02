@@ -1,6 +1,6 @@
 # STATUS — hoja canónica de estado (qué está probado y qué no)
 
-**Fecha:** 22 nov 2026 (actualiza la del 12 nov), rama `claude/integration-2026-11-22` (fusión local de `claude/review-fixes-2026-11` y `codex/review-statements-2026-11-11`; sin subir). Escrita por Claude (IA) leyendo el código; el estudiante
+**Fecha:** 2 dic 2026 (actualiza la del 22 nov). El código Lean es el de `master` de GitHub (`4e4174f`, subido el 28 nov); la rama local `claude/lemma51-2026-11-22` añade solo documentación y la reescritura del informe, aún sin subir. Escrita por Claude (IA) leyendo el código; el estudiante
 la revisa. **Regla:** todo documento vivo (`README.md`, `TRUST.md`, `docs/guide/`, `paper/writeup.tex`, comentarios)
 debe coincidir con esta hoja. Si el código cambia, se cambia primero aquí. Los informes de `docs/reports/` son
 históricos y pueden decir otra cosa: vale esta hoja.
@@ -70,7 +70,7 @@ No prueban el **signo** de `Θ₂` (no hay oráculo de Julia para esos dos grupo
 * **Lema 5.1 y forma fuerte de (5.2)** (22 nov, `SNFCert/Roadmap/Lemma51*.lean`, solo axiomas estándar): `lemma51 : Blk n [H,Y] ≃ₗ[ℤ] B_n(H)/(C_{(H,Y)})`
   (para `H ≤ Y ≤ C_G(H)`, `H ≠ 1`), `BCprime_strong : BC′_n(G) ≃ ∏_{[H,Y]} B_n(H)/(C_{(H,Y)})` y `BC_strong : BC_n(G) ≃ ∏_{[H,Y]} B_n(H)/(C_{(H,Y)})`
   (producto sobre las clases que contienen símbolos, finito). **Con el `B_n(H)` operativo** (`RelB`: (V), (D), (B) para entradas no nulas; la prueba del Lema 5.1 y
-  `bn_quotient` de Julia, no el (B) impreso del paper: informe R4 E1–E2). Esa elección fue **aprobada por el estudiante el 22 nov 2026** (packet R154); contrastada con KPT [7]: coincide con su subsistema `k = 2`; las relaciones `k ≥ 3` de KPT para `B_n` quedan sin comparar.
+  `bn_quotient` de Julia, no el (B) impreso del paper: informe R4 E1–E2). Esa elección fue **aprobada por el estudiante el 22 nov 2026** (packet R154, R155 y R156); contrastada con KPT [7]: coincide con su subsistema `k = 2`; las relaciones `k ≥ 3` de KPT para `B_n` quedan sin comparar.
 * Dualidad de Pontryagin para «β genera H^∨»; completitud de caracteres (B3) y subgrupos (B4) del modelo.
 * **Puente general** `bridge_general`: `FreeSym G n ⧸ relBC true ≃+ BCModel n E` para todo `GroupEnum E` y todo `n`;
   `bridge_general_prime`, `abstract_of_model`, `BCModel_enum_independent`.
@@ -85,9 +85,10 @@ No prueban el **signo** de `Θ₂` (no hay oráculo de Julia para esos dos grupo
 
 1. Que la definición abstracta de Lean (`Sym`, `relBC`, `theta`) es la del artículo: es lectura humana (`REVIEW:`).
    **Revisión guiada del estudiante en curso** (`docs/reports/guided_statement_review_2026_11_11.md`, rama `codex/review-statements-2026-11-11`):
-   aprobó por escrito, con fecha, (a) la descripción matemática de los símbolos (11 nov), (b) la de la relación (B2) con `Θ₂` (16 nov) y
-   (c) la definición del cociente `ℤᴺ/rowSpan` (16 nov); (C), (V) y (4.1) están **entendidas pero sin aprobación explícita registrada**;
-   quedan sin revisar: corrección de los enumeradores (`chars`, `ysOf`, `charSpan`), `Certificate.sound`, el puente general y la
+   aprobó por escrito, con fecha, (a) la descripción matemática de los símbolos (11 nov), (b) la de la relación (B2) con (4.1) y `Θ₂` (16 nov; incluye eliminar una ocurrencia cuando `bᵢ = bⱼ`),
+   (c) la definición del cociente `ℤᴺ/rowSpan` (16 nov), (d) el 22 nov, las entradas R154, R155 y R156 del packet (el `B_n(H)` operativo, `(C_{(H,Y)})` y `B_n(H)/(C_{(H,Y)})`)
+   y (e) el 28 nov, dejar `n = 0` fuera y mantener `strict`; (C) y (V) están **entendidas pero sin aprobación explícita registrada**;
+   quedan sin revisar: R152, R153 y R157–R160 (Lema 5.1), corrección de los enumeradores (`chars`, `ysOf`, `charSpan`), `Certificate.sound`, el puente general y la
    formalización R7 (`Thm52Sym/Rel/Conj.lean`). Esas aprobaciones son sobre descripciones matemáticas, **no** sobre las pruebas de Lean.
 2. **Ligar las matrices por bloques de Julia a `B_n(H)/C_{(H,Y)}`** (L12): el Lema 5.1 y la forma fuerte de (5.2) están probados en abstracto desde el 22 nov,
    pero no se ha dado, para ningún grupo, la identificación de las matrices de Julia (clases `[H,Y]`, estabilizadores y su acción sobre `Ĥ`) con `BnQuot`.
@@ -98,7 +99,7 @@ No prueban el **signo** de `Θ₂` (no hay oráculo de Julia para esos dos grupo
 5. Independencia de la **matriz** o del certificado respecto del orden de enumeración (solo del grupo).
 6. Unicidad de los factores invariantes (con `strict` se prueba la cadena de divisibilidad, no la unicidad). **Decisión del estudiante, 28 nov 2026:** se mantiene `strict` como está y se declara la diferencia: Lean garantiza `Coker A ≃ ℤ^r × Π ℤ/dᵢ` con `d₀ ∣ d₁ ∣ …`, pero no que esa lista sea *la* forma normal de Smith canónica (otra lista con la misma cadena no queda excluida por el teorema).
 7. Para un grupo leído de un archivo (`#bc_cert`, `#bc_auto`): que la tabla es la del grupo que el usuario quiere.
-8. Modular: que la matriz de Python es `B_n(𝔽_p^r)` (solo validación numérica).
+\1\n9. Si las relaciones con `k ≥ 3` de Kontsevich–Pestun–Tschinkel [7] cambian `B_n(H)` (el `B_n(H)` operativo coincide con su caso `k = 2`, derivado a mano), y qué significa el (B) literal de §3 del artículo (pregunta a los autores, sin respuesta).
 
 Idea guardada para atacar 2 sin el Lema 5.1: OQ-A11 en `docs/guide/research/open_questions.md`.
 
@@ -115,6 +116,7 @@ Idea guardada para atacar 2 sin el Lema 5.1: OQ-A11 en `docs/guide/research/open
   axiomas, suites de Python, capas, cobertura del packet REVIEW, tercer oráculo, dependencias de datos, tests de
   caché de `#bc_auto`, test de axiomas de `target`, test de kernel desactivado, proyecto downstream, test negativo
   del gate downstream, test de recompilación por archivos de datos).
+* 2 dic 2026, en la máquina del estudiante, sobre las fuentes Lean de `master` `4e4174f`: `lake build` termina con éxito (9253 trabajos, 0 errores, 0 `sorry`; con caché, 3 s, no es una compilación en frío) y `lake env lean SNFCert/Axioms.lean` pasa (28 s); el gate de axiomas audita 248 declaraciones (236 con exactamente los tres axiomas estándar, 12 con un subconjunto).
 * Toolchain: Lean `v4.35.0`, Mathlib `v4.35.0`.
 * Julia: `JuanCaGC/combinatorial-burnside-groups`; `main` de origen en `b13a14c` (17 nov: aritmética exacta en `cokernel_group`, corrección M2 en
   `bc/REPORT.md`, registros crudos de agentes fuera del árbol). Los certificados de `certs/` se generaron con `055d1b5`; el grupo que
@@ -127,5 +129,5 @@ Idea guardada para atacar 2 sin el Lema 5.1: OQ-A11 en `docs/guide/research/open
 | «modelo» / `BCModel` | «la definición» a secas cuando se habla del código ejecutable |
 | «definición abstracta» / `FreeSym ⧸ relBC true` | «R7» sin explicar (es el nombre de una tarea) |
 | «certificado de la matriz de Julia» | «`BC₂(S₅)` probado» |
-| «Teorema 5.2 (BC ≅ BC′)» | «Teorema 5.2 completo» (falta el Lema 5.1) |
+| «Teorema 5.2 (BC ≅ BC′)» y «Lema 5.1 y forma fuerte de (5.2) en abstracto» | «Teorema 5.2 completo» sin aclarar que las matrices de Julia no están ligadas a los bloques `B_n(H)/(C_{(H,Y)})` (L12) |
 | «probado desde el modelo» + «transferido a la definición abstracta» | «probado desde el artículo» |
