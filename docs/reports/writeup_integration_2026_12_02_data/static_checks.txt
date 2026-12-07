@@ -1,0 +1,15 @@
+$ python3 -B scripts/check_tex_names.py paper/writeup_merged.tex
+34 cited SNFCert names, 0 unresolved
+exit 0
+$ python3 -B scripts/check_tex_syntax.py paper/writeup_merged.tex
+paper/writeup_merged.tex: 295 lines, 9 \todo, 11 labels, 9 bibitems
+syntax sanity check: OK (not a compilation)
+exit 0
+$ python3 -B scripts/review_packet_check.py
+lines with REVIEW under SNFCert/: 162
+mentioned in the packet:          162
+listed in the coverage index:     162
+OK: 100% coverage
+exit 0
+$ git diff --check
+exit 0

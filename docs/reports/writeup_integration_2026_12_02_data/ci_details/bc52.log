@@ -1,0 +1,194 @@
+(0) the group library: associativity, orders, element-order statistics
+  [ OK ] Q8: order 8, associative, element orders {1: 1, 4: 6, 2: 1} 
+  [ OK ] D4: order 8, associative, element orders {1: 1, 4: 2, 2: 5} 
+  [ OK ] S4: order 24, associative, element orders {1: 1, 2: 9, 3: 8, 4: 6} 
+  [ OK ] A4: order 12, associative, element orders {1: 1, 2: 3, 3: 8} 
+  [ OK ] SL23: order 24, associative, element orders {1: 1, 4: 6, 6: 8, 2: 1, 3: 8} 
+  [ OK ] Dic3: order 12, associative, element orders {1: 1, 6: 2, 3: 2, 2: 1, 4: 6} 
+  [ OK ] SD16: order 16, associative, element orders {1: 1, 8: 4, 4: 6, 2: 5} 
+  [ OK ] M16: order 16, associative, element orders {1: 1, 8: 8, 4: 4, 2: 3} 
+  [ OK ] ES27p: order 27, associative, element orders {1: 1, 3: 26} 
+  [ OK ] ES27m: order 27, associative, element orders {1: 1, 9: 18, 3: 8} 
+  [ OK ] ES32p: order 32, associative, element orders {1: 1, 4: 12, 2: 19} 
+  [ OK ] ES32m: order 32, associative, element orders {1: 1, 4: 20, 2: 11} 
+  [ OK ] PSL27: order 168, associative, element orders {1: 1, 4: 42, 7: 48, 3: 56, 2: 21} 
+  [ OK ] A6: order 360, associative, element orders {1: 1, 3: 80, 2: 45, 5: 144, 4: 90} 
+  [ OK ] ASL23: order 216, associative, element orders {1: 1, 4: 54, 6: 72, 2: 9, 3: 80} 
+  [ OK ] PSL28: order 504, associative, element orders {1: 1, 7: 216, 9: 168, 2: 63, 3: 56} 
+  [ OK ] F7_3: order 21, associative, element orders {1: 1, 7: 6, 3: 14} 
+  [ OK ] AGL1_7: order 42, associative, element orders {1: 1, 7: 6, 6: 14, 3: 14, 2: 7} 
+  [ OK ] C4:C4: order 16, associative, element orders {1: 1, 4: 12, 2: 3} 
+  [ OK ] C2^2:C4: order 16, associative, element orders {1: 1, 2: 7, 4: 8} 
+  [ OK ] S5: order 120, associative, element orders {1: 1, 2: 25, 4: 30, 5: 24, 6: 20, 3: 20} 
+(1) exact integer linear algebra vs audit_bc_py.coker_invariants
+  [ OK ] 300 random integer matrices (cokernel = free rank + primary torsion) disagreements: 0
+(2) values recorded in the Julia repo (validation_output.txt / REPORT.md @055d1b5)
+  [ OK ] BC_1(S3) = Z^2 expected Z^2  (0.0s)
+  [ OK ] BC_2(S3) = Z/2 expected Z/2  (0.0s)
+  [ OK ] BC_3(S3) = 0 expected 0  (0.0s)
+  [ OK ] BC_4(S3) = 0 expected 0  (0.0s)
+  [ OK ] BC_2(C3) = Z expected Z  (0.0s)
+  [ OK ] BC_1(S4) = Z^9 expected Z^9  (0.0s)
+  [ OK ] BC_2(S4) = (Z/2)^3 expected (Z/2)^3  (0.0s)
+  [ OK ] BC_3(S4) = 0 expected 0  (0.0s)
+  [ OK ] BC_4(S4) = 0 expected 0  (0.0s)
+  [ OK ] BC_2(S5) = (Z/2)^6 x Z/4 expected (Z/2)^6 × Z/4  (0.0s)
+  [ OK ] BC_3(S5) = 0 expected 0  (0.0s)
+  [ OK ] BC_1(A5) = Z^5 expected Z^5  (0.0s)
+  [ OK ] BC_2(A5) = (Z/2)^3 expected (Z/2)^3  (0.0s)
+  [ OK ] BC_3(A5) = 0 expected 0  (0.0s)
+  [ OK ] BC_4(A5) = 0 expected 0  (0.0s)
+  [ OK ] BC_5(A5) = 0 expected 0  (0.0s)
+  [ OK ] BC_6(A5) = 0 expected 0  (0.0s)
+  [ OK ] BC_7(A5) = 0 expected 0  (0.0s)
+  [ OK ] BC_8(A5) = 0 expected 0  (0.0s)
+  [ OK ] BC_9(A5) = 0 expected 0  (0.0s)
+  [ OK ] BC_1(C2xS3) = Z^11 expected Z^11  (0.0s)
+  [ OK ] BC_2(C2xS3) = (Z/2)^5 x Z/4 expected (Z/2)^5 × Z/4  (0.0s)
+  [ OK ] BC_3(C2xS3) = 0 expected 0  (0.0s)
+  [ OK ] BC_4(C2xS3) = 0 expected 0  (0.0s)
+  [ OK ] BC_1(D4) = Z^10 expected Z^10  (0.0s)
+  [ OK ] BC_2(D4) = (Z/2)^3 expected (Z/2)^3  (0.0s)
+  [ OK ] BC_3(D4) = 0 expected 0  (0.0s)
+  [ OK ] BC_1(D5) = Z^3 expected Z^3  (0.0s)
+  [ OK ] BC_2(D5) = (Z/2)^2 expected (Z/2)^2  (0.0s)
+  [ OK ] BC_3(D5) = 0 expected 0  (0.0s)
+  [ OK ] BC_2(D7) = (Z/2)^2 x Z/4 expected (Z/2)^2 × Z/4  (0.0s)
+  [ OK ] BC_2(D11) = (Z/2)^5 x Z/5 x Z expected (Z/2)^5 × Z/5 × Z  (0.0s)
+  [ OK ] BC_2(D13) = (Z/2)^6 x Z/7 x Z^2 expected (Z/2)^6 × Z/7 × Z^2  (0.0s)
+  [ OK ] BC_2(D17) = (Z/2)^7 x Z/8 x Z/3 x Z^5 expected (Z/2)^7 × Z/8 × Z/3 × Z^5  (0.0s)
+  [ OK ] BC_2(D19) = (Z/2)^9 x Z/3 x Z/5 x Z^7 expected (Z/2)^9 × Z/3 × Z/5 × Z^7  (0.0s)
+  [ OK ] BC_2(D23) = (Z/2)^10 x Z/4 x Z/11 x Z^12 expected (Z/2)^10 × Z/4 × Z/11 × Z^12  (0.0s)
+  [ OK ] BC_2(D31) = (Z/2)^14 x Z/16 x Z/5 x Z^26 expected (Z/2)^14 × Z/16 × Z/5 × Z^26  (0.0s)
+  [ OK ] BC_2(D101) = (Z/2)^50 x Z/25 x Z/17 x Z^376 expected (Z/2)^50 × Z/25 × Z/17 × Z^376  (0.1s)
+  [ OK ] BC_2(He3) = Z^26 expected Z^26  (0.0s)
+  [ OK ] BC_3(He3) = Z^4 expected Z^4  (0.0s)
+  [ OK ] BC_2(He5) = Z^124 expected Z^124  (0.0s)
+  [ OK ] BC_3(He5) = (Z/2)^36 x Z^36 expected (Z/2)^36 × Z^36  (0.1s)
+  [ OK ] BC_2(ASL23) = (Z/2)^7 x Z^13 expected (Z/2)^7 × Z^13  (0.0s)
+  [ OK ] BC_3(ASL23) = Z/2 x Z expected Z/2 × Z  (0.0s)
+  [ OK ] BC_4(ASL23) = 0 expected 0  (0.0s)
+  [ OK ] BC_5(ASL23) = 0 expected 0  (0.1s)
+  [ OK ] BC_2(PSL27) = (Z/2)^3 x Z expected (Z/2)^3 × Z  (0.0s)
+  [ OK ] BC_3(PSL27) = Z/2 expected Z/2  (0.0s)
+  [ OK ] BC_4(PSL27) = 0 expected 0  (0.0s)
+  [ OK ] BC_2(A6) = (Z/2)^7 x Z/4 x Z expected (Z/2)^7 × Z/4 × Z  (0.0s)
+  [ OK ] BC_3(A6) = Z/2 x Z expected Z/2 × Z  (0.0s)
+  [ OK ] BC_4(A6) = 0 expected 0  (0.0s)
+  [ OK ] BC_1(D4xC3) = Z^56 expected Z^56  (0.0s)
+  [ OK ] BC_2(D4xC3) = (Z/2)^23 x Z/4 x Z^33 expected (Z/2)^23 × Z/4 × Z^33  (0.0s)
+  [ OK ] BC_3(D4xC3) = (Z/2)^14 expected (Z/2)^14  (0.0s)
+  [ OK ] BC_1(C6xC6) = Z^212 expected Z^212  (0.0s)
+  [ OK ] BC_2(C6xC6) = (Z/2)^93 x (Z/4)^8 x (Z/3)^7 x Z^310 expected (Z/2)^93 × (Z/4)^8 × (Z/3)^7 × Z^310  (0.0s)
+  [ OK ] BC_1(S3xS3) = Z^22 expected Z^22  (0.0s)
+  [ OK ] BC_2(S3xS3) = (Z/2)^14 x (Z/4)^3 x Z expected (Z/2)^14 × (Z/4)^3 × Z  (0.0s)
+  [ OK ] BC_3(S3xS3) = Z/2 x Z expected Z/2 × Z  (0.0s)
+  [ OK ] BC_2(S6) = (Z/2)^31 x (Z/4)^3 x Z/8 expected (Z/2)^31 × (Z/4)^3 × Z/8  (0.0s)
+  [ OK ] BC_3(S6) = (Z/2)^5 x Z/4 expected (Z/2)^5 × Z/4  (0.0s)
+  [ OK ] BC_2(C3xC3) = Z^15 expected Z^15  (0.0s)
+  [ OK ] BC_3(C3xC3) = Z^3 expected Z^3  (0.0s)
+  [ OK ] BC_2(C5xC5) = (Z/5)^2 x Z^70 expected (Z/5)^2 × Z^70  (0.0s)
+  [ OK ] BC_3(C3xC3xC3) = Z^144 expected Z^144  (0.1s)
+  [ OK ] BC_2(PSL28) = (Z/2)^11 x Z/4 x Z/3 x Z expected (Z/2)^11 × Z/4 × Z/3 × Z  (0.0s)
+  [ OK ] BC_3(PSL28) = (Z/2)^3 x Z expected (Z/2)^3 × Z  (0.0s)
+  [ OK ] BC_4(PSL28) = 0 expected 0  (0.0s)
+  [ OK ] BC_2(He7) = (Z/2)^50 x Z^342 expected (Z/2)^50 × Z^342  (0.0s)
+  [ OK ] BC_3(He7) = (Z/2)^178 x (Z/4)^32 x Z^120 expected (Z/2)^178 × (Z/4)^32 × Z^120  (2.1s)
+(2b) building blocks B_n(H)/(A) recorded in the notes / REPORT.md
+  [ OK ] B_2(Z/2) = 0;  B_2(Z/2)/(-1) = 0 
+  [ OK ] B_2(Z/3) = Z;  B_2(Z/3)/(-1) = Z/2 
+  [ OK ] B_2(Z/4) = Z;  B_2(Z/4)/(-1) = Z/2 
+  [ OK ] B_2(Z/5) = Z^2;  B_2(Z/5)/(-1) = (Z/2)^2 
+  [ OK ] B_2(Z/6) = Z/2 x Z^2;  B_2(Z/6)/(-1) = Z/2 x Z/4 
+  [ OK ] B_2(Z/7) = Z/2 x Z^3;  B_2(Z/7)/(-1) = (Z/2)^2 x Z/4 
+  [ OK ] B_2(Z/8) = Z/4 x Z^3;  B_2(Z/8)/(-1) = (Z/2)^2 x Z/8 
+  [ OK ] B_2(Z/9) = Z/3 x Z^5;  B_2(Z/9)/(-1) = (Z/2)^3 x Z/3 x Z 
+  [ OK ] B_2(Z/10) = (Z/2)^3 x Z/3 x Z^4;  B_2(Z/10)/(-1) = (Z/2)^4 x Z/4 x Z/3 
+  [ OK ] B_2(Z/11) = Z/5 x Z^6;  B_2(Z/11)/(-1) = (Z/2)^5 x Z/5 x Z 
+  [ OK ] B_2(Z/12) = Z/8 x Z^7;  B_2(Z/12)/(-1) = (Z/2)^2 x Z/16 x Z^2 
+  [ OK ] B_2(Z/13) = Z/7 x Z^8;  B_2(Z/13)/(-1) = (Z/2)^6 x Z/7 x Z^2 
+  [ OK ] B_2(F_3^2) = Z^7 expected Z^7
+  [ OK ] B_2(F_5^2) = (Z/5)^2 x Z^46 expected (Z/5)^2 × Z^46
+  [ OK ] B_2(F_7^2) = (Z/2)^3 x (Z/7)^3 x Z^159 expected (Z/2)^3 × (Z/7)^3 × Z^159
+  [ OK ] B_2(F_11^2) = (Z/5)^5 x (Z/11)^5 x Z^855 expected (Z/5)^5 × (Z/11)^5 × Z^855
+  [ OK ] B_2(F_13^2) = (Z/7)^6 x (Z/13)^6 x Z^1602 expected (Z/7)^6 × (Z/13)^6 × Z^1602
+  [ OK ] rank BC_1(AGL(1,5)) = 5 formula 1+sigma-tau = 5
+  [ OK ] rank BC_1(AGL(1,7)) = 9 formula 1+sigma-tau = 9
+  [ OK ] rank BC_1(AGL(1,11)) = 15 formula 1+sigma-tau = 15
+  [ OK ] rank BC_1(AGL(1,13)) = 23 formula 1+sigma-tau = 23
+  [ OK ] rank BC_1(AGL(1,17)) = 27 formula 1+sigma-tau = 27
+(3) per-class values (|H|, |Y|, B_2([H,Y]))
+  [ OK ] S4: (C3,C3),(K4,K4),(C4,C4) each Z/2, 11 classes [Sec 6.3] (11 classes)
+  [ OK ] A5: (C3,C3)=Z/2, (C5,C5)=(Z/2)^2, 5 classes [Sec 6.4] (5 classes)
+  [ OK ] C2xS3: H1,H1 / H1,H3 / H2,H2 / H3,H3 [Sec 6.5] (12 classes)
+  [ OK ] S3: 2 classes, only C3 contributes (2 classes)
+  [ OK ] D5: 2 classes (2 classes)
+  [ OK ] He3: 18 classes; 14 with |H|=3, 4 with |H|=9 [Sec 6.2] {3: 14, 9: 4}
+  [ OK ] He5: 26 classes; 20 with |H|=5, 6 with |H|=25 [Sec 6.2] {5: 20, 25: 6}
+(4) Theorem 5.2 (bc52) vs the DIRECT definition (audit_bc_py.py: (C) for all g, (V), (B2) with Theta_2)
+  [ OK ] C3        n=2  Thm5.2: Z direct: Z  (5 symbols; 0.0s vs 0.0s)
+  [ OK ] C3        n=3  Thm5.2: 0 direct: 0  (9 symbols; 0.0s vs 0.0s)
+  [ OK ] C4        n=2  Thm5.2: Z direct: Z  (11 symbols; 0.0s vs 0.0s)
+  [ OK ] S3        n=2  Thm5.2: Z/2 direct: Z/2  (11 symbols; 0.0s vs 0.0s)
+  [ OK ] S3        n=3  Thm5.2: 0 direct: 0  (18 symbols; 0.0s vs 0.0s)
+  [ OK ] D5        n=2  Thm5.2: (Z/2)^2 direct: (Z/2)^2  (24 symbols; 0.0s vs 0.0s)
+  [ OK ] S4        n=2  Thm5.2: (Z/2)^3 direct: (Z/2)^3  (107 symbols; 0.0s vs 0.1s)
+  [ OK ] C2xS3     n=2  Thm5.2: (Z/2)^5 x Z/4 direct: (Z/2)^5 x Z/4  (68 symbols; 0.0s vs 0.0s)
+  [ OK ] C2xC2     n=2  Thm5.2: (Z/2)^2 direct: (Z/2)^2  (15 symbols; 0.0s vs 0.0s)
+  [ OK ] C2xC2     n=3  Thm5.2: 0 direct: 0  (28 symbols; 0.0s vs 0.0s)
+  [ OK ] C2xC4     n=2  Thm5.2: (Z/2)^7 x Z^6 direct: (Z/2)^7 x Z^6  (68 symbols; 0.0s vs 0.0s)
+  [ OK ] C2xC2xC2  n=2  Thm5.2: (Z/2)^28 direct: (Z/2)^28  (112 symbols; 0.0s vs 0.0s)
+  [ OK ] C3xC3     n=2  Thm5.2: Z^15 direct: Z^15  (64 symbols; 0.0s vs 0.0s)
+  [ OK ] C6        n=2  Thm5.2: Z/2 x Z^4 direct: Z/2 x Z^4  (27 symbols; 0.0s vs 0.0s)
+  [ OK ] C8        n=2  Thm5.2: Z/4 x Z^5 direct: Z/4 x Z^5  (46 symbols; 0.0s vs 0.0s)
+  [ OK ] C9        n=2  Thm5.2: Z/3 x Z^7 direct: Z/3 x Z^7  (49 symbols; 0.0s vs 0.0s)
+  [ OK ] D4        n=2  Thm5.2: (Z/2)^3 direct: (Z/2)^3  (39 symbols; 0.0s vs 0.0s)
+  [ OK ] D4        n=3  Thm5.2: 0 direct: 0  (75 symbols; 0.0s vs 0.0s)
+  [ OK ] Q8        n=2  Thm5.2: (Z/2)^3 direct: (Z/2)^3  (31 symbols; 0.0s vs 0.0s)
+  [ OK ] Q8        n=3  Thm5.2: 0 direct: 0  (63 symbols; 0.0s vs 0.0s)
+  [ OK ] A4        n=2  Thm5.2: Z direct: Z  (35 symbols; 0.0s vs 0.0s)
+  [ OK ] A4        n=3  Thm5.2: 0 direct: 0  (64 symbols; 0.0s vs 0.0s)
+  [ OK ] D7        n=2  Thm5.2: (Z/2)^2 x Z/4 direct: (Z/2)^2 x Z/4  (41 symbols; 0.0s vs 0.0s)
+  [ OK ] Dic3      n=2  Thm5.2: (Z/2)^3 x Z/4 x Z direct: (Z/2)^3 x Z/4 x Z  (56 symbols; 0.0s vs 0.0s)
+  [ OK ] Dic3      n=3  Thm5.2: 0 direct: 0  (127 symbols; 0.0s vs 0.0s)
+  [ OK ] C4:C4     n=2  Thm5.2: (Z/2)^20 x Z/4 x Z^6 direct: (Z/2)^20 x Z/4 x Z^6  (183 symbols; 0.0s vs 0.1s)
+  [ OK ] SD16      n=2  Thm5.2: (Z/2)^4 x Z/8 x Z direct: (Z/2)^4 x Z/8 x Z  (96 symbols; 0.0s vs 0.0s)
+  [ OK ] M16       n=2  Thm5.2: (Z/2)^8 x Z^10 direct: (Z/2)^8 x Z^10  (147 symbols; 0.0s vs 0.1s)
+  [ OK ] C2^2:C4   n=2  Thm5.2: (Z/2)^26 x Z^6 direct: (Z/2)^26 x Z^6  (227 symbols; 0.0s vs 0.1s)
+  [ OK ] D8        n=2  Thm5.2: (Z/2)^6 x Z/8 direct: (Z/2)^6 x Z/8  (104 symbols; 0.0s vs 0.0s)
+  [ OK ] Q16       n=2  Thm5.2: (Z/2)^6 x Z/8 direct: (Z/2)^6 x Z/8  (88 symbols; 0.0s vs 0.0s)
+  [ OK ] C5        n=2  Thm5.2: Z^2 direct: Z^2  (14 symbols; 0.0s vs 0.0s)
+  [ OK ] C5        n=3  Thm5.2: 0 direct: 0  (34 symbols; 0.0s vs 0.0s)
+  [ OK ] C7        n=2  Thm5.2: Z/2 x Z^3 direct: Z/2 x Z^3  (27 symbols; 0.0s vs 0.0s)
+  [ OK ] C7        n=3  Thm5.2: Z/2 direct: Z/2  (83 symbols; 0.0s vs 0.0s)
+  [ OK ] S3xC3     n=2  Thm5.2: (Z/2)^4 x Z^11 direct: (Z/2)^4 x Z^11  (135 symbols; 0.0s vs 0.1s)
+  [ OK ] C3xC2xC2  n=2  Thm5.2: (Z/2)^14 x Z/4 x Z^20 direct: (Z/2)^14 x Z/4 x Z^20  (157 symbols; 0.0s vs 0.1s)
+  [ OK ] F7_3      n=2  Thm5.2: Z/2 x Z^2 direct: Z/2 x Z^2  (62 symbols; 0.0s vs 0.0s)
+  [ OK ] D4xC2     n=2  Thm5.2: (Z/2)^40 x Z/4 direct: (Z/2)^40 x Z/4  (279 symbols; 0.0s vs 0.2s)
+  [ OK ] Q8xC2     n=2  Thm5.2: (Z/2)^28 x (Z/4)^3 direct: (Z/2)^28 x (Z/4)^3  (191 symbols; 0.0s vs 0.1s)
+  [ OK ] D9        n=2  Thm5.2: (Z/2)^5 x Z/3 x Z direct: (Z/2)^5 x Z/3 x Z  (67 symbols; 0.0s vs 0.0s)
+  [ OK ] C2xC2xC4  n=2  Thm5.2: (Z/2)^90 x Z^44 direct: (Z/2)^90 x Z^44  (493 symbols; 0.0s vs 0.6s)
+  [ OK ] SL23      n=2  Thm5.2: (Z/2)^2 x Z^4 direct: (Z/2)^2 x Z^4  (133 symbols; 0.0s vs 0.2s)
+  [ OK ] C2xA4     n=2  Thm5.2: (Z/2)^9 x Z^4 direct: (Z/2)^9 x Z^4  (214 symbols; 0.0s vs 0.2s)
+  [ OK ] D10       n=2  Thm5.2: (Z/2)^10 x Z/4 x Z/3 direct: (Z/2)^10 x Z/4 x Z/3  (137 symbols; 0.0s vs 0.1s)
+  [ OK ] D11       n=2  Thm5.2: (Z/2)^5 x Z/5 x Z direct: (Z/2)^5 x Z/5 x Z  (87 symbols; 0.0s vs 0.1s)
+  [ OK ] C10       n=2  Thm5.2: (Z/2)^3 x Z/3 x Z^8 direct: (Z/2)^3 x Z/3 x Z^8  (70 symbols; 0.0s vs 0.0s)
+  [ OK ] C12       n=2  Thm5.2: (Z/2)^2 x Z/8 x Z^16 direct: (Z/2)^2 x Z/8 x Z^16  (113 symbols; 0.0s vs 0.0s)
+  [ OK ] D6        n=2  Thm5.2: (Z/2)^5 x Z/4 direct: (Z/2)^5 x Z/4  (68 symbols; 0.0s vs 0.0s)
+  [ OK ] C2xC6     n=2  Thm5.2: (Z/2)^14 x Z/4 x Z^20 direct: (Z/2)^14 x Z/4 x Z^20  (157 symbols; 0.0s vs 0.1s)
+  [ OK ] Dic4      n=2  Thm5.2: (Z/2)^6 x Z/8 direct: (Z/2)^6 x Z/8  (88 symbols; 0.0s vs 0.0s)
+  [ OK ] Dic5      n=2  Thm5.2: (Z/2)^8 x Z/4 x Z/3 x Z direct: (Z/2)^8 x Z/4 x Z/3 x Z  (117 symbols; 0.0s vs 0.1s)
+  [ OK ] C8        n=3  Thm5.2: Z/2 direct: Z/2  (141 symbols; 0.0s vs 0.1s)
+  [ OK ] C9        n=3  Thm5.2: Z direct: Z  (173 symbols; 0.0s vs 0.2s)
+  [ OK ] C10       n=3  Thm5.2: (Z/2)^2 direct: (Z/2)^2  (256 symbols; 0.0s vs 0.4s)
+  [ OK ] C2xC4     n=3  Thm5.2: (Z/2)^3 direct: (Z/2)^3  (185 symbols; 0.0s vs 0.1s)
+  [ OK ] C2xC2xC2  n=3  Thm5.2: (Z/2)^8 direct: (Z/2)^8  (273 symbols; 0.0s vs 0.2s)
+  [ OK ] D7        n=3  Thm5.2: Z/2 direct: Z/2  (104 symbols; 0.0s vs 0.1s)
+  [ OK ] D8        n=3  Thm5.2: Z/2 direct: Z/2  (250 symbols; 0.0s vs 0.3s)
+  [ OK ] Q16       n=3  Thm5.2: Z/2 direct: Z/2  (226 symbols; 0.0s vs 0.2s)
+  [ OK ] SD16      n=3  Thm5.2: Z/2 direct: Z/2  (238 symbols; 0.0s vs 0.2s)
+  [ OK ] C12       n=3  Thm5.2: (Z/2)^2 x Z^2 direct: (Z/2)^2 x Z^2  (449 symbols; 0.0s vs 1.8s)
+  [ OK ] C11       n=3  Thm5.2: Z/5 x Z direct: Z/5 x Z  (285 symbols; 0.0s vs 0.7s)
+      Theorem 5.2 and the direct definition agree in 63 of 63 cases
+
+185 checks, 0 failures, 11s

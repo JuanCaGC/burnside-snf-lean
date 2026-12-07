@@ -1,0 +1,7596 @@
+{
+ "environment": {
+  "python": "3.14.7",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "git_head": "5ee6673660ea8a4754c5de2fb0bda61a1483c496",
+  "git_branch": "claude/lemma51-2026-11-22",
+  "git_status_short": "M README.md\n M REVIEWING.md\n M SNFCert/Roadmap/Lemma51Def.lean\n M TRUST.md\n M ci/github-actions-ci.yml\n M docs/STATUS.md\n M scripts/audit_reparse.py\n M scripts/audit_reparse_ctor.py\n M scripts/ci.sh\n?? docs/reports/repair_certificate_audit.md\n?? docs/reports/repair_certificate_audit_data/\n?? docs/reports/writeup_integration_2026_12_02_data/\n?? paper/writeup_merged.tex\n?? scripts/bn_variants_check.py\n?? scripts/test_audit_reparse.py",
+  "utc": "2026-12-02T17:07:05Z"
+ },
+ "root": "/Users/juancagc/Final CAFM Lean/.claude/worktrees/review-fixes-2026-11",
+ "discovery": {
+  "lean_production": [
+   [
+    "SNFCert/Data/BCModelS3.lean",
+    "lean data",
+    ""
+   ],
+   [
+    "SNFCert/Data/C2S3.lean",
+    "lean data",
+    ""
+   ],
+   [
+    "SNFCert/Data/Snf.lean",
+    "lean data",
+    ""
+   ],
+   [
+    "SNFCert/Data/Sparse/A5.lean",
+    "lean data",
+    ""
+   ],
+   [
+    "SNFCert/Data/Sparse/BCModelA5.lean",
+    "lean data",
+    ""
+   ],
+   [
+    "SNFCert/Data/Sparse/BCModelC2xS3.lean",
+    "lean data",
+    ""
+   ],
+   [
+    "SNFCert/Data/Sparse/BCModelS4.lean",
+    "lean data",
+    ""
+   ],
+   [
+    "SNFCert/Data/Sparse/C2xS3.lean",
+    "lean data",
+    ""
+   ],
+   [
+    "SNFCert/Data/Sparse/D5.lean",
+    "lean data",
+    ""
+   ],
+   [
+    "SNFCert/Data/Sparse/D7.lean",
+    "lean data",
+    ""
+   ],
+   [
+    "SNFCert/Data/Sparse/S3.lean",
+    "lean data",
+    ""
+   ],
+   [
+    "SNFCert/Data/Sparse/S4.lean",
+    "lean data",
+    ""
+   ],
+   [
+    "SNFCert/Data/Sparse/S5.lean",
+    "lean data",
+    ""
+   ],
+   [
+    "SNFCert/Data/Sparse/S6.lean",
+    "lean data",
+    ""
+   ],
+   [
+    "SNFCert/Lib/Data/BCModelC3.lean",
+    "lean data",
+    ""
+   ]
+  ],
+  "text_production": [
+   [
+    "certs/a5_n2.txt",
+    "text certificate",
+    ""
+   ],
+   [
+    "certs/bc_model_c2xs3_n2.txt",
+    "text certificate",
+    ""
+   ],
+   [
+    "certs/bc_model_s3_n2.txt",
+    "text certificate",
+    ""
+   ],
+   [
+    "certs/bc_model_s4_n2.txt",
+    "text certificate",
+    ""
+   ],
+   [
+    "certs/c2s3_certificate.txt",
+    "text certificate",
+    ""
+   ],
+   [
+    "certs/d5_n2.txt",
+    "text certificate",
+    ""
+   ],
+   [
+    "certs/d7_n2.txt",
+    "text certificate",
+    ""
+   ],
+   [
+    "certs/s5_n2.txt",
+    "text certificate",
+    ""
+   ],
+   [
+    "certs/s6_n2.txt",
+    "text certificate",
+    ""
+   ],
+   [
+    "certs/snf_certificates.txt",
+    "text certificate",
+    ""
+   ],
+   [
+    "certs/dp/dp11_interior.txt",
+    "text certificate",
+    ""
+   ],
+   [
+    "certs/dp/dp13_interior.txt",
+    "text certificate",
+    ""
+   ],
+   [
+    "certs/dp/dp17_interior.txt",
+    "text certificate",
+    ""
+   ],
+   [
+    "certs/dp/dp19_interior.txt",
+    "text certificate",
+    ""
+   ],
+   [
+    "certs/dp/dp23_interior.txt",
+    "text certificate",
+    ""
+   ],
+   [
+    "certs/dp/dp29_interior.txt",
+    "text certificate",
+    ""
+   ],
+   [
+    "certs/dp/dp31_interior.txt",
+    "text certificate",
+    ""
+   ],
+   [
+    "certs/dp/dp5_interior.txt",
+    "text certificate",
+    ""
+   ],
+   [
+    "certs/dp/dp7_interior.txt",
+    "text certificate",
+    ""
+   ],
+   [
+    "data/crossmore/D5.cert",
+    "text certificate",
+    ""
+   ],
+   [
+    "data/crossmore/D7.cert",
+    "text certificate",
+    ""
+   ]
+  ],
+  "text_fixture": [
+   [
+    "SNFCert/Cert/testdata/depcheck_snf.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/edge_bigint.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/edge_crlf.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/edge_leading_zeros.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/edge_nbsp.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/edge_negzero.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/edge_nofinal_newline.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/edge_ok.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/edge_plus.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/edge_tabs.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/edge_title_lie.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/edge_unicode_minus.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/edge_unselected_bad.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/edge_zero_both.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/edge_zero_cols.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/edge_zero_rows.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/s3.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/s3_badA.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/s3_badD_diag.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/s3_badD_off.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/s3_badU.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/s3_badUinv.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/s3_badVinv.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/s3_blankline.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/s3_dup.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/s3_hdr_cols.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/s3_hdr_rows.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/s3_hdr_shape.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/s3_missingD.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/s3_noinv.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/s3_nondiag_consistent.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/s3_nonint.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/s3_nonunimodular.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/s3_notitle.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/s3_trunc_block.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/s3_trunc_rows.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/s3_two_blocks.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/target_diag23.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/target_diag24.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/target_diag_neg.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/target_rect.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/target_rect_changed.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "SNFCert/Cert/testdata/target_rect_other.txt",
+    "text certificate",
+    "command and parser fixtures: most are deliberately invalid or edge-format"
+   ],
+   [
+    "docs/reports/codex_audit_2026_11_10/evidence/tooling_refeed.cert",
+    "text certificate",
+    "evidence and probe artifacts of earlier audits (some demonstrate defects on purpose)"
+   ],
+   [
+    "experiments/L5/C2xS3-direct.cert",
+    "text certificate",
+    "experiment inputs and outputs (command experiments, external-consumer project)"
+   ],
+   [
+    "experiments/L5/C2xS3.cert",
+    "text certificate",
+    "experiment inputs and outputs (command experiments, external-consumer project)"
+   ],
+   [
+    "experiments/L5/S3-direct.cert",
+    "text certificate",
+    "experiment inputs and outputs (command experiments, external-consumer project)"
+   ],
+   [
+    "experiments/L5/S3-table.cert",
+    "text certificate",
+    "experiment inputs and outputs (command experiments, external-consumer project)"
+   ],
+   [
+    "experiments/L5/S3.cert",
+    "text certificate",
+    "experiment inputs and outputs (command experiments, external-consumer project)"
+   ],
+   [
+    "experiments/L5/S4-direct.cert",
+    "text certificate",
+    "experiment inputs and outputs (command experiments, external-consumer project)"
+   ],
+   [
+    "experiments/L5/S4.cert",
+    "text certificate",
+    "experiment inputs and outputs (command experiments, external-consumer project)"
+   ],
+   [
+    "experiments/L5/bad-S3.cert",
+    "text certificate",
+    "experiment inputs and outputs (command experiments, external-consumer project)"
+   ],
+   [
+    "experiments/downstream/Downstream/certs/mine.cert",
+    "text certificate",
+    "experiment inputs and outputs (command experiments, external-consumer project)"
+   ],
+   [
+    "experiments/downstream/Downstream/data/C3.cert",
+    "text certificate",
+    "experiment inputs and outputs (command experiments, external-consumer project)"
+   ],
+   [
+    "tests/golden/C3.cert",
+    "text certificate",
+    "golden inputs of the Python suites; some deliberately malformed or tampered"
+   ],
+   [
+    "tests/golden/S3.cert",
+    "text certificate",
+    "golden inputs of the Python suites; some deliberately malformed or tampered"
+   ],
+   [
+    "tests/golden/S3.legacy.cert",
+    "text certificate",
+    "golden inputs of the Python suites; some deliberately malformed or tampered"
+   ],
+   [
+    "tests/golden/bad_A.cert",
+    "text certificate",
+    "golden inputs of the Python suites; some deliberately malformed or tampered"
+   ],
+   [
+    "tests/golden/bad_D.cert",
+    "text certificate",
+    "golden inputs of the Python suites; some deliberately malformed or tampered"
+   ],
+   [
+    "tests/golden/bad_U.cert",
+    "text certificate",
+    "golden inputs of the Python suites; some deliberately malformed or tampered"
+   ],
+   [
+    "tests/golden/bad_order.cert",
+    "text certificate",
+    "golden inputs of the Python suites; some deliberately malformed or tampered"
+   ],
+   [
+    "tests/golden/bad_version.cert",
+    "text certificate",
+    "golden inputs of the Python suites; some deliberately malformed or tampered"
+   ],
+   [
+    "tests/golden/depcheck.cert",
+    "text certificate",
+    "golden inputs of the Python suites; some deliberately malformed or tampered"
+   ],
+   [
+    "tests/golden/truncated.cert",
+    "text certificate",
+    "golden inputs of the Python suites; some deliberately malformed or tampered"
+   ],
+   [
+    "tests/golden/cache/C3_n2_909617d5f303d53e.cert",
+    "text certificate",
+    "golden inputs of the Python suites; some deliberately malformed or tampered"
+   ],
+   [
+    "tests/golden/cache/S3_n2_e5031fc4c856d798.cert",
+    "text certificate",
+    "golden inputs of the Python suites; some deliberately malformed or tampered"
+   ],
+   [
+    "tests/golden/cache_tampered/C3_n2_909617d5f303d53e.cert",
+    "text certificate",
+    "golden inputs of the Python suites; some deliberately malformed or tampered"
+   ]
+  ],
+  "excluded": [
+   [
+    "SNFCert/Roadmap/PsiS3Data.lean",
+    "lean matrix literals",
+    "matrices Q, R, P1, P2, M, N of the Psi_S3 isomorphism, not an SNF certificate (their four equations are checked by the kernel in PsiS3.lean)"
+   ],
+   [
+    "experiments/hexprobe/HexProbe/Data/A5.lean",
+    "lean matrix literals",
+    "probe of the hex Smith library: one matrix `rows` per group, no certificate"
+   ],
+   [
+    "experiments/hexprobe/HexProbe/Data/C2xS3.lean",
+    "lean matrix literals",
+    "probe of the hex Smith library: one matrix `rows` per group, no certificate"
+   ],
+   [
+    "experiments/hexprobe/HexProbe/Data/D5.lean",
+    "lean matrix literals",
+    "probe of the hex Smith library: one matrix `rows` per group, no certificate"
+   ],
+   [
+    "experiments/hexprobe/HexProbe/Data/D7.lean",
+    "lean matrix literals",
+    "probe of the hex Smith library: one matrix `rows` per group, no certificate"
+   ],
+   [
+    "experiments/hexprobe/HexProbe/Data/S3.lean",
+    "lean matrix literals",
+    "probe of the hex Smith library: one matrix `rows` per group, no certificate"
+   ],
+   [
+    "experiments/hexprobe/HexProbe/Data/S4.lean",
+    "lean matrix literals",
+    "probe of the hex Smith library: one matrix `rows` per group, no certificate"
+   ],
+   [
+    "experiments/hexprobe/HexProbe/Data/S5.lean",
+    "lean matrix literals",
+    "probe of the hex Smith library: one matrix `rows` per group, no certificate"
+   ]
+  ],
+  "unrecognised": [
+   [
+    "SNFCert/Cert/testdata/empty.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "certs/oracle/direct_symbols_C2xS3_n2.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "certs/oracle/direct_symbols_C3_n2.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "certs/oracle/direct_symbols_S3_n2.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "certs/oracle/direct_symbols_S3_n3.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "certs/oracle/direct_symbols_S4_n2.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/CHECK_LOG.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/MAKE_LOG.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/certA_p2_r2_n2.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/certA_p2_r3_n3.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/certA_p2_r4_n4.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/certA_p3_r2_n2.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/certA_p3_r2_n3.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/certA_p5_r2_n2.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/certA_p7_r2_n2.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/certB_p2_r2_n2_l2.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/certB_p2_r3_n3_l2.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/certB_p2_r4_n4_l2.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/certB_p3_r2_n2_l3.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/certB_p3_r2_n2_l73.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/certB_p3_r2_n3_l3.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/certB_p3_r3_n3_l3.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/certB_p5_r2_n2_l241.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/certB_p5_r2_n2_l5.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/certSt_p2_r2_n2_l2.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/certSt_p2_r3_n3_l2.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/certSt_p2_r4_n4_l2.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/certSt_p3_r2_n3_l3.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/certSt_p3_r3_n4_l3.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/chars_p3.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/evidence_table.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/r8_brauer_p3.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/r8_brauer_p5.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/r8_brauer_p7.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/r8_gl3_p3.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/r8_ordinary_scan.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/trace_distinguish_p3.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "data/modcert/validation_large_p.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/C10_data/axioms_full_build.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/C10_data/mutation_runs.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/R1_data/C2xS3_stage_profile_by_phase.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/R1_data/S4_stage_profile.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/R1_data/S4_stage_profile_by_phase.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/R1_data/S4_stage_profile_inline.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/R1_data/axioms_after_step2.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/R1_data/axioms_after_step3.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/R1_data/axioms_after_step6.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/R1_data/symbol_counts.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/R2_evidence/bench_he7.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/R2_evidence/bench_patch_levels.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/R2_evidence/compare_all_baseline_vs_v6.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/R2_evidence/gap_timed_S7_S8.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/R2_evidence/gap_timed_S9.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/R2_evidence/he11_run_killed.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/R2_evidence/maxcoef_elimination.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/R2_evidence/oscar_install_failure.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/R2_evidence/phase_profile_baseline.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/R2_evidence/validate_nooscar_baseline.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/codex_audit_2026_11_10/evidence/doc_inventory.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/codex_audit_2026_11_10/evidence/tooling_composite_l.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/codex_audit_2026_11_10/evidence/tooling_memory_units.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/codex_audit_2026_11_10/probes/tooling_composite_l.cert",
+    ".cert file without matrix headers",
+    "evidence and probe artifacts of earlier audits (some demonstrate defects on purpose)"
+   ],
+   [
+    "docs/reports/writeup_integration_2026_12_02_data/audit_tests.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/writeup_integration_2026_12_02_data/bn_variants.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "docs/reports/writeup_integration_2026_12_02_data/writeup_merged.before.tex.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "experiments/hexprobe/logs/audit.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "experiments/hexprobe/logs/axioms.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "experiments/hexprobe/logs/build_data_S5.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "experiments/hexprobe/logs/check_wall.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "experiments/hexprobe/logs/main_checker_wall.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "experiments/hexprobe/logs/our_checker.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "experiments/hexprobe/logs/smith_wall.txt",
+    "text file without matrix headers",
+    ""
+   ],
+   [
+    "scripts/layers_known.txt",
+    "text file without matrix headers",
+    ""
+   ]
+  ],
+  "uncategorised": []
+ },
+ "strict_files": [
+  "SNFCert/Cert/testdata/edge_zero_rows.txt",
+  "SNFCert/Cert/testdata/s3.txt",
+  "SNFCert/Cert/testdata/target_diag23.txt",
+  "SNFCert/Cert/testdata/target_diag24.txt",
+  "SNFCert/Cert/testdata/target_diag_neg.txt",
+  "SNFCert/Cert/testdata/target_rect.txt",
+  "certs/dp/dp11_interior.txt",
+  "certs/dp/dp13_interior.txt",
+  "certs/dp/dp17_interior.txt",
+  "certs/dp/dp19_interior.txt",
+  "certs/dp/dp23_interior.txt",
+  "certs/dp/dp29_interior.txt",
+  "certs/dp/dp31_interior.txt",
+  "certs/dp/dp5_interior.txt",
+  "certs/dp/dp7_interior.txt"
+ ],
+ "instances": [
+  {
+   "file": "SNFCert/Data/BCModelS3.lean",
+   "label": "BCModelS3",
+   "fmt": "lean-dense",
+   "m": 26,
+   "n": 11,
+   "line": 9,
+   "nnz_A": 49,
+   "digest": "9c2420031d9186183cbda7834282a224661b3e57193a5544758f635350f76052",
+   "seconds": 0.0,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "SNFCert/Data/C2S3.lean",
+   "label": "C2xS3",
+   "fmt": "lean-dense",
+   "m": 59,
+   "n": 42,
+   "line": 9,
+   "nnz_A": 121,
+   "digest": "a62cb04e6670ac2ef504e2fb62b34c6627f74673f43ac0426441f3f55e6e7e10",
+   "seconds": 0.001,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     4
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S3",
+   "fmt": "lean-dense",
+   "m": 10,
+   "n": 7,
+   "line": 9,
+   "nnz_A": 19,
+   "digest": "fc3be75b4efb5b0aa238d9ce7550c30f0ef21b100ba90872bb9014cbf15fc810",
+   "seconds": 0.0,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S4",
+   "fmt": "lean-dense",
+   "m": 54,
+   "n": 32,
+   "line": 83,
+   "nnz_A": 109,
+   "digest": "b959e5905f141f63dbd46bdf56896d50755a39175354cb87e3596ecf964c7e53",
+   "seconds": 0.001,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2,
+     2
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "SNFCert/Data/Sparse/A5.lean",
+   "label": "A5",
+   "fmt": "lean-sparse",
+   "m": 45,
+   "n": 26,
+   "line": 11,
+   "nnz_A": 95,
+   "digest": "a78d21521eb4864c8f81a74205773c62fa6ec7b24e8755ba8cfd3e4da4fd7e25",
+   "seconds": 0.001,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2,
+     2
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "sparse canonical form (checkShape)",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*A = T",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "T*V = diag(d)",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "U*A*V = diag(d) (from U, A, V alone)",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelA5.lean",
+   "label": "BCModelA5",
+   "fmt": "lean-sparse",
+   "m": 2939,
+   "n": 209,
+   "line": 14,
+   "nnz_A": 5902,
+   "digest": "f277710cf3cc9aba541fda76d1e2474c82454a0c81340a36c3a0d9eae1dc0b05",
+   "seconds": 0.363,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2,
+     2
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "sparse canonical form (checkShape)",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*A = T",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "T*V = diag(d)",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "U*A*V = diag(d) (from U, A, V alone)",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelC2xS3.lean",
+   "label": "BCModelC2xS3",
+   "fmt": "lean-sparse",
+   "m": 163,
+   "n": 68,
+   "line": 11,
+   "nnz_A": 339,
+   "digest": "fb4bbb807927780f6dcaf0a32e0bafe61f0256ede2ef14136949200365b37f6b",
+   "seconds": 0.002,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     4
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "sparse canonical form (checkShape)",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*A = T",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "T*V = diag(d)",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "U*A*V = diag(d) (from U, A, V alone)",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelS4.lean",
+   "label": "BCModelS4",
+   "fmt": "lean-sparse",
+   "m": 542,
+   "n": 107,
+   "line": 11,
+   "nnz_A": 1090,
+   "digest": "5bb427daa7e7bd77f41414fe7ebaf8a5593ddb54bc9b1a26b33f7097fea38a67",
+   "seconds": 0.015,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2,
+     2
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "sparse canonical form (checkShape)",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*A = T",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "T*V = diag(d)",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "U*A*V = diag(d) (from U, A, V alone)",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "SNFCert/Data/Sparse/C2xS3.lean",
+   "label": "C2xS3",
+   "fmt": "lean-sparse",
+   "m": 59,
+   "n": 42,
+   "line": 11,
+   "nnz_A": 121,
+   "digest": "a62cb04e6670ac2ef504e2fb62b34c6627f74673f43ac0426441f3f55e6e7e10",
+   "seconds": 0.001,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     4
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "sparse canonical form (checkShape)",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*A = T",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "T*V = diag(d)",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "U*A*V = diag(d) (from U, A, V alone)",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D5.lean",
+   "label": "D5",
+   "fmt": "lean-sparse",
+   "m": 26,
+   "n": 16,
+   "line": 11,
+   "nnz_A": 55,
+   "digest": "ba9657f459d27aae088c08fa251bf5ab5d1df00b83792e9de0ac900dd2d72022",
+   "seconds": 0.0,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "sparse canonical form (checkShape)",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*A = T",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "T*V = diag(d)",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "U*A*V = diag(d) (from U, A, V alone)",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D7.lean",
+   "label": "D7",
+   "fmt": "lean-sparse",
+   "m": 50,
+   "n": 29,
+   "line": 11,
+   "nnz_A": 111,
+   "digest": "47de0eff3e402537bb44b399b712b97a9c4950c6ce5ccb98e17daf269a611616",
+   "seconds": 0.001,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2,
+     4
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "sparse canonical form (checkShape)",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*A = T",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "T*V = diag(d)",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "U*A*V = diag(d) (from U, A, V alone)",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S3.lean",
+   "label": "S3",
+   "fmt": "lean-sparse",
+   "m": 10,
+   "n": 7,
+   "line": 11,
+   "nnz_A": 19,
+   "digest": "fc3be75b4efb5b0aa238d9ce7550c30f0ef21b100ba90872bb9014cbf15fc810",
+   "seconds": 0.0,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "sparse canonical form (checkShape)",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*A = T",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "T*V = diag(d)",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "U*A*V = diag(d) (from U, A, V alone)",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S4.lean",
+   "label": "S4",
+   "fmt": "lean-sparse",
+   "m": 54,
+   "n": 32,
+   "line": 11,
+   "nnz_A": 109,
+   "digest": "b959e5905f141f63dbd46bdf56896d50755a39175354cb87e3596ecf964c7e53",
+   "seconds": 0.001,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2,
+     2
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "sparse canonical form (checkShape)",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*A = T",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "T*V = diag(d)",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "U*A*V = diag(d) (from U, A, V alone)",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S5.lean",
+   "label": "S5",
+   "fmt": "lean-sparse",
+   "m": 142,
+   "n": 68,
+   "line": 11,
+   "nnz_A": 295,
+   "digest": "540ace3782d054de9705c137f60ef74e3ec1ac8250c8eab18a8c01d2bf3f140a",
+   "seconds": 0.002,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     4
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "sparse canonical form (checkShape)",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*A = T",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "T*V = diag(d)",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "U*A*V = diag(d) (from U, A, V alone)",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S6.lean",
+   "label": "S6",
+   "fmt": "lean-sparse",
+   "m": 591,
+   "n": 259,
+   "line": 11,
+   "nnz_A": 1247,
+   "digest": "b514ce3095a892ea7872d1ffa1722f358a8068294214a7ffe961b1ff9841fe93",
+   "seconds": 0.029,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     4,
+     4,
+     4,
+     8
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "sparse canonical form (checkShape)",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*A = T",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "T*V = diag(d)",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "U*A*V = diag(d) (from U, A, V alone)",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "SNFCert/Lib/Data/BCModelC3.lean",
+   "label": "BCModelC3",
+   "fmt": "lean-dense",
+   "m": 4,
+   "n": 5,
+   "line": 9,
+   "nnz_A": 8,
+   "digest": "983fc294177eba4b175f7659ad34ef0073423938632079aa7b4cce76ca48a1a4",
+   "seconds": 0.0,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 1,
+    "torsion": []
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "certs/a5_n2.txt",
+   "label": "A5",
+   "fmt": "text-v0",
+   "m": 45,
+   "n": 26,
+   "line": 1,
+   "nnz_A": 95,
+   "digest": "a78d21521eb4864c8f81a74205773c62fa6ec7b24e8755ba8cfd3e4da4fd7e25",
+   "seconds": 0.0,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2,
+     2
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "certs/bc_model_c2xs3_n2.txt",
+   "label": "BCModelC2xS3",
+   "fmt": "text-v0",
+   "m": 163,
+   "n": 68,
+   "line": 1,
+   "nnz_A": 339,
+   "digest": "fb4bbb807927780f6dcaf0a32e0bafe61f0256ede2ef14136949200365b37f6b",
+   "seconds": 0.003,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     4
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "certs/bc_model_s3_n2.txt",
+   "label": "BCModelS3",
+   "fmt": "text-v0",
+   "m": 26,
+   "n": 11,
+   "line": 1,
+   "nnz_A": 49,
+   "digest": "9c2420031d9186183cbda7834282a224661b3e57193a5544758f635350f76052",
+   "seconds": 0.0,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "certs/bc_model_s4_n2.txt",
+   "label": "BCModelS4",
+   "fmt": "text-v0",
+   "m": 542,
+   "n": 107,
+   "line": 1,
+   "nnz_A": 1090,
+   "digest": "5bb427daa7e7bd77f41414fe7ebaf8a5593ddb54bc9b1a26b33f7097fea38a67",
+   "seconds": 0.016,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2,
+     2
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "certs/c2s3_certificate.txt",
+   "label": "C2xS3",
+   "fmt": "text-v0",
+   "m": 59,
+   "n": 42,
+   "line": 1,
+   "nnz_A": 121,
+   "digest": "a62cb04e6670ac2ef504e2fb62b34c6627f74673f43ac0426441f3f55e6e7e10",
+   "seconds": 0.001,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     4
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "certs/d5_n2.txt",
+   "label": "D5",
+   "fmt": "text-v0",
+   "m": 26,
+   "n": 16,
+   "line": 1,
+   "nnz_A": 55,
+   "digest": "ba9657f459d27aae088c08fa251bf5ab5d1df00b83792e9de0ac900dd2d72022",
+   "seconds": 0.0,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "certs/d7_n2.txt",
+   "label": "D7",
+   "fmt": "text-v0",
+   "m": 50,
+   "n": 29,
+   "line": 1,
+   "nnz_A": 111,
+   "digest": "47de0eff3e402537bb44b399b712b97a9c4950c6ce5ccb98e17daf269a611616",
+   "seconds": 0.001,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2,
+     4
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "certs/s5_n2.txt",
+   "label": "S5",
+   "fmt": "text-v0",
+   "m": 142,
+   "n": 68,
+   "line": 1,
+   "nnz_A": 295,
+   "digest": "540ace3782d054de9705c137f60ef74e3ec1ac8250c8eab18a8c01d2bf3f140a",
+   "seconds": 0.003,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     4
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "certs/s6_n2.txt",
+   "label": "S6",
+   "fmt": "text-v0",
+   "m": 591,
+   "n": 259,
+   "line": 1,
+   "nnz_A": 1247,
+   "digest": "b514ce3095a892ea7872d1ffa1722f358a8068294214a7ffe961b1ff9841fe93",
+   "seconds": 0.027,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     4,
+     4,
+     4,
+     8
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "certs/snf_certificates.txt",
+   "label": "S_3",
+   "fmt": "text-v0",
+   "m": 10,
+   "n": 7,
+   "line": 1,
+   "nnz_A": 19,
+   "digest": "fc3be75b4efb5b0aa238d9ce7550c30f0ef21b100ba90872bb9014cbf15fc810",
+   "seconds": 0.0,
+   "inverse_from": {
+    "U": "computed by the audit (absent in the file)",
+    "V": "computed by the audit (absent in the file)"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": "Uinv computed by the audit (absent in the file)"
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": "Vinv computed by the audit (absent in the file)"
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "certs/snf_certificates.txt",
+   "label": "S_4",
+   "fmt": "text-v0",
+   "m": 54,
+   "n": 32,
+   "line": 43,
+   "nnz_A": 109,
+   "digest": "b959e5905f141f63dbd46bdf56896d50755a39175354cb87e3596ecf964c7e53",
+   "seconds": 0.015,
+   "inverse_from": {
+    "U": "computed by the audit (absent in the file)",
+    "V": "computed by the audit (absent in the file)"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2,
+     2
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": "Uinv computed by the audit (absent in the file)"
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": "Vinv computed by the audit (absent in the file)"
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "certs/dp/dp11_interior.txt",
+   "label": "Q11",
+   "fmt": "text-v0",
+   "m": 30,
+   "n": 30,
+   "line": 1,
+   "nnz_A": 75,
+   "digest": "664e1d797fa9d68d36f13722198d22c27fcab318585e4b3509f9b88da2e0c2e0",
+   "seconds": 0.0,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 1,
+    "torsion": [
+     2,
+     2,
+     2,
+     2,
+     10
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": true,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "certs/dp/dp13_interior.txt",
+   "label": "Q13",
+   "fmt": "text-v0",
+   "m": 42,
+   "n": 42,
+   "line": 1,
+   "nnz_A": 108,
+   "digest": "d492659e741d2625d208e7f932462365fc41f83a47e5cb4f69818c8cb178ce5e",
+   "seconds": 0.001,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 2,
+    "torsion": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     14
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": true,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "certs/dp/dp17_interior.txt",
+   "label": "Q17",
+   "fmt": "text-v0",
+   "m": 72,
+   "n": 72,
+   "line": 1,
+   "nnz_A": 192,
+   "digest": "44878f370a9f3ca6b12ce26aba22bfdfb31f52ed68e6a72c67414733baca3063",
+   "seconds": 0.002,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 5,
+    "torsion": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     24
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": true,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "certs/dp/dp19_interior.txt",
+   "label": "Q19",
+   "fmt": "text-v0",
+   "m": 90,
+   "n": 90,
+   "line": 1,
+   "nnz_A": 243,
+   "digest": "2a65745fc8d95c90ed96c81c952948e6728e8bed240ca7d76d842ee8eb3df9e7",
+   "seconds": 0.003,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 7,
+    "torsion": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     30
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": true,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "certs/dp/dp23_interior.txt",
+   "label": "Q23",
+   "fmt": "text-v0",
+   "m": 132,
+   "n": 132,
+   "line": 1,
+   "nnz_A": 363,
+   "digest": "6a64139f8f8196649ef90ac7801a85139915d8aae2549ebf419dcfd8120ba3ed",
+   "seconds": 0.004,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 12,
+    "torsion": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     44
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": true,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "certs/dp/dp29_interior.txt",
+   "label": "Q29",
+   "fmt": "text-v0",
+   "m": 210,
+   "n": 210,
+   "line": 1,
+   "nnz_A": 588,
+   "digest": "28ede57ec026a2fa6f7461e8957b4093c9a2e56eb390acdafd1b9cc974943f34",
+   "seconds": 0.01,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 22,
+    "torsion": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     70
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": true,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "certs/dp/dp31_interior.txt",
+   "label": "Q31",
+   "fmt": "text-v0",
+   "m": 240,
+   "n": 240,
+   "line": 1,
+   "nnz_A": 675,
+   "digest": "2f0fb1b2d21a8b51309c8ddf2d7f0be8519e4dedefc6108d2fcf0c40ac4bf82e",
+   "seconds": 0.012,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 26,
+    "torsion": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     80
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": true,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "certs/dp/dp5_interior.txt",
+   "label": "Q5",
+   "fmt": "text-v0",
+   "m": 6,
+   "n": 6,
+   "line": 1,
+   "nnz_A": 12,
+   "digest": "72627cee833e153b3bfad874368d015a9dafb6c3c7a095fcd802c46fe6d7b346",
+   "seconds": 0.0,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": true,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "certs/dp/dp7_interior.txt",
+   "label": "Q7",
+   "fmt": "text-v0",
+   "m": 12,
+   "n": 12,
+   "line": 1,
+   "nnz_A": 27,
+   "digest": "e55a8728e2a5a1e497ef32457459304961194b953ac5ce45c1430e5ffde55f80",
+   "seconds": 0.0,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2,
+     4
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": true,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "data/crossmore/D5.cert",
+   "label": "D5",
+   "fmt": "text-v0",
+   "m": 74,
+   "n": 24,
+   "line": 1,
+   "nnz_A": 147,
+   "digest": "d14e7276142e2fc3eb67d339cd3c4e1fa46d41362d4de5c53f5bffa3d6a0f1c0",
+   "seconds": 0.001,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "file": "data/crossmore/D7.cert",
+   "label": "D7",
+   "fmt": "text-v0",
+   "m": 146,
+   "n": 41,
+   "line": 1,
+   "nnz_A": 297,
+   "digest": "a02d4c1d15c90a81374b81a289a3d9795d7e044fe3bc94129c8bd56be828db3b",
+   "seconds": 0.002,
+   "inverse_from": {
+    "U": "file",
+    "V": "file"
+   },
+   "status": "PASS",
+   "diagonalization_ok": true,
+   "smith": {
+    "nonnegative": true,
+    "negative_positions": [],
+    "chain": true,
+    "chain_breaks_at": [],
+    "free_rank": 0,
+    "torsion": [
+     2,
+     2,
+     4
+    ]
+   },
+   "smith_ok": true,
+   "smith_required": false,
+   "checks": [
+    {
+     "name": "U*A*V = D",
+     "ok": true,
+     "required": true,
+     "detail": "equal"
+    },
+    {
+     "name": "D is diagonal",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "U*Uinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Uinv*U = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "V*Vinv = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    },
+    {
+     "name": "Vinv*V = I",
+     "ok": true,
+     "required": true,
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "distinct": {
+  "9c2420031d918618": [
+   "SNFCert/Data/BCModelS3.lean::BCModelS3",
+   "certs/bc_model_s3_n2.txt::BCModelS3"
+  ],
+  "a62cb04e6670ac2e": [
+   "SNFCert/Data/C2S3.lean::C2xS3",
+   "SNFCert/Data/Sparse/C2xS3.lean::C2xS3",
+   "certs/c2s3_certificate.txt::C2xS3"
+  ],
+  "fc3be75b4efb5b0a": [
+   "SNFCert/Data/Snf.lean::S3",
+   "SNFCert/Data/Sparse/S3.lean::S3",
+   "certs/snf_certificates.txt::S_3"
+  ],
+  "b959e5905f141f63": [
+   "SNFCert/Data/Snf.lean::S4",
+   "SNFCert/Data/Sparse/S4.lean::S4",
+   "certs/snf_certificates.txt::S_4"
+  ],
+  "a78d21521eb4864c": [
+   "SNFCert/Data/Sparse/A5.lean::A5",
+   "certs/a5_n2.txt::A5"
+  ],
+  "f277710cf3cc9aba": [
+   "SNFCert/Data/Sparse/BCModelA5.lean::BCModelA5"
+  ],
+  "fb4bbb807927780f": [
+   "SNFCert/Data/Sparse/BCModelC2xS3.lean::BCModelC2xS3",
+   "certs/bc_model_c2xs3_n2.txt::BCModelC2xS3"
+  ],
+  "5bb427daa7e7bd77": [
+   "SNFCert/Data/Sparse/BCModelS4.lean::BCModelS4",
+   "certs/bc_model_s4_n2.txt::BCModelS4"
+  ],
+  "ba9657f459d27aae": [
+   "SNFCert/Data/Sparse/D5.lean::D5",
+   "certs/d5_n2.txt::D5"
+  ],
+  "47de0eff3e402537": [
+   "SNFCert/Data/Sparse/D7.lean::D7",
+   "certs/d7_n2.txt::D7"
+  ],
+  "540ace3782d054de": [
+   "SNFCert/Data/Sparse/S5.lean::S5",
+   "certs/s5_n2.txt::S5"
+  ],
+  "b514ce3095a892ea": [
+   "SNFCert/Data/Sparse/S6.lean::S6",
+   "certs/s6_n2.txt::S6"
+  ],
+  "983fc294177eba4b": [
+   "SNFCert/Lib/Data/BCModelC3.lean::BCModelC3"
+  ],
+  "664e1d797fa9d68d": [
+   "certs/dp/dp11_interior.txt::Q11"
+  ],
+  "d492659e741d2625": [
+   "certs/dp/dp13_interior.txt::Q13"
+  ],
+  "44878f370a9f3ca6": [
+   "certs/dp/dp17_interior.txt::Q17"
+  ],
+  "2a65745fc8d95c90": [
+   "certs/dp/dp19_interior.txt::Q19"
+  ],
+  "6a64139f8f819664": [
+   "certs/dp/dp23_interior.txt::Q23"
+  ],
+  "28ede57ec026a2fa": [
+   "certs/dp/dp29_interior.txt::Q29"
+  ],
+  "2f0fb1b2d21a8b51": [
+   "certs/dp/dp31_interior.txt::Q31"
+  ],
+  "72627cee833e153b": [
+   "certs/dp/dp5_interior.txt::Q5"
+  ],
+  "e55a8728e2a5a1e4": [
+   "certs/dp/dp7_interior.txt::Q7"
+  ],
+  "d14e7276142e2fc3": [
+   "data/crossmore/D5.cert::D5"
+  ],
+  "a02d4c1d15c90a81": [
+   "data/crossmore/D7.cert::D7"
+  ]
+ },
+ "mutations": [
+  {
+   "file": "SNFCert/Data/BCModelS3.lean",
+   "label": "BCModelS3",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/BCModelS3.lean",
+   "label": "BCModelS3",
+   "mutation": "A[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,4): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/BCModelS3.lean",
+   "label": "BCModelS3",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/BCModelS3.lean",
+   "label": "BCModelS3",
+   "mutation": "U[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/BCModelS3.lean",
+   "label": "BCModelS3",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/BCModelS3.lean",
+   "label": "BCModelS3",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/BCModelS3.lean",
+   "label": "BCModelS3",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 2 vs 1; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/BCModelS3.lean",
+   "label": "BCModelS3",
+   "mutation": "Uinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,1): 1 vs 0; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/BCModelS3.lean",
+   "label": "BCModelS3",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/BCModelS3.lean",
+   "label": "BCModelS3",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,4): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/BCModelS3.lean",
+   "label": "BCModelS3",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/BCModelS3.lean",
+   "label": "BCModelS3",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "SNFCert/Data/C2S3.lean",
+   "label": "C2xS3",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/C2S3.lean",
+   "label": "C2xS3",
+   "mutation": "A[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/C2S3.lean",
+   "label": "C2xS3",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/C2S3.lean",
+   "label": "C2xS3",
+   "mutation": "U[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/C2S3.lean",
+   "label": "C2xS3",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/C2S3.lean",
+   "label": "C2xS3",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/C2S3.lean",
+   "label": "C2xS3",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 0 vs 1; Uinv*U = I: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/C2S3.lean",
+   "label": "C2xS3",
+   "mutation": "Uinv[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,2): -1 vs 0; Uinv*U = I: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/C2S3.lean",
+   "label": "C2xS3",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/C2S3.lean",
+   "label": "C2xS3",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/C2S3.lean",
+   "label": "C2xS3",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/C2S3.lean",
+   "label": "C2xS3",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S3",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S3",
+   "mutation": "A[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S3",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S3",
+   "mutation": "U[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,2): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S3",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S3",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S3",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 0 vs 1; Uinv*U = I: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S3",
+   "mutation": "Uinv[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,2): -1 vs 0; Uinv*U = I: entry (0,4): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S3",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S3",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S3",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S3",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S4",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S4",
+   "mutation": "A[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S4",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S4",
+   "mutation": "U[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S4",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S4",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S4",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 0 vs 1; Uinv*U = I: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S4",
+   "mutation": "Uinv[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,2): -1 vs 0; Uinv*U = I: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S4",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S4",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S4",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/Snf.lean",
+   "label": "S4",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/A5.lean",
+   "label": "A5",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/A5.lean",
+   "label": "A5",
+   "mutation": "A[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/A5.lean",
+   "label": "A5",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/A5.lean",
+   "label": "A5",
+   "mutation": "U[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/A5.lean",
+   "label": "A5",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,0): 2 vs 1; U*A*V = diag(d) (from U, A, V alone): entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/A5.lean",
+   "label": "A5",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,1): 1 vs 0; U*A*V = diag(d) (from U, A, V alone): entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/A5.lean",
+   "label": "A5",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 0 vs 1; Uinv*U = I: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/A5.lean",
+   "label": "A5",
+   "mutation": "Uinv[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,2): -1 vs 0; Uinv*U = I: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/A5.lean",
+   "label": "A5",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/A5.lean",
+   "label": "A5",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/A5.lean",
+   "label": "A5",
+   "mutation": "T[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/A5.lean",
+   "label": "A5",
+   "mutation": "T[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,1): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/A5.lean",
+   "label": "A5",
+   "mutation": "d[0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,0): 1 vs 2; U*A*V = diag(d) (from U, A, V alone): entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelA5.lean",
+   "label": "BCModelA5",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelA5.lean",
+   "label": "BCModelA5",
+   "mutation": "A[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelA5.lean",
+   "label": "BCModelA5",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelA5.lean",
+   "label": "BCModelA5",
+   "mutation": "U[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelA5.lean",
+   "label": "BCModelA5",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,0): 2 vs 1; U*A*V = diag(d) (from U, A, V alone): entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelA5.lean",
+   "label": "BCModelA5",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,1): 1 vs 0; U*A*V = diag(d) (from U, A, V alone): entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelA5.lean",
+   "label": "BCModelA5",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 2 vs 1; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelA5.lean",
+   "label": "BCModelA5",
+   "mutation": "Uinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,1): 1 vs 0; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelA5.lean",
+   "label": "BCModelA5",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelA5.lean",
+   "label": "BCModelA5",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,15): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelA5.lean",
+   "label": "BCModelA5",
+   "mutation": "T[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelA5.lean",
+   "label": "BCModelA5",
+   "mutation": "T[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,1): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelA5.lean",
+   "label": "BCModelA5",
+   "mutation": "d[0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,0): 1 vs 2; U*A*V = diag(d) (from U, A, V alone): entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelC2xS3.lean",
+   "label": "BCModelC2xS3",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelC2xS3.lean",
+   "label": "BCModelC2xS3",
+   "mutation": "A[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelC2xS3.lean",
+   "label": "BCModelC2xS3",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelC2xS3.lean",
+   "label": "BCModelC2xS3",
+   "mutation": "U[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelC2xS3.lean",
+   "label": "BCModelC2xS3",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,0): 2 vs 1; U*A*V = diag(d) (from U, A, V alone): entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelC2xS3.lean",
+   "label": "BCModelC2xS3",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,1): 1 vs 0; U*A*V = diag(d) (from U, A, V alone): entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelC2xS3.lean",
+   "label": "BCModelC2xS3",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 2 vs 1; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelC2xS3.lean",
+   "label": "BCModelC2xS3",
+   "mutation": "Uinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,1): 1 vs 0; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelC2xS3.lean",
+   "label": "BCModelC2xS3",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelC2xS3.lean",
+   "label": "BCModelC2xS3",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,11): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelC2xS3.lean",
+   "label": "BCModelC2xS3",
+   "mutation": "T[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelC2xS3.lean",
+   "label": "BCModelC2xS3",
+   "mutation": "T[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,1): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelC2xS3.lean",
+   "label": "BCModelC2xS3",
+   "mutation": "d[0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,0): 1 vs 2; U*A*V = diag(d) (from U, A, V alone): entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelS4.lean",
+   "label": "BCModelS4",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelS4.lean",
+   "label": "BCModelS4",
+   "mutation": "A[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelS4.lean",
+   "label": "BCModelS4",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelS4.lean",
+   "label": "BCModelS4",
+   "mutation": "U[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelS4.lean",
+   "label": "BCModelS4",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,0): 2 vs 1; U*A*V = diag(d) (from U, A, V alone): entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelS4.lean",
+   "label": "BCModelS4",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,1): 1 vs 0; U*A*V = diag(d) (from U, A, V alone): entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelS4.lean",
+   "label": "BCModelS4",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 2 vs 1; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelS4.lean",
+   "label": "BCModelS4",
+   "mutation": "Uinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,1): 1 vs 0; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelS4.lean",
+   "label": "BCModelS4",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelS4.lean",
+   "label": "BCModelS4",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,23): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelS4.lean",
+   "label": "BCModelS4",
+   "mutation": "T[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelS4.lean",
+   "label": "BCModelS4",
+   "mutation": "T[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,1): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/BCModelS4.lean",
+   "label": "BCModelS4",
+   "mutation": "d[0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,0): 1 vs 2; U*A*V = diag(d) (from U, A, V alone): entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/C2xS3.lean",
+   "label": "C2xS3",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/C2xS3.lean",
+   "label": "C2xS3",
+   "mutation": "A[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/C2xS3.lean",
+   "label": "C2xS3",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/C2xS3.lean",
+   "label": "C2xS3",
+   "mutation": "U[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/C2xS3.lean",
+   "label": "C2xS3",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,0): 2 vs 1; U*A*V = diag(d) (from U, A, V alone): entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/C2xS3.lean",
+   "label": "C2xS3",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,1): 1 vs 0; U*A*V = diag(d) (from U, A, V alone): entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/C2xS3.lean",
+   "label": "C2xS3",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 0 vs 1; Uinv*U = I: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/C2xS3.lean",
+   "label": "C2xS3",
+   "mutation": "Uinv[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,2): -1 vs 0; Uinv*U = I: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/C2xS3.lean",
+   "label": "C2xS3",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/C2xS3.lean",
+   "label": "C2xS3",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/C2xS3.lean",
+   "label": "C2xS3",
+   "mutation": "T[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/C2xS3.lean",
+   "label": "C2xS3",
+   "mutation": "T[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,1): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/C2xS3.lean",
+   "label": "C2xS3",
+   "mutation": "d[0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,0): 1 vs 2; U*A*V = diag(d) (from U, A, V alone): entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D5.lean",
+   "label": "D5",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D5.lean",
+   "label": "D5",
+   "mutation": "A[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D5.lean",
+   "label": "D5",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D5.lean",
+   "label": "D5",
+   "mutation": "U[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,2): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D5.lean",
+   "label": "D5",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,0): 2 vs 1; U*A*V = diag(d) (from U, A, V alone): entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D5.lean",
+   "label": "D5",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,1): 1 vs 0; U*A*V = diag(d) (from U, A, V alone): entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D5.lean",
+   "label": "D5",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 0 vs 1; Uinv*U = I: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D5.lean",
+   "label": "D5",
+   "mutation": "Uinv[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,2): -1 vs 0; Uinv*U = I: entry (0,2): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D5.lean",
+   "label": "D5",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D5.lean",
+   "label": "D5",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D5.lean",
+   "label": "D5",
+   "mutation": "T[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D5.lean",
+   "label": "D5",
+   "mutation": "T[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,1): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D5.lean",
+   "label": "D5",
+   "mutation": "d[0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,0): 1 vs 2; U*A*V = diag(d) (from U, A, V alone): entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D7.lean",
+   "label": "D7",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D7.lean",
+   "label": "D7",
+   "mutation": "A[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D7.lean",
+   "label": "D7",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D7.lean",
+   "label": "D7",
+   "mutation": "U[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,2): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D7.lean",
+   "label": "D7",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,0): 2 vs 1; U*A*V = diag(d) (from U, A, V alone): entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D7.lean",
+   "label": "D7",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,1): 1 vs 0; U*A*V = diag(d) (from U, A, V alone): entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D7.lean",
+   "label": "D7",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 0 vs 1; Uinv*U = I: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D7.lean",
+   "label": "D7",
+   "mutation": "Uinv[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,2): -1 vs 0; Uinv*U = I: entry (0,2): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D7.lean",
+   "label": "D7",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D7.lean",
+   "label": "D7",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D7.lean",
+   "label": "D7",
+   "mutation": "T[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D7.lean",
+   "label": "D7",
+   "mutation": "T[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,1): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/D7.lean",
+   "label": "D7",
+   "mutation": "d[0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,0): 1 vs 2; U*A*V = diag(d) (from U, A, V alone): entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S3.lean",
+   "label": "S3",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S3.lean",
+   "label": "S3",
+   "mutation": "A[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S3.lean",
+   "label": "S3",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S3.lean",
+   "label": "S3",
+   "mutation": "U[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,2): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S3.lean",
+   "label": "S3",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,0): 2 vs 1; U*A*V = diag(d) (from U, A, V alone): entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S3.lean",
+   "label": "S3",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,1): 1 vs 0; U*A*V = diag(d) (from U, A, V alone): entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S3.lean",
+   "label": "S3",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 0 vs 1; Uinv*U = I: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S3.lean",
+   "label": "S3",
+   "mutation": "Uinv[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,2): -1 vs 0; Uinv*U = I: entry (0,4): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S3.lean",
+   "label": "S3",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S3.lean",
+   "label": "S3",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S3.lean",
+   "label": "S3",
+   "mutation": "T[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S3.lean",
+   "label": "S3",
+   "mutation": "T[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,1): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S3.lean",
+   "label": "S3",
+   "mutation": "d[0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,0): 1 vs 2; U*A*V = diag(d) (from U, A, V alone): entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S4.lean",
+   "label": "S4",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S4.lean",
+   "label": "S4",
+   "mutation": "A[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S4.lean",
+   "label": "S4",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S4.lean",
+   "label": "S4",
+   "mutation": "U[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S4.lean",
+   "label": "S4",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,0): 2 vs 1; U*A*V = diag(d) (from U, A, V alone): entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S4.lean",
+   "label": "S4",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,1): 1 vs 0; U*A*V = diag(d) (from U, A, V alone): entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S4.lean",
+   "label": "S4",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 0 vs 1; Uinv*U = I: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S4.lean",
+   "label": "S4",
+   "mutation": "Uinv[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,2): -1 vs 0; Uinv*U = I: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S4.lean",
+   "label": "S4",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S4.lean",
+   "label": "S4",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S4.lean",
+   "label": "S4",
+   "mutation": "T[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S4.lean",
+   "label": "S4",
+   "mutation": "T[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,1): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S4.lean",
+   "label": "S4",
+   "mutation": "d[0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,0): 1 vs 2; U*A*V = diag(d) (from U, A, V alone): entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S5.lean",
+   "label": "S5",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S5.lean",
+   "label": "S5",
+   "mutation": "A[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S5.lean",
+   "label": "S5",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S5.lean",
+   "label": "S5",
+   "mutation": "U[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S5.lean",
+   "label": "S5",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,0): 2 vs 1; U*A*V = diag(d) (from U, A, V alone): entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S5.lean",
+   "label": "S5",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,1): 1 vs 0; U*A*V = diag(d) (from U, A, V alone): entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S5.lean",
+   "label": "S5",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 0 vs 1; Uinv*U = I: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S5.lean",
+   "label": "S5",
+   "mutation": "Uinv[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,2): -1 vs 0; Uinv*U = I: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S5.lean",
+   "label": "S5",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S5.lean",
+   "label": "S5",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S5.lean",
+   "label": "S5",
+   "mutation": "T[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S5.lean",
+   "label": "S5",
+   "mutation": "T[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,1): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S5.lean",
+   "label": "S5",
+   "mutation": "d[0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,0): 1 vs 2; U*A*V = diag(d) (from U, A, V alone): entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S6.lean",
+   "label": "S6",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S6.lean",
+   "label": "S6",
+   "mutation": "A[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S6.lean",
+   "label": "S6",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S6.lean",
+   "label": "S6",
+   "mutation": "U[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S6.lean",
+   "label": "S6",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,0): 2 vs 1; U*A*V = diag(d) (from U, A, V alone): entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S6.lean",
+   "label": "S6",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,1): 1 vs 0; U*A*V = diag(d) (from U, A, V alone): entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S6.lean",
+   "label": "S6",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 0 vs 1; Uinv*U = I: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S6.lean",
+   "label": "S6",
+   "mutation": "Uinv[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,2): -1 vs 0; Uinv*U = I: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S6.lean",
+   "label": "S6",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S6.lean",
+   "label": "S6",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S6.lean",
+   "label": "S6",
+   "mutation": "T[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S6.lean",
+   "label": "S6",
+   "mutation": "T[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A = T: entry (0,1): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Data/Sparse/S6.lean",
+   "label": "S6",
+   "mutation": "d[0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "T*V = diag(d): entry (0,0): 1 vs 2; U*A*V = diag(d) (from U, A, V alone): entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Lib/Data/BCModelC3.lean",
+   "label": "BCModelC3",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Lib/Data/BCModelC3.lean",
+   "label": "BCModelC3",
+   "mutation": "A[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,4): -1 vs 0"
+  },
+  {
+   "file": "SNFCert/Lib/Data/BCModelC3.lean",
+   "label": "BCModelC3",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Lib/Data/BCModelC3.lean",
+   "label": "BCModelC3",
+   "mutation": "U[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Lib/Data/BCModelC3.lean",
+   "label": "BCModelC3",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Lib/Data/BCModelC3.lean",
+   "label": "BCModelC3",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Lib/Data/BCModelC3.lean",
+   "label": "BCModelC3",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 0 vs 1; Uinv*U = I: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "SNFCert/Lib/Data/BCModelC3.lean",
+   "label": "BCModelC3",
+   "mutation": "Uinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,1): -1 vs 0; Uinv*U = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Lib/Data/BCModelC3.lean",
+   "label": "BCModelC3",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "SNFCert/Lib/Data/BCModelC3.lean",
+   "label": "BCModelC3",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,4): 1 vs 0"
+  },
+  {
+   "file": "SNFCert/Lib/Data/BCModelC3.lean",
+   "label": "BCModelC3",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "SNFCert/Lib/Data/BCModelC3.lean",
+   "label": "BCModelC3",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "certs/a5_n2.txt",
+   "label": "A5",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "certs/a5_n2.txt",
+   "label": "A5",
+   "mutation": "A[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "certs/a5_n2.txt",
+   "label": "A5",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "certs/a5_n2.txt",
+   "label": "A5",
+   "mutation": "U[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "certs/a5_n2.txt",
+   "label": "A5",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/a5_n2.txt",
+   "label": "A5",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/a5_n2.txt",
+   "label": "A5",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 0 vs 1; Uinv*U = I: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "certs/a5_n2.txt",
+   "label": "A5",
+   "mutation": "Uinv[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,2): -1 vs 0; Uinv*U = I: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "certs/a5_n2.txt",
+   "label": "A5",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/a5_n2.txt",
+   "label": "A5",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/a5_n2.txt",
+   "label": "A5",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "certs/a5_n2.txt",
+   "label": "A5",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "certs/bc_model_c2xs3_n2.txt",
+   "label": "BCModelC2xS3",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/bc_model_c2xs3_n2.txt",
+   "label": "BCModelC2xS3",
+   "mutation": "A[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,11): 1 vs 0"
+  },
+  {
+   "file": "certs/bc_model_c2xs3_n2.txt",
+   "label": "BCModelC2xS3",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/bc_model_c2xs3_n2.txt",
+   "label": "BCModelC2xS3",
+   "mutation": "U[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/bc_model_c2xs3_n2.txt",
+   "label": "BCModelC2xS3",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/bc_model_c2xs3_n2.txt",
+   "label": "BCModelC2xS3",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/bc_model_c2xs3_n2.txt",
+   "label": "BCModelC2xS3",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 2 vs 1; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/bc_model_c2xs3_n2.txt",
+   "label": "BCModelC2xS3",
+   "mutation": "Uinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,1): 1 vs 0; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/bc_model_c2xs3_n2.txt",
+   "label": "BCModelC2xS3",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/bc_model_c2xs3_n2.txt",
+   "label": "BCModelC2xS3",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,11): 1 vs 0"
+  },
+  {
+   "file": "certs/bc_model_c2xs3_n2.txt",
+   "label": "BCModelC2xS3",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "certs/bc_model_c2xs3_n2.txt",
+   "label": "BCModelC2xS3",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "certs/bc_model_s3_n2.txt",
+   "label": "BCModelS3",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/bc_model_s3_n2.txt",
+   "label": "BCModelS3",
+   "mutation": "A[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,4): 1 vs 0"
+  },
+  {
+   "file": "certs/bc_model_s3_n2.txt",
+   "label": "BCModelS3",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/bc_model_s3_n2.txt",
+   "label": "BCModelS3",
+   "mutation": "U[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/bc_model_s3_n2.txt",
+   "label": "BCModelS3",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/bc_model_s3_n2.txt",
+   "label": "BCModelS3",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/bc_model_s3_n2.txt",
+   "label": "BCModelS3",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 2 vs 1; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/bc_model_s3_n2.txt",
+   "label": "BCModelS3",
+   "mutation": "Uinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,1): 1 vs 0; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/bc_model_s3_n2.txt",
+   "label": "BCModelS3",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/bc_model_s3_n2.txt",
+   "label": "BCModelS3",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,4): 1 vs 0"
+  },
+  {
+   "file": "certs/bc_model_s3_n2.txt",
+   "label": "BCModelS3",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "certs/bc_model_s3_n2.txt",
+   "label": "BCModelS3",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "certs/bc_model_s4_n2.txt",
+   "label": "BCModelS4",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/bc_model_s4_n2.txt",
+   "label": "BCModelS4",
+   "mutation": "A[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,23): 1 vs 0"
+  },
+  {
+   "file": "certs/bc_model_s4_n2.txt",
+   "label": "BCModelS4",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/bc_model_s4_n2.txt",
+   "label": "BCModelS4",
+   "mutation": "U[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/bc_model_s4_n2.txt",
+   "label": "BCModelS4",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/bc_model_s4_n2.txt",
+   "label": "BCModelS4",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/bc_model_s4_n2.txt",
+   "label": "BCModelS4",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 2 vs 1; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/bc_model_s4_n2.txt",
+   "label": "BCModelS4",
+   "mutation": "Uinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,1): 1 vs 0; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/bc_model_s4_n2.txt",
+   "label": "BCModelS4",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/bc_model_s4_n2.txt",
+   "label": "BCModelS4",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,23): 1 vs 0"
+  },
+  {
+   "file": "certs/bc_model_s4_n2.txt",
+   "label": "BCModelS4",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "certs/bc_model_s4_n2.txt",
+   "label": "BCModelS4",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "certs/c2s3_certificate.txt",
+   "label": "C2xS3",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "certs/c2s3_certificate.txt",
+   "label": "C2xS3",
+   "mutation": "A[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "certs/c2s3_certificate.txt",
+   "label": "C2xS3",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "certs/c2s3_certificate.txt",
+   "label": "C2xS3",
+   "mutation": "U[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "certs/c2s3_certificate.txt",
+   "label": "C2xS3",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/c2s3_certificate.txt",
+   "label": "C2xS3",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/c2s3_certificate.txt",
+   "label": "C2xS3",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 0 vs 1; Uinv*U = I: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "certs/c2s3_certificate.txt",
+   "label": "C2xS3",
+   "mutation": "Uinv[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,2): -1 vs 0; Uinv*U = I: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "certs/c2s3_certificate.txt",
+   "label": "C2xS3",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/c2s3_certificate.txt",
+   "label": "C2xS3",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/c2s3_certificate.txt",
+   "label": "C2xS3",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "certs/c2s3_certificate.txt",
+   "label": "C2xS3",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "certs/d5_n2.txt",
+   "label": "D5",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "certs/d5_n2.txt",
+   "label": "D5",
+   "mutation": "A[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "certs/d5_n2.txt",
+   "label": "D5",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "certs/d5_n2.txt",
+   "label": "D5",
+   "mutation": "U[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,2): 1 vs 0"
+  },
+  {
+   "file": "certs/d5_n2.txt",
+   "label": "D5",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/d5_n2.txt",
+   "label": "D5",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/d5_n2.txt",
+   "label": "D5",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 0 vs 1; Uinv*U = I: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "certs/d5_n2.txt",
+   "label": "D5",
+   "mutation": "Uinv[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,2): -1 vs 0; Uinv*U = I: entry (0,2): 1 vs 0"
+  },
+  {
+   "file": "certs/d5_n2.txt",
+   "label": "D5",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/d5_n2.txt",
+   "label": "D5",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/d5_n2.txt",
+   "label": "D5",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "certs/d5_n2.txt",
+   "label": "D5",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "certs/d7_n2.txt",
+   "label": "D7",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "certs/d7_n2.txt",
+   "label": "D7",
+   "mutation": "A[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "certs/d7_n2.txt",
+   "label": "D7",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "certs/d7_n2.txt",
+   "label": "D7",
+   "mutation": "U[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,2): 1 vs 0"
+  },
+  {
+   "file": "certs/d7_n2.txt",
+   "label": "D7",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/d7_n2.txt",
+   "label": "D7",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/d7_n2.txt",
+   "label": "D7",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 0 vs 1; Uinv*U = I: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "certs/d7_n2.txt",
+   "label": "D7",
+   "mutation": "Uinv[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,2): -1 vs 0; Uinv*U = I: entry (0,2): 1 vs 0"
+  },
+  {
+   "file": "certs/d7_n2.txt",
+   "label": "D7",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/d7_n2.txt",
+   "label": "D7",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/d7_n2.txt",
+   "label": "D7",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "certs/d7_n2.txt",
+   "label": "D7",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "certs/s5_n2.txt",
+   "label": "S5",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "certs/s5_n2.txt",
+   "label": "S5",
+   "mutation": "A[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "certs/s5_n2.txt",
+   "label": "S5",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "certs/s5_n2.txt",
+   "label": "S5",
+   "mutation": "U[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "certs/s5_n2.txt",
+   "label": "S5",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/s5_n2.txt",
+   "label": "S5",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/s5_n2.txt",
+   "label": "S5",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 0 vs 1; Uinv*U = I: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "certs/s5_n2.txt",
+   "label": "S5",
+   "mutation": "Uinv[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,2): -1 vs 0; Uinv*U = I: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "certs/s5_n2.txt",
+   "label": "S5",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/s5_n2.txt",
+   "label": "S5",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/s5_n2.txt",
+   "label": "S5",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "certs/s5_n2.txt",
+   "label": "S5",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "certs/s6_n2.txt",
+   "label": "S6",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "certs/s6_n2.txt",
+   "label": "S6",
+   "mutation": "A[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "certs/s6_n2.txt",
+   "label": "S6",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "certs/s6_n2.txt",
+   "label": "S6",
+   "mutation": "U[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "certs/s6_n2.txt",
+   "label": "S6",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/s6_n2.txt",
+   "label": "S6",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/s6_n2.txt",
+   "label": "S6",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 0 vs 1; Uinv*U = I: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "certs/s6_n2.txt",
+   "label": "S6",
+   "mutation": "Uinv[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,2): -1 vs 0; Uinv*U = I: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "certs/s6_n2.txt",
+   "label": "S6",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/s6_n2.txt",
+   "label": "S6",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/s6_n2.txt",
+   "label": "S6",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "certs/s6_n2.txt",
+   "label": "S6",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "certs/snf_certificates.txt",
+   "label": "S_3",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "certs/snf_certificates.txt",
+   "label": "S_3",
+   "mutation": "A[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "certs/snf_certificates.txt",
+   "label": "S_3",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "certs/snf_certificates.txt",
+   "label": "S_3",
+   "mutation": "U[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,2): 1 vs 0"
+  },
+  {
+   "file": "certs/snf_certificates.txt",
+   "label": "S_3",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/snf_certificates.txt",
+   "label": "S_3",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/snf_certificates.txt",
+   "label": "S_3",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "certs/snf_certificates.txt",
+   "label": "S_3",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "certs/snf_certificates.txt",
+   "label": "S_4",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "certs/snf_certificates.txt",
+   "label": "S_4",
+   "mutation": "A[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "certs/snf_certificates.txt",
+   "label": "S_4",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 0 vs 1"
+  },
+  {
+   "file": "certs/snf_certificates.txt",
+   "label": "S_4",
+   "mutation": "U[0,2] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,2): -1 vs 0"
+  },
+  {
+   "file": "certs/snf_certificates.txt",
+   "label": "S_4",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/snf_certificates.txt",
+   "label": "S_4",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/snf_certificates.txt",
+   "label": "S_4",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "certs/snf_certificates.txt",
+   "label": "S_4",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "certs/dp/dp11_interior.txt",
+   "label": "Q11",
+   "mutation": "A[0,9] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp11_interior.txt",
+   "label": "Q11",
+   "mutation": "A[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,12): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp11_interior.txt",
+   "label": "Q11",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp11_interior.txt",
+   "label": "Q11",
+   "mutation": "U[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp11_interior.txt",
+   "label": "Q11",
+   "mutation": "V[0,12] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (5,12): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp11_interior.txt",
+   "label": "Q11",
+   "mutation": "V[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (5,0): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp11_interior.txt",
+   "label": "Q11",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 2 vs 1; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp11_interior.txt",
+   "label": "Q11",
+   "mutation": "Uinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,1): 1 vs 0; Uinv*U = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp11_interior.txt",
+   "label": "Q11",
+   "mutation": "Vinv[0,9] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (9,9): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp11_interior.txt",
+   "label": "Q11",
+   "mutation": "Vinv[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (9,0): 1 vs 0; Vinv*V = I: entry (0,12): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp11_interior.txt",
+   "label": "Q11",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "certs/dp/dp11_interior.txt",
+   "label": "Q11",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "certs/dp/dp13_interior.txt",
+   "label": "Q13",
+   "mutation": "A[0,11] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp13_interior.txt",
+   "label": "Q13",
+   "mutation": "A[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,15): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp13_interior.txt",
+   "label": "Q13",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp13_interior.txt",
+   "label": "Q13",
+   "mutation": "U[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp13_interior.txt",
+   "label": "Q13",
+   "mutation": "V[0,15] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (6,15): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp13_interior.txt",
+   "label": "Q13",
+   "mutation": "V[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (6,0): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp13_interior.txt",
+   "label": "Q13",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 2 vs 1; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp13_interior.txt",
+   "label": "Q13",
+   "mutation": "Uinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,1): 1 vs 0; Uinv*U = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp13_interior.txt",
+   "label": "Q13",
+   "mutation": "Vinv[0,11] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (11,11): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp13_interior.txt",
+   "label": "Q13",
+   "mutation": "Vinv[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (11,0): 1 vs 0; Vinv*V = I: entry (0,15): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp13_interior.txt",
+   "label": "Q13",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "certs/dp/dp13_interior.txt",
+   "label": "Q13",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "certs/dp/dp17_interior.txt",
+   "label": "Q17",
+   "mutation": "A[0,15] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp17_interior.txt",
+   "label": "Q17",
+   "mutation": "A[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,21): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp17_interior.txt",
+   "label": "Q17",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp17_interior.txt",
+   "label": "Q17",
+   "mutation": "U[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp17_interior.txt",
+   "label": "Q17",
+   "mutation": "V[0,21] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (8,21): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp17_interior.txt",
+   "label": "Q17",
+   "mutation": "V[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (8,0): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp17_interior.txt",
+   "label": "Q17",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 2 vs 1; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp17_interior.txt",
+   "label": "Q17",
+   "mutation": "Uinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,1): 1 vs 0; Uinv*U = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp17_interior.txt",
+   "label": "Q17",
+   "mutation": "Vinv[0,15] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (15,15): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp17_interior.txt",
+   "label": "Q17",
+   "mutation": "Vinv[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (15,0): 1 vs 0; Vinv*V = I: entry (0,21): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp17_interior.txt",
+   "label": "Q17",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "certs/dp/dp17_interior.txt",
+   "label": "Q17",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "certs/dp/dp19_interior.txt",
+   "label": "Q19",
+   "mutation": "A[0,17] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp19_interior.txt",
+   "label": "Q19",
+   "mutation": "A[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,24): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp19_interior.txt",
+   "label": "Q19",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp19_interior.txt",
+   "label": "Q19",
+   "mutation": "U[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp19_interior.txt",
+   "label": "Q19",
+   "mutation": "V[0,24] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (9,24): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp19_interior.txt",
+   "label": "Q19",
+   "mutation": "V[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (9,0): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp19_interior.txt",
+   "label": "Q19",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 2 vs 1; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp19_interior.txt",
+   "label": "Q19",
+   "mutation": "Uinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,1): 1 vs 0; Uinv*U = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp19_interior.txt",
+   "label": "Q19",
+   "mutation": "Vinv[0,17] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (17,17): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp19_interior.txt",
+   "label": "Q19",
+   "mutation": "Vinv[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (17,0): 1 vs 0; Vinv*V = I: entry (0,24): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp19_interior.txt",
+   "label": "Q19",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "certs/dp/dp19_interior.txt",
+   "label": "Q19",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "certs/dp/dp23_interior.txt",
+   "label": "Q23",
+   "mutation": "A[0,21] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp23_interior.txt",
+   "label": "Q23",
+   "mutation": "A[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,30): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp23_interior.txt",
+   "label": "Q23",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp23_interior.txt",
+   "label": "Q23",
+   "mutation": "U[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp23_interior.txt",
+   "label": "Q23",
+   "mutation": "V[0,30] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (11,30): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp23_interior.txt",
+   "label": "Q23",
+   "mutation": "V[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (11,0): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp23_interior.txt",
+   "label": "Q23",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 2 vs 1; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp23_interior.txt",
+   "label": "Q23",
+   "mutation": "Uinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,1): 1 vs 0; Uinv*U = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp23_interior.txt",
+   "label": "Q23",
+   "mutation": "Vinv[0,21] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (21,21): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp23_interior.txt",
+   "label": "Q23",
+   "mutation": "Vinv[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (21,0): 1 vs 0; Vinv*V = I: entry (0,30): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp23_interior.txt",
+   "label": "Q23",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "certs/dp/dp23_interior.txt",
+   "label": "Q23",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "certs/dp/dp29_interior.txt",
+   "label": "Q29",
+   "mutation": "A[0,27] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp29_interior.txt",
+   "label": "Q29",
+   "mutation": "A[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,39): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp29_interior.txt",
+   "label": "Q29",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp29_interior.txt",
+   "label": "Q29",
+   "mutation": "U[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp29_interior.txt",
+   "label": "Q29",
+   "mutation": "V[0,39] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (14,39): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp29_interior.txt",
+   "label": "Q29",
+   "mutation": "V[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (14,0): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp29_interior.txt",
+   "label": "Q29",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 2 vs 1; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp29_interior.txt",
+   "label": "Q29",
+   "mutation": "Uinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,1): 1 vs 0; Uinv*U = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp29_interior.txt",
+   "label": "Q29",
+   "mutation": "Vinv[0,27] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (27,27): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp29_interior.txt",
+   "label": "Q29",
+   "mutation": "Vinv[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (27,0): 1 vs 0; Vinv*V = I: entry (0,39): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp29_interior.txt",
+   "label": "Q29",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "certs/dp/dp29_interior.txt",
+   "label": "Q29",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "certs/dp/dp31_interior.txt",
+   "label": "Q31",
+   "mutation": "A[0,29] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp31_interior.txt",
+   "label": "Q31",
+   "mutation": "A[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,42): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp31_interior.txt",
+   "label": "Q31",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp31_interior.txt",
+   "label": "Q31",
+   "mutation": "U[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp31_interior.txt",
+   "label": "Q31",
+   "mutation": "V[0,42] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (15,42): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp31_interior.txt",
+   "label": "Q31",
+   "mutation": "V[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (15,0): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp31_interior.txt",
+   "label": "Q31",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 2 vs 1; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp31_interior.txt",
+   "label": "Q31",
+   "mutation": "Uinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,1): 1 vs 0; Uinv*U = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp31_interior.txt",
+   "label": "Q31",
+   "mutation": "Vinv[0,29] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (29,29): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp31_interior.txt",
+   "label": "Q31",
+   "mutation": "Vinv[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (29,0): 1 vs 0; Vinv*V = I: entry (0,42): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp31_interior.txt",
+   "label": "Q31",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "certs/dp/dp31_interior.txt",
+   "label": "Q31",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "certs/dp/dp5_interior.txt",
+   "label": "Q5",
+   "mutation": "A[0,3] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp5_interior.txt",
+   "label": "Q5",
+   "mutation": "A[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,5): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp5_interior.txt",
+   "label": "Q5",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp5_interior.txt",
+   "label": "Q5",
+   "mutation": "U[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp5_interior.txt",
+   "label": "Q5",
+   "mutation": "V[0,5] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (2,5): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp5_interior.txt",
+   "label": "Q5",
+   "mutation": "V[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (2,0): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp5_interior.txt",
+   "label": "Q5",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 2 vs 1; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp5_interior.txt",
+   "label": "Q5",
+   "mutation": "Uinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,1): 1 vs 0; Uinv*U = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp5_interior.txt",
+   "label": "Q5",
+   "mutation": "Vinv[0,3] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (3,3): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp5_interior.txt",
+   "label": "Q5",
+   "mutation": "Vinv[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (3,0): 1 vs 0; Vinv*V = I: entry (0,5): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp5_interior.txt",
+   "label": "Q5",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "certs/dp/dp5_interior.txt",
+   "label": "Q5",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "certs/dp/dp7_interior.txt",
+   "label": "Q7",
+   "mutation": "A[0,5] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp7_interior.txt",
+   "label": "Q7",
+   "mutation": "A[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,11): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp7_interior.txt",
+   "label": "Q7",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp7_interior.txt",
+   "label": "Q7",
+   "mutation": "U[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp7_interior.txt",
+   "label": "Q7",
+   "mutation": "V[0,11] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (3,11): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp7_interior.txt",
+   "label": "Q7",
+   "mutation": "V[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (3,0): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp7_interior.txt",
+   "label": "Q7",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 2 vs 1; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp7_interior.txt",
+   "label": "Q7",
+   "mutation": "Uinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,1): 1 vs 0; Uinv*U = I: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp7_interior.txt",
+   "label": "Q7",
+   "mutation": "Vinv[0,5] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (5,5): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "certs/dp/dp7_interior.txt",
+   "label": "Q7",
+   "mutation": "Vinv[0,0] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (5,0): 1 vs 0; Vinv*V = I: entry (0,11): 1 vs 0"
+  },
+  {
+   "file": "certs/dp/dp7_interior.txt",
+   "label": "Q7",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "certs/dp/dp7_interior.txt",
+   "label": "Q7",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "data/crossmore/D5.cert",
+   "label": "D5",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "data/crossmore/D5.cert",
+   "label": "D5",
+   "mutation": "A[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,7): 1 vs 0"
+  },
+  {
+   "file": "data/crossmore/D5.cert",
+   "label": "D5",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "data/crossmore/D5.cert",
+   "label": "D5",
+   "mutation": "U[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "data/crossmore/D5.cert",
+   "label": "D5",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "data/crossmore/D5.cert",
+   "label": "D5",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "data/crossmore/D5.cert",
+   "label": "D5",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 2 vs 1; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "data/crossmore/D5.cert",
+   "label": "D5",
+   "mutation": "Uinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,1): 1 vs 0; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "data/crossmore/D5.cert",
+   "label": "D5",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "data/crossmore/D5.cert",
+   "label": "D5",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,7): 1 vs 0"
+  },
+  {
+   "file": "data/crossmore/D5.cert",
+   "label": "D5",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "data/crossmore/D5.cert",
+   "label": "D5",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  },
+  {
+   "file": "data/crossmore/D7.cert",
+   "label": "D7",
+   "mutation": "A[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "data/crossmore/D7.cert",
+   "label": "D7",
+   "mutation": "A[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,11): 1 vs 0"
+  },
+  {
+   "file": "data/crossmore/D7.cert",
+   "label": "D7",
+   "mutation": "U[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "data/crossmore/D7.cert",
+   "label": "D7",
+   "mutation": "U[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "data/crossmore/D7.cert",
+   "label": "D7",
+   "mutation": "V[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "data/crossmore/D7.cert",
+   "label": "D7",
+   "mutation": "V[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 1 vs 0"
+  },
+  {
+   "file": "data/crossmore/D7.cert",
+   "label": "D7",
+   "mutation": "Uinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,0): 2 vs 1; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "data/crossmore/D7.cert",
+   "label": "D7",
+   "mutation": "Uinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*Uinv = I: entry (0,1): 1 vs 0; Uinv*U = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "data/crossmore/D7.cert",
+   "label": "D7",
+   "mutation": "Vinv[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,0): 2 vs 1; Vinv*V = I: entry (0,0): 2 vs 1"
+  },
+  {
+   "file": "data/crossmore/D7.cert",
+   "label": "D7",
+   "mutation": "Vinv[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "V*Vinv = I: entry (0,1): 1 vs 0; Vinv*V = I: entry (0,11): 1 vs 0"
+  },
+  {
+   "file": "data/crossmore/D7.cert",
+   "label": "D7",
+   "mutation": "D[0,0] += 1",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,0): 1 vs 2"
+  },
+  {
+   "file": "data/crossmore/D7.cert",
+   "label": "D7",
+   "mutation": "D[0,1] := 1 (was 0)",
+   "rejected": true,
+   "status": "FAIL",
+   "why": "U*A*V = D: entry (0,1): 0 vs 1; D is diagonal: off-diagonal entry at (0, 1)"
+  }
+ ]
+}

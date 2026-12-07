@@ -1,0 +1,8 @@
+{
+  "exit_code": 0,
+  "seconds": 178.78,
+  "base": "5ee6673660ea8a4754c5de2fb0bda61a1483c496",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7",
+  "scope": "uncommitted integration; incremental lake build; no CI skip flags"
+}

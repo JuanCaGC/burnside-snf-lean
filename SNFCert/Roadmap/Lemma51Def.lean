@@ -36,10 +36,10 @@ abbrev BnGen (H : Subgroup G) (n : ℕ) := {β : Multiset (G → Circle) // BnOK
 /-- The free abelian group on `BnGen H n` (paper: `S_n(H)`). -/
 abbrev BnFree (H : Subgroup G) (n : ℕ) := BnGen H n →₀ ℤ
 
-/-- **REVIEW:** the relations of `B_n(H)`, in the *operational* form used in the proof of Lemma 5.1 and in Julia's `bn_quotient`
-(`BurnsideC.jl`), **not** the literal (B) of paper §3.  The literal (B) ("for all `β`: `β = β₁ + β₂`") gives `β = 2β` for a tuple with two zeros and
-`(b,b,…) = 2(0,b,…)` for two equal entries (`docs/reports/R4_formal_roadmap.md`, E1, E2), contradicting Lemma 5.1 itself.  Here, for entries `b`, `b'` that are
-**nonzero**:
+/-- **REVIEW:** the relations of `B_n(H)`, in the operational form used by Julia's `bn_quotient`.
+The case-split (B) in the PDFs of 3 May 2022 and 15 January 2024, p. 5, is equivalent by a manual argument (not a Lean theorem) to these relations.
+The single formula for all tuples in arXiv v1 differs: for `C₃`, `n = 2`, it gives `ℤ × ℤ/2`, whereas these relations give `ℤ`.
+See `paper/writeup.tex` and `scripts/bn_variants_check.py`. Here the entries `b`, `b'` are **nonzero**:
 * `V`   : `(b, b', …) = 0` if `b·b' = 1` (i.e. `b + b' = 0` in the paper's additive notation);
 * `D`   : `(b, b, …) = (0, b, …)`;
 * `B`   : `(b₁, b₂, …) = (b₁ - b₂, b₂, …) + (b₁, b₂ - b₁, …)` if `b₁ ≠ b₂`.

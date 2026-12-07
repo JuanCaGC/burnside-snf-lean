@@ -1,0 +1,120 @@
+== DISCOVERY
+  Lean data modules (namespace SNFCert.Data.*): 15
+  text certificates (production inputs): 21
+  text certificates in fixtures / experiments (informational, see --fixtures): 67
+  excluded Lean matrix files: 8
+  text files without matrix headers (not certificates): 71
+  UNCATEGORISED (needs a decision): 0
+    excluded SNFCert/Roadmap/PsiS3Data.lean: matrices Q, R, P1, P2, M, N of the Psi_S3 isomorphism, not an SNF certificate (their four equations are checked by the kernel in PsiS3.lean)
+    excluded experiments/hexprobe/HexProbe/Data/A5.lean: probe of the hex Smith library: one matrix `rows` per group, no certificate
+    excluded experiments/hexprobe/HexProbe/Data/C2xS3.lean: probe of the hex Smith library: one matrix `rows` per group, no certificate
+    excluded experiments/hexprobe/HexProbe/Data/D5.lean: probe of the hex Smith library: one matrix `rows` per group, no certificate
+    excluded experiments/hexprobe/HexProbe/Data/D7.lean: probe of the hex Smith library: one matrix `rows` per group, no certificate
+    excluded experiments/hexprobe/HexProbe/Data/S3.lean: probe of the hex Smith library: one matrix `rows` per group, no certificate
+    excluded experiments/hexprobe/HexProbe/Data/S4.lean: probe of the hex Smith library: one matrix `rows` per group, no certificate
+    excluded experiments/hexprobe/HexProbe/Data/S5.lean: probe of the hex Smith library: one matrix `rows` per group, no certificate
+    not a certificate (no matrix headers): 1 file(s) in SNFCert/Cert/testdata/
+    not a certificate (no matrix headers): 5 file(s) in certs/oracle/
+    not a certificate (no matrix headers): 32 file(s) in data/modcert/
+    not a certificate (no matrix headers): 2 file(s) in docs/reports/C10_data/
+    not a certificate (no matrix headers): 8 file(s) in docs/reports/R1_data/
+    not a certificate (no matrix headers): 10 file(s) in docs/reports/R2_evidence/
+    not a certificate (no matrix headers): 3 file(s) in docs/reports/codex_audit_2026_11_10/evidence/
+    not a certificate (no matrix headers): 1 file(s) in docs/reports/codex_audit_2026_11_10/probes/
+    not a certificate (no matrix headers): 1 file(s) in docs/reports/writeup_integration_2026_12_02_data/
+    not a certificate (no matrix headers): 7 file(s) in experiments/hexprobe/logs/
+    not a certificate (no matrix headers): 1 file(s) in scripts/
+== CERTIFICATES
+  PASS  SNFCert/Data/BCModelS3.lean :: BCModelS3 [lean-dense] 26x11  free rank 0, torsion [2]
+  PASS  SNFCert/Data/C2S3.lean :: C2xS3 [lean-dense] 59x42  free rank 0, torsion [2, 2, 2, 2, 2, 4]
+  PASS  SNFCert/Data/Snf.lean :: S3 [lean-dense] 10x7  free rank 0, torsion [2]
+  PASS  SNFCert/Data/Snf.lean :: S4 [lean-dense] 54x32  free rank 0, torsion [2, 2, 2]
+  PASS  SNFCert/Data/Sparse/A5.lean :: A5 [lean-sparse] 45x26  free rank 0, torsion [2, 2, 2]
+  PASS  SNFCert/Data/Sparse/BCModelA5.lean :: BCModelA5 [lean-sparse] 2939x209  free rank 0, torsion [2, 2, 2]
+  PASS  SNFCert/Data/Sparse/BCModelC2xS3.lean :: BCModelC2xS3 [lean-sparse] 163x68  free rank 0, torsion [2, 2, 2, 2, 2, 4]
+  PASS  SNFCert/Data/Sparse/BCModelS4.lean :: BCModelS4 [lean-sparse] 542x107  free rank 0, torsion [2, 2, 2]
+  PASS  SNFCert/Data/Sparse/C2xS3.lean :: C2xS3 [lean-sparse] 59x42  free rank 0, torsion [2, 2, 2, 2, 2, 4]
+  PASS  SNFCert/Data/Sparse/D5.lean :: D5 [lean-sparse] 26x16  free rank 0, torsion [2, 2]
+  PASS  SNFCert/Data/Sparse/D7.lean :: D7 [lean-sparse] 50x29  free rank 0, torsion [2, 2, 4]
+  PASS  SNFCert/Data/Sparse/S3.lean :: S3 [lean-sparse] 10x7  free rank 0, torsion [2]
+  PASS  SNFCert/Data/Sparse/S4.lean :: S4 [lean-sparse] 54x32  free rank 0, torsion [2, 2, 2]
+  PASS  SNFCert/Data/Sparse/S5.lean :: S5 [lean-sparse] 142x68  free rank 0, torsion [2, 2, 2, 2, 2, 2, 4]
+  PASS  SNFCert/Data/Sparse/S6.lean :: S6 [lean-sparse] 591x259  free rank 0, torsion [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 8]
+  PASS  SNFCert/Lib/Data/BCModelC3.lean :: BCModelC3 [lean-dense] 4x5  free rank 1, torsion []
+  PASS  certs/a5_n2.txt :: A5 [text-v0] 45x26  free rank 0, torsion [2, 2, 2]
+  PASS  certs/bc_model_c2xs3_n2.txt :: BCModelC2xS3 [text-v0] 163x68  free rank 0, torsion [2, 2, 2, 2, 2, 4]
+  PASS  certs/bc_model_s3_n2.txt :: BCModelS3 [text-v0] 26x11  free rank 0, torsion [2]
+  PASS  certs/bc_model_s4_n2.txt :: BCModelS4 [text-v0] 542x107  free rank 0, torsion [2, 2, 2]
+  PASS  certs/c2s3_certificate.txt :: C2xS3 [text-v0] 59x42  free rank 0, torsion [2, 2, 2, 2, 2, 4]
+  PASS  certs/d5_n2.txt :: D5 [text-v0] 26x16  free rank 0, torsion [2, 2]
+  PASS  certs/d7_n2.txt :: D7 [text-v0] 50x29  free rank 0, torsion [2, 2, 4]
+  PASS  certs/s5_n2.txt :: S5 [text-v0] 142x68  free rank 0, torsion [2, 2, 2, 2, 2, 2, 4]
+  PASS  certs/s6_n2.txt :: S6 [text-v0] 591x259  free rank 0, torsion [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 8]
+  PASS  certs/snf_certificates.txt :: S_3 [text-v0] 10x7  free rank 0, torsion [2]
+  PASS  certs/snf_certificates.txt :: S_4 [text-v0] 54x32  free rank 0, torsion [2, 2, 2]
+  PASS  certs/dp/dp11_interior.txt :: Q11 [text-v0] 30x30  free rank 1, torsion [2, 2, 2, 2, 10]
+  PASS  certs/dp/dp13_interior.txt :: Q13 [text-v0] 42x42  free rank 2, torsion [2, 2, 2, 2, 2, 14]
+  PASS  certs/dp/dp17_interior.txt :: Q17 [text-v0] 72x72  free rank 5, torsion [2, 2, 2, 2, 2, 2, 2, 24]
+  PASS  certs/dp/dp19_interior.txt :: Q19 [text-v0] 90x90  free rank 7, torsion [2, 2, 2, 2, 2, 2, 2, 2, 30]
+  PASS  certs/dp/dp23_interior.txt :: Q23 [text-v0] 132x132  free rank 12, torsion [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 44]
+  PASS  certs/dp/dp29_interior.txt :: Q29 [text-v0] 210x210  free rank 22, torsion [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 70]
+  PASS  certs/dp/dp31_interior.txt :: Q31 [text-v0] 240x240  free rank 26, torsion [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 80]
+  PASS  certs/dp/dp5_interior.txt :: Q5 [text-v0] 6x6  free rank 0, torsion [2, 2]
+  PASS  certs/dp/dp7_interior.txt :: Q7 [text-v0] 12x12  free rank 0, torsion [2, 2, 4]
+  PASS  data/crossmore/D5.cert :: D5 [text-v0] 74x24  free rank 0, torsion [2, 2]
+  PASS  data/crossmore/D7.cert :: D7 [text-v0] 146x41  free rank 0, torsion [2, 2, 4]
+== SUMMARY
+  files read: 36; certificate instances: 38 (PASS 38, FAIL 0, ERROR 0)
+  distinct certificates (same m, n, A, U, V, diag(D)): 24
+    9c2420031d91 appears 2 times: SNFCert/Data/BCModelS3.lean::BCModelS3, certs/bc_model_s3_n2.txt::BCModelS3
+    a62cb04e6670 appears 3 times: SNFCert/Data/C2S3.lean::C2xS3, SNFCert/Data/Sparse/C2xS3.lean::C2xS3, certs/c2s3_certificate.txt::C2xS3
+    fc3be75b4efb appears 3 times: SNFCert/Data/Snf.lean::S3, SNFCert/Data/Sparse/S3.lean::S3, certs/snf_certificates.txt::S_3
+    b959e5905f14 appears 3 times: SNFCert/Data/Snf.lean::S4, SNFCert/Data/Sparse/S4.lean::S4, certs/snf_certificates.txt::S_4
+    a78d21521eb4 appears 2 times: SNFCert/Data/Sparse/A5.lean::A5, certs/a5_n2.txt::A5
+    fb4bbb807927 appears 2 times: SNFCert/Data/Sparse/BCModelC2xS3.lean::BCModelC2xS3, certs/bc_model_c2xs3_n2.txt::BCModelC2xS3
+    5bb427daa7e7 appears 2 times: SNFCert/Data/Sparse/BCModelS4.lean::BCModelS4, certs/bc_model_s4_n2.txt::BCModelS4
+    ba9657f459d2 appears 2 times: SNFCert/Data/Sparse/D5.lean::D5, certs/d5_n2.txt::D5
+    47de0eff3e40 appears 2 times: SNFCert/Data/Sparse/D7.lean::D7, certs/d7_n2.txt::D7
+    540ace3782d0 appears 2 times: SNFCert/Data/Sparse/S5.lean::S5, certs/s5_n2.txt::S5
+    b514ce3095a8 appears 2 times: SNFCert/Data/Sparse/S6.lean::S6, certs/s6_n2.txt::S6
+== MUTATIONS (every one must be rejected)
+  12/12 rejected  SNFCert/Data/BCModelS3.lean::BCModelS3
+  12/12 rejected  SNFCert/Data/C2S3.lean::C2xS3
+  12/12 rejected  SNFCert/Data/Snf.lean::S3
+  12/12 rejected  SNFCert/Data/Snf.lean::S4
+  13/13 rejected  SNFCert/Data/Sparse/A5.lean::A5
+  13/13 rejected  SNFCert/Data/Sparse/BCModelA5.lean::BCModelA5
+  13/13 rejected  SNFCert/Data/Sparse/BCModelC2xS3.lean::BCModelC2xS3
+  13/13 rejected  SNFCert/Data/Sparse/BCModelS4.lean::BCModelS4
+  13/13 rejected  SNFCert/Data/Sparse/C2xS3.lean::C2xS3
+  13/13 rejected  SNFCert/Data/Sparse/D5.lean::D5
+  13/13 rejected  SNFCert/Data/Sparse/D7.lean::D7
+  13/13 rejected  SNFCert/Data/Sparse/S3.lean::S3
+  13/13 rejected  SNFCert/Data/Sparse/S4.lean::S4
+  13/13 rejected  SNFCert/Data/Sparse/S5.lean::S5
+  13/13 rejected  SNFCert/Data/Sparse/S6.lean::S6
+  12/12 rejected  SNFCert/Lib/Data/BCModelC3.lean::BCModelC3
+  12/12 rejected  certs/a5_n2.txt::A5
+  12/12 rejected  certs/bc_model_c2xs3_n2.txt::BCModelC2xS3
+  12/12 rejected  certs/bc_model_s3_n2.txt::BCModelS3
+  12/12 rejected  certs/bc_model_s4_n2.txt::BCModelS4
+  12/12 rejected  certs/c2s3_certificate.txt::C2xS3
+  12/12 rejected  certs/d5_n2.txt::D5
+  12/12 rejected  certs/d7_n2.txt::D7
+  12/12 rejected  certs/s5_n2.txt::S5
+  12/12 rejected  certs/s6_n2.txt::S6
+  8/8 rejected  certs/snf_certificates.txt::S_3
+  8/8 rejected  certs/snf_certificates.txt::S_4
+  12/12 rejected  certs/dp/dp11_interior.txt::Q11
+  12/12 rejected  certs/dp/dp13_interior.txt::Q13
+  12/12 rejected  certs/dp/dp17_interior.txt::Q17
+  12/12 rejected  certs/dp/dp19_interior.txt::Q19
+  12/12 rejected  certs/dp/dp23_interior.txt::Q23
+  12/12 rejected  certs/dp/dp29_interior.txt::Q29
+  12/12 rejected  certs/dp/dp31_interior.txt::Q31
+  12/12 rejected  certs/dp/dp5_interior.txt::Q5
+  12/12 rejected  certs/dp/dp7_interior.txt::Q7
+  12/12 rejected  data/crossmore/D5.cert::D5
+  12/12 rejected  data/crossmore/D7.cert::D7
+  total 459 mutations, rejected 459, SURVIVED 0
+== ALL OK  (1.5 s)

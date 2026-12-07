@@ -1,0 +1,144 @@
+=== [lake build] build
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: SNFCert/Roadmap/Lemma51Assembly.lean:101:0: 'SNFCert.Roadmap.Thm52.BC_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9252/9253] Built SNFCert (4.9s)
+Build completed successfully (9253 jobs).
+=== [forbidden tokens] forbidden
+no sorry / native_decide / admit / sorryAx / decide +native / skipKernelTC / axiom / unsafe in non-Spike Lean sources
+=== [axioms gate] axioms
+axioms_gate: 248 declarations audited (236 with exactly the 3 standard axioms, 12 with fewer)
+=== [python suites] pytests
+      Theorem 5.2 and the direct definition agree in 63 of 63 cases
+
+185 checks, 0 failures, 11s
+----------------------------------------------------------------------
+Ran 31 tests in 4.511s
+
+OK
+Ran 42 tests in 0.262s
+
+OK
+=== [certificate audit (independent, exact)] certaudit
+  12/12 rejected  data/crossmore/D5.cert::D5
+  12/12 rejected  data/crossmore/D7.cert::D7
+  total 459 mutations, rejected 459, SURVIVED 0
+== ALL OK  (1.5 s)
+=== [layer check] python3 scripts/check_layers.py
+layers (modules per lib): SNFCertAbstractExamples=1, SNFCertAudit=6, SNFCertBC=19, SNFCertBCCmdTests=3, SNFCertCertTests=5, SNFCertCertTestsLarge=2, SNFCertCore=11, SNFCertCrossMore=1, SNFCertDpCerts=4, SNFCertExamples=101, SNFCertPres=2, SNFCertResearch=32, SNFCertScale=29
+import violations: 1 (1 known, 0 new)
+  [known] SNFCert.Roadmap.BridgeS3 (SNFCertScale) -> SNFCert.BC.BC2S3 (SNFCertExamples)
+check_layers: OK
+=== [review packet coverage] python3 scripts/review_packet_check.py
+lines with REVIEW under SNFCert/: 162
+mentioned in the packet:          162
+listed in the coverage index:     162
+OK: 100% coverage
+=== [third oracle (direct definition, Python)] python3 scripts/third_oracle_check.py
+  ok   BC_2(C3): expected 5 symbols, Z^1; got (5, 'Z^1')
+  ok   BC_3(C3): expected 9 symbols, 0; got (9, '0')
+  ok   BC_2(C4): expected 11 symbols, Z^1; got (11, 'Z^1')
+  ok   BC_2(S3): expected 11 symbols, Z/2; got (11, 'Z/2')
+  ok   BC_3(S3): expected 18 symbols, 0; got (18, '0')
+  ok   BC_2(D4): expected 39 symbols, (Z/2)^3; got (39, '(Z/2)^3')
+  ok   BC_2(D5): expected 24 symbols, (Z/2)^2; got (24, '(Z/2)^2')
+  ok   BC_2(D6): expected 68 symbols, (Z/2)^5 x Z/4; got (68, '(Z/2)^5 x Z/4')
+  ok   BC_2(S4): expected 107 symbols, (Z/2)^3; got (107, '(Z/2)^3')
+  ok   BC_3(S4): expected 205 symbols, 0; got (205, '0')
+  ok   BC_2(A5): expected 209 symbols, (Z/2)^3; got (209, '(Z/2)^3')
+third_oracle_check: OK (11/11)
+=== [data-file deps (static)] python3 scripts/check_data_deps.py
+check_data_deps: 197 data-file references in SNFCert/, 5 in experiments/downstream (3 absent files named on purpose, 13 under .lake/ = test outputs, 0 not statically checkable)
+  absent: SNFCert/Cert/TestNegative.lean:174: SNFCert/Cert/does_not_exist.txt
+  absent: SNFCert/Lib/TestBCCmd.lean:48: tests/golden/empty_cache
+  absent: SNFCert/Lib/TestBCCmd.lean:119: tests/golden/missing.group
+  generated (under .lake/, not an input): SNFCert/Lib/TestBCAutoCache.lean:57: .lake/snfcert-a2-test/a
+  generated (under .lake/, not an input): SNFCert/Lib/TestBCAutoCache.lean:66: .lake/snfcert-a2-test/a
+  generated (under .lake/, not an input): SNFCert/Lib/TestBCAutoCache.lean:77: .lake/snfcert-a2-test/a
+  generated (under .lake/, not an input): SNFCert/Lib/TestBCAutoCache.lean:95: .lake/snfcert-a2-test/b
+  generated (under .lake/, not an input): SNFCert/Lib/TestBCAutoCache.lean:113: .lake/snfcert-a2-test/b
+  generated (under .lake/, not an input): SNFCert/Lib/TestBCAutoCache.lean:122: .lake/snfcert-a2-test/b
+  generated (under .lake/, not an input): SNFCert/Lib/TestBCAutoCache.lean:129: .lake/snfcert-a2-test/c
+  generated (under .lake/, not an input): SNFCert/Lib/TestBCAutoCache.lean:140: .lake/snfcert-a2-test/c
+  generated (under .lake/, not an input): SNFCert/Lib/TestBCAutoCache.lean:175: .lake/snfcert-a2-test/e
+  generated (under .lake/, not an input): SNFCert/Lib/TestBCAutoCache.lean:189: .lake/snfcert-a2-test/d
+  generated (under .lake/, not an input): SNFCert/Lib/TestBCAutoCache.lean:195: .lake/snfcert-a2-test/d
+  generated (under .lake/, not an input): SNFCert/Lib/TestBCCmd.lean:171: .lake/snfcert-test-cache
+  generated (under .lake/, not an input): SNFCert/Lib/TestBCCmd.lean:179: .lake/snfcert-test-cache
+check_data_deps: OK
+=== [bc_auto producer/cache tests] lake env lean SNFCert/Lib/TestBCAutoCache.lean
+'A2_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== [target-axiom test] lake env lean tests/lean/A6TargetAxiom.lean
+=== [kernel-off test] lake env lean tests/lean/A3KernelOff.lean
+=== [downstream project] bash experiments/downstream/run.sh
+downstream BC.lean                   18 SNFCert modules  SNFCertBC=6, SNFCertCore=11, SNFCertPres=1
+downstream Snf.lean                  10 SNFCert modules  SNFCertCore=10
+import SNFCert.Cert.Cmd              10 SNFCert modules  SNFCertCore=10
+import SNFCert.Lib.BCCert            18 SNFCert modules  SNFCertBC=6, SNFCertCore=11, SNFCertPres=1
+import SNFCert.Lib.BCGeneric         12 SNFCert modules  SNFCertBC=5, SNFCertCore=6, SNFCertPres=1
+import SNFCert.Lib.GroupTab           7 SNFCert modules  SNFCertBC=2, SNFCertCore=5
+import SNFCert                      184 SNFCert modules  SNFCert(aggregate)=1, SNFCertAbstractExamples=1, SNFCertAudit=2, SNFCertBC=18, SNFCertCore=11, SNFCertCrossMore=1, SNFCertDpCerts=4, SNFCertExamples=97, SNFCertPres=2, SNFCertResearch=14, SNFCertScale=33
+compiled .olean of SNFCert.* under the repo's .lake/build: 202; in Examples/Research/Scale/Audit: 152 ['SNFCert.Axioms', 'SNFCert.BC.AuditC8', 'SNFCert.BC.BC2A5', 'SNFCert.BC.BC2C2S3', 'SNFCert.BC.BC2S3']
+ASSERT downstream closure only in Core/Pres/BC: OK
+info: Downstream/Snf.lean:11:0: #snf_cert: M_plain : 2×3, free rank 1, torsion [3]
+info: Downstream/Snf.lean:14:0: #snf_cert: M_target : 2×3, free rank 1, torsion [3] (matrix checked against the target)
+info: Downstream/Snf.lean:17:0: #snf_cert: M_dense : 2×3, free rank 1, torsion [3] (matrix checked against the target)
+info: Downstream/Snf.lean:21:0: 'M_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Downstream/Snf.lean:22:0: 'M_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Downstream/BC.lean:6:0: #bc_cert: C3_cert : BC_2(C3) ≃+ ℤ^1 × Π ℤ/dᵢ with d = []; A is 4×5 (certificate `Downstream/data/C3.cert`, block `C3 n=2; Oscar snf_with_transform of the Lean model's relation matrix`)
+info: Downstream/BC.lean:9:0: 'C3_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9070 jobs).
+downstream lake build: exit 0, 7s (log: /var/folders/m9/29zx_43n4qg2gvzw4wk0fyh80000gn/T//downstream_build_65372.log)
+downstream BC.lean                   18 SNFCert modules  SNFCertBC=6, SNFCertCore=11, SNFCertPres=1
+downstream Snf.lean                  10 SNFCert modules  SNFCertCore=10
+import SNFCert.Cert.Cmd              10 SNFCert modules  SNFCertCore=10
+import SNFCert.Lib.BCCert            18 SNFCert modules  SNFCertBC=6, SNFCertCore=11, SNFCertPres=1
+import SNFCert.Lib.BCGeneric         12 SNFCert modules  SNFCertBC=5, SNFCertCore=6, SNFCertPres=1
+import SNFCert.Lib.GroupTab           7 SNFCert modules  SNFCertBC=2, SNFCertCore=5
+import SNFCert                      184 SNFCert modules  SNFCert(aggregate)=1, SNFCertAbstractExamples=1, SNFCertAudit=2, SNFCertBC=18, SNFCertCore=11, SNFCertCrossMore=1, SNFCertDpCerts=4, SNFCertExamples=97, SNFCertPres=2, SNFCertResearch=14, SNFCertScale=33
+compiled .olean of SNFCert.* under the repo's .lake/build: 202; in Examples/Research/Scale/Audit: 152 ['SNFCert.Axioms', 'SNFCert.BC.AuditC8', 'SNFCert.BC.BC2A5', 'SNFCert.BC.BC2C2S3', 'SNFCert.BC.BC2S3']
+downstream: OK
+=== [downstream gate negative test] bash experiments/downstream/test_gate.sh
+info: Downstream/Snf.lean:22:0: 'M_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+error: Downstream/Snf.lean:25:30: Tactic `decide` proved that the proposition
+info: Downstream/BC.lean:6:0: #bc_cert: C3_cert : BC_2(C3) ≃+ ℤ^1 × Π ℤ/dᵢ with d = []; A is 4×5 (certificate `Downstream/data/C3.cert`, block `C3 n=2; Oscar snf_with_transform of the Lean model's relation matrix`)
+info: Downstream/BC.lean:9:0: 'C3_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+error: build failed
+downstream lake build: exit 1, 6s (log: /var/folders/m9/29zx_43n4qg2gvzw4wk0fyh80000gn/T//downstream_build_65429.log)
+test_gate: OK (run.sh failed with rc=1 on a broken consumer)
+=== [lake data-file rebuild test] python3 scripts/test_lake_data_deps.py
+== main package (.)
+   ok   nothing changed                              Cert.TestDataDep: not rebuilt, Lib.TestDataDep: not rebuilt
+   ok   1 byte removed from depcheck_snf.txt         Cert.TestDataDep: REBUILT, Lib.TestDataDep: not rebuilt
+   ok   depcheck_snf.txt restored                    Cert.TestDataDep: REBUILT, Lib.TestDataDep: not rebuilt
+   ok   1 byte removed from depcheck.group           Cert.TestDataDep: not rebuilt, Lib.TestDataDep: REBUILT
+   ok   depcheck.group restored                      Cert.TestDataDep: not rebuilt, Lib.TestDataDep: REBUILT
+   ok   1 byte removed from depcheck.cert            Cert.TestDataDep: not rebuilt, Lib.TestDataDep: REBUILT
+   ok   depcheck.cert restored                       Cert.TestDataDep: not rebuilt, Lib.TestDataDep: REBUILT
+   ok   all restored, build again                    Cert.TestDataDep: not rebuilt, Lib.TestDataDep: not rebuilt
+== downstream consumer (experiments/downstream)
+   ok   nothing changed                              Downstream.Snf: not rebuilt, Downstream.BC: not rebuilt
+   ok   1 byte removed from mine.cert                Downstream.Snf: REBUILT, Downstream.BC: REBUILT
+   ok   mine.cert restored                           Downstream.Snf: REBUILT, Downstream.BC: REBUILT
+   ok   1 byte removed from C3.group                 Downstream.Snf: REBUILT, Downstream.BC: REBUILT
+   ok   C3.group restored                            Downstream.Snf: REBUILT, Downstream.BC: REBUILT
+   ok   all restored, build again                    Downstream.Snf: not rebuilt, Downstream.BC: not rebuilt
+test_lake_data_deps: OK (71 s)
+
+================ CI summary ================
+PASS  lake build (48s)
+PASS  forbidden tokens (1s)
+PASS  axioms gate (7s)
+PASS  python suites (16s)
+PASS  certificate audit (independent, exact) (1s)
+PASS  layer check (0s)
+PASS  review packet coverage (0s)
+PASS  third oracle (direct definition, Python) (1s)
+PASS  data-file deps (static) (0s)
+PASS  bc_auto producer/cache tests (12s)
+PASS  target-axiom test (4s)
+PASS  kernel-off test (4s)
+PASS  downstream project (7s)
+PASS  downstream gate negative test (6s)
+PASS  lake data-file rebuild test (71s)
+CI: ALL GATES PASSED
