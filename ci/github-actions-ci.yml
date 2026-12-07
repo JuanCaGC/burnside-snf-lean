@@ -22,5 +22,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'   # scripts/check_layers.py needs tomllib (>= 3.11)
-      - name: All gates (build, forbidden tokens, axioms gate, Python suites, layer check, data-file deps)
+      - name: All gates (build, forbidden tokens, axioms gate, Python suites, certificate audit, layer check, data-file deps)
         run: bash scripts/ci.sh

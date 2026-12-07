@@ -53,13 +53,18 @@ pytests() {
   tail -3 "$LOG/bc52.log"
   python3 -m unittest scripts.modcert.tests.test_cert_a scripts.modcert.tests.test_cert_b_st_chars \
           scripts.modcert.tests.test_validate_bn 2>&1 | tail -4
-  [ "${PIPESTATUS[0]}" -eq 0 ]
+  [ "${PIPESTATUS[0]}" -eq 0 ] || return 1
+  python3 -I scripts/test_audit_reparse.py > "$LOG/audit_tests.log" 2>&1 || { tail -20 "$LOG/audit_tests.log"; return 1; }
+  tail -3 "$LOG/audit_tests.log"
 }
+# Independent exact checks of dense, sparse and text certificates, including mutations.
+certaudit() { python3 -I scripts/audit_reparse.py --mutate 2>&1 | tee "$LOG/certaudit.log" | tail -4; [ "${PIPESTATUS[0]}" -eq 0 ]; }
 
 if [ "${CI_SKIP_BUILD:-0}" = 1 ]; then results+=("SKIP  lake build"); else gate "lake build" build; fi
 gate "forbidden tokens" forbidden
 if [ "${CI_SKIP_AXIOMS:-0}" = 1 ]; then results+=("SKIP  axioms gate"); else gate "axioms gate" axioms; fi
 gate "python suites" pytests
+gate "certificate audit (independent, exact)" certaudit
 gate "layer check" python3 scripts/check_layers.py
 # D1: every line with REVIEW under SNFCert/ has an entry in the review packet (and the packet's line numbers are current), <1 s
 gate "review packet coverage" python3 scripts/review_packet_check.py

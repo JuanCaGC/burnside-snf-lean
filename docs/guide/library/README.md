@@ -60,7 +60,7 @@ Libraries overlap by design in Lake's eyes (the aggregate `SNFCert` has root `SN
 ## 4. Trust and CI
 
 * `TRUST.md` (repo root): what is trusted, what is not, open gaps.
-* `bash scripts/ci.sh`: **14 gates** — build, forbidden tokens, axioms, Python suites, layers, REVIEW coverage, third oracle, static data dependencies, producer/cache tests, target-axiom test, kernel-off test, downstream project, downstream negative test, data-file rebuild test. The axioms gate uses `scripts/axioms_gate.py` over `SNFCert/Axioms.lean`, `ci/AxiomsExtra.lean` and the build log; negative fixtures belong to `SNFCertTests.lean`, not the library root.
+* `bash scripts/ci.sh`: **15 gates** — build, forbidden tokens, axioms, Python suites, certificate audit (independent, exact), layers, REVIEW coverage, third oracle, static data dependencies, producer/cache tests, target-axiom test, kernel-off test, downstream project, downstream negative test, data-file rebuild test. The axioms gate uses `scripts/axioms_gate.py` over `SNFCert/Axioms.lean`, `ci/AxiomsExtra.lean` and the build log; negative fixtures belong to `SNFCertTests.lean`, not the library root.
 * `ci/github-actions-ci.yml`: the same gates as a GitHub Actions workflow. It is a **template** because the current token lacks the
   `workflow` scope (GitHub rejects pushes that add `.github/workflows/*`); copy it to `.github/workflows/ci.yml` to enable it.
 

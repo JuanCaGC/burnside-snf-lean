@@ -1,0 +1,22 @@
+date_utc: 2026-12-02T16:09:15Z
+python: Python 3.14.7
+platform: Darwin 10-18-110-80.dynapool.wireless.nyu.edu 25.6.0 Darwin Kernel Version 25.6.0: Fri Jul 31 19:11:03 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T8132 arm64
+git HEAD: 3cc42b9c0372930c00454d9e7e143eac3adef729  branch: codex/review-statements-2026-11-11
+--- git status --short
+ M .DS_Store
+ M SNFCert/.DS_Store
+ M paper/writeup.tex
+ M scripts/audit_reparse.py
+ M scripts/audit_reparse_ctor.py
+?? docs/guide/.DS_Store
+?? docs/reports/repair_certificate_audit_data/
+?? docs/reports/review_2026_11/
+?? experiments/.DS_Store
+?? scripts/.DS_Store
+?? scripts/modcert/.DS_Store
+?? scripts/test_audit_reparse.py
+?? tests/.DS_Store
+--- sha256 of the audit scripts
+f8c1815cd78f4aab0d67a243503564bb5e4c515d95584faf9406d214493f8b21  scripts/audit_reparse.py
+77c1abf14f15df9ef3a8544e918717e0e44d8dfd97826085b49955eafcac181d  scripts/audit_reparse_ctor.py
+a47ba842924d520f8686086fc10f4eceaadef64509e0932b533aea14503d4a35  scripts/test_audit_reparse.py

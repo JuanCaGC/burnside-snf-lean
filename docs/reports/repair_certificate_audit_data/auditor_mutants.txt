@@ -1,0 +1,8 @@
+M1 Int.negSucc n read as -n (the original bug, off by one)
+    -> FAILED (failures=7)   (Ran 42 tests in 0.247s)
+M2 repeated columns overwrite instead of adding (breaks the Lean meaning of sparse rows)
+    -> FAILED (failures=2)   (Ran 42 tests in 0.256s)
+M3 the check T*V = diag(d) is skipped
+    -> FAILED (failures=1)   (Ran 42 tests in 0.260s)
+M4 the left-inverse checks Uinv*U = I, Vinv*V = I are skipped (mathematically redundant for square integer matrices)
+    -> OK   (Ran 42 tests in 0.247s)

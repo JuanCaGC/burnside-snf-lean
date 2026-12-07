@@ -1,0 +1,39 @@
+# python Python 3.14.7; scripts from commit 3cc42b9 (sha256 below)
+2826e1217151aed8aa3115dad93451396b89112b352f49560ebe1361a5353959  scripts/audit_reparse.py
+5872d55901b9c1532ad53567b16198deeb6ddb830e713745c08fe1b02d5e3942  scripts/audit_reparse_ctor.py
+
+## python3 -I scripts/audit_reparse.py   (the unchanged C5 script)
+             ~~~~^^^^^^^^^^^^^^
+  File "/private/var/folders/m9/29zx_43n4qg2gvzw4wk0fyh80000gn/T/tmp.alEGDwDmP1/scripts/audit_reparse.py", line 105, in main
+    for name, (mats, consts) in lean_namespaces(f).items():
+                                ~~~~~~~~~~~~~~~^^^
+  File "/private/var/folders/m9/29zx_43n4qg2gvzw4wk0fyh80000gn/T/tmp.alEGDwDmP1/scripts/audit_reparse.py", line 34, in lean_namespaces
+    mats[d.group(1)] = [[int(x) for x in r.replace(",", " ").split()] for r in rows]
+                         ~~~^^^
+ValueError: invalid literal for int() with base 10: 'Int.negSucc'
+exit status: 1
+
+## python3 -I scripts/audit_reparse_ctor.py   (the C10 in-memory workaround: which files does it ever open?)
+BCModelS3.lean: namespace BCModelS3  defs=['A', 'D', 'U', 'Uinv', 'V', 'Vinv'] consts={'mA': 26, 'nA': 11}
+C2S3.lean: namespace C2xS3  defs=['A', 'D', 'U', 'Uinv', 'V', 'Vinv'] consts={'mA': 59, 'nA': 42}
+Snf.lean: namespace S3  defs=['A', 'D', 'U', 'Uinv', 'V', 'Vinv'] consts={'mA': 10, 'nA': 7}
+Snf.lean: namespace S4  defs=['A', 'D', 'U', 'Uinv', 'V', 'Vinv'] consts={'mA': 54, 'nA': 32}
+ALL OK
+
+## files under SNFCert/ the unchanged script can reach (SNFCert/Data/*.lean, non-recursive):
+SNFCert/Data/BCModelS3.lean
+SNFCert/Data/C2S3.lean
+SNFCert/Data/Snf.lean
+## data modules it never reads:
+SNFCert/Data/Sparse/A5.lean
+SNFCert/Data/Sparse/BCModelA5.lean
+SNFCert/Data/Sparse/BCModelC2xS3.lean
+SNFCert/Data/Sparse/BCModelS4.lean
+SNFCert/Data/Sparse/C2xS3.lean
+SNFCert/Data/Sparse/D5.lean
+SNFCert/Data/Sparse/D7.lean
+SNFCert/Data/Sparse/S3.lean
+SNFCert/Data/Sparse/S4.lean
+SNFCert/Data/Sparse/S5.lean
+SNFCert/Data/Sparse/S6.lean
+SNFCert/Lib/Data/BCModelC3.lean

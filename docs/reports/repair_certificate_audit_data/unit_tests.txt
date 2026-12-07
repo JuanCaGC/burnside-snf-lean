@@ -1,0 +1,48 @@
+test_diag_2_3_is_a_diagonalization_but_not_smith (__main__.TestDiagonalizationVersusSmith.test_diag_2_3_is_a_diagonalization_but_not_smith) ... ok
+test_negative_diagonal_entry (__main__.TestDiagonalizationVersusSmith.test_negative_diagonal_entry) ... ok
+test_not_a_diagonalization (__main__.TestDiagonalizationVersusSmith.test_not_a_diagonalization) ... ok
+test_zeros_must_come_last (__main__.TestDiagonalizationVersusSmith.test_zeros_must_come_last) ... ok
+test_cli_json_and_mutations (__main__.TestDiscoveryAndCli.test_cli_json_and_mutations) ... ok
+test_cli_pass_fail_error_exit_codes (__main__.TestDiscoveryAndCli.test_cli_pass_fail_error_exit_codes) ... ok
+test_every_candidate_is_categorised (__main__.TestDiscoveryAndCli.test_every_candidate_is_categorised) ... ok
+test_does_not_import_producers (__main__.TestIndependence.test_does_not_import_producers) ... ok
+test_no_floating_point_in_the_arithmetic (__main__.TestIndependence.test_no_floating_point_in_the_arithmetic) ... ok
+test_constructor_forms (__main__.TestLeanIntegers.test_constructor_forms) ... ok
+test_error_has_line (__main__.TestLeanIntegers.test_error_has_line) ... ok
+test_huge (__main__.TestLeanIntegers.test_huge) ... ok
+test_plain_forms (__main__.TestLeanIntegers.test_plain_forms) ... ok
+test_rejected_forms (__main__.TestLeanIntegers.test_rejected_forms) ... ok
+test_comments_and_options_are_ignored (__main__.TestLeanStructure.test_comments_and_options_are_ignored) ... ok
+test_dimensions (__main__.TestLeanStructure.test_dimensions) ... ok
+test_ok (__main__.TestLeanStructure.test_ok) ... ok
+test_unsupported_content_is_an_error_not_a_skip (__main__.TestLeanStructure.test_unsupported_content_is_an_error_not_a_skip) ... ok
+test_all_dp_certificates_satisfy_the_smith_conditions (__main__.TestRealCertificates.test_all_dp_certificates_satisfy_the_smith_conditions) ... ok
+test_every_single_matrix_alteration_is_rejected (__main__.TestRealCertificates.test_every_single_matrix_alteration_is_rejected) ... ok
+test_mutation_does_not_touch_the_original (__main__.TestRealCertificates.test_mutation_does_not_touch_the_original) ... ok
+test_one_certificate_three_formats_one_digest (__main__.TestRealCertificates.test_one_certificate_three_formats_one_digest) ... ok
+test_regression_negsucc (__main__.TestRealCertificates.test_regression_negsucc)
+The failure that motivated the repair: `Int.negSucc 0` in SNFCert/Data/Snf.lean. ... ok
+test_strict_files_come_from_the_lean_sources (__main__.TestRealCertificates.test_strict_files_come_from_the_lean_sources) ... ok
+test_T_cannot_hide_a_wrong_product (__main__.TestSparseSemantics.test_T_cannot_hide_a_wrong_product) ... ok
+test_canonical_ok (__main__.TestSparseSemantics.test_canonical_ok) ... ok
+test_index_out_of_range_is_an_error (__main__.TestSparseSemantics.test_index_out_of_range_is_an_error) ... ok
+test_repeated_columns_are_summed_like_lean (__main__.TestSparseSemantics.test_repeated_columns_are_summed_like_lean) ... ok
+test_repeated_columns_that_cancel (__main__.TestSparseSemantics.test_repeated_columns_that_cancel) ... ok
+test_unsorted_and_zero_values_are_flagged (__main__.TestSparseSemantics.test_unsorted_and_zero_values_are_flagged) ... ok
+test_unsorted_row_is_flagged_not_dropped (__main__.TestSparseSemantics.test_unsorted_row_is_flagged_not_dropped) ... ok
+test_wrong_T_or_d_is_a_failure (__main__.TestSparseSemantics.test_wrong_T_or_d_is_a_failure) ... ok
+test_wrong_dimensions_are_errors (__main__.TestSparseSemantics.test_wrong_dimensions_are_errors) ... ok
+test_cert_v1 (__main__.TestTextFormat.test_cert_v1) ... ok
+test_empty_dimensions (__main__.TestTextFormat.test_empty_dimensions) ... ok
+test_error_names_the_line (__main__.TestTextFormat.test_error_names_the_line) ... ok
+test_exact_big_integers (__main__.TestTextFormat.test_exact_big_integers) ... ok
+test_inverse_computed_when_absent (__main__.TestTextFormat.test_inverse_computed_when_absent) ... ok
+test_malformed_inputs_all_raise (__main__.TestTextFormat.test_malformed_inputs_all_raise) ... ok
+test_non_unimodular_is_a_failure (__main__.TestTextFormat.test_non_unimodular_is_a_failure) ... ok
+test_ok_and_negative_entries (__main__.TestTextFormat.test_ok_and_negative_entries) ... ok
+test_wrong_inverse_is_a_failure (__main__.TestTextFormat.test_wrong_inverse_is_a_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 0.355s
+
+OK
