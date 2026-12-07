@@ -9,12 +9,17 @@ The map of the documentation is [`docs/README.md`](README.md).
 "Proved" here means: it compiles under `lake build`, with no `sorry` and no `native_decide`, and `#print axioms` gives only `propext`, `Classical.choice`,
 `Quot.sound` (or a subset).
 
+The later source texts are [Tschinkel, 3 May 2022](https://math.nyu.edu/~tschinke/papers/yuri/21bcn/bcn.pdf) and [Zhang, 15 January 2024](https://zhijiazhangz.github.io/bcn.pdf).
+Their pp. 5–8 distinguish the full group from `BC_n(G)^nontriv` and give (B) with an equal-character case split. The model uses the nontrivial quotient.
+The operational `RelB` agrees with that case-split presentation by a manual argument, not a Lean theorem. The literal single formula in arXiv v1 gives a different group for `C₃`, `n = 2` (`ℤ ⊕ ℤ/2` instead of `ℤ`); see the worked presentation in `paper/writeup.tex` and `scripts/bn_variants_check.py`.
+This comparison does not claim that the full later PDFs were checked.
+
 ## 1. Object and convention
 
 * Paper: Tschinkel–Yang–Zhang, *Combinatorial Burnside groups*, arXiv:2112.12801. The object in Lean is the group of **arXiv version v1 (Dec. 2021), in degree
   `n ≥ 1`**, with symbols `(H, Y, β)` where `H ≠ 1`.
 * Out of scope: `n = 0` (the Lean quotient is `0`; the paper treats degree zero separately; **decision of the student, 28 Nov 2026: it is left out and declared as
-  a limit**) and the trivial-`H` sector of the 2024 version (according to the Codex audit of 10 Nov; not checked by Claude).
+  a limit**) and the trivial-`H` sector of the 2022 and 2024 PDFs identified above.
 * Relations: (C) conjugation, (V) vanishing (read by **positions**), (4.1), (4.2) with the term `Θ₂`. The paper's relation (4.3) is not imposed (the paper gives it as
   a consequence; nobody has checked that here).
 * Matrix convention: columns = generators, **rows = relations**; `Coker A = ℤⁿ / rowSpan A`.
@@ -70,7 +75,7 @@ count, the equivalence of the two descriptions of the `Θ₂` condition, and tha
 * **Lemma 5.1 and the strong form of (5.2)** (22 Nov, `SNFCert/Roadmap/Lemma51*.lean`, standard axioms only): `lemma51 : Blk n [H,Y] ≃ₗ[ℤ] B_n(H)/(C_{(H,Y)})`
   (for `H ≤ Y ≤ C_G(H)`, `H ≠ 1`), `BCprime_strong : BC′_n(G) ≃ ∏_{[H,Y]} B_n(H)/(C_{(H,Y)})` and `BC_strong : BC_n(G) ≃ ∏_{[H,Y]} B_n(H)/(C_{(H,Y)})`
   (product over the classes that contain symbols, a finite one). **With the operational `B_n(H)`** (`RelB`: (V), (D), (B) for non-zero entries; the proof of Lemma 5.1 and
-  Julia's `bn_quotient`, not the printed (B) of the paper: report R4 E1–E2). That choice was **approved by the student on 22 Nov 2026** (packet R154, R155 and R156); compared with
+  Julia's `bn_quotient`, not the single-formula (B) of arXiv v1; see the source comparison above). That choice was **approved by the student on 22 Nov 2026** (packet R154, R155 and R156); compared with
   KPT [7]: it agrees with their `k = 2` subsystem; KPT's relations with `k ≥ 3` for `B_n` remain uncompared.
 * Pontryagin duality for "β generates H^∨"; completeness of the characters (B3) and the subgroups (B4) of the model.
 * **General bridge** `bridge_general`: `FreeSym G n ⧸ relBC true ≃+ BCModel n E` for every `GroupEnum E` and every `n`; `bridge_general_prime`, `abstract_of_model`,
@@ -93,10 +98,12 @@ count, the equivalence of the two descriptions of the `Θ₂` condition, and tha
    **What those approvals are NOT:** they are not about the Lean proofs; they do not cover the correctness of the command elaborator code or of the data files; the `Q_p` part and the modular part are
    research material (the presentation `Q_p` comes from an unreviewed AI theory report); and the `μ` of `Subgroup G` that `Phi` uses is not proved equal to the paper's (the agreement on `[K,H]` was not formalised).
    Each block was approved after a guided explanation and, in several, after running the model's functions on S₃ and C₃×C₃ or printing axioms (record in the guided-review file).
+   Separately, on 2 Dec 2026 the student approved the new documentary explanation of `RelB` (R154, "nota posterior" in the packet): what arXiv v1 and the PDFs of 2022 and 2024 print for (B), its manual equivalence with `RelB`, and the example `C₃`, `n = 2`.
+   The basis is Claude's reading of those texts, not the student's own; the approval does not cover Lean proofs, and the equivalence and the example are not Lean theorems. The approval of 22 Nov is unchanged.
 2. **Linking Julia's block matrices to `B_n(H)/C_{(H,Y)}`** (L12): Lemma 5.1 and the strong form of (5.2) have been proved in the abstract since 22 Nov, but for no group has the identification of Julia's matrices
    (classes `[H,Y]`, stabilisers and their action on `Ĥ`) with `BnQuot` been given. That is why S₅ and S₆ remain theorems about Julia's matrices only.
 3. The `D_p` formula for every `p` and for `BC₂(D_p)`; the rest of the table of §6; Prop. 6.2, (6.1), the ring structure.
-4. `n = 0` (excluded by decision of the student, 28 Nov 2026) and the 2024 trivial sector (§1).
+4. `n = 0` (excluded by decision of the student, 28 Nov 2026) and the 2022/2024 trivial sector (§1).
 5. Independence of the **matrix** or of the certificate from the enumeration order (only of the group).
 6. Uniqueness of the invariant factors (with `strict` the divisibility chain is proved, not uniqueness). **Decision of the student, 28 Nov 2026:** `strict` is kept as it is and the difference is declared: Lean guarantees
    `Coker A ≃ ℤ^r × Π ℤ/dᵢ` with `d₀ ∣ d₁ ∣ …`, but not that this list is *the* canonical Smith normal form (another list with the same chain is not excluded by the theorem).
@@ -114,7 +121,7 @@ A saved idea for attacking 2 without Lemma 5.1: OQ-A11 in `docs/guide/research/o
 
 ## 6. Checks
 
-* `lake build` and `bash scripts/ci.sh`: **14 gates** (build, forbidden tokens, axioms, Python suites, layers, REVIEW packet coverage, third oracle, data dependencies, `#bc_auto` cache tests,
+* `lake build` and `bash scripts/ci.sh`: **15 gates** (independent certificate audit, build, forbidden tokens, axioms, Python suites, layers, REVIEW packet coverage, third oracle, data dependencies, `#bc_auto` cache tests,
   `target` axiom test, kernel-off test, downstream project, negative test of the downstream gate, rebuild-on-data-change test).
 * **Full gate run, 2 Dec 2026**, on the student's machine, on commit `a6182d0` (machine otherwise idle): `bash scripts/ci.sh` ends with **ALL GATES PASSED (14 of 14)** in 332 s in all: `lake build` succeeded
   (9070 jobs, 199 s; it recompiled the modules affected by the comment edits and reused the rest of the cache, so it is **not** a cold build), the axioms gate covered 248 declarations (236 with exactly the three

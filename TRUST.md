@@ -9,7 +9,12 @@ Provenance: almost all proofs were written with AI assistance (Claude) and are l
 student's to review (`CLAUDE.md`, rule 2). Pointers below are `file:line` in the tree at the time of writing (`f690ab6`+; those in `Core`, `Torsion`, `Checker`, `Sparse`, `BC2*`, `Cert/Lemmas`, `Cert/Target`, `Cert/Parse` and `Lib/BCCert` were re-checked on 2 Dec 2026 and a few that had drifted were updated; the per-theorem pointers of `trust_map.md` were not);
 `docs/guide/lean/trust_map.md` has the per-theorem version. If code moves, re-check them.
 
-Canonical status: [`docs/STATUS.md`](docs/STATUS.md); map of the documentation: [`docs/README.md`](docs/README.md). The paper convention is **arXiv v1 (December 2021), `H ≠ 1`, `n ≥ 1`**. Degree `n = 0` is out of scope (decision of the student, 28 Nov 2026), and so is the trivial sector of the 2024 version that an AI audit reported (not checked here; the arXiv listing shows only v1).
+Canonical status: [`docs/STATUS.md`](docs/STATUS.md); map of the documentation: [`docs/README.md`](docs/README.md). The paper convention is **arXiv v1 (December 2021), `H ≠ 1`, `n ≥ 1`**. Degree `n = 0` is out of scope (decision of the student, 28 Nov 2026), and so is the trivial-stabilizer sector of the later PDFs identified above.
+
+The later source texts are [Tschinkel, 3 May 2022](https://math.nyu.edu/~tschinke/papers/yuri/21bcn/bcn.pdf) and [Zhang, 15 January 2024](https://zhijiazhangz.github.io/bcn.pdf).
+Their pp. 5–8 distinguish the full group from `BC_n(G)^nontriv` and give (B) with an equal-character case split. The model uses the nontrivial quotient.
+The operational `RelB` agrees with that case-split presentation by a manual argument, not a Lean theorem. The literal single formula in arXiv v1 gives a different group for `C₃`, `n = 2` (`ℤ ⊕ ℤ/2` instead of `ℤ`); see the worked presentation in `paper/writeup.tex` and `scripts/bn_variants_check.py`.
+This comparison does not claim that the full later PDFs were checked.
 
 ## 1. Trusted (the base of every theorem)
 
@@ -42,7 +47,7 @@ Canonical status: [`docs/STATUS.md`](docs/STATUS.md); map of the documentation: 
   `s4els`, `c2s3els` are complete and duplicate-free (kernel-checked, `BC/Groups.lean:24-25`, `BC/GroupsS4C2S3.lean:39-40,61-62`)
   and `GroupEnum.tab_spec` (`Group.lean:187`) proves the table is the group's multiplication.
 
-* **Lemma 5.1 and the block form of (5.2) (22 Nov 2026).** `BnOK`, `BnFree`, `RelB`/`relB`, `relCHY`, `BnQuot`, `Blk`, `lemma51`, `BCprime_strong` and `BC_strong` (`SNFCert/Roadmap/Lemma51Def.lean`, `Lemma51Maps.lean`, `Lemma51.lean`, `Lemma51Assembly.lean`; review packet entries R152–R160) are trusted statements. `RelB` is the *operational* `B_n(H)`: relations (V), (D), (B) for non-zero entries, as in the proof of Lemma 5.1 and Julia's `bn_quotient`, **not** the literal (B) of §3 of the paper (`docs/reports/R4_formal_roadmap.md`, E1–E2). The student approved R154 (`RelB`), R155 (`relCHY`) and R156 (`BnQuot`) on 22 Nov 2026 and R152, R153 and R157–R160 on 2 Dec 2026 (mathematical description only; the packet review as a whole is complete). Cross-check with Kontsevich–Pestun–Tschinkel (arXiv:1902.09894): `RelB` equals their case `k = 2` (hand derivation, not in Lean); their relations for `k ≥ 3` were not compared. Lemma 5.1 is stated for `H ≤ Y ≤ C_G(H)`, `H ≠ 1`, `n ≥ 1`.
+* **Lemma 5.1 and the block form of (5.2) (22 Nov 2026).** `BnOK`, `BnFree`, `RelB`/`relB`, `relCHY`, `BnQuot`, `Blk`, `lemma51`, `BCprime_strong` and `BC_strong` (`SNFCert/Roadmap/Lemma51Def.lean`, `Lemma51Maps.lean`, `Lemma51.lean`, `Lemma51Assembly.lean`; review packet entries R152–R160) are trusted statements. `RelB` is the *operational* `B_n(H)`: relations (V), (D), (B) for non-zero entries, as in the proof of Lemma 5.1 and Julia's `bn_quotient`, **not** the single-formula (B) of §3 of arXiv v1 (`docs/reports/R4_formal_roadmap.md`, E1–E2). The student approved R154 (`RelB`), R155 (`relCHY`) and R156 (`BnQuot`) on 22 Nov 2026 and R152, R153 and R157–R160 on 2 Dec 2026 (mathematical description only; the packet review as a whole is complete). Cross-check with Kontsevich–Pestun–Tschinkel (arXiv:1902.09894): `RelB` equals their case `k = 2` (hand derivation, not in Lean); their relations for `k ≥ 3` were not compared. Lemma 5.1 is stated for `H ≤ Y ≤ C_G(H)`, `H ≠ 1`, `n ≥ 1`.
 
 ## 3. NOT trusted (producers of data)
 
@@ -123,7 +128,7 @@ Across all rows: (i) the kernel certifies the cokernel of **the matrix the state
    (symbols with Mathlib subgroups and Circle-valued characters; relations (C), (V), (4.1), (4.2) with `Θ₂`) is isomorphic to the executable model, and with R7's `theorem52`
    `bridge_general_prime : Nonempty (BCModel n E ≃+ (FreeSym G n ⧸ relBC false))`. The chain is B3 (characters) + B4 (subgroups) + B6a (symbols) + B6b-1/B6b-2 (relations) + B6c (assembly).
    **Still not covered:** (a) whether R7's formalisation of the paper (`Thm52Sym/Rel/Conj.lean`, `REVIEW:` docstrings) reads the paper correctly (the student approved the mathematical description of those statements on 2 Dec 2026, entries R121–R129; that is a human reading, not a proof); (b) `theorem52` is R7's own theorem; (c) the theorem is about the Lean type `G` of the `GroupEnum`
-   (for groups read from external files the intended group is not checked); (d) `n = 0` is true but is not a statement about the paper (spec: `n ≥ 1`): the Lean quotient is `0` for `n = 0`, whereas the paper sets degree zero apart (the student decided on 28 Nov 2026 to leave `n = 0` out of scope). **Version of the paper:** the object is the group of arXiv:2112.12801 (December 2021) in positive degree, where symbols with trivial `H` do not occur. According to the Codex audit of 10 Nov 2026 (M1; three versions compared there, not re-read for this file), the January 2024 version keeps a trivial sector, free on conjugacy classes of subgroups `Y`, and the group here is its quotient `BC_n(G)^nontriv`; a finite answer such as `BC₂(S₃) = ℤ/2` must not be announced as the full group of that later version; (e) the exported certificates (`Data/*.lean`, `*_group` instances) are tied to the model by their own per-group
+   (for groups read from external files the intended group is not checked); (d) `n = 0` is true but is not a statement about the paper (spec: `n ≥ 1`): the Lean quotient is `0` for `n = 0`, whereas the paper sets degree zero apart (the student decided on 28 Nov 2026 to leave `n = 0` out of scope). **Version of the paper:** the object is the group of arXiv:2112.12801 (December 2021) in positive degree, where symbols with trivial `H` do not occur. The May 2022 and January 2024 PDFs identified above keep a trivial sector, free on conjugacy classes of subgroups `Y`, and the group here is its quotient `BC_n(G)^nontriv`; a finite answer such as `BC₂(S₃) = ℤ/2` must not be announced as the full group of that later version; (e) the exported certificates (`Data/*.lean`, `*_group` instances) are tied to the model by their own per-group
    checks, not by `bridge_general`; (f) the older note that `Thm52Cross`/`PsiS3` prove only abstract isomorphisms for S₃, S₄, C₂×S₃ is now superseded for the link model ↔ abstract: any model isomorphism transfers to the abstract group (`abstract_of_model`).
 4. **Model conventions and historical test caveats** (`docs/reports/C8_bc_audit.md`): F1 `Θ₂` barely exercised by the oracle table; F2 `colOf` (`Model.lean:82`) maps a
    non-symbol to column `#symbols`, which `relMatrix` ignores (never triggered; controlled by `rowsInRangeOK` for the concrete groups);
@@ -136,13 +141,13 @@ Across all rows: (i) the kernel certifies the cokernel of **the matrix the state
    `theorem52` proves BC ≅ BC′ and `BCprime_decomp` the decomposition by classes. The general
    formula for `BC₂(D_p)`, the rest of the §6 table, Proposition 6.2, (6.1), and the ring structure are not proved.
    `SNFCert/DpCerts/` certifies the presentation `Q_p` for `p ∈ {5,7,11,13,17,19,23,29,31}`, not the general dihedral formula.
-8. **Invariant factors.** `strict` checks the divisibility chain, not uniqueness (the student decided on 28 Nov 2026 to keep it so and to state the difference). Degree zero and the 2024 trivial
+8. **Invariant factors.** `strict` checks the divisibility chain, not uniqueness (the student decided on 28 Nov 2026 to keep it so and to state the difference). Degree zero and the 2022/2024 trivial
    sector are outside the paper convention above. See STATUS §4 for the canonical list.
 
 ## 5. Checks you can re-run
 
 ```
-bash scripts/ci.sh        # all 14 gates listed below
+bash scripts/ci.sh        # all 15 gates listed below
 ```
 Exact names from `scripts/ci.sh`:
 
@@ -150,16 +155,17 @@ Exact names from `scripts/ci.sh`:
 2. `forbidden tokens`
 3. `axioms gate`
 4. `python suites`
-5. `layer check`
-6. `review packet coverage`
-7. `third oracle (direct definition, Python)`
-8. `data-file deps (static)`
-9. `bc_auto producer/cache tests`
-10. `target-axiom test`
-11. `kernel-off test`
-12. `downstream project`
-13. `downstream gate negative test`
-14. `lake data-file rebuild test`
+5. `certificate audit (independent, exact)`
+6. `layer check`
+7. `review packet coverage`
+8. `third oracle (direct definition, Python)`
+9. `data-file deps (static)`
+10. `bc_auto producer/cache tests`
+11. `target-axiom test`
+12. `kernel-off test`
+13. `downstream project`
+14. `downstream gate negative test`
+15. `lake data-file rebuild test`
 
 The kernel-off test checks command refusal under disabled kernel checking. The downstream project tests an external
 consumer; its negative test makes sure a broken consumer fails the gate. The final gate checks actual rebuilds on

@@ -72,7 +72,7 @@ Names such as `claude/b6c-assembly-…` in the reports are branch names of the w
 | `SNFCert/` | the Lean library (see [`../README.md`](../README.md) for the layers). `SNFCert/Data/` and `SNFCert/BC/Stage*` are **generated** by `scripts/` and never edited by hand |
 | `certs/` | certificates (`U·A·V = D` blocks) and group tables produced by Julia/OSCAR or Python; `certs/oracle/` holds symbol lists of the direct definition computed by Julia |
 | `data/` | group tables read by the Lean commands (`data/crossmore/`), numerical tables, and the inputs of the modular certificates (`data/modcert/`) |
-| `scripts/` | exporters (certificate → Lean data file), generators, audits, and the gate script `scripts/ci.sh` (14 gates) |
+| `scripts/` | exporters (certificate → Lean data file), generators, audits, and the gate script `scripts/ci.sh` (15 gates) |
 | `tests/` | negative tests and golden inputs. They exist to be *rejected*; see [`../tests/README.md`](../tests/README.md) |
 | `demo/` | five short Lean demos, three of which end with an error on purpose to show a rejected certificate; run with `bash demo/run_all.sh` |
 | `experiments/` | scratch material that `lake build` does not touch (except `downstream/`, used by two gates); see [`../experiments/README.md`](../experiments/README.md) |
@@ -95,6 +95,5 @@ On 2 Dec 2026 the author's personal study material was removed from the working 
 
 ## 7. What was and was not checked in this tidy-up
 
-Checked on 2 Dec 2026: every relative link in the Markdown files resolves (apart from two false positives in mathematical text). The 14 gates of
-`scripts/ci.sh` passed on `a6182d0`, whose Lean sources are those of the current tree except for this tidy-up (documentation only; the gates are re-run at the end). Not checked: that every historical report is free of typos or old numbers, because they are
+Checked on 2 Dec 2026: every relative link in the Markdown files resolves (apart from two false positives in mathematical text). The 14 gates that `scripts/ci.sh` had then (it has 15 now, with the certificate audit) passed on `a6182d0`, whose Lean sources are those of the current tree except for this tidy-up (documentation only; the gates are re-run at the end). Not checked: that every historical report is free of typos or old numbers, because they are
 not meant to be corrected.

@@ -4,6 +4,11 @@ Written on 2 Dec 2026 by an AI assistant (Claude) at the author's request, from 
 against the tree on that date (`master` at `a6182d0`; its Lean sources are those of `4e4174f` plus four comment-only edits). The author is Juan Camilo González C. (NYU Courant, MATH-GA 2650).
 Where a number was not re-measured, this file says so. The canonical status sheet is [`docs/STATUS.md`](docs/STATUS.md); a map of all the documentation, with each document labelled current or historical, is [`docs/README.md`](docs/README.md).
 
+The later source texts are [Tschinkel, 3 May 2022](https://math.nyu.edu/~tschinke/papers/yuri/21bcn/bcn.pdf) and [Zhang, 15 January 2024](https://zhijiazhangz.github.io/bcn.pdf).
+Their pp. 5–8 distinguish the full group from `BC_n(G)^nontriv` and give (B) with an equal-character case split. The model uses the nontrivial quotient.
+The operational `RelB` agrees with that case-split presentation by a manual argument, not a Lean theorem. The literal single formula in arXiv v1 gives a different group for `C₃`, `n = 2` (`ℤ ⊕ ℤ/2` instead of `ℤ`); see the worked presentation in `paper/writeup.tex` and `scripts/bn_variants_check.py`.
+This comparison does not claim that the full later PDFs were checked.
+
 ## 1. What this is, in one paragraph
 
 For a finite group `G`, the *combinatorial Burnside group* `BC_n(G)` of Tschinkel–Yang–Zhang ([arXiv:2112.12801](https://arxiv.org/abs/2112.12801)) is a
@@ -20,7 +25,7 @@ Theorem 5.2 of the paper (`BC ≅ BC′`) and a general bridge model ↔ abstrac
 * **Not proved** (the list that matters most): (a) that the abstract definition says what the paper says (a human reading; the author approved the mathematical description of the definitions on 2 Dec 2026, see §5, but that is not a proof); (b) for **no** group is it proved that Julia's block matrix
   presents `B_n(H)/(C_{(H,Y)})`, so for `S₅` and `S₆` the Lean theorems are about Julia's matrices, not about `BC₂`; (c) degree `n = 0` (left out by decision); (d) uniqueness of invariant factors (`strict` proves
   the divisibility chain only). Full list: [`docs/STATUS.md`](docs/STATUS.md) §4 and [`TRUST.md`](TRUST.md) §4.
-* The relations of `B_n(H)` follow the *operational* reading of the proof of Lemma 5.1 (and of Julia's `bn_quotient`), not the literal relation (B) printed in §3 of the paper, which contradicts the lemma. This is a recorded decision of the author ([`TRUST.md`](TRUST.md) §2, packet entry R154).
+* The relations of `B_n(H)` follow the *operational* reading of the proof of Lemma 5.1 (and of Julia's `bn_quotient`), not the single-formula relation (B) printed in §3 of arXiv v1; the later case-split version agrees with the operational presentation by a manual argument. This is a recorded decision of the author ([`TRUST.md`](TRUST.md) §2, packet entry R154).
 
 ## 3. Verify it in a few minutes
 
@@ -31,7 +36,7 @@ lake exe cache get        # downloads Mathlib's compiled files (first time only)
 lake build                # expect: "Build completed successfully (9253 jobs)", 0 errors
 lake env lean SNFCert/Axioms.lean   # expect 59 lines "... depends on axioms": 53 with [propext, Classical.choice, Quot.sound], 6 with only [propext] (negative tests, one stage lemma); none with sorryAx
 bash demo/run_all.sh      # 5 demos, ≈ 20 s: three end with "exit 1" ON PURPOSE (they show rejected certificates)
-bash scripts/ci.sh        # 14 gates; expect "CI: ALL GATES PASSED" (tens of minutes; the last gate rebuilds modules)
+bash scripts/ci.sh        # 15 gates; expect "CI: ALL GATES PASSED" (tens of minutes; the last gate rebuilds modules)
 ```
 
 What was run on 2 Dec 2026 on the author's Mac: (1) `bash scripts/ci.sh` on `master` `a6182d0` with the machine otherwise idle: `CI: ALL GATES PASSED`, 332 s in all, including an incremental `lake build` (9070 jobs, 199 s) and the axioms gate (248 declarations: 236 with exactly the three standard axioms, 12 with a subset); (2) a **cold build from a clean clone** of `master` `b8e5b8f` (no `.lake` at all): `lake exe cache get` 46 s, then `lake build` **2046 s (≈ 34 minutes)**, "Build completed successfully (9253 jobs)", then `lake env lean SNFCert/Axioms.lean` without errors. The cold build took much longer than the ≈ 6 minutes measured earlier on a 4-core cloud machine; swap was in use on the Mac during the run, and it was a single run. `lake build` prints about 7000 warnings and no error: 6539 are "line exceeds 100 characters" (style), 91 are `maxHeartbeats` notices (88 of the 94 `set_option maxHeartbeats` lines of the library are in generated data and stage files, on purpose), the rest are style or deprecation notices.
@@ -54,7 +59,7 @@ The axioms gate audits 248 declarations: 236 with exactly the three standard axi
 
 Of the 184 modules reachable from `SNFCert.lean` (≈ 81 000 lines), about 65 400 lines are **generated** (`SNFCert/Data/`, `SNFCert/BC/Stage*`: list literals produced by scripts and re-checked by the kernel; never edited by hand).
 The other ≈ 15 600 lines are Lean sources, almost all written by an AI assistant (Claude) in coding sessions, from briefs and decisions of the author; OpenAI Codex ran audits, made some edits in the review branch and assisted a guided review of the statements.
-The record is [`NOTES.md`](NOTES.md) and `docs/reports/`; at 2 Dec 2026, 361 of the 476 commits on `master` carry a Claude `Co-Authored-By` trailer. Of the other 115, about 89 are from the first days (4–6 Nov) and 26 are the documentation commits of the guided review (10–17 Nov), which used Codex. The git author field is the author's own account for almost all commits, including those written by the AI, so authorship cannot be read from it. That record has not been audited commit by commit.
+The contribution record is `NOTES.md` and `docs/reports/`. Git trailers and the author field do not measure authorship. The record has not been audited commit by commit.
 
 What the author decided, with the place where it is recorded:
 
@@ -80,5 +85,5 @@ This is not a proof and not a review of the Lean proofs; it does not cover the c
 
 ## 7. Access and format (to confirm)
 
-At the time of writing (2 Dec 2026) the repository is private and is to be made public after the final submission; until then whoever reviews it needs access, or a copy. The PDF of the report is ignored by git (`/paper/*.pdf` in `.gitignore`); it is built with `tectonic paper/writeup.tex` or `make -C paper`. The final commit hash will be written in the report.
-Anything about the exact format and channel of the submission that is not in the course statement is *to be confirmed with the instructor*.
+Since 7 Dec 2026 the repository is public, with its full history and the single branch `master`: <https://github.com/JuanCaGC/burnside-snf-lean>. The PDF of the report is ignored by git (`/paper/*.pdf` in `.gitignore`); it is built with `tectonic paper/writeup.tex` or `make -C paper`. The final commit hash will be written in the report.
+The course statement asks for a Lean artifact and a 3–10 page write-up; the deadline was moved to 16 Dec 2026 and submission is through Brightspace (course announcement of 7 Dec 2026). Anything else about format is *to be confirmed with the instructor*.

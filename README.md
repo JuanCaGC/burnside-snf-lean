@@ -8,11 +8,16 @@ what was written by AI, what is not proved). **Looking for something in the repo
 every folder, and which documents are current and which are historical).
 
 The canonical status sheet is [`docs/STATUS.md`](docs/STATUS.md); the trust base is [`TRUST.md`](TRUST.md). Their facts were checked against the
-tree on 2 Dec 2026: the local gate script `bash scripts/ci.sh` passed its 14 gates, and a cold build from a clean clone succeeded
-(≈ 34 min on the author's Mac; details in `REVIEWING.md` §3).
+tree on 2 Dec 2026: the local gate script `bash scripts/ci.sh` passed its 14 gates at `a6182d0`, and its 15 gates (the 14 plus the certificate audit) on a tree based on `5ee6673` with the
+audit repair, before that tree was committed; a cold build from a clean clone of `b8e5b8f` succeeded (≈ 34 min on the author's Mac; details in `REVIEWING.md` §3).
 
 The paper convention is **arXiv v1 (December 2021), `H ≠ 1`, `n ≥ 1`**. Degree `n = 0` is out of scope (decision of the student, 28 Nov 2026),
-and so is the "trivial sector" of a 2024 version of the paper that an AI audit mentioned (not checked here; the arXiv listing shows only v1).
+and so is the trivial-stabilizer sector of the later PDFs identified above.
+
+The later source texts are [Tschinkel, 3 May 2022](https://math.nyu.edu/~tschinke/papers/yuri/21bcn/bcn.pdf) and [Zhang, 15 January 2024](https://zhijiazhangz.github.io/bcn.pdf).
+Their pp. 5–8 distinguish the full group from `BC_n(G)^nontriv` and give (B) with an equal-character case split. The model uses the nontrivial quotient.
+The operational `RelB` agrees with that case-split presentation by a manual argument, not a Lean theorem. The literal single formula in arXiv v1 gives a different group for `C₃`, `n = 2` (`ℤ ⊕ ℤ/2` instead of `ℤ`); see the worked presentation in `paper/writeup.tex` and `scripts/bn_variants_check.py`.
+This comparison does not claim that the full later PDFs were checked.
 
 ## What it is
 
@@ -41,8 +46,7 @@ and so is the "trivial sector" of a 2024 version of the paper that an AI audit m
   `FreeSym G n ⧸ relBC true` and `BCModel n E` for every `GroupEnum` (hence independence of the enumeration order, as an abstract isomorphism);
 * **Lemma 5.1 at the abstract level** (`lemma51`, `BCprime_strong`, `BC_strong`, in `SNFCert/Roadmap/Lemma51*.lean`): for every finite group `G` and
   `n ≥ 1`, `BC_n(G) ≃ ∏_{[H,Y]} B_n(H)/(C_{(H,Y)})`, the product over the classes `[H,Y]` that contain a symbol. Here `B_n(H)` is the *operational* one
-  (relations (V), (D), (B) on non-zero entries: the one used in the proof of Lemma 5.1 and in Julia's `bn_quotient`, not the literal (B) of §3 of the
-  paper); the student approved this reading on 22 Nov 2026 (review packet entries R154–R156);
+  (relations (V), (D), (B) on non-zero entries: the one used in the proof of Lemma 5.1 and in Julia's `bn_quotient`, not the single-formula (B) of §3 of arXiv v1); the student approved this reading on 22 Nov 2026 (review packet entries R154–R156);
 * certificates of Julia's matrices for eight groups (table below). For D₅ and D₇ the cokernel of Julia's Theorem-5.2 matrix is proved isomorphic to
   `BCModel` of the group table read from `data/crossmore/`; for S₅ and S₆ there are only sparse-certificate cokernel results, and the link from
   Julia's matrix to `BC_n(G)` is **not** proved.
@@ -92,7 +96,7 @@ The full lists are in `docs/STATUS.md` §4 and `TRUST.md` §4.
 [[require]]
 name = "SNFCert"
 git = "https://github.com/JuanCaGC/burnside-snf-lean"
-rev = "main"                  # or pin a commit hash, for a reproducible build
+rev = "master"                # or pin a commit hash, for a reproducible build
 
 [[require]]
 name = "mathlib"
@@ -152,7 +156,7 @@ script), `certs/` (certificates and group tables produced by Julia/Python), `dat
 bash scripts/cloud_bootstrap.sh     # installs elan if missing, runs `lake exe cache get`, smoke build (idempotent; despite the name it works on any Linux/macOS machine)
 lake build                          # whole project; see the timings below
 lake build SNFCertCore              # only the core
-bash scripts/ci.sh                  # the 14 gates listed below
+bash scripts/ci.sh                  # the 15 gates listed below
 ```
 
 Timings: an incremental `lake build` takes a few minutes (199 s in the full gate run of 2 Dec 2026). A cold build from a clean clone, measured on 2 Dec 2026
@@ -165,16 +169,17 @@ The gates in `scripts/ci.sh`, in order:
 2. `forbidden tokens`
 3. `axioms gate`
 4. `python suites`
-5. `layer check`
-6. `review packet coverage`
-7. `third oracle (direct definition, Python)`
-8. `data-file deps (static)`
-9. `bc_auto producer/cache tests`
-10. `target-axiom test`
-11. `kernel-off test`
-12. `downstream project`
-13. `downstream gate negative test`
-14. `lake data-file rebuild test`
+5. `certificate audit (independent, exact)`
+6. `layer check`
+7. `review packet coverage`
+8. `third oracle (direct definition, Python)`
+9. `data-file deps (static)`
+10. `bc_auto producer/cache tests`
+11. `target-axiom test`
+12. `kernel-off test`
+13. `downstream project`
+14. `downstream gate negative test`
+15. `lake data-file rebuild test`
 
 The third oracle is `scripts/bc_direct_indep.py`: STATUS records agreement on 23 of 23 values through A₆, and `scripts/third_oracle_check.py`
 runs 11 cases in the gates. This is evidence, not proof. The kernel-off test checks that the commands refuse disabled kernel checking; the
@@ -192,9 +197,7 @@ template is in `ci/github-actions-ci.yml`; the local entry point is `scripts/ci.
 ## AI assistance
 
 Most proofs and tooling were written with AI assistance (Claude; audits, some edits and part of the guided review of the statements with Codex),
-and are logged in `NOTES.md`. At 2 Dec 2026, 361 of the 476 commits on `master` carry a Claude `Co-Authored-By` trailer; of the other 115, about 89 are
-from the first days (4–6 Nov) and 26 are documentation commits of the guided review (10–17 Nov). **The git author field is the student's account
-for almost all commits, including those written by the AI, so authorship cannot be read from it.** The record has not been audited commit by commit.
+and are logged in `NOTES.md`. Git trailers and the git author field do not measure authorship; the contribution record has not been audited commit by commit.
 
 The statements are the student's to review (`REVIEW:` docstrings): the approvals, with dates and scope, are in `docs/STATUS.md` §4. The packet review is
 complete; the approvals concern what each statement says, not the Lean proofs. The course rewards understanding and verification, not brute-force
