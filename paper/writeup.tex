@@ -1,7 +1,6 @@
 % =====================================================================================================
-% Final write-up (adopted 7 Dec 2026 from the merged draft of 2 Dec 2026).  Drafted with AI assistance; the author's own
-% passages and the division of work are stated in the paragraph "AI assistance".  Red [TODO: ...] = something only the
-% author can say; blue [TECH: ...] = a technical task.  Build:  tectonic paper/writeup.tex   (or: make -C paper)
+% Write-up reorganized with Codex on 7 Dec 2026; see docs/reports/writeup_rewrite_2026_12_07.md. The author's own
+% passages and the division of work are stated in the paragraph "AI assistance".  Build:  tectonic paper/writeup.tex   (or: make -C paper)
 % =====================================================================================================
 \documentclass[11pt,a4paper]{article}
 
@@ -28,8 +27,6 @@
 % --- macros -----------------------------------------------------------------------------------------
 \newif\ifdraft
 \draftfalse  % \drafttrue prints a DRAFT banner under the title
-\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}        % red: something only the author can say (personal testimony, decisions)
-\newcommand{\techtodo}[1]{\textcolor{blue}{\textbf{[TECH: #1]}}}   % blue: a technical task, no personal testimony needed
 \DeclareRobustCommand{\lean}[1]{\texttt{\expandafter\seqsplit\expandafter{\detokenize{#1}}}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\BC}{\mathrm{BC}}
@@ -44,234 +41,330 @@
 \title{Checking Smith normal form certificates for combinatorial Burnside groups in Lean~4
 \ifdraft\\[2pt]\large \textcolor{red}{DRAFT written with AI assistance --- to be rewritten by the author}\fi}
 \author{Juan Camilo Gonz\'alez C.\\ \small NYU Courant, MATH-GA 2650}
-\date{\ifdraft Draft of \fi\today}
+\date{16 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-\noindent
-For a finite group $G$, the combinatorial Burnside group $\BC_n(G)$ of Tschinkel--Yang--Zhang \cite{TYZ} is a
-finitely presented abelian group, so its structure is read off the Smith normal form of an integer relation matrix.
-We formalise four layers in Lean~4 with Mathlib:
-(i)~\emph{certificates}: $UAV=D$ with integer inverses gives $\Z^n/\rs(A)\cong \Z^{r}\times\prod_i \Z/d_i$, with a dense and a sparse checker proved sound, and eight matrices computed in Julia (up to $591\times259$) certified by the kernel;
-(ii)~\emph{the definition}: $\BC_n(G)$ defined by an executable model, with $\BC_2(G)$ proved for $S_3$, $C_2\times S_3$, $S_4$, $A_5$;
-(iii)~\emph{the abstract definition} with Mathlib subgroups and characters, Theorem~5.2 of \cite{TYZ} ($\BC\cong\BC'$), and a general theorem that it is isomorphic to the model;
-(iv)~\emph{Lemma~5.1}: $\BC_n(G)\simeq\prod_{[H,Y]}B_n(H)/(C_{(H,Y)})$ for every finite $G$, over the classes containing a symbol and with the \emph{operational} $B_n(H)$ of the proof of Lemma~5.1, which differs from the relation (B) printed in \S3 of arXiv~v1 \cite{TYZ} (see \S\ref{sec:printedB}).
-Not proved: that Julia's block matrices present these quotients, so for $S_5$ and $S_6$ the Lean theorems concern Julia's matrices, not $\BC_2$ (\S\ref{sec:notproved}).
+Computing an integer matrix and proving what its cokernel is are different from proving that the matrix represents the intended mathematical object. This project studies that distinction for the combinatorial Burnside groups of Tschinkel--Yang--Zhang. Starting from computations in Julia, the Lean development verifies Smith normal form certificates, defines the groups both abstractly and by an executable model, and connects the two definitions. This report concentrates on the parts I reviewed and can explain: the cokernel theorem, the choices in the definitions, the verification pipeline, and the example $\BC_2(S_3)\cong\Z/2$. The larger development, built with AI assistance, also contains the structural decomposition and further certified examples. A comparison of the printed relations for $B_n(H)$ explains why the convention used in those results must be stated explicitly. The remaining gap is a general identification of Julia's block matrices with the abstract block quotients; certifying those matrices alone does not close it.
 \end{abstract}
 
-% =====================================================================================================
-\section{Introduction}
+\section{The problem and the contribution}
 \label{sec:intro}
 
-\paragraph{The groups.}
-Let $G$ be a finite group, $n\ge1$, and $\Hdual=\mathrm{Hom}(H,\mathbb{C}^\times)$ (written additively) for an abelian $H\le G$.
-We use \S4 of \cite{TYZ} in its first arXiv version (December 2021).
-A \emph{symbol} is a triple $(H,Y,\beta)$: $H\le G$ abelian, $H\ne1$; $H\le Y\le Z_G(H)$; and a multiset $\beta=(b_1,\dots,b_r)$, $1\le r\le n$, of non-zero elements of $\Hdual$ generating $\Hdual$.
-$\BC_n(G)$ is the free abelian group on the symbols modulo
-\begin{description}[leftmargin=1.2em,itemsep=1pt]
-\item[(C)] $(H,Y,\beta)=(gHg^{-1},gYg^{-1},\beta^g)$ for $g\in G$;
-\item[(V)] $(H,Y,\beta)=0$ if $b_i+b_j=0$ for two different positions $i\ne j$;
-\item[(B2)] for positions $i\ne j$: if $b_i=b_j$, $(H,Y,\beta)=(H,Y,\beta\setminus\{b_j\})$ (4.1); otherwise, with $\delta=b_i-b_j$, $\beta_1=\beta[b_i:=\delta]$, $\beta_2=\beta[b_j:=-\delta]$,
-$(H,Y,\beta)=(H,Y,\beta_1)+(H,Y,\beta_2)+\Theta_2$ (4.2), where $\Theta_2=0$ if some $b_k\in\langle\delta\rangle$, and $\Theta_2=(\bar H,Y,\beta|_{\bar H})$ with $\bar H=\ker\delta$ otherwise.
+Combinatorial Burnside groups provide a setting for equivariant birational invariants of finite-group actions on algebraic varieties \cite{TYZ}. Their definitions use subgroups and characters, but each group $\BC_n(G)$, for finite $G$, has a finite presentation as an abelian group. This makes integer linear algebra a practical way to compute it. The mathematical question in this project is what a computer-assisted calculation actually establishes: a correct Smith normal form answers a question about a matrix, while a statement about $\BC_n(G)$ also requires the right generators and relations.
+
+The project began with a Julia/OSCAR implementation of the presentation by blocks in Theorem~5.2 of \cite{TYZ}. I designed the implementation and its tests; most of the code was written by an AI assistant under my supervision, and I evaluated its results. The Lean project adds a second, executable presentation directly from the definition and an abstract definition using Mathlib subgroups and characters. Proofs connect that model to the abstract group. The Julia repository is \texttt{JuanCaGC/combinatorial-burnside-groups}.
+
+\paragraph{Scope of this report.}
+I worked through examples by hand, including $S_3$, compared computations with Julia, and reviewed the definitions in Lean. The extensive Lean proofs and automation were developed with AI assistance. I distinguish understanding a statement from studying its complete Lean proof; the division of work is described in \S\ref{sec:author}.
+
+The report follows the calculation for $S_3$, then examines the implementation choices and a discrepancy between printed block relations. The full development is larger than this case study; its additional results and limits are summarized at the end.
+
+\subsection{Symbols and relations}
+\label{sec:symbols}
+
+Fix a finite group $G$ and $n\ge1$. For an abelian subgroup $H\le G$, write $H^\vee=\mathrm{Hom}(H,\mathbb C^\times)$ additively, with $0$ the trivial character. A symbol is a triple $(H,Y,\beta)$ where
+\[
+ H\ne1,\qquad H\le Y\le Z_G(H),\qquad
+ \beta=[b_1,\ldots,b_r],\quad 1\le r\le n.
+\]
+The entries of $\beta$ are nontrivial characters generating $H^\vee$. The centralizer condition means that every element of $Y$ commutes with every element of $H$; in particular $H$ is abelian. A multiset retains repetitions but forgets order, so relation (O), permutation of entries, is built into the notation.
+
+The group $\BC_n(G)$ is the free abelian group on these symbols, modulo the following relations.
+\begin{description}[leftmargin=1.2em]
+\item[(C)] Conjugating the whole triple does not change its class:
+\[
+ (H,Y,\beta)=(gHg^{-1},gYg^{-1},\beta^g),\qquad
+ b^g(x)=b(g^{-1}xg).
+\]
+\item[(V)] A symbol is zero if two entries in different positions satisfy $b_i+b_j=0$. The values need not be different: two copies of a character of order two satisfy this condition.
+\item[(B2)] If $b_i=b_j$, remove one copy, obtaining
+$(H,Y,\beta)=(H,Y,\beta\setminus\{b_j\})$.
+Otherwise put $\delta=b_i-b_j$ and form $\beta_1$ by replacing entry $i$ by $\delta$, and $\beta_2$ by replacing entry $j$ by $-\delta$. Then
+\[
+ (H,Y,\beta)=(H,Y,\beta_1)+(H,Y,\beta_2)+\Theta_2.
+\]
 \end{description}
-$\BC'_n(G)$ omits $\Theta_2$; Theorem~5.2 of \cite{TYZ} states $\BC_n(G)\cong\BC'_n(G)$ and decomposes $\BC'_n(G)$ into blocks.
-In the row form $s-s_1-s_2-\Theta_2$ the correction enters with a minus sign. Since $b|_{\ker\delta}=0\iff b\in\langle\delta\rangle$ (duality for finite abelian groups), the side condition says that some restricted entry is trivial; if it fails then $\bar H\ne1$ and $\beta|_{\bar H}$ is again an admissible symbol.
-\paragraph{In my own words.} A symbol $(H,Y,\beta)$ is a triple: an abelian subgroup $H\ne1$, a subgroup $Y$ between $H$ and its centralizer (so its elements commute with those of $H$), and a multiset $\beta$ of between $1$ and $n$ nontrivial characters of $H$ that generate $\Hdual$. Relation (C) says that conjugating the whole triple does not change its class; (V) says that the symbol is zero when two of its characters add up to zero; and (B2) says that if two characters are equal we may delete one copy, while if they differ the symbol splits into the sum of two symbols plus a correction $\Theta_2$. To obtain $\Theta_2$ I put $\delta=b_1-b_2$ and $\bar H=\ker\delta$, restrict all the characters to $\bar H$, and add the restricted symbol $(\bar H,Y,\beta|_{\bar H})$ only if none of the restrictions is trivial.
-\paragraph{Versions of the paper.} Three texts are used, identified by URL and date. (i)~arXiv version~1, 23 December 2021, the only version on arXiv \cite{TYZ}; its \S4 defines $\beta$ as a sequence of nontrivial characters of length $1\le r\le n$ generating $\Hdual$, so no symbol has $H=1$, and its (V) lists $H=1$ explicitly among the vanishing cases. (ii)~Tschinkel's PDF dated 3 May 2022 \cite{TYZb}; the paper was published in \emph{Research in Number Theory} \textbf{8}, article~33 (2022), whose text we did not compare with this PDF. (iii)~Zhang's PDF dated 15 January 2024 \cite{TYZc}. On pp.~5--8, which we read in both PDFs, the later texts allow symbols $(1,Y,())$ by convention (p.~6), define $\BC_n(G)^{\mathrm{nontriv}}=\BC_n(G)/\BC_n(G)^{\mathrm{triv}}$ (p.~7) and consider only $H\ne1$ afterwards (p.~8); they also state (B) of \S3 differently from~(i) (\S\ref{sec:printedB}). The Lean definition has $H\ne1$: it is the convention of~(i) and the nontrivial quotient of (ii) and (iii), because $\Theta_2\ne0$ forces $\bar H\ne1$ so killing the symbols with $H=1$ leaves the other generators and relations. This is an argument about presentations, not a Lean theorem, and we did not compare the later texts beyond those pages. I read the 2022 and 2024 PDFs carefully in September 2026, when I proposed the Julia project to Tschinkel, and I also read arXiv~v1.
-\emph{Out of scope:} degree $n=0$ (decision of the author, 28 November 2026; the Lean quotient is $0$ there) and the full group with trivial-stabilizer symbols.
 
-\paragraph{An example.}
-For $G=S_3$ and $n=2$ there are 11 symbols. The relation matrix of the Lean model is $26\times11$ and Julia's block matrix is $10\times7$; both have cokernel $\Z/2$, so $\BC_2(S_3)=\Z/2$. \S\ref{sec:abstract} recovers this by hand through Lemma~5.1.
+The correction has a concrete meaning. Put $\bar H=\ker\delta$. If some $b_k\in\langle\delta\rangle$, set $\Theta_2=0$; otherwise restrict all characters to $\bar H$ and set
+\[
+ \Theta_2=(\bar H,Y,\beta|_{\bar H}).
+\]
+For finite abelian groups, $b|_{\ker\delta}=0$ if and only if $b\in\langle\delta\rangle$. Thus the condition tests whether a restricted character would become trivial. When no restriction is trivial, $\bar H\ne1$, the restricted characters still generate its dual, and $\bar H\le Y\le Z_G(\bar H)$, so the result is admissible. When the relation is written as a matrix row, it is $s-s_1-s_2-\Theta_2$: the correction has a minus sign on the left.
 
-\paragraph{Julia searches, Lean certifies.}
-$\BC_n(G)\cong\Z^s/\rs(A)$ for an integer matrix $A$ with one column per symbol and one row per relation. Computing a Smith normal form $UAV=D$ is expensive; checking one is three matrix identities and a diagonality test (\S\ref{sec:proved}). The pipeline:
-\begin{center}\footnotesize
-\fbox{Julia/OSCAR} $\to$ \lean{certs/*.txt} $\to$ \fbox{exporter (Python)} $\to$ \lean{SNFCert/Data/*.lean} $\to$ \fbox{Lean kernel}
-\end{center}
-The first two boxes are untrusted: a wrong $U$ or $V$ makes the kernel check fail, never a false theorem.
-The Julia code is the public repository \texttt{JuanCaGC/combinatorial-burnside-groups} (certificates generated with commit \texttt{055d1b5}); it implements the block presentation of Theorem~5.2, much smaller than the direct definition (for $S_4$: $54\times32$ against $542\times107$).
-I designed the Julia implementation and its tests; the code itself was written mostly by an AI assistant under my full supervision, and I evaluated its results. The commit messages of the repository record that some tasks were delegated to Codex and that the commits carry a Claude co-author trailer; the author field is my own account, so neither measures who wrote what.
+Throughout, $\BC_n(G)$ uses the nontrivial-stabilizer convention of \S4 of \cite{TYZ}, with $n\ge1$. The block relations used below are specified in \S\ref{sec:blocks}.
 
-\paragraph{The gap.}
-A certificate says what $\Coker A$ is, not that $A$ has anything to do with $\BC_n(G)$. Most of the project closes that gap: \S\ref{sec:proved} the certificate layer, \S\ref{sec:model} the definition in Lean, \S\ref{sec:abstract} the abstract definition, Theorem~5.2 and Lemma~5.1, \S\ref{sec:trust} what must be trusted and what is not proved.
-
-\paragraph{Contribution and scope.}
-The core that this report defends is: (a)~the matrix/group convention, Theorem~\ref{thm:1} and what \texttt{check}/\texttt{sound} do and do not say; (b)~the statements that define $\BC_n(G)$ in Lean and the decisions on them recorded in \S\ref{sec:trust} (symbols, (B2) with $\Theta_2$, the operational $B_n(H)$, degree zero, \texttt{strict}); (c)~the worked example for $S_3$. The staging machinery, the generated data, the character bridge, the enumerators and the long proofs are infrastructure written with AI assistance; they are described only to say what they establish.
-\paragraph{What I decided and checked.} I decided to leave degree $n=0$ out and to keep \texttt{strict} as it is (28 November 2026), and to read $B_n(H)$ operationally (22 November 2026). I worked the examples by hand, the one for $S_3$ among them, and compared the results with my Julia code; several of these comparisons I had already made when I built the Julia project. During the sessions I read the outputs of the demos and of the CI runs, and I repeatedly asked for independent audits to know where each session stood and to keep it on track.
-\paragraph{What I learned.} I learned first-hand how to use Lean structures to define objects such as the Smith normal form and notions of group theory, and then to build further structures on top of them, such as the Burnside group; and how a Lean development can be organised as a pipeline with other languages, here Julia and Python. About working with AI, I learned that a central organiser that delegates to several small agents works well when the work is planned, executed and audited frequently, so that the goal is not lost, and that human intervention is essential to direct the work, to verify it and to contribute ideas to improve it.
-
-% =====================================================================================================
-\section{The certificate layer}
+\section{From an integer matrix to a certified group}
 \label{sec:proved}
 
-For $A\in\Z^{m\times n}$ the rows are the relations among $n$ generators, $\rs(A)=\{xA\}$ and $\Coker A=\Z^n/\rs(A)$ (\lean{SNFCert.rowSpan}, \lean{SNFCert.Coker}). Put $d_j=D_{jj}$ for $j<m$ and $d_j=0$ for $j\ge m$.
+Let $A\in\Z^{m\times N}$ have one column per generator and one row per relation. We use row vectors:
+\[
+ \rs(A)=\{xA:x\in\Z^m\},\qquad
+ \Coker A=\Z^N/\rs(A).
+\]
+Here $N$ is the number of generators; it is unrelated to the degree $n$ of $\BC_n(G)$. These definitions are \lean{SNFCert.rowSpan} and \lean{SNFCert.Coker}. The convention matters: a library using column relations would instead describe the cokernel of $A^{\mathsf T}$.
 
-\begin{theorem}[\lean{SNFCert.cokerEquivPiZMod}, \lean{SNFCert.cokerEquivFreeTorsion}]
+\begin{theorem}
 \label{thm:1}
-If $U,V$ have unit determinant, $UAV=D$ and $D$ is diagonal, then $\Coker A\cong\prod_{j<n}\Z/|d_j|\cong\Z^{\mathrm{freeRank}(d)}\times\prod_i\Z/t_i$, with $(t_i)$ the entries $|d_j|>1$.
+Let $U\in\Z^{m\times m}$ and $V\in\Z^{N\times N}$ be unimodular, and suppose $UAV=D$ is diagonal. For $0\le j<N$, set $d_j=D_{jj}$ when $j<m$, and $d_j=0$ otherwise. Then
+\[
+ \Coker A\cong\prod_{j=0}^{N-1}\Z/d_j\Z
+ \cong \Z^f\times\prod_{|d_j|>1}\Z/|d_j|\Z,
+ \qquad f=\#\{j:d_j=0\}.
+\]
 \end{theorem}
-\noindent\emph{Proof.} Row operations by a unimodular $U$ do not change $\rs$; $x\mapsto xV$ is an automorphism of $\Z^n$ carrying $\rs(A)$ onto $\rs(UAV)=\rs(D)=\prod_j d_j\Z$; Mathlib's \lean{Submodule.quotientPi} and \lean{Int.quotientSpanEquivZMod} give the product. The divisibility chain $d_0\mid d_1\mid\cdots$ is not needed; the option \texttt{strict} proves it, but not the \emph{uniqueness} of the invariant factors. The author decided (28 November 2026) to keep it so and to state this difference: Lean gives $\Z^r\times\prod\Z/d_i$ with $d_0\mid d_1\mid\cdots$, not that this list is the canonical Smith normal form.
 
-\paragraph{The checkers.}
-A \lean{SNFCert.Certificate} holds the six integer matrices $A,U,V,D,U^{-1},V^{-1}$ (exported lists are converted by glue code); \lean{SNFCert.Certificate.check} tests $UAV=D\wedge UU^{-1}=1\wedge VV^{-1}=1\wedge D$ diagonal, and \lean{SNFCert.Certificate.sound} says that $\mathtt{check}=\mathtt{true}$ implies Theorem~\ref{thm:1}. Integer inverses replace determinants: in an experiment (Lean and Mathlib \texttt{v4.35.0}, \lean{SNFCert/Spike/Experiments/TestDetS3.lean}, \lean{NOTES.md}), \texttt{decide +kernel} on the determinant of a $7\times7$ matrix of the $S_3$ certificate, a Leibniz sum over 5040 permutations, ended in a kernel deep-recursion error after 39~s. This is a measurement of that experiment, not an impossibility.
-The matrices are very sparse (1--7\,\%), so a second checker (\lean{SNFCert.Sparse.SparseCertificate.sound}) stores rows as (column, value) pairs and checks two products with the intermediate $T=UA$; its soundness is a reduction to the dense one. Everything runs in the kernel with \texttt{decide +kernel}; no \texttt{native\_decide} is used in the modules reachable from the library root (a Phase-0 experiment in \lean{SNFCert/Spike/} does use it and is not imported).
-The checker can say no: \lean{SNFCert/NegativeTests.lean} changes one entry of each matrix of the $S_3$ certificate and proves $\mathtt{check}=\mathtt{false}$, and a forged ``unimodular'' $U=[2]$ is rejected.
-Commands \texttt{\#snf\_cert}, \texttt{\#bc\_cert}, \texttt{\#bc\_auto} package this: they read a certificate at elaboration time and fail without leaving a declaration if it is wrong (guarantees in \lean{TRUST.md}).
+\begin{proof}
+The rows of $UA$ are integer linear combinations of the rows of $A$. Thus $\rs(UA)\subseteq\rs(A)$. Applying the same argument to the integer matrix $U^{-1}$ gives the reverse inclusion. Left multiplication changes the presentation of the relations, but not their span.
 
-\begin{table}[h]
-\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrlrl@{}}
+Right multiplication by $V$ is an automorphism $x\mapsto xV$ of $\Z^N$, with inverse $x\mapsto xV^{-1}$. It carries $\rs(UA)$ onto $\rs(UAV)=\rs(D)$ and therefore induces an isomorphism of the quotient groups.
+
+For a diagonal matrix, the relation in coordinate $j$ is $d_j e_j=0$, independently of the other coordinates. More explicitly, the map
+\[
+ \Z^N\longrightarrow\prod_j\Z/d_j\Z,
+ \qquad (x_j)_j\longmapsto(x_j+d_j\Z)_j
+\]
+is surjective and has kernel $\prod_j d_j\Z=\rs(D)$. This proves the first isomorphism. A coordinate with $d_j=0$ contributes $\Z/0\Z=\Z$; one with $|d_j|=1$ contributes the trivial group. The other coordinates give the displayed torsion factors.
+\end{proof}
+
+The Lean results are \lean{SNFCert.cokerEquivPiZMod} and \lean{SNFCert.cokerEquivFreeTorsion}. The coordinatewise step uses Mathlib's \lean{Submodule.quotientPi} and \lean{Int.quotientSpanEquivZMod}. The divisibility chain of a Smith normal form is not needed for this proof: any unimodular diagonalization gives the isomorphism. The optional \texttt{strict} check additionally proves the divisibility chain. Uniqueness of the invariant factors is not proved here.
+
+\subsection{What the certificate checks}
+
+A certificate stores $A,U,V,D$ and two candidate inverse matrices $U_{\mathrm{inv}},V_{\mathrm{inv}}$. The dense checker verifies
+\[
+ UAV=D,\qquad UU_{\mathrm{inv}}=I_m,\qquad
+ VV_{\mathrm{inv}}=I_N,\qquad D\text{ is diagonal}.
+\]
+For square integer matrices, these right inverses imply unimodularity, so determinant computation is unnecessary. This is useful because direct kernel evaluation of Mathlib's determinant was expensive in the project's experiments. The formal interface is
+\lean{SNFCert.Certificate.check} together with
+\lean{SNFCert.Certificate.sound}: if the check returns true, the certified group description follows.
+
+The producer may use Julia/OSCAR to search for the matrices. Python exports them as Lean data, and \texttt{decide +kernel} verifies the certificate equalities. No correctness assumption about either producer is needed for that implication. The sparse checker represents a row by its nonzero column--value pairs and introduces $T=UA$; it checks $UA=T$, $TV=D$, the inverse witnesses and shape conditions. Its soundness reduces to the dense theorem (\lean{SNFCert.Sparse.SparseCertificate.sound}).
+
+Acceptance is about the matrix appearing in the theorem: a valid certificate for the wrong input can still pass. The optional \texttt{target} fixes the intended matrix. Establishing that it comes from the relations of \S\ref{sec:symbols} is a further obligation, addressed by the executable model and its bridge.
+
+\section{A complete example: degree two for the symmetric group}
+\label{sec:s3}
+
+Take $G=S_3$ and $n=2$. Its nontrivial abelian subgroups are three transposition subgroups $C_2$ and the subgroup $K=\langle(123)\rangle\cong C_3$. Each is its own centralizer, so $Y=H$ in every symbol.
+
+For each $C_2$, the only nontrivial character is $\varepsilon$, and the possible multisets are $[\varepsilon]$ and $[\varepsilon,\varepsilon]$. These give six symbols. For $K$, choose $\chi((123))=e^{2\pi i/3}$. Its nontrivial characters are $\chi$ and $2\chi$, so the remaining five symbols have multisets
+\[
+ [\chi],\quad[2\chi],\quad[\chi,\chi],\quad
+ [\chi,2\chi],\quad[2\chi,2\chi].
+\]
+There are therefore eleven generators before imposing the relations.
+
+\subsection{From the relations to a matrix}
+
+Write $H_1=\langle(12)\rangle$, $H_2=\langle(13)\rangle$ and $H_3=\langle(23)\rangle$. Let $p_i$ and $q_i$ denote the symbols on $H_i$ with character multisets $[\varepsilon_i]$ and $[\varepsilon_i,\varepsilon_i]$. On $K$, name the five symbols
+\[
+ x=[\chi],\quad y=[2\chi],\quad u=[\chi,\chi],\quad
+ z=[\chi,2\chi],\quad v=[2\chi,2\chi].
+\]
+Here the subgroup entries $(H,H)$ are suppressed. Fix the column order
+\[
+ (p_1,q_1,p_2,q_2,p_3,q_3,x,y,u,z,v).
+\]
+For each $H_i$, relation (V) gives $q_i=0$, since $2\varepsilon_i=0$, and the equal-character case of (B2) gives $q_i-p_i=0$. Thus both generators vanish. On $K$, the relations are
+\[
+\begin{array}{rcll}
+ u-x&=&0,&\text{(B2), equal pair }[\chi,\chi],\\
+ v-y&=&0,&\text{(B2), equal pair }[2\chi,2\chi],\\
+ z&=&0,&\text{(V), since }\chi+2\chi=0,\\
+ z-u-v&=&0,&\text{(B2), mixed pair }[\chi,2\chi],\\
+ x-y&=&0,&\text{(C), conjugation by a transposition.}
+\end{array}
+\]
+For the mixed pair, $\delta=\chi-2\chi=2\chi$ generates the dual, so $\Theta_2=0$; the two new pairs are $[2\chi,2\chi]$ and $[\chi,\chi]$. Conjugation inverts $K$, exchanges $x,y$ and $u,v$, and fixes $z$. The omitted relation $u-v=0$ follows from $u-x=0$, $v-y=0$ and $x-y=0$. Conjugation relations between different $H_i$ also follow, since all $p_i,q_i$ already vanish. Equal and mixed pairs exhaust the possible pairs. Consequently these eleven relations generate the full relation lattice, after putting all rows in the chosen column order.
+
+A relation gives a row by recording its coefficients. For example, $z-u-v=0$ gives
+\[
+ (0,0,0,0,0,0,0,0,-1,1,-1).
+\]
+The compact presentation matrix is therefore
+\[
+ A_{\mathrm{ex}}=\operatorname{diag}(R,R,R,M),\qquad
+ R=\begin{pmatrix}0&1\\-1&1\end{pmatrix},\qquad
+ M=\begin{pmatrix}
+ -1&0&1&0&0\\
+ 0&-1&0&0&1\\
+ 0&0&0&1&0\\
+ 0&0&-1&1&-1\\
+ 1&-1&0&0&0
+ \end{pmatrix}.
+\]
+This is an $11\times11$ matrix, with zero off-diagonal blocks. Its rows are the relations above, not the enumeration order used by either program. Removing rows that are integer linear combinations of retained rows preserves the relation lattice; having the same rank alone would not suffice.
+
+Each $R$ eliminates $p_i,q_i$. The first three rows of $M$ eliminate $u,v,z$ using $u=x$, $v=y$, $z=0$. The remaining relations are $x+y=0$ and $x-y=0$, giving
+\[
+ \BC_2(S_3)\cong\Z^{11}/\rs(A_{\mathrm{ex}})
+ \cong\Z^2/\rs(B),\qquad
+ B=\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+These eliminations use coefficients $\pm1$, so they are integral presentation changes. Finally, subtract the first row from the second, subtract the first column from the second, and negate the second row:
+\[
+ \begin{pmatrix}1&1\\1&-1\end{pmatrix}
+ \longrightarrow\begin{pmatrix}1&1\\0&-2\end{pmatrix}
+ \longrightarrow\begin{pmatrix}1&0\\0&-2\end{pmatrix}
+ \longrightarrow\begin{pmatrix}1&0\\0&2\end{pmatrix}.
+\]
+All operations are unimodular. Thus $B$ has Smith diagonal $(1,2)$, and $A_{\mathrm{ex}}$ has ten entries $1$ and one entry $2$. The cokernel is $\Z/2$. Its surviving class is nonzero: sending $x,y,u,v$ to $1\in\Z/2$ and all other generators to zero respects every relation.
+
+\subsection{The two matrices and their certified meanings}
+
+The direct Lean model records the eleven generators and produces a $26\times11$ relation matrix. Julia instead uses the decomposition by classes $[H,Y]$ and produces a $10\times7$ block matrix. They are different presentations; their rows and columns should not be identified literally.
+
+For Julia's matrix, a certified diagonalization has seven diagonal entries
+\[
+ (1,1,1,1,1,1,2).
+\]
+Theorem~\ref{thm:1} gives six trivial factors $\Z/1\Z$ and one factor $\Z/2\Z$. The three additional zero rows impose no relation and add no free generators: generators correspond to columns. All seven columns have nonzero diagonal entries, so the free rank is zero.
+
+The model computation is proved separately as \lean{SNFCert.BC.BC2_S3}. The general bridge in \S\ref{sec:bridge} then transfers this result to the abstract definition, yielding \lean{SNFCert.Roadmap.BridgeGeneral.BC2_S3_abstract_general}. There is also a theorem linking Julia's cokernel to the model, obtained by composing their separately proved group isomorphisms. The general block-identification problem is discussed in \S\ref{sec:blocks}.
+
+\section{Choices in the Lean formalization}
+\label{sec:formalization}
+
+\subsection{An executable definition and an abstract one}
+\label{sec:bridge}
+
+A finite Mathlib group enters the executable model through \lean{SNFCert.BC.GroupEnum}: a list containing each group element exactly once. From the multiplication table, Lean computes subgroups, the admissible $Y$, characters, symbols and relation rows. Characters are encoded by residues modulo the exponent of the group. The definition \lean{SNFCert.BC.BCModel} is the cokernel of the resulting matrix. This model lists all symbols and imposes conjugation for all group elements; it does not assume the block decomposition.
+
+The abstract definition \lean{SNFCert.Roadmap.Thm52.Sym} uses Mathlib subgroups and Circle-valued characters. Its generating condition says that the common kernel of the characters is trivial. For finite abelian groups, this is equivalent to generating the dual; the equivalence is proved in \lean{SNFCert.Roadmap.Pontryagin.gen_iff_closure_eq_top}. It is also useful for restrictions: on a subgroup, the common kernel can only become smaller, while the separate nontriviality condition ensures that no restricted entry is zero.
+
+The general bridge \lean{SNFCert.Roadmap.BridgeGeneral.bridge_general} proves that the model is isomorphic to the abstract quotient by (C), (V) and (B2), for every enumerated finite group and degree. Its ingredients establish completeness of the subgroup and character enumerations, a bijection of symbols, and equality of the corresponding relation lattices. In particular, the sign and side condition of $\Theta_2$ are part of the relation comparison. An isomorphism computed from the model consequently transfers to the abstract group.
+
+Some implementation conveniences also have proofs: deleting zero or repeated rows does not change the relation lattice, and the executable test for $b_k\in\langle\delta\rangle$ agrees with the restriction-to-kernel condition. The abstract group is independent, up to isomorphism, of the enumeration of $G$. This does not mean that a certificate checker automatically accepts an arbitrarily reordered matrix as the same literal input.
+
+\subsection{Why the computation is staged}
+
+Evaluating the whole model inside the kernel at once becomes costly in time and memory. The implementation therefore separates the computation into stages: subgroups, characters, symbols and rows.
+
+An untrusted generator prints intermediate results as literals. For each stage the kernel proves an equality of the form
+\[
+ f_i(\text{previous literals})=\text{next literal}.
+\]
+The lemmas in \lean{SNFCert/BC/Stage.lean} compose these equalities into a theorem about the original model. If a proposed literal is not the result of that stage, its equality cannot be established by kernel evaluation. The generator supplies data, not an axiom asserting that the data are correct. The final group statement mentions the model and the target group, not a list of assumed intermediate results.
+
+For $A_5$, faster executable functions were also introduced and proved equal to the original functions. Thus staging and optimization change how the computation is checked, not which group is defined. The measurements and implementation details are retained in \lean{docs/reports/C7_bc_step_e.md} and the reports on the staged computation.
+
+\subsection{The structural theorems and the unresolved link}
+\label{sec:blocks}
+
+Let $\BC'_n(G)$ have the same generators but omit $\Theta_2$ from (B2). Theorem~5.2 of \cite{TYZ} relates the two groups by summing restrictions:
+\[
+ \Psi(H,Y,\beta)=\sum_{L\le H}(L,Y,\beta|_L),
+\]
+with terms containing a trivial restricted character set to zero. Lean proves that this map and a M\"obius-inversion map are mutually inverse and respect the relations. Hence $\BC_n(G)\cong\BC'_n(G)$, and the latter splits into blocks indexed by conjugacy classes $[H,Y]$.
+
+The group used for an individual block starts with multisets of exactly $n$ characters of $H$, now allowing zero entries, that generate $H^\vee$. Their free abelian group is \texttt{BnFree}; imposing the relations below gives the operational $B_n(H)$:
+\[
+\begin{array}{ll}
+\mathrm{(V)}&(b,b',\ldots)=0\quad\text{if }b+b'=0,\\
+\mathrm{(D)}&(b,b,\ldots)=(0,b,\ldots),\\
+\mathrm{(B)}&(b_1,b_2,\ldots)=(b_1-b_2,b_2,\ldots)+(b_1,b_2-b_1,\ldots)
+ \quad(b_1\ne b_2).
+\end{array}
+\]
+The two selected entries on the left-hand side of each relation must be nonzero; the remaining entries may be zero. The additional relation $(C_{(H,Y)})$ identifies character multisets under $N_G(H)\cap N_G(Y)$. The combined quotient is \lean{SNFCert.Roadmap.Thm52.BnQuot}.
+
+Lemma~5.1 is formalized by conjugating a symbol into a chosen pair $(H,Y)$ and padding its multiset with zeros. Two choices of conjugating element differ by the stabilizer used in $(C_{(H,Y)})$, so the map is well defined. Its inverse removes the zeros; the assumption $H\ne1$ ensures that a generating tuple cannot consist entirely of zeros. Composing this with the preceding decomposition gives \lean{SNFCert.Roadmap.Thm52.BC_strong}:
+\[
+ \BC_n(G)\cong\prod_{[H,Y]} B_n(H)/(C_{(H,Y)}),
+\]
+where the product ranges over classes containing a symbol and $B_n(H)$ has the operational meaning above.
+
+A general proof that the blocks enumerated by Julia present precisely these abstract quotients is still missing. The existing matrix-to-model links for particular groups are obtained by computing both groups separately.
+
+\subsection{Checking a convention on the cyclic group of order three}
+\label{sec:printedB}
+
+Section~3 of arXiv~v1 \cite{TYZ} prints one formula (B) for all tuples, including equal entries. The later PDFs \cite{TYZb,TYZc}, p.~5, instead give a separate equal-entry case. This changes even a small example.
+
+Identify the dual of $C_3$ with $\Z/3$. For $n=2$, the generating multisets, including padding zeros, are
+\[
+ a=[0,1],\quad b=[0,2],\quad c=[1,1],\quad d=[1,2],\quad e=[2,2].
+\]
+Under the single formula, the equal pairs give $c=2a$ and $e=2b$. Applying the formula to $[1,0]$ gives $a=a+d$, hence $d=0$; applying it to $[1,2]$ gives $d=c+e$. Thus the quotient is
+\[
+ \langle a,b\mid 2(a+b)=0\rangle\cong\Z\oplus\Z/2.
+\]
+With the equal-entry case split, $c=a$ and $e=b$, while the other two relations remain. The quotient is then
+\[
+ \langle a,b\mid a+b=0\rangle\cong\Z.
+\]
+These exhaust the pair relations on the five generators; adding (V) does not change either answer. The case-split version is equivalent by a manual argument to the operational relations: one zero entry gives (V), two equal nonzero entries give (D), distinct nonzero entries give (B), and two zero entries give a tautology.
+
+The script \lean{scripts/bn_variants_check.py} reproduces the calculation with exact integers. Independently, Lean proves $\BC_2(C_3)\cong\Z$ from the executable definition (\lean{SNFCert.Lib.Examples.BC2_C3_generic}). Since $[C_3,C_3]$ is the only nontrivial-stabilizer pair and conjugation is trivial, the single-formula $B_2(C_3)$ disagrees with the identification in v1. The later case split resolves this example. This comparison is a manual calculation, not a Lean theorem about the printed definitions.
+
+I chose the operational convention used by Julia and the Lean block theorems. It also agrees with the $k=2$ relation of \cite{KPT}; the effect of its additional $k\ge3$ relations was not checked.
+
+\section{Results, validation and limits}
+\label{sec:results}
+
+The development proves the abstract $\BC_2(G)$ results below by computing the executable model and applying the bridge. The last two columns distinguish its direct relation matrix from Julia's smaller block matrix.
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llll@{}}
 \toprule
-group & $m\times n$ & $\Coker A$ & kernel s & linked to the model\\
+$G$ & $\BC_2(G)$ & model matrix & Julia matrix\\
 \midrule
-$S_3$        & $10\times 7$   & $\Z/2$                                    & $<1$ & yes\\
-$S_4$        & $54\times 32$  & $(\Z/2)^3$                                & 0.4  & yes\\
-$C_2{\times}S_3$ & $59\times 42$ & $(\Z/2)^5\times\Z/4$                   & 0.8  & yes\\
-$A_5$        & $45\times 26$  & $(\Z/2)^3$                                & 0.3  & yes\\
-$D_5$, $D_7$ & $26\times16$, $50\times29$ & $(\Z/2)^2$, $(\Z/2)^2\times\Z/4$ & 0.5, 0.7 & yes\\
-$S_5$        & $142\times 68$ & $(\Z/2)^6\times\Z/4$                      & 1.6  & matrix only\\
-$S_6$        & $591\times 259$& $(\Z/2)^{31}\times(\Z/4)^3\times\Z/8$     & 11.6 & matrix only\\
+$S_3$ & $\Z/2$ & $26\times11$ & $10\times7$\\
+$C_2\times S_3$ & $(\Z/2)^5\times\Z/4$ & $163\times68$ & $59\times42$\\
+$S_4$ & $(\Z/2)^3$ & $542\times107$ & $54\times32$\\
+$A_5$ & $(\Z/2)^3$ & $2939\times209$ & $45\times26$\\
 \bottomrule
 \end{tabular}
-\caption{Julia's matrices (block presentation of Theorem~5.2) certified in Lean, as, e.g., \lean{SNFCert.Sparse.S3_sparse_group} and \lean{SNFCert.Sparse.S6_sparse_group}; each theorem is about the \emph{matrix}. Kernel time of the sparse check, single runs on a 4-core cloud container (\lean{docs/reports/C1_fast_checker.md}). The dense checker took 34~s on $S_4$ on the author's Mac (121~s in the container, in a file that also holds $S_3$); it was not run on $S_5$ or $S_6$, where the report judged it infeasible by extrapolation.
-``Linked to the model'': a theorem such as \lean{SNFCert.Roadmap.thm52_S3_iso_BCModel} that this cokernel is isomorphic to the model of \S\ref{sec:model} for the same group; it is obtained by computing both sides separately, not by the map of Theorem~5.2 (\S\ref{sec:notproved}, item~3).}
-\label{tab:certs}
-\end{table}
+\end{center}
+The abstract statements are collected in \lean{SNFCert/AbstractExamples.lean}. The certificate layer also handles Julia matrices for $D_5,D_7,S_5,S_6$, making eight groups in total. For $S_5$ and $S_6$, only matrix cokernels are certified; these are not yet formal computations of their abstract $\BC_2$. For $D_5,D_7$, a link to a model of an input group table is proved, but the table is not formally identified as the intended dihedral group.
 
-% =====================================================================================================
-\section{\texorpdfstring{$\BC_n(G)$}{BC\_n(G)} defined inside Lean: the model}
-\label{sec:model}
+\paragraph{Evidence beyond successful compilation.}
+The CI script runs 15 gates, including compilation, named-declaration axiom audits, independent certificate checks, negative tests, and tests of the command interface and data dependencies. The recorded audit covers 248 declarations: 236 use exactly \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}, and the others a subset. The production library excludes the experimental \texttt{native\_decide} code and the deliberately invalid test fixtures.
 
-A finite Mathlib group enters through \lean{SNFCert.BC.GroupEnum}, a list with each element once. From its multiplication table, executable functions compute the subgroups, the admissible $Y$, the characters as residues modulo the exponent of $G$, the symbols and one integer row per relation (\lean{SNFCert.BC.GTab.relationRows}); \lean{SNFCert.BC.BCModel}\texttt{ n E} is the cokernel of that matrix. It lists \emph{all} symbols and imposes (C) for \emph{all} $g$; it uses neither Theorem~5.2 nor conjugacy representatives.
-Three implementation choices are theorems: removing zero or repeated rows does not change the row lattice (\lean{SNFCert.rowLattice_dropTrivialRows}); the lattice is the one the relations generate declaratively (\lean{SNFCert.BC.GTab.lattice_decl}); and ``some $b_k\in\langle\delta\rangle$'' is equivalent to ``$\beta|_{\ker\delta}$ has a zero entry'' (\lean{SNFCert.BC.side_condition_iff}).
+An independently written Python reader checks the certificate identities in exact arithmetic. It covers 38 stored instances representing 24 distinct certificates, and rejects all 459 tested single-entry mutations; its parser and checks have 42 tests. This is evidence from a second implementation, not a substitute for the kernel proof. The coverage and commands are recorded in \lean{docs/reports/repair_certificate_audit.md}. The Julia and Python comparisons of the direct and block presentations provide additional finite tests, not a proof of their agreement for every input.
 
-\begin{table}[h]
-\centering\footnotesize
-\begin{tabular}{@{}llr@{}}
-\toprule
-theorem (\texttt{SNFCert.BC.}) & statement (\texttt{Nonempty (\dots)}) & rows $\times$ symbols\\
-\midrule
-\lean{BC2_S3}   & \texttt{BCModel 2 s3E \eqv{} ZMod 2} & $26\times11$\\
-\lean{BC2_C2S3} & \texttt{BCModel 2 c2s3E \eqv{} $(\Z/2)^5\times\Z/4$} & $163\times68$\\
-\lean{BC2_S4}   & \texttt{BCModel 2 s4E \eqv{} $(\Z/2)^3$} & $542\times107$\\
-\lean{BC2_A5}   & \texttt{BCModel 2 a5E \eqv{} $(\Z/2)^3$} & $2939\times209$\\
-\bottomrule
-\end{tabular}
-\caption{Model results for $S_3$, $C_2\times S_3$, $S_4$, and $A_5$, using Mathlib permutation, product, and alternating groups. The kernel checks that the enumerations are complete and duplicate-free. Only the three standard axioms are used.}
-\label{tab:bc}
-\end{table}
+Audits also exposed failures that checking a diagonalization alone would not address: a command did not fix the intended target matrix, rejected certificates were being stored in the cache, and a negative-test fixture was reachable from the library root. The repairs add target checking, cache insertion only after successful validation, and separation of test imports. The cache defect caused repeated failures, not false theorems; cached certificates are checked on every use. The commands reject targets that depend on additional axioms and refuse to run with kernel checking disabled. Their elaborator code contains \texttt{partial} functions; the kernel checks the proof terms produced, not the correctness of that elaborator implementation. \lean{TRUST.md} gives the guarantees and their scope.
 
-\paragraph{Staging.}
-For $S_3$ the kernel evaluates the rows directly. For $S_4$, evaluating the model's subgroup list in one kernel call reached a peak resident memory of 12.4~GB in a 4-core, 15~GB container (\lean{docs/reports/C7_bc_step_e.md}, one measurement), so the computation is cut into stages (\lean{SNFCert/BC/Stage.lean}). An untrusted generator runs the same Lean functions in the interpreter and prints each intermediate result (table, subgroups, characters, symbols, rows) as a literal; the kernel proves one equation ``\emph{function applied to the previous literal} $=$ \emph{next literal}'' per stage, and short lemmas chain them. A wrong literal can only make an equation fail, and the final statements mention only \texttt{BCModel} and the target group.
-For $A_5$ (59 subgroups, 209 symbols) faster functions were needed (\lean{SNFCert/BC/Fast.lean}), each proved equal to the original; the cost is about 800 CPU-seconds in 26 modules (single measurement). $S_5$ was not attempted.
-\paragraph{Staging in my own words.} Computing everything in one kernel call takes too much memory and time, so I go step by step: subgroups, characters, symbols, and the rows of the matrix. An untrusted program prints each intermediate result, and the kernel checks, stage by stage, that applying the Lean function to the previous result gives the next one. A wrong intermediate result makes one of these equalities fail at the stage where it appears, so the kernel rejects it and no false theorem is obtained; the final statement does not mention the intermediate results, only the model and the target group.
+\paragraph{What still requires mathematical judgment.}
+The kernel checks derivations from the definitions; it cannot establish that those definitions express the intended reading of the paper. The relevant statements carry \texttt{REVIEW:} comments and are indexed in \lean{docs/guide/research/review_packet.md}. My recorded approvals cover the mathematical descriptions of its 160 entries and 14 appendix rows, not a line-by-line review of their Lean proofs. The revised explanation of \texttt{RelB} was approved with reliance on the assistant's comparison of the printed texts. The mathematical convention and its limitations are stated in \S\ref{sec:printedB}, rather than treated as consequences of an axiom audit.
 
-% =====================================================================================================
-\section{The abstract definition and the structure theorems}
-\label{sec:abstract}
+The full trivial-stabilizer sector is outside the project's scope. The M\"obius function used in the formal proof has not separately been identified with the paper's definition. The general dihedral formula, the ring structure and the remainder of the paper's applications are not formalized. The modular-representation certificates and the explicit presentations $Q_p$ are exploratory material; their inputs should not be promoted to results about the paper's groups without further identification.
 
-\paragraph{Definition.}
-\lean{SNFCert.Roadmap.Thm52.Sym}\texttt{ G n} is a triple $(H,Y,\beta)$ with Mathlib subgroups $H\le Y\le Z_G(H)$ and a multiset of $1\le r\le n$ non-trivial characters of $H$ with values in the unit circle, such that no $x\ne1$ of $H$ is killed by all of them; by Pontryagin duality, proved here (\lean{SNFCert.Roadmap.Pontryagin.gen_iff_closure_eq_top}), this says that $\beta$ generates $\Hdual$.
-With $\mathrm{FreeSym}\,G\,n$ the free abelian group on symbols, $\BC_n(G)=\mathrm{FreeSym}/\texttt{relBC true}$ and $\BC'_n(G)=\mathrm{FreeSym}/\texttt{relBC false}$, where \lean{SNFCert.Roadmap.Thm52.relBC} is generated by (C), (V), (4.1), (4.2) (with or without $\Theta_2$).
+\subsection{Author contribution and AI assistance}
+\label{sec:author}
 
-\paragraph{Theorem 5.2.}
-With $\Psi(H,Y,\beta)=\sum_{K\le H}(K,Y,\beta|_K)$ and $\Phi$ its M\"obius inverse (terms with a zero in $\beta|_K$ dropped), Lean proves that $\Psi,\Phi$ are mutually inverse, map relations to relations (using Weisner's lemma on M\"obius functions), and hence, for every finite $G$ and $n$ (\lean{SNFCert.Roadmap.Thm52.theorem52}), $\mathrm{FreeSym}/\texttt{relBC true}\simeq_{\Z}\mathrm{FreeSym}/\texttt{relBC false}$. Also proved is the decomposition of $\BC'_n(G)$ over classes $[H,Y]$ (\lean{SNFCert.Roadmap.Thm52.BCprime_decomp}).
+I can explain the proof of Theorem~\ref{thm:1} and why the staged computation does not accept an incorrect intermediate result without proving its defining equality. I reviewed the definitions in the Lean source, mainly to compare them with the paper, and worked through the examples and the choices about nontrivial characters, degree zero and the operational block relations. I read the outputs of demonstrations and CI runs and requested independent audits to check the work. The guided review is recorded in \lean{docs/reports/guided_statement_review_2026_11_11.md}.
 
-\paragraph{The bridge.}
-For every enumeration $E$ of $G$ and every $n$: the model's subgroups are exactly the Mathlib subgroups (\lean{SNFCert.Roadmap.SubgroupBridge.subgroups_complete}); its characters biject with the characters of each $H$ (\lean{SNFCert.Roadmap.CharBridge.chars_bridge}); hence its symbols biject with the abstract symbols; and \texttt{relBC true} corresponds to the row lattice of the model's matrix, the delicate case being the sign and side condition of $\Theta_2$. Therefore (\lean{SNFCert.Roadmap.BridgeGeneral.bridge_general})
-\[
-\mathrm{FreeSym}\,G\,n\,/\,\texttt{relBC true}\ \eqv\ \texttt{BCModel}\ n\ E .
-\]
-Any isomorphism proved for the model transfers to the abstract $\BC_n(G)$, e.g.\ \lean{SNFCert.AbstractExamples.BC2_S4_abstract}: $\texttt{FreeSym (Equiv.Perm (Fin 4)) 2}/\texttt{relBC true}\eqv(\Z/2)^3$, a statement with neither the model nor a matrix in it. I approved these statements (R134--R139) on 2 December 2026.
+This review made several choices explicit: excluding degree zero, distinguishing diagonalization from the divisibility condition checked by \texttt{strict}, and specifying the operational relations for $B_n(H)$. The independent audits also led to repairs in target checking, cache handling, test isolation and the certificate-audit parser. These changes improved the specification and validation of the existing AI-assisted development.
 
-\paragraph{Lemma 5.1 and the block form of (5.2).}
-Theorem~5.2 of \cite{TYZ} continues by identifying each block of $\BC'_n(G)$ with a quotient of a group $B_n(H)$ attached to $H$ alone. We formalise this (775 lines, \lean{SNFCert/Roadmap/Lemma51*.lean}).
-\emph{The group $B_n(H)$.} \lean{SNFCert.Roadmap.Thm52.BnFree}\texttt{ H n} is the free abelian group on the multisets of exactly $n$ characters of $H$ (the zero character allowed) that generate $\Hdual$; it is not a quotient. The group $B_n(H)$ is its quotient by the submodule \lean{SNFCert.Roadmap.Thm52.relB}, generated by the following relations on \emph{non-zero} entries: (V)~$(b,b',\dots)=0$ if $b+b'=0$; (D)~$(b,b,\dots)=(0,b,\dots)$; (B)~$(b_1,b_2,\dots)=(b_1-b_2,b_2,\dots)+(b_1,b_2-b_1,\dots)$ if $b_1\ne b_2$. The group of Lemma~5.1 is $B_n(H)/(C_{(H,Y)})$, in Lean the quotient \lean{SNFCert.Roadmap.Thm52.BnQuot}\texttt{ H Y n} of \texttt{BnFree} by $\texttt{relB}\sqcup\texttt{relCHY}$.
-This \emph{operational} presentation is the one of the proof of Lemma~5.1 and of Julia's \texttt{bn\_quotient}, and it is the one the Lean results use.
-\phantomsection\label{sec:printedB}
-\emph{Relation to the printed (B).} In arXiv~v1 \cite{TYZ} the relation (B) of \S3 is one formula for all tuples, $\beta=\beta_1+\beta_2$. For $b_1=b_2=0$ it gives $\beta=2\beta$, hence $\beta=0$, and for $b_1=b_2=b$ it gives $(b,b,\dots)=2(0,b,\dots)$. The PDFs of 2022 and 2024 \cite{TYZb,TYZc} (p.~5) state (B) with a case split: $(b_1,b_2,\dots)=(0,b_2,\dots)$ if $b_1=b_2$, and $\beta=\beta_1+\beta_2$ otherwise. One checks by hand, without Lean, that the split version with (O) is equivalent to the operational relations: for $b_2=0\ne b_1$ it reads $(b_1,-b_1,\dots)=0$, an instance of (V); for $b_1=b_2\ne0$ it is (D); the case $b_1=b_2=0$ is tautological, and the remaining cases are (B) on non-zero entries.
-The two formulas give different groups already for $C_3$, $n=2$. Write
-\[
-a=[0,1],\quad b=[0,2],\quad c=[1,1],\quad d=[1,2],\quad e=[2,2].
-\]
-After reordering, the v1 relations are $c=2a$, $e=2b$, $d=0$, $d=c+e$; hence their quotient is
-$\langle a,b\mid 2(a+b)=0\rangle\cong\Z\oplus\Z/2$.
-With the case split, the relations become $c=a$, $e=b$, $d=0$, $d=c+e$, giving
-$\langle a,b\mid a+b=0\rangle\cong\Z$.
-These exhaust the relations for the five generators; adding (V) does not change either result.
-The independent script \lean{scripts/bn_variants_check.py} reproduces this calculation, but this paragraph is a presentation argument, not a Lean theorem.
-Lean separately proves the model result $\BC_2(C_3)\cong\Z$ (\lean{SNFCert.Lib.Examples.BC2_C3_generic}).
-Since $[C_3,C_3]$ is the only nontrivial-stabilizer pair and conjugation is trivial, the formula (1.1) of v1 would identify this group with its literal $B_2(C_3)$; the calculation shows a discrepancy within that version.
-For the 2022 and 2024 conventions the corresponding statement is instead
-$\BC_2(C_3)^{\mathrm{nontriv}}\cong B_2(C_3)\cong\Z$, after removing the trivial sector.
-The later case-split formula resolves this example; no claim is made about the authors' intended reading of v1.
-It is exactly the case $k=2$ of the relations that Kontsevich--Pestun--Tschinkel \cite{KPT} impose for $2\le k\le n$ (checked by hand). Whether their relations with $k\ge3$ change $B_n(H)$ we did not check (their Lemma~8 is stated for the related group $M_n$); this and the difference between the printed versions of (B) are questions for the authors. The author approved this reading on 22 November 2026 (entry R154 of the review packet).
-\emph{Lemma~5.1} (\lean{SNFCert.Roadmap.Thm52.lemma51}): for $H\le Y\le Z_G(H)$ and $H\ne1$, the block of $[H,Y]$ is isomorphic to $B_n(H)/(C_{(H,Y)})$ (\lean{SNFCert.Roadmap.Thm52.BnQuot}), where $(C_{(H,Y)})$ is $\beta=\beta^g$ for $g\in N_G(H)\cap N_G(Y)$ (\lean{SNFCert.Roadmap.Thm52.relCHY}; R155, R156 approved the same day). The map is (5.4): conjugate a symbol to $(H,Y)$ and pad with $n-r$ zeros; it is independent of the conjugating element because two choices differ by an element of $N_G(H)\cap N_G(Y)$; the inverse removes the zeros, which needs $H\ne1$.
-Composing with $\Psi$ and the decomposition (\lean{SNFCert.Roadmap.Thm52.BC_strong}): for every finite $G$ and $n$,
-\[
-\BC_n(G)\ \simeq_{\Z}\ \prod_{[H,Y]}\ B_n(H)/(C_{(H,Y)}),
-\]
-over the classes containing a symbol. \emph{Check by hand} for $S_3$, $n=2$: the class $[C_3,C_3]$ gives $\Z/2$ (the relations give $(0,2)=-(0,1)$, and the transposition adds $(0,1)=(0,2)$), the class $[C_2,C_2]$ gives $0$, and the product is $\Z/2$, the value proved for $\BC_2(S_3)$ from the model.
-What is \emph{not} given is the identification, for any group, of Julia's block matrices with these quotients (\S\ref{sec:notproved}, item~2).
+The Lean proofs of the other results were written with AI assistance; I reviewed them visually and quickly, stopping at the important theorems, and for their correctness I rely on the kernel check. Claude (Anthropic) produced most of the Lean proofs, scripts and earlier drafts from my briefs and decisions. Codex (OpenAI) ran audits, assisted the review of statements, integrated the certificate-audit repair, and reorganized this report. Git author fields and co-author trailers do not measure intellectual authorship. The development history and assistance are recorded in \lean{NOTES.md} and the reports directory.
 
-% =====================================================================================================
-\section{Trust and what is not proved}
-\label{sec:trust}
+The personal account above preserves the content of my earlier answers in Spanish, which were drafted in English with AI assistance and confirmed or corrected by me. I have also edited the text directly.
 
-\paragraph{What a reader must trust.}
-\emph{Certificates (Table~\ref{tab:certs}):} the Lean kernel, the Mathlib definitions in the statement, the project definitions \lean{SNFCert.rowSpan} and \lean{SNFCert.Coker}, the list-to-matrix glue and the literal data; Julia, the exporters and the checkers' own code are not trusted. A certificate cannot see a wrong input: a first Julia run for $C_2\times S_3$ entered $(1\,6)(2\,5)(3\,4)$ as three transpositions, generated $S_6$, and produced the $591\times259$ matrix; an assertion against the paper's value caught it. This is why layers 2--4 exist.
-\emph{Model:} three independent implementations of the direct definition (Julia's \texttt{bc\_direct}, the Lean model, a Python program from the specification \lean{scripts/bc_direct_indep.py}) agree in all 23 cases compared, up to $A_6$ (evidence, not proof). For $C_3\times C_3$ and $C_2\times C_4$, where a wrong sign of $\Theta_2$ would show, the kernel checks the group table, character count and rows in range (\lean{SNFCert/BC/AuditC8.lean}); this does not prove the sign.
-\emph{Abstract definition and Lemma~5.1:} that \texttt{Sym}, \texttt{relBC} (about 150 lines) and \texttt{RelB}, \texttt{relCHY}, \texttt{BnQuot} say what \S4 and \S5 of \cite{TYZ} say is a human reading; no tool checks it.
+I learned how Lean structures can encode mathematical objects and how to organize a computation across Julia, Python and Lean. Working with AI also taught me the importance of planning, frequent audits and human intervention to direct the work and check its results.
 
-\paragraph{What I have read and approved.}
-Statements that fix the meaning carry a \texttt{REVIEW:} docstring and an entry in \lean{docs/guide/research/review_packet.md} (R1--R160); the guided review is recorded in \lean{docs/reports/guided_statement_review_2026_11_11.md}. I approved in writing, with date, all 160 numbered entries of the packet and all 14 rows of its appendix A: the description of the symbols (11 Nov); of relation (B2) with (4.1) and $\Theta_2$ and the quotient $\Z^N/\rs(A)$ (16 Nov); R154--R156 on $B_n(H)$ (22 Nov); leaving $n=0$ out and keeping \texttt{strict} (28 Nov); and, on 2 Dec, everything else: relations (C) and (V), the enumerators (subgroups, centralizers, characters), the abstract definition, the dictionary model $\leftrightarrow$ abstract, the lemmas that equate (4.2) with \texttt{relB2}, the general bridge, \texttt{Certificate.sound} with the certificate types, the commands and the group read from a table, completeness of characters and subgroups, all of Lemma~5.1, the concrete examples, the $Q_p$ presentation and the modular statements. Also on 2 Dec I approved the new explanation of \texttt{RelB} against the printed texts, relying on the assistant's reading of them.
-Each approval followed an explanation given by an AI assistant. Besides those explanations, I opened the Lean files in which the reviewed definitions are written, among them \lean{SNFCert/BC/Model.lean}, \lean{SNFCert/Roadmap/Thm52Sym.lean}, \lean{SNFCert/Roadmap/Thm52Rel.lean}, \lean{SNFCert/Roadmap/Thm52Conj.lean} and \lean{SNFCert/Roadmap/Lemma51Def.lean}, and read each definition where it is written, mostly to compare it with the paper.
-\emph{What the approvals do not cover:} the Lean proofs, the command elaborator and the data files; the $Q_p$ presentation comes from an unreviewed AI report and the modular direction is exploratory; and the M\"obius function of the subgroup lattice of $G$ used in $\Phi$ is not proved equal to the paper's.
-These approvals concern the mathematical content, not the Lean proofs. An earlier AI review found no discrepancy with the $\BC$ definition in \S4 of the 2021 version for $n\ge1$; that is an AI reading, not a human one.
+\subsection{Related work and next steps}
 
-\subsection*{What is not proved}
-\label{sec:notproved}
-\begin{enumerate}[label=\arabic*.]
-\item \textbf{That the abstract definition is the paper's:} a human reading; the author approved its mathematical description on 2 December 2026, which is not a proof.
-\item \textbf{Julia's block matrices are not identified with $B_n(H)/(C_{(H,Y)})$.} Lemma~5.1 is proved in the abstract, but for no group has it been shown that the matrix Julia builds (classes, stabilizers, action on $\Hdual$) presents the quotient. So there is no general theorem that Julia's matrix presents $\BC_n(G)$.
-\item \textbf{Matrix and model are linked only group by group} ($S_3,S_4,C_2\times S_3,A_5,D_5,D_7$), by computing both sides separately. For $D_5,D_7$ the group is a table read from a file: the kernel checks it is a group of that order, not that it is dihedral.
-\item \textbf{$S_5$ and $S_6$:} only Julia's matrices are certified; computing them from the definition needs item~2 or one symbol per conjugacy class.
-\item \textbf{The reading of $B_n(H)$:} the approved operational reading, equivalent by hand to the (B) of the 2022 and 2024 PDFs but not to the formula of arXiv~v1; the relations with $k\ge3$ of \cite{KPT} and which printed text the authors intend are open. Lemma~5.1 is for $H\ne1$, $n\ge1$.
-\item \textbf{The rest of \S6 of the paper:} the formula for $\BC_2(D_p)$ is checked for $p\le31$ only for an explicit presentation (\lean{SNFCert/DpCerts/}), not for $\BC_2(D_p)$ or all $p$; Proposition~6.2, (6.1) and the ring structure are not formalised.
-\item \textbf{Degree zero and later versions} (out of scope by decision); relation (4.3), which the paper derives from the others, is not imposed.
-\item \textbf{Order independence of the matrix}, groups read from files (the table is the user's responsibility), uniqueness of invariant factors (a decision), and all timings (single runs).
-\end{enumerate}
+Verified Smith form algorithms already exist in Isabelle/HOL \cite{DT} and Coq \cite{CoqEAL}. Ji \cite{Ji} studies the Kannan--Bachem algorithm in Lean for square nonsingular matrices; its proofs were not reviewed here. The \texttt{hex} libraries \cite{hex} provide another Lean certificate interface, while Baanen--Chavarri Villarello--Dahmen \cite{BBCD} use external certificates to verify rings of integers. Thus neither the certificate architecture nor Smith form verification alone is claimed as new.
 
-\paragraph{Audits.}
-Sessions that did not write the code audited it: three by Claude, two by OpenAI Codex on the commands, a full review plus a second Codex audit on 10--11 November, and an audit of the repository state on 22 November that added the kernel tests above (\lean{docs/reports/}). None refuted a kernel-checked theorem. They did find problems of meaning, robustness and dependency integrity, which were fixed: \texttt{\#snf\_cert} could not fix the intended matrix (now \texttt{target}); a poisoned cache entry persisted (now re-validated); a negative-test fixture depending on \texttt{sorryAx} was reachable from the root (now moved to \texttt{SNFCertTests}); \texttt{target} terms could bring in axioms (now rejected). Claims about axioms refer to \texttt{\#print axioms} of named declarations; the elaborator code (\lean{SNFCert/Cert/Cmd.lean}) contains \texttt{partial} functions, which the kernel does not check, and a source search for \texttt{sorry} is only a supplementary check. The CI script (\lean{scripts/ci.sh}, 15 gates) includes the build, a search for \texttt{sorry}, \texttt{native\_decide} and \texttt{axiom}, a check of \texttt{\#print axioms} for 248 declarations (236 with exactly the three standard axioms), and the independent oracle.
+At the pinned Mathlib version, the project connects explicit integer matrix certificates to existing quotient theory, including \lean{Submodule.smithNormalForm}. Its distinctive application is the definition and computation of combinatorial Burnside groups and the bridge between executable and abstract presentations. A non-exhaustive search on 2 December 2026 found no earlier formalization of these groups; this is a qualified novelty claim, not a comprehensive literature survey.
 
-% =====================================================================================================
-\section{Related work, conclusions and AI assistance}
-\label{sec:concl}
+The next step is to identify Julia's block construction with the abstract quotients, starting with $S_3$, to scale beyond the direct model. Resolving the printed-relation question and extending the degree range remain separate research directions.
 
-\paragraph{Related work.}
-Mathlib (at the tag \texttt{v4.35.0} used here) has existence statements (\lean{Submodule.smithNormalForm}) but, as far as we found, no matrix-level $UAV=D$ and no computable Smith form; Theorem~\ref{thm:1} connects explicit integer matrices to that theory. The Lean FRO's \texttt{hex} \cite{hex} had, when inspected on 4 November 2026, Smith libraries with the same design that were not in the released aggregator; in a scratch project its checker accepted our six small certificates, about three times faster than our dense checker, but ran out of memory on $S_5$, and it has nothing on $\BC_n(G)$ (the benchmark is a single run). Ji \cite{Ji} treats the Kannan--Bachem algorithm in Lean~4; its abstract concerns square non-singular matrices and the algorithm itself, and we have not read the proofs. Baanen--Chavarri Villarello--Dahmen \cite{BBCD} use the same architecture for rings of integers; Isabelle/HOL \cite{DT} and Coq (CoqEAL \cite{CoqEAL}) have verified Smith forms; these are broader algorithmic developments than the certificate interface studied here.
-To my knowledge, and after a web search on 2 December 2026 that found no earlier formalization (not exhaustive), the following is new here: a definition of $\BC_n(G)$ in a proof assistant with groups proved from it, Theorem~5.2 and Lemma~5.1 of \cite{TYZ}, and a proof that an executable model computes the abstract group.
+\subsection{Reproducing the artifact}
+\label{sec:repro}
 
-\paragraph{Summary and future work.}
-Proved, with no \texttt{sorry}, no \texttt{native\_decide} and only the three standard axioms in the modules reachable from the library root: the cokernel theorems and two sound checkers; eight certificates of Julia's matrices; $\BC_2(G)$ for four groups from the model, transferred to the abstract definition by a general bridge; Theorem~5.2; Lemma~5.1 and $\BC_n(G)\simeq\prod_{[H,Y]}B_n(H)/(C_{(H,Y)})$. The main missing step is identifying Julia's block matrices with these quotients, which would turn $S_5$ and $S_6$ into theorems about $\BC_2$.
-Next: (1) that identification for $S_3$, then $S_5$, $S_6$, or one symbol per conjugacy class; (2) questions to the authors about the literal (B) and the $k\ge3$ relations; (3) degree zero; (4) $n\ge3$. A separate exploratory direction is $B_n(\mathbb{F}_p^r)$ as a $GL_r(\mathbb{F}_p)$-module (\lean{SNFCert/Modular/}).
-
-\paragraph{AI assistance.}
-The Lean proofs, scripts and reports were written by Claude (Anthropic) in coding sessions, from briefs and decisions of the author; so were the first draft of this text and its rewrite of 2 December 2026, and the Lemma~5.1 formalisation (22 November). Codex (OpenAI) ran audits, assisted the guided review of statements and, on 2 December 2026, corrected this text and integrated the certificate-audit repair. Some commits carry a Claude trailer and some have Claude as git author, while others written with AI assistance have the author's own account as author, so neither the trailers nor the author field measure authorship; no count is used here. The AI-written parts are recorded in \lean{NOTES.md} and \lean{docs/reports/}; we have not audited that record commit by commit.
-I can explain the proof of Theorem~\ref{thm:1}: multiplying by $U$ on the left does not change the row span, because $U^{-1}$ is integral; $x\mapsto xV$ is an automorphism of $\Z^n$ that carries $\rs(UA)$ onto $\rs(UAV)$; and for a diagonal $D$ the row span is $\prod_j d_j\Z$, coordinate by coordinate, so the quotient is $\prod_j\Z/d_j$ (for $S_3$: six factors $\Z/1=0$ and one $\Z/2$). I can also explain why staging cannot produce a false theorem. The Lean proofs of the other results were written with AI assistance; I reviewed them visually and quickly, stopping at the important theorems, and for their correctness I rely on the kernel check.
-The first-person passages of this report are mine in content: I answered in Spanish, an AI assistant drafted them in English, and I confirmed or corrected each one. I have also edited the text directly, and the submitted version includes my own final revision of it.
-
-\paragraph{Reproducibility.}
-Lean and Mathlib \texttt{v4.35.0}; \texttt{lake build} took about two minutes with a warm cache on the author's Mac; \texttt{bash scripts/ci.sh} runs 15 gates; Julia is needed only to regenerate \lean{certs/}. The sources described here are those of commit \texttt{5ee6673} plus the certificate-audit repair (commit \texttt{2dc73e5}) and a comment-only rewording of the documentation of \lean{SNFCert.Roadmap.Thm52.RelB}; no Lean definition, statement or proof differs from \texttt{5ee6673}. Historically, on the author's machine (2 December 2026), \texttt{bash scripts/ci.sh} passed all 14 gates at \texttt{a6182d0} in 332 seconds (an incremental build, with the axioms gate over 248 declarations), and a \emph{cold} build from a clean clone at \texttt{b8e5b8f} succeeded: 46 seconds of cache download and 2046 seconds (about 34 minutes) of \texttt{lake build}, 9253 jobs, a single run with the machine under memory pressure (an earlier measurement on a 4-core cloud machine gave about six minutes). The 14 gates passed again, in 158 seconds with the build already done, on commit \texttt{d9cb4ef} (documentation-only changes after the Lean sources above). On a working tree based on \texttt{5ee6673} with the audit repair and the documentation changes, before that tree was committed, all 15 gates (the 14 above plus the certificate audit) passed in 179 seconds, again with an incremental build. These are measurements on those revisions; none is a run on the revision that will be submitted.
-\techtodo{Record the submitted commit hash after committing the integrated changes. Rerun validation if executable inputs change; a fresh cold build of the final submission remains a release check.}
-The repository is public: \url{https://github.com/JuanCaGC/burnside-snf-lean}.
-
-\paragraph{Independent certificate audit.}
-The first version of \lean{scripts/audit_reparse.py} stopped at the first constructor-form integer (\texttt{Int.negSucc 0}) and read only 3 of the 15 Lean data modules. The repaired script reads \texttt{Int.ofNat $n$}, \texttt{Int.negSucc $n$} $=-(n+1)$ and plain numerals with its own parser, rejects malformed input with a position instead of skipping it, and, in exact integer arithmetic and sharing no code with Lean or the producers, checks $UAV=D$ (dense data) or $UA=T$, $TV=\operatorname{diag}(d)$ and $UAV=\operatorname{diag}(d)$ (sparse data), the invertibility witnesses and, apart from the diagonalization, the signs and divisibility chain of a Smith form; repeated columns in sparse rows are added, as in \lean{SNFCert.Sparse.SparseMat.toMat}.
-It covers 15 Lean data modules and 21 text certificates: 38 instances, which are 24 distinct certificates (the same one is stored in up to three formats). All pass, and 459 single-entry mutations were all rejected; the script has 42 tests, and its results on \texttt{master} and on the review branch coincide. This is a second implementation of the identities, not a proof, and it says nothing about whether a matrix presents $\BC_n(G)$. Julia was not rerun; it is one of the 15 gates of \lean{scripts/ci.sh}; one machine, one run (\lean{docs/reports/repair_certificate_audit.md}).
+The repository is \url{https://github.com/JuanCaGC/burnside-snf-lean}. The toolchain is Lean and Mathlib \texttt{v4.35.0}. From the repository root, the principal commands are
+\begin{quote}\ttfamily
+lake build\\
+bash scripts/ci.sh\\
+make -C paper
+\end{quote}
+Julia is needed to regenerate its certificates, not to verify the stored ones. The paper build uses Tectonic, or \texttt{latexmk} when Tectonic is unavailable. Setup instructions are in \lean{README.md}; validation history and machine-dependent timings are in \lean{REVIEWING.md}.
 
 \begin{thebibliography}{9}\footnotesize\raggedright\setlength{\itemsep}{1pt}
 \bibitem{TYZ} Yu.~Tschinkel, K.~Yang, Z.~Zhang, \emph{Combinatorial Burnside groups}, arXiv:2112.12801, version~1, 23 December 2021 (\url{https://arxiv.org/abs/2112.12801v1}; HTML \url{https://arxiv.org/html/2112.12801v1}); the only version listed on arXiv.
