@@ -16,7 +16,7 @@ finitely presented abelian group, so its structure is read off the Smith normal 
 Lean checks it (`U·A·V = D` with integer inverses ⇒ `ℤⁿ/rowspan A ≅ ℤ^r × ∏ ℤ/dᵢ`). The project has four layers: (1) the certificate checker and its soundness
 theorems; (2) an executable model of `BC_n(G)` from which `BC₂` is proved for `S₃, C₂×S₃, S₄, A₅`; (3) an abstract definition with Mathlib subgroups and characters,
 Theorem 5.2 of the paper (`BC ≅ BC′`) and a general bridge model ↔ abstract definition; (4) Lemma 5.1 and the block form
-`BC_n(G) ≃ ∏_{[H,Y]} B_n(H)/(C_{(H,Y)})`. The report is `paper/writeup.tex` (7 pages; the PDF is not versioned, see §7).
+`BC_n(G) ≃ ∏_{[H,Y]} B_n(H)/(C_{(H,Y)})`. The report is `paper/writeup.tex` (9 pages; the PDF is not versioned, see §7).
 
 ## 2. What is claimed, and what is not
 
@@ -85,5 +85,5 @@ This is not a proof and not a review of the Lean proofs; it does not cover the c
 
 ## 7. Access and format (to confirm)
 
-Since 7 Dec 2026 the repository is public, with its full history and the single branch `master`: <https://github.com/JuanCaGC/burnside-snf-lean>. The PDF of the report is ignored by git (`/paper/*.pdf` in `.gitignore`); it is built with `tectonic paper/writeup.tex` or `make -C paper`. The final commit hash will be written in the report.
+Since 7 Dec 2026 the repository is public, with its full history and the single branch `master`: <https://github.com/JuanCaGC/burnside-snf-lean>. The PDF of the report is ignored by git (`/paper/*.pdf` in `.gitignore`); it is built with `tectonic paper/writeup.tex` or `make -C paper`. The report itself does not record a commit hash; the submission (Brightspace) names the commit.
 The course statement asks for a Lean artifact and a 3–10 page write-up; the deadline was moved to 16 Dec 2026 and submission is through Brightspace (course announcement of 7 Dec 2026). Anything else about format is *to be confirmed with the instructor*.
