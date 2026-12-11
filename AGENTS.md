@@ -3,7 +3,7 @@
 ## What this project is
 Lean 4 + Mathlib verification of Smith-normal-form (SNF) certificates for the combinatorial Burnside
 groups `BC_n(G)` of Tschinkel–Yang–Zhang (arXiv:2112.12801). Course project (NYU Courant, MATH-GA 2650)
-for Juan Camilo González C.; progress check Nov 25 2026, final submission Dec 9 2026.
+for Juan Camilo González C.; progress check Nov 25 2026, final submission Dec 16 2026 (extended from Dec 9, announced on 7 Dec).
 
 The course rewards **understanding and verification, not brute-force autoformalization**. The student
 owns the *statements* (definitions, theorem statements, certificate format). Proofs and automation may be
@@ -32,7 +32,7 @@ The paper convention is arXiv v1 (Dec. 2021), `H ≠ 1`, `n ≥ 1`; degree zero 
 | `SNFCert/Toy.lean`, `SNFCert/Spike/` | Phase-0 material, not imported by the root |
 | `certs/` | plain-text certificates from Julia (`A (m x n)`, `U`, `V`, `D`, `Uinv`, `Vinv` blocks) + `oracle/` (symbols of the direct definition, from Julia) |
 | `scripts/` | exporters, Julia generators (need Julia+OSCAR: NOT available in the cloud), `timeit.py` |
-| `docs/` | `PLAN.md` (Spanish, for the student), `related_work.md`, `spec/bc_definition.md`, `reports/` |
+| `docs/` | `STATUS.md` (canonical status), `related_work.md`, `spec/bc_definition.md`, `reports/` |
 | `tasks/` | self-contained briefs for the cloud tasks C1…C6 |
 
 ## Build and check
@@ -42,7 +42,7 @@ lake build                               # whole project: ≈ 2 min on a Mac (wa
                                          # (do not run two builds at once there; file-backed Mathlib pages inflate peak RSS, see R1)
 lake env lean SNFCert/Core.lean          # one file (replace with the module to check)
 python3 scripts/timeit.py 600 SNFCert/Core.lean   # one file with a timeout and wall-clock time
-bash scripts/ci.sh                       # all 14 gates; see docs/STATUS.md §6
+bash scripts/ci.sh                       # all 15 gates; see docs/STATUS.md §6
 ```
 Toolchain: `leanprover/lean4:v4.35.0`, Mathlib pinned to the `v4.35.0` tag (see `lakefile.toml`).
 If `lake`/`lean` are not found in a new shell: `export PATH="$HOME/.elan/bin:$PATH"`.

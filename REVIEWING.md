@@ -41,6 +41,7 @@ bash scripts/ci.sh        # 15 gates; expect "CI: ALL GATES PASSED" (tens of min
 
 What was run on 2 Dec 2026 on the author's Mac: (1) `bash scripts/ci.sh` on `master` `a6182d0` with the machine otherwise idle: `CI: ALL GATES PASSED`, 332 s in all, including an incremental `lake build` (9070 jobs, 199 s) and the axioms gate (248 declarations: 236 with exactly the three standard axioms, 12 with a subset); (2) a **cold build from a clean clone** of `master` `b8e5b8f` (no `.lake` at all): `lake exe cache get` 46 s, then `lake build` **2046 s (≈ 34 minutes)**, "Build completed successfully (9253 jobs)", then `lake env lean SNFCert/Axioms.lean` without errors. The cold build took much longer than the ≈ 6 minutes measured earlier on a 4-core cloud machine; swap was in use on the Mac during the run, and it was a single run. `lake build` prints about 7000 warnings and no error: 6539 are "line exceeds 100 characters" (style), 91 are `maxHeartbeats` notices (88 of the 94 `set_option maxHeartbeats` lines of the library are in generated data and stage files, on purpose), the rest are style or deprecation notices.
 The axioms gate audits 248 declarations: 236 with exactly the three standard axioms and 12 with a subset.
+On 11 Dec 2026, on `987a5d1` (the tree with the final write-up), `lake build` succeeded (9253 jobs) and `bash scripts/ci.sh` passed all 15 gates (same 248 declarations: 236 and 12).
 
 ## 4. Where to look (in this order)
 

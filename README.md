@@ -8,8 +8,7 @@ what was written by AI, what is not proved). **Looking for something in the repo
 every folder, and which documents are current and which are historical).
 
 The canonical status sheet is [`docs/STATUS.md`](docs/STATUS.md); the trust base is [`TRUST.md`](TRUST.md). Their facts were checked against the
-tree on 2 Dec 2026: the local gate script `bash scripts/ci.sh` passed its 14 gates at `a6182d0`, and its 15 gates (the 14 plus the certificate audit) on a tree based on `5ee6673` with the
-audit repair, before that tree was committed; a cold build from a clean clone of `b8e5b8f` succeeded (≈ 34 min on the author's Mac; details in `REVIEWING.md` §3).
+tree on 2 Dec 2026 (the local gate script `bash scripts/ci.sh` then had 14 gates and passed them at `a6182d0`); on 11 Dec 2026 `lake build` succeeded and all 15 gates (the 14 plus the certificate audit) passed on `987a5d1`, the tree that contains the final write-up; a cold build from a clean clone of `b8e5b8f` succeeded (≈ 34 min on the author's Mac; details in `REVIEWING.md` §3).
 
 The paper convention is **arXiv v1 (December 2021), `H ≠ 1`, `n ≥ 1`**. Degree `n = 0` is out of scope (decision of the student, 28 Nov 2026),
 and so is the trivial-stabilizer sector of the later PDFs identified above.

@@ -77,7 +77,7 @@ Names such as `claude/b6c-assembly-…` in the reports are branch names of the w
 | `demo/` | five short Lean demos, three of which end with an error on purpose to show a rejected certificate; run with `bash demo/run_all.sh` |
 | `experiments/` | scratch material that `lake build` does not touch (except `downstream/`, used by two gates); see [`../experiments/README.md`](../experiments/README.md) |
 | `ci/` | a GitHub Actions template and `AxiomsExtra.lean`, extra axiom checks run by the axioms gate (outside `lake build`) |
-| `paper/` | the report `writeup.tex` (current draft) and `julia_note_v2.tex` (an updated version of a separate note on the Julia computations, kept for the author) |
+| `paper/` | the report `writeup.tex` (final version, 9 pages) and `julia_note_v2.tex` (an updated version of a separate note on the Julia computations, kept for the author) |
 | `tasks/` | the briefs that were given to the AI sessions, kept as a record; see [`../tasks/README.md`](../tasks/README.md) |
 | `AGENTS.md`, `CLAUDE.md` | instructions for AI coding agents working in this repository (the project rules: no `sorry`, no new axioms, never edit generated data) |
 

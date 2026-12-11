@@ -3,7 +3,7 @@
 ## What this project is
 Lean 4 + Mathlib verification of Smith-normal-form (SNF) certificates for the combinatorial Burnside
 groups `BC_n(G)` of Tschinkel–Yang–Zhang (arXiv:2112.12801). Course project (NYU Courant, MATH-GA 2650)
-for Juan Camilo González C.; progress check Nov 25 2026, final submission Dec 9 2026.
+for Juan Camilo González C.; progress check Nov 25 2026, final submission Dec 16 2026 (extended from Dec 9, announced on 7 Dec).
 
 The course rewards **understanding and verification, not brute-force autoformalization**. The student
 owns the *statements* (definitions, theorem statements, certificate format). Proofs and automation may be
@@ -27,7 +27,7 @@ in the paper. Task C2 (see `tasks/`) attacks this gap by defining `BC_n(G)` insi
 | `SNFCert/Toy.lean`, `SNFCert/Spike/` | Phase-0 material, not imported by the root |
 | `certs/` | plain-text certificates from Julia (`A (m x n)`, `U`, `V`, `D`, `Uinv`, `Vinv` blocks) + `oracle/` (symbols of the direct definition, from Julia) |
 | `scripts/` | exporters, Julia generators (need Julia+OSCAR: NOT available in the cloud), `timeit.py` |
-| `docs/` | `PLAN.md` (Spanish, for the student), `related_work.md`, `spec/bc_definition.md`, `reports/` |
+| `docs/` | `STATUS.md` (canonical status), `related_work.md`, `spec/bc_definition.md`, `reports/` |
 | `tasks/` | self-contained briefs for the cloud tasks C1…C6 |
 
 ## Build and check

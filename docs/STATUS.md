@@ -127,6 +127,7 @@ A saved idea for attacking 2 without Lemma 5.1: OQ-A11 in `docs/guide/research/o
   (9070 jobs, 199 s; it recompiled the modules affected by the comment edits and reused the rest of the cache, so it is **not** a cold build), the axioms gate covered 248 declarations (236 with exactly the three
   standard axioms, 12 with a subset), and the other 12 gates passed. Earlier the same day, on the previous sources (`4e4174f`), `lake build` succeeded and `lake env lean SNFCert/Axioms.lean` ran in 28 s,
   and a first CI run passed 14 of 14.
+* **Final run, 11 Dec 2026**, on the student's Mac, on commit `987a5d1` (the tree with the final write-up; no Lean, Julia or data changes since `ac4c0b7`): `lake build` succeeded (9253 jobs) and `bash scripts/ci.sh` ended with **ALL GATES PASSED (15 of 15)**; the axioms gate again covered 248 declarations (236 with exactly the three standard axioms, 12 with a subset).
 * **Cold build**, measured on 2 Dec 2026 on the student's Mac from a clean clone of `master` at `b8e5b8f` (no `.lake`): Mathlib cache 46 s and `lake build` 2046 s (≈ 34 min, 9253 jobs, swap in use; a single run),
   followed by `lake env lean SNFCert/Axioms.lean` without errors. A warm `lake build` takes about 2 min; an earlier measurement on a 4-core cloud machine gave ≈ 6 min.
 * `SNFCert/Axioms.lean` prints 59 lines `depends on axioms`: 53 with exactly `propext, Classical.choice, Quot.sound` and 6 with only `propext` (negative tests of corrupted certificates and a stage lemma);

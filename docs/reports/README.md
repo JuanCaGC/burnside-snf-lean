@@ -10,6 +10,9 @@ Prefijos: `C*` tareas de nube (verificador, modelo, auditorías), `R*` investiga
 biblioteca y comandos, `B*` puente modelo ↔ definición abstracta, `D*` documentación, `GPT_*`/`referee_*`/`review_*`
 auditorías cruzadas, `research_*` teoría (pruebas en papel, **no** verificadas en Lean).
 
+Informes de diciembre 2026 (cierre del proyecto): [`repair_certificate_audit.md`](repair_certificate_audit.md) (reparación de la auditoría independiente de certificados),
+[`writeup_integration_2026_12_02.md`](writeup_integration_2026_12_02.md) y [`writeup_rewrite_2026_12_07.md`](writeup_rewrite_2026_12_07.md) (integración y reescritura del informe; la segunda termina con la sección de cierre del 11 dic).
+
 Informes de esta rama (nov. 2026): [`review_fixes_2026_11.md`](review_fixes_2026_11.md),
 [`docs_unification_2026_11.md`](docs_unification_2026_11.md), carpeta `review_2026_11/`.
 
